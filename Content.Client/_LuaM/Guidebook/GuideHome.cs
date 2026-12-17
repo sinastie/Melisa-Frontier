@@ -10,7 +10,7 @@ using Robust.Shared.Utility;
 
 namespace Content.Client._LuaM.Guidebook;
 
-/// <summary>Native navigation buttons and the sector's Discord invitation.</summary>
+/// <summary>Native navigation buttons.</summary>
 public sealed class GuideHome : GridContainer, IDocumentTag
 {
     public GuideHome()
@@ -26,7 +26,6 @@ public sealed class GuideHome : GridContainer, IDocumentTag
             ("LuaMWorld", "guide-architecture-lua-m-world", "sector"),
             ("ColossusCatalogue", "guide-architecture-colossus-catalogue", "reference"),
             ("LuaMLore", "guide-architecture-lua-m-lore", "lore"),
-            ("", "guide-architecture-discord", "discord"),
             ("LuaMRuleset", "guide-architecture-lua-m-ruleset", "rules"),
         })
         {
@@ -44,11 +43,7 @@ public sealed class GuideHome : GridContainer, IDocumentTag
             body.AddChild(button.Label); button.AddChild(body);
             button.OnPressed += _ =>
             {
-                if (id.Length == 0)
-                {
-                    IoCManager.Resolve<IUriOpener>().OpenUri("https://discord.gg/sector-colossus");
-                }
-                else if (button.TryGetParentHandler<ILinkClickHandler>(out var handler))
+                if (button.TryGetParentHandler<ILinkClickHandler>(out var handler))
                     handler.HandleClick(id);
             };
             AddChild(button);

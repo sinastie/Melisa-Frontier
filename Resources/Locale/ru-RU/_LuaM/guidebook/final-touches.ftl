@@ -34,5 +34,5 @@ guide-entry-luam-rule-four = П4. Токсичность
 guide-entry-luam-rule-five = П5. Антагонисты и агрессивная фауна
 guide-entry-luam-rule-six = П6. Нечестная игра и стороннее ПО
 guide-entry-luam-rule-seven = П7. Мультиаккаунт
-guide-entry-luam-rule-eight = П8. Контент жанра NSFW
-guide-entry-luam-rule-nine = П8. Злоупотребление А-хелпом
+guide-entry-luam-rule-eight = П8. Эротический отыгрыш (ERP)
+guide-entry-luam-rule-nine = П9. Злоупотребление А-хелпом
