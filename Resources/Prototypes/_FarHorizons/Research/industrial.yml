@@ -1,0 +1,53 @@
+- type: technology
+  id: NuclearPowerGeneration
+  name: research-technology-nuclear-power
+  entityIcon: NuclearReactorSmall # Mono
+  discipline: Industrial
+  tier: 1
+  cost: 75000 # LuaM: 7500 > 75000
+  recipeUnlocks:
+  - NuclearFabricatorMachineCircuitboard
+  - NuclearReactorMonitorComputerCircuitboard
+  - GasTurbineMonitorComputerCircuitboard
+  - UraniumReactorFuelRod
+  - PlasmaReactorFuelRod
+  - UraniumGlassReactorFuelRod
+  - SilverReactorControlRod
+  - PlasteelReactorControlRod
+  - PlasmaGlassReactorControlRod
+  - SilverReactorGasChannel
+  - PlasteelReactorGasChannel
+  - PlasmaGlassReactorGasChannel
+  - SilverReactorHeatExchanger
+  - PlasteelReactorHeatExchanger
+  - PlasmaGlassReactorHeatExchanger
+  technologyPrerequisites:
+  # - PowerGeneration # Сommented by LuaM
+  # - AdvancedParts # Mono # Сommented by LuaM
+  - PortableFission # LuaM
+  #radioChannels:
+  #- Engineering
+  position: 9, 10 # Mono # LuaM: -3, 4 > 9, 10
+
+- type: technology
+  id: NuclearPowerRecycling
+  name: research-technology-nuclear-recycling
+  entityIcon: NuclearCentrifuge # Mono
+  discipline: Industrial
+  tier: 2
+  cost: 50000 # LuaM: 12500 > 50000
+  recipeUnlocks:
+  - NuclearCentrifugeMachineCircuitboard
+  - PlutoniumReactorFuelRod
+  - BananiumReactorFuelRod
+  - GoldReactorControlRod
+  - DiamondReactorControlRod
+  - GoldReactorGasChannel
+  - DiamondReactorGasChannel
+  - GoldReactorHeatExchanger
+  - DiamondReactorHeatExchanger
+  technologyPrerequisites:
+  - NuclearPowerGeneration
+  #radioChannels:
+  #- Engineering
+  position: 10, 10 # Mono # LuaM: -3, 5 > 10, 10

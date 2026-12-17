@@ -1,0 +1,15 @@
+- files: ["anomaly_drone.ogg"]
+  license: "CC0-1.0"
+  copyright: "Created by Joao_Janz, edited and converted to Mono by EmoGarbage"
+  source: "https://freesound.org/people/Joao_Janz/sounds/478472/"
+
+- files: ["ambiholy.ogg,
+          ambitech2.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from /tg/station"
+  source: "https://github.com/tgstation/tgstation/tree/ae9767664701396501af5dcef8e34c4b5add3d47/sound/ambience"
+
+- files: ["anomaly_scary.ogg"]
+  license: "CC0-1.0"
+  copyright: "Created by dimbark1, edited and converted to mono by TheShuEd"
+  source: "https://freesound.org/people/dimbark1/sounds/316797/"

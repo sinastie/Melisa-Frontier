@@ -1,0 +1,27 @@
+- type: pointOfInterest
+  parent: BaseMobilePOI
+  id: BasePOI
+  abstract: true
+  addComponents:
+  - type: ForceAnchor
+
+# Mono
+
+- type: pointOfInterest
+  id: BaseMobilePOI
+  abstract: true
+  minimumDistance: 4000 # Some sane defaults
+  maximumDistance: 8000
+  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoRogueUSSP, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # Behold my list of gamerules | LuaM: MonoChimeraTsf/MonoChimeraPdv > MonoChimeraTsfPdv
+  spawnGroup: Optional
+  addComponents:
+  - type: IFF
+    color: "#ffa600"
+    readOnly: true
+
+- type: pointOfInterest
+  parent: BaseMobilePOI
+  id: BaseRepairablePOI
+  abstract: true
+  addComponents:
+  - type: InitRepairSnapshot

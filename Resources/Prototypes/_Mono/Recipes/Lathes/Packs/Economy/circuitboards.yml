@@ -1,0 +1,11 @@
+- type: latheRecipePack
+  id: MonoEconomyLatheBoards
+  recipes:
+  - CentrifugeLatheMiniCircuitboard
+  - IndustrialFurnaceEconomyCompactCircuitboard
+  - PrecisionAssemblerEconomyCompactCircuitboard
+  # - IndustrialPressEconomyElectronicsMachineCircuitboard # Commented by LuaM: industry machines are only for MMC
+  # - IndustrialPressEconomyPlatesMachineCircuitboard # Commented by LuaM
+  - IndustrialPressEconomyElectronicsMMCMachineCircuitboard
+  - IndustrialPressEconomyPlatesMMCMachineCircuitboard
+  # - IndustrialLatheMachineCircuitboard

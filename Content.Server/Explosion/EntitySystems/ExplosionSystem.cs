@@ -1,0 +1,557 @@
+using Content.Server._Funkystation.Explosion.EntitySystems; // LuaM: RMC explosion visuals
+using Content.Shared._LuaM.Explosion; // LuaM
+using System.Linq;
+using System.Numerics;
+using Content.Server.Administration.Logs;
+using Content.Server.Atmos.Components;
+using Content.Server.Chat.Managers;
+using Content.Server.Atmos.EntitySystems;
+using Content.Server.Destructible;
+using Content.Server.NodeContainer.EntitySystems;
+using Content.Server.NPC.Pathfinding;
+using Content.Shared.Atmos.Components;
+using Content.Server.GameTicking; // Mono
+using Content.Server.AlertLevel; // Mono
+using Content.Server.Station.Systems; // Mono
+using Content.Server._Mono.NuclearWar.Components; // Mono
+using Content.Shared.GameTicking.Components;
+using Content.Shared.Camera;
+using Content.Shared.CCVar;
+using Content.Shared.Damage;
+using Content.Shared.Database;
+using Content.Shared.Explosion;
+using Content.Shared.Explosion.Components;
+using Content.Shared.Explosion.EntitySystems;
+using Content.Shared.GameTicking;
+using Content.Shared.Inventory;
+using Content.Shared.Projectiles;
+using Content.Shared.Throwing;
+using Robust.Server.GameStates;
+using Robust.Server.Player;
+using Robust.Shared.Audio.Systems;
+using Robust.Shared.Configuration;
+using Robust.Shared.Map;
+using Robust.Shared.Physics.Components;
+using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using Robust.Shared.Utility;
+using Content.Shared.Maps;
+using Robust.Shared.Map.Components;
+using Content.Shared.Tiles; // Frontier: safe zone
+using Robust.Shared.Timing; // Mono
+
+// Mono
+using Content.Shared.Stacks;
+using Content.Server.Stack;
+using Robust.Shared.Serialization.TypeSerializers.Implementations;
+
+
+namespace Content.Server.Explosion.EntitySystems;
+
+public sealed partial class ExplosionSystem : SharedExplosionSystem
+{
+    [Dependency] private IRobustRandom _robustRandom = default!;
+    [Dependency] private ExplosionEffectSystem _explosionEffect = default!; // LuaM: RMC explosion visuals
+    [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
+    [Dependency] private IPrototypeManager _prototypeManager = default!;
+    [Dependency] private IConfigurationManager _cfg = default!;
+    [Dependency] private IPlayerManager _playerManager = default!;
+    [Dependency] private IAdminLogManager _adminLogger = default!;
+    [Dependency] private SharedGameTicker _gameTicker = default!; // Mono
+    [Dependency] private AlertLevelSystem _alertLevel = default!; // Mono
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private DamageableSystem _damageableSystem = default!;
+    [Dependency] private NodeGroupSystem _nodeGroupSystem = default!;
+    [Dependency] private PathfindingSystem _pathfindingSystem = default!;
+    [Dependency] private SharedCameraRecoilSystem _recoilSystem = default!;
+    [Dependency] private IChatManager _chat = default!;
+    [Dependency] private ThrowingSystem _throwingSystem = default!;
+    [Dependency] private PvsOverrideSystem _pvsSys = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
+    [Dependency] private SharedTransformSystem _transformSystem = default!;
+    [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private StackSystem _stack = default!; // Mono
+    [Dependency] private StationSystem _station = default!; // Mono
+    [Dependency] private IGameTiming _gameTiming = default!; // Mono
+    [Dependency] private FlammableSystem _flammableSystem = default!;
+    [Dependency] private DestructibleSystem _destructibleSystem = default!;
+    [Dependency] private AtmosphereSystem _atmosphere = default!;
+
+    private EntityQuery<FlammableComponent> _flammableQuery;
+    private EntityQuery<PhysicsComponent> _physicsQuery;
+    private EntityQuery<ProjectileComponent> _projectileQuery;
+    private EntityQuery<StackComponent> _stackQuery; // Mono
+    private EntityQuery<ActorComponent> _actorQuery;
+    private EntityQuery<DestructibleComponent> _destructibleQuery;
+    private EntityQuery<DamageableComponent> _damageableQuery;
+    private EntityQuery<AirtightComponent> _airtightQuery;
+
+    /// <summary>
+    ///     "Tile-size" for space when there are no nearby grids to use as a reference.
+    /// </summary>
+    public const ushort DefaultTileSize = 1;
+
+    public const int MaxExplosionAudioRange = 30;
+
+    /// <summary>
+    ///     The "default" explosion prototype.
+    /// </summary>
+    /// <remarks>
+    ///     Generally components should specify an explosion prototype via a yaml datafield, so that the yaml-linter can
+    ///     find errors. However some components, like rogue arrows, or some commands like the admin-smite need to have
+    ///     a "default" option specified outside of yaml data-fields. Hence this const string.
+    /// </remarks>
+    public static readonly ProtoId<ExplosionPrototype> DefaultExplosionPrototypeId = "Default";
+    private static readonly TimeSpan AlertCooldown = TimeSpan.FromSeconds(60); // Mono: Explosion Admin Alert Cooldown
+    public TimeSpan NextAlertTime; // Mono
+
+    public override void Initialize()
+    {
+        base.Initialize();
+
+        DebugTools.Assert(_prototypeManager.HasIndex<ExplosionPrototype>(DefaultExplosionPrototypeId));
+
+        // handled in ExplosionSystem.GridMap.cs
+        SubscribeLocalEvent<GridRemovalEvent>(OnGridRemoved);
+        SubscribeLocalEvent<GridStartupEvent>(OnGridStartup);
+        SubscribeLocalEvent<ExplosionResistanceComponent, GetExplosionResistanceEvent>(OnGetResistance);
+
+        // as long as explosion-resistance mice are never added, this should be fine (otherwise a mouse-hat will transfer it's power to the wearer).
+        SubscribeLocalEvent<ExplosionResistanceComponent, InventoryRelayedEvent<GetExplosionResistanceEvent>>(RelayedResistance);
+
+        SubscribeLocalEvent<TileChangedEvent>(OnTileChanged);
+
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnReset);
+
+        // Handled by ExplosionSystem.Processing.cs
+        SubscribeLocalEvent<MapRemovedEvent>(OnMapRemoved);
+
+        // handled in ExplosionSystemAirtight.cs
+        SubscribeLocalEvent<AirtightComponent, DamageChangedEvent>(OnAirtightDamaged);
+        SubscribeCvars();
+        InitAirtightMap();
+        InitVisuals();
+
+        _flammableQuery = GetEntityQuery<FlammableComponent>();
+        _physicsQuery = GetEntityQuery<PhysicsComponent>();
+        _projectileQuery = GetEntityQuery<ProjectileComponent>();
+        _stackQuery = GetEntityQuery<StackComponent>(); // Mono
+        _actorQuery = GetEntityQuery<ActorComponent>();
+        _destructibleQuery = GetEntityQuery<DestructibleComponent>();
+        _damageableQuery = GetEntityQuery<DamageableComponent>();
+        _airtightQuery = GetEntityQuery<AirtightComponent>();
+
+        _prototypeManager.PrototypesReloaded += ReloadExplosionPrototypes;
+    }
+
+    private void OnReset(RoundRestartCleanupEvent ev)
+    {
+        _explosionQueue.Clear();
+        _queuedExplosions.Clear();
+        if (_activeExplosion != null)
+            QueueDel(_activeExplosion.VisualEnt);
+        _activeExplosion = null;
+        _nodeGroupSystem.PauseUpdating = false;
+        _pathfindingSystem.PauseUpdating = false;
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _nodeGroupSystem.PauseUpdating = false;
+        _pathfindingSystem.PauseUpdating = false;
+        _prototypeManager.PrototypesReloaded -= ReloadExplosionPrototypes;
+    }
+
+    private void RelayedResistance(EntityUid uid, ExplosionResistanceComponent component,
+        InventoryRelayedEvent<GetExplosionResistanceEvent> args)
+    {
+        if (component.Worn)
+            OnGetResistance(uid, component, ref args.Args);
+    }
+
+    private void OnGetResistance(EntityUid uid, ExplosionResistanceComponent component, ref GetExplosionResistanceEvent args)
+    {
+        args.DamageCoefficient *= component.DamageCoefficient;
+        if (component.Modifiers.TryGetValue(args.ExplosionPrototype, out var modifier))
+            args.DamageCoefficient *= modifier;
+    }
+
+    /// <inheritdoc/>
+    public override void TriggerExplosive(EntityUid uid, ExplosiveComponent? explosive = null, bool delete = true, float? totalIntensity = null, float? radius = null, EntityUid? user = null)
+    {
+        var roundTime = (float) _gameTicker.RoundDuration().TotalSeconds;
+
+		// log missing: false, because some entities (e.g. liquid tanks) attempt to trigger explosions when damaged,
+        // but may not actually be explosive.
+        if (!Resolve(uid, ref explosive, logMissing: false))
+            return;
+
+        // No reusable explosions here.
+        if (explosive.Exploded)
+            return;
+
+        // Mono edit: Unable to explode unless roundtime is past # determined in component
+        if (explosive.TimeUntilExplodable != null)
+            if (explosive.TimeUntilExplodable > roundTime)
+                return;
+        // End mono
+
+        // Mono edit: Set station alert when exploded
+        var query = EntityQueryEnumerator<AnnouncerComponent>();
+        if (explosive.DetonationAlert != null)
+            while (query.MoveNext(out var ent, out var component))
+            {
+                if (ent.IsValid())
+                {
+                    _alertLevel.SetLevel(ent, explosive.DetonationAlert, true, true, true, true);
+                }
+            }
+        // End mono
+
+        // Mono
+        var mult = 1f;
+        if (_stackQuery.TryComp(uid, out var stack))
+            mult = stack.Count;
+
+        explosive.Exploded = !explosive.Repeatable;
+
+        // Override the explosion intensity if optional arguments were provided.
+        if (radius != null)
+            totalIntensity ??= RadiusToIntensity((float)radius, explosive.IntensitySlope, explosive.MaxIntensity);
+        totalIntensity ??= explosive.TotalIntensity;
+
+        QueueExplosion(uid,
+            explosive.ExplosionType,
+            (float)totalIntensity * mult, // Mono
+            explosive.IntensitySlope,
+            explosive.MaxIntensity,
+            explosive.TileBreakScale,
+            explosive.MaxTileBreak,
+            explosive.CanCreateVacuum,
+            user);
+
+        // LuaM-start
+        var detonated = new ExplosiveDetonatedEvent((float) totalIntensity * mult, explosive.IntensitySlope, explosive.MaxIntensity);
+        RaiseLocalEvent(uid, ref detonated);
+        // LuaM-end
+
+        if (explosive.DeleteAfterExplosion ?? delete)
+            QueueDel(uid);
+    }
+
+    /// <summary>
+    ///     Find the strength needed to generate an explosion of a given radius. More useful for radii larger then 4, when the explosion becomes less "blocky".
+    /// </summary>
+    /// <remarks>
+    ///     This assumes the explosion is in a vacuum / unobstructed. Given that explosions are not perfectly
+    ///     circular, here radius actually means the sqrt(Area/pi), where the area is the total number of tiles
+    ///     covered by the explosion. Until you get to radius 30+, this is functionally equivalent to the
+    ///     actual radius.
+    /// </remarks>
+    public float RadiusToIntensity(float radius, float slope, float maxIntensity = 0)
+    {
+        // If you consider the intensity at each tile in an explosion to be a height. Then a circular explosion is
+        // shaped like a cone. So total intensity is like the volume of a cone with height = slope * radius. Of
+        // course, as the explosions are not perfectly circular, this formula isn't perfect, but the formula works
+        // reasonably well.
+
+        // This should actually use the formula for the volume of a distorted octagonal frustum. But this is good
+        // enough.
+
+        var coneVolume = slope * MathF.PI / 3 * MathF.Pow(radius, 3);
+
+        if (maxIntensity <= 0 || slope * radius < maxIntensity)
+            return coneVolume;
+
+        // This explosion is limited by the maxIntensity.
+        // Instead of a cone, we have a conical frustum.
+
+        // Subtract the volume of the missing cone segment, with height:
+        var h = slope * radius - maxIntensity;
+        return coneVolume - h * MathF.PI / 3 * MathF.Pow(h / slope, 2);
+    }
+
+    /// <summary>
+    ///     Inverse formula for <see cref="RadiusToIntensity"/>
+    /// </summary>
+    public float IntensityToRadius(float totalIntensity, float slope, float maxIntensity)
+    {
+        // max radius to avoid being capped by max-intensity
+        var r0 = maxIntensity / slope;
+
+        // volume at r0
+        var v0 = RadiusToIntensity(r0, slope);
+
+        if (totalIntensity <= v0)
+        {
+            // maxIntensity is a non-issue, can use simple inverse formula
+            return MathF.Cbrt(3 * totalIntensity / (slope * MathF.PI));
+        }
+
+        return r0 * (MathF.Sqrt(12 * totalIntensity / v0 - 3) / 6 + 0.5f);
+    }
+
+    /// <summary>
+    ///     Queue an explosions, centered on some entity.
+    /// </summary>
+    public override void QueueExplosion(EntityUid uid, // LuaM
+        string typeId,
+        float totalIntensity,
+        float slope,
+        float maxTileIntensity,
+        float tileBreakScale = 1f,
+        int maxTileBreak = int.MaxValue,
+        bool canCreateVacuum = true,
+        EntityUid? user = null,
+        bool addLog = true)
+    {
+        var pos = Transform(uid);
+
+        var curTime = _gameTiming.CurTime; // Mono
+
+        var mapPos = _transformSystem.GetMapCoordinates(pos);
+
+        var posFound = _transformSystem.TryGetMapOrGridCoordinates(uid, out var gridPos, pos);
+        if (!posFound)
+            return;
+
+        // LuaM-start
+        if (TryQueueMicroExplosion(gridPos!.Value, typeId, totalIntensity, maxTileIntensity, tileBreakScale, maxTileBreak, canCreateVacuum, uid))
+            return;
+        // LuaM-end
+
+        // Mono - MapCoordinates -> EntityCoordinates
+        QueueExplosion(gridPos!.Value, typeId, totalIntensity, slope, maxTileIntensity, uid, tileBreakScale, maxTileBreak, canCreateVacuum, addLog: false);
+
+        if (!addLog)
+            return;
+
+        var gridFound = _map.TryFindGridAt(mapPos, out var gridUid, out _); // Mono, sanity. Grid ID included with alerts, and mapPos is always used for coords.
+
+        if (user == null)
+        {
+            _adminLogger.Add(LogType.Explosion, LogImpact.High,
+                $"{ToPrettyString(uid):entity} exploded ({typeId}) at Pos:{(posFound ? $"{mapPos:coordinates}" : "[Grid or Map not found]")} at Grid:{(gridFound ? $"{gridPos:coordinates}" : "Grid Not Found)}")} with intensity {totalIntensity} slope {slope}");
+        }
+        else
+        {
+            _adminLogger.Add(LogType.Explosion, LogImpact.High,
+                $"{ToPrettyString(user.Value):user} caused {ToPrettyString(uid):entity} to explode ({typeId}) at Pos:{(posFound ? $"{mapPos:coordinates}" : "[Grid or Map not found]")} at Grid:{(gridFound ? $"{gridPos:coordinates}" : "Grid Not Found)}")} with intensity {totalIntensity} slope {slope}");
+            var alertMinExplosionIntensity = _cfg.GetCVar(CCVars.AdminAlertExplosionMinIntensity);
+            if (alertMinExplosionIntensity > -1
+            && totalIntensity >= alertMinExplosionIntensity
+            && curTime > NextAlertTime) // Mono
+            {
+                _chat.SendAdminAlert(user.Value, $"caused {ToPrettyString(uid)} to explode ({typeId}:{totalIntensity}) at Pos:{(posFound ? $"{mapPos:coordinates}" : "[Grid or Map not found]")} at Grid:{(gridFound ? $"{gridPos:coordinates}" : "Grid Not Found)}")}");
+                NextAlertTime = curTime + AlertCooldown; // Mono
+            }
+        }
+    }
+
+    // Mono
+    public void QueueExplosion(MapCoordinates epicenter,
+        string typeId,
+        float totalIntensity,
+        float slope,
+        float maxTileIntensity,
+        EntityUid? cause,
+        float tileBreakScale = 1f,
+        int maxTileBreak = int.MaxValue,
+        bool canCreateVacuum = true,
+        bool addLog = true)
+    {
+        QueueExplosion(_transformSystem.ToCoordinates(epicenter), typeId, totalIntensity, slope, maxTileIntensity, cause, tileBreakScale, maxTileBreak, canCreateVacuum, addLog);
+    }
+
+    // Mono - MapCoordinates -> EntityCoordinates
+    /// <summary>
+    ///     Queue an explosion, with a specified epicenter and set of starting tiles.
+    /// </summary>
+    public void QueueExplosion(EntityCoordinates epicenter,
+        string typeId,
+        float totalIntensity,
+        float slope,
+        float maxTileIntensity,
+        EntityUid? cause,
+        float tileBreakScale = 1f,
+        int maxTileBreak = int.MaxValue,
+        bool canCreateVacuum = true,
+        // WOLFGATE(Planets) START: silent parameter, see QueuedExplosion.Silent.
+        bool addLog = true,
+        bool silent = false)
+        // WOLFGATE END
+    {
+        if (totalIntensity <= 0 || slope <= 0)
+            return;
+
+        if (!_prototypeManager.TryIndex<ExplosionPrototype>(typeId, out var type))
+        {
+            Log.Error($"Attempted to spawn unknown explosion prototype: {type}");
+            return;
+        }
+
+        if (addLog) // dont log if already created a separate, more detailed, log.
+            _adminLogger.Add(LogType.Explosion, LogImpact.High, $"Explosion ({typeId}) spawned at {epicenter:coordinates} with intensity {totalIntensity} slope {slope}");
+
+        // try to combine explosions on the same tile if they are the same type
+        foreach (var queued in _queuedExplosions)
+        {
+            // ignore different types or those on different maps
+            if (queued.Proto.ID != type.ID)
+                continue;
+
+            var dst = queued.Proto.MaxCombineDistance;
+            dst = CombineDistance(queued, epicenter, totalIntensity, dst); // LuaM
+            if (!epicenter.TryDistance(EntityManager, queued.Epicenter, out var distance) || distance > dst)
+                continue;
+
+            // they are close enough to combine so just add total intensity and prevent queuing another one
+            queued.TotalIntensity += totalIntensity;
+            queued.MaxTileIntensity = MathF.Max(queued.MaxTileIntensity, maxTileIntensity); // LuaM
+            queued.Silent &= silent; // WOLFGATE(Planets): one audible contributor is enough to make the merged blast audible.
+            return;
+        }
+
+        var boom = new QueuedExplosion()
+        {
+            Epicenter = epicenter,
+            Proto = type,
+            TotalIntensity = totalIntensity,
+            Slope = slope,
+            MaxTileIntensity = maxTileIntensity,
+            TileBreakScale = tileBreakScale,
+            MaxTileBreak = maxTileBreak,
+            CanCreateVacuum = canCreateVacuum,
+            // WOLFGATE(Planets) START: carries the silent flag into the queued explosion.
+            Cause = cause,
+            Silent = silent
+            // WOLFGATE END
+        };
+        _explosionQueue.Enqueue(boom);
+        _queuedExplosions.Add(boom);
+    }
+
+    /// <summary>
+    ///     This function actually spawns the explosion. It returns an <see cref="Explosion"/> instance with
+    ///     information about the affected tiles for the explosion system to process. It will also trigger the
+    ///     camera shake and sound effect.
+    /// </summary>
+    private Explosion? SpawnExplosion(QueuedExplosion queued)
+    {
+        var entPos = queued.Epicenter;
+        // Mono
+        if (TerminatingOrDeleted(entPos.EntityId))
+            return null;
+
+        var pos = _transformSystem.ToMapCoordinates(entPos);
+        if (!_map.MapExists(pos.MapId))
+            return null;
+
+        var results = GetExplosionTiles(pos, queued.Proto.ID, queued.TotalIntensity, queued.Slope, queued.MaxTileIntensity);
+
+        if (results == null)
+            return null;
+
+        var (area, iterationIntensity, spaceData, gridData, spaceMatrix) = results.Value;
+
+        // Frontier - Block explosions on safe zone // Mono - make this actually work
+        if (TryComp<ProtectedGridComponent>(entPos.EntityId, out var prot) && prot.PreventExplosions)
+            return null;
+        // Frontier - Block explosions on safe zone
+
+        var visualEnt = CreateExplosionVisualEntity(pos, queued.Proto.ID, spaceMatrix, spaceData, gridData.Values, iterationIntensity);
+
+        // LuaM start: RMC explosion visuals from forky-station #136 for every explosion with the plain fire, ship shells included.
+        // The fire tiles of such an explosion are hidden, so the two animations don't stack. Coloured fire (radioactive, cryo) stays.
+        if (queued.Proto.FireColor == null)
+        {
+            AddComp<ExplosionHideFireComponent>(visualEnt);
+            _explosionEffect.SpawnEffects(pos, iterationIntensity.Count);
+        }
+        // LuaM end
+
+        // WOLFGATE(Planets) START: a silent blast still carves its crater, it just does not shake, push or sound.
+        // See QueuedExplosion.Silent. The upstream shake and sound are only re-indented under this guard.
+        if (!queued.Silent)
+        {
+            // camera shake
+            CameraShake(iterationIntensity.Count * 4f, pos, queued.TotalIntensity);
+        }
+
+        var smallSound = iterationIntensity.Count < queued.Proto.SmallSoundIterationThreshold; // LuaM
+        if (!queued.Silent && (!smallSound || CanPlaySmallExplosionSound(pos))) // LuaM
+        {
+            // play sound.
+            // for the normal audio, we want everyone in pvs range
+            // + if the bomb is big enough, people outside of it too
+            // this is capped to 30 because otherwise really huge bombs
+            // will attempt to play regular audio for people who can't hear it anyway because the epicenter is so far away
+            //
+            // TODO EXPLOSION redo this.
+            // Use the Filter.Pvs range-multiplier option instead of AddInRange.
+            // Also the default PVS range is 25*2 = 50. So capping it at 30 makes no sense here.
+            // So actually maybe don't use Filter.Pvs at all and only use AddInRange?
+            var audioRange = Math.Min(iterationIntensity.Count * 2, MaxExplosionAudioRange);
+            var filter = Filter.Pvs(pos).AddInRange(pos, audioRange);
+            var sound = smallSound // LuaM
+                ? queued.Proto.SmallSound
+                : queued.Proto.Sound;
+
+            _audio.PlayStatic(sound, filter, entPos, true, sound.Params);
+
+            // play far sound
+            // far sound should play for anyone who wasn't in range of any of the effects of the bomb
+            var farAudioRange = iterationIntensity.Count * 5;
+            var farFilter = Filter.Empty().AddInRange(pos, farAudioRange).RemovePlayers(filter.Recipients); // LuaM
+            var farSound = smallSound // LuaM
+                ? queued.Proto.SmallSoundFar
+                : queued.Proto.SoundFar;
+
+            _audio.PlayGlobal(farSound, farFilter, true, farSound.Params);
+        }
+        // WOLFGATE END
+
+        return new Explosion(this,
+            queued.Proto,
+            spaceData,
+            gridData.Values.ToList(),
+            iterationIntensity,
+            pos,
+            spaceMatrix,
+            area,
+            // TODO: instead of le copy paste fields refactor so it has QueuedExplosion as a field?
+            queued.TileBreakScale,
+            queued.MaxTileBreak,
+            queued.CanCreateVacuum,
+            EntityManager,
+            visualEnt,
+            queued.Cause,
+            _map,
+            _damageableSystem);
+    }
+
+    private void CameraShake(float range, MapCoordinates epicenter, float totalIntensity)
+    {
+        var players = Filter.Empty();
+        players.AddInRange(epicenter, range, _playerManager, EntityManager);
+
+        foreach (var player in players.Recipients)
+        {
+            if (player.AttachedEntity is not EntityUid uid)
+                continue;
+
+            var playerPos = _transformSystem.GetWorldPosition(player.AttachedEntity!.Value);
+            var delta = epicenter.Position - playerPos;
+
+            if (delta.EqualsApprox(Vector2.Zero))
+                delta = new(0.01f, 0);
+
+            var distance = delta.Length();
+            var effect = 5 * MathF.Pow(totalIntensity, 0.5f) * (1 - distance / range);
+            if (effect > 0.01f)
+                _recoilSystem.KickCamera(uid, -delta.Normalized() * effect);
+        }
+    }
+}

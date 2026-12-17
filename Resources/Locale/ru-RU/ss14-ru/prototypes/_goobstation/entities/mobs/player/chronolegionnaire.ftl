@@ -1,0 +1,2 @@
+ent-RandomHumanoidSpawnerChronolegioneer = хронолегионер
+    .desc = { "" }

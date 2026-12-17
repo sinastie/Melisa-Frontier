@@ -1,0 +1,12 @@
+ent-LockerQuarterMasterFilledHardsuit = { ent-LockerQuarterMaster }
+    .suffix = Заполненный, Скафандр
+    .desc = { ent-LockerQuarterMaster.desc }
+ent-LockerStationRepresentativeFilled = { ent-LockerStationRepresentative }
+    .suffix = Заполненный
+    .desc = { ent-LockerStationRepresentative.desc }
+ent-GunSafeSr = оружейный сейф коменданта
+    .suffix = Заполненный
+    .desc = { ent-GunSafe.desc }
+ent-LockerNfsdSheriffFilled = { ent-LockerNfsdSheriff }
+    .suffix = Заполненный
+    .desc = { ent-LockerNfsdSheriff.desc }

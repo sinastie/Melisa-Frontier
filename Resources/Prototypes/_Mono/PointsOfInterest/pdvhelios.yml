@@ -1,0 +1,161 @@
+# Author Info
+# GitHub: starch70
+# Discord: _starch_
+
+# Maintainer Info
+# GitHub: ???
+# Discord: ???
+- type: pointOfInterest
+  id: HeliosFortress
+  parent: [BasePOI, BaseRepairablePOI]
+  name: 'Крепость «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
+  minimumDistance: 13000 # LuaM: 22000 > 13000
+  maximumDistance: 15000 # LuaM: 27000 > 15000
+  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoRogueUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraPdv > MonoChimeraTsfPdv
+  spawnGroup: Required
+  separationGroup: FactionBases # LuaM: never closer than 7.5 km to Halcyon and Camelot
+  separationDistance: 7500 # LuaM
+  gridPath: /Maps/_LuaM/POI/pdvheliosLuaM.yml # LuaM: /Maps/_Mono/POI/pdvhelios.yml > /Maps/_LuaM/POI/pdvheliosLuaM.yml
+  addComponents:
+  - type: WallStyle # LuaM: walls of the faction
+    style: PDV
+  - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
+    radius: 500
+    color: "#DE9E59"
+    fillAlpha: 0.015
+    outlineAlpha: 0.15
+  - type: IFF
+    color: "#DE9E59"
+    readOnly: true # mono
+    # flags: # Commented by LuaM: Helios is no longer hidden
+    # - HideLabelAlways # hidden
+  - type: FriendlyIff # LuaM: the Vanguard always sees Helios
+    group: PDV
+    alwaysVisible: true
+  - type: Company # LuaM: faction outpost
+    companyName: PDV
+  - type: NebulaWeatherExclusion # LuaM: no hazardous nebulae near the station
+  - type: WorldGenDistanceCarver
+    distanceThresholds:
+    - maxDistance: 800 # LuaM: 5000 > 800
+      prob: 0.0
+    - maxDistance: 1500 # LuaM: 6500 > 1500
+      prob: 0.3
+    # drones no droning
+    droneDistanceThresholds: # LuaM: only drones are kept 5 km away, the asteroid clusters nearby stay
+    - maxDistance: 5000
+      prob: 0.0
+    - maxDistance: 6500
+      prob: 0.3
+
+- type: gameMap
+  id: HeliosFortress
+  mapName: 'Крепость «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
+  mapPath: /Maps/_LuaM/POI/pdvheliosLuaM.yml # LuaM: /Maps/_Mono/POI/pdvhelios.yml > /Maps/_LuaM/POI/pdvheliosLuaM.yml 
+  minPlayers: 0
+  stations:
+    HeliosFortress:
+      stationProto: RecordsFrontierOutpostCargo
+      gridComponents:
+      - type: VesselInfo
+        description: "Крепость, годами служившая Авангарду Нордфолла. Её орудия стерегут рубежи Империи Феникс от тех, кто посмеет посягнуть на священную землю." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
+      # Commented by LuaM: Helios no longer jams sensors and hides docked ships
+      # - type: JamDeathrattles
+      #   exclusions:
+      #   - FreelanceTrackingImplant
+      # - type: JamOverwatch
+      #   excludedFactions:
+      #   - PDV
+      # - type: ApplyIFFFlagsToDockedShips
+      #   flags:
+      #   - HideLabelAlways # hide all docked ships
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Крепость «Гелиос»' # LuaM: 'PDV Helio Fortress' > 'Крепость «Гелиос»'
+        - type: ExtraStationInformation
+          icon: /Textures/_NF/Interface/Pirate/piratelogo.png
+          stationSubtext: 'frontier-lobby-pirate-subtext'
+          stationDescription: 'frontier-lobby-pirate-description'
+        - type: StationJobs
+          availableJobs:
+            # PdvCivilian: [ -1, -1 ]
+            PirateCaptain: [ 1, 1 ]
+            PirateFirstMate: [ 1, 1 ]
+            # PDVTarkhan: [ 1, 1 ] # LuaM # Commented by LuaM: the Paladin role is disabled
+            PDVDenasvar: [ 3, 3 ]
+            PDVInfiltrator: [ 1, 1 ] # LuaM: uncommented, [ 2, 2 ] > [ 1, 1 ]
+            Pirate: [ -1, -1 ]
+            PdvBorg: [ 2, 2 ]
+          tags:
+          - GrandVizier
+        - type: StationDeadDropReporting
+          messageSet: Pirate
+        - type: StationDeadDropHintExempt
+
+### Hyperwar
+
+- type: pointOfInterest
+  id: HeliosFortressHyperwar
+  parent: [BasePOI, BaseRepairablePOI]
+  name: 'Крепость «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
+  minimumDistance: 7500
+  maximumDistance: 9500
+  spawnGamePreset: [ MonoRogueTSFHyperwar ]
+  spawnGroup: Required
+  gridPath: /Maps/_Mono/POI/pdvhelios_hw.yml
+  addComponents:
+  - type: WallStyle # LuaM: walls of the faction
+    style: PDV
+  - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
+    radius: 500
+    color: "#DE9E59"
+    fillAlpha: 0.015
+    outlineAlpha: 0.15
+  - type: IFF
+    color: "#DE9E59"
+    readOnly: true # mono
+  - type: FriendlyIff # LuaM: the Vanguard always sees Helios
+    group: PDV
+    alwaysVisible: true
+  - type: Company # LuaM: faction outpost
+    companyName: PDV
+
+- type: gameMap
+  id: HeliosFortressHyperwar
+  mapName: 'Крепость «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Крепость «Гелиос»'
+  mapPath: /Maps/_Mono/POI/pdvhelios_hw.yml
+  minPlayers: 0
+  stations:
+    HeliosFortressHyperwar:
+      stationProto: RecordsFrontierOutpostCargo
+      gridComponents:
+      - type: VesselInfo
+        description: "Крепость, годами служившая Авангарду Нордфолла. Её орудия стерегут рубежи Империи Феникс от тех, кто посмеет посягнуть на священную землю." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
+      - type: Tag
+        tags:
+        - PdvStation
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Крепость «Гелиос»' # LuaM: 'PDV Helio Fortress' > 'Крепость «Гелиос»'
+        - type: StationEventEligible
+        - type: NpcFactionMember
+          factions:
+          - PirateNF
+        - type: ExtraStationInformation
+          icon: /Textures/_NF/Interface/Pirate/piratelogo.png
+          stationSubtext: 'frontier-lobby-pirate-subtext'
+          stationDescription: 'frontier-lobby-pirate-description'
+        - type: StationJobs
+          availableJobs:
+            PirateCaptain: [ 1, 1 ]
+            # PDVTarkhan: [ 3, 3 ] # Commented by LuaM: the Paladin role is disabled
+            PirateFirstMate: [ 3, 3 ]
+            PDVDenasvar: [ 6, 6 ]
+            # PDVInfiltrator: [ 2, 2 ]
+            Pirate: [ -1, -1 ]
+            PdvBorg: [ 2, 2 ]
+          tags:
+          - CentralCommand
+        - type: StationDeadDropReporting
+          messageSet: Pirate
+        - type: StationDeadDropHintExempt

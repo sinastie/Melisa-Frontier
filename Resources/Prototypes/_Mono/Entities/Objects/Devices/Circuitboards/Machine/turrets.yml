@@ -1,0 +1,30 @@
+- type: entity
+  id: WeaponTurretM25Circuitboard
+  parent: BaseMachineCircuitboard
+  name: M25 mining pulsar machine board
+  description: A machine printed circuit board for an M25 mining pulsar.
+  suffix: Machine Board
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusCatalogueShipWeapons
+  # LuaM-end
+  - type: Sprite
+    state: security
+  - type: MachineBoard
+    prototype: WeaponTurretM25
+    requirements:
+      MatterBin: 2
+      Manipulator: 4
+    stackRequirements:
+      Steel: 5
+      Plasma: 3
+      CableHV: 2
+    # tagRequirements: # Commented by LuaM: industry parts are only for MMC
+      # MicroprocessorEconomy1: # Commented by LuaM: industry parts are only for MMC
+      #   amount: 2
+      #   defaultPrototype: MicroprocessorEconomy1
+      # MotorEconomy1: # Commented by LuaM: industry parts are only for MMC
+      #   amount: 1
+      #   defaultPrototype: MotorEconomy1

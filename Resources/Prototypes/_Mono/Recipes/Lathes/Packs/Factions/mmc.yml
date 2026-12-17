@@ -1,0 +1,70 @@
+- type: latheRecipePack
+  id: MonoMMCUtilityStatic
+  recipes:
+  - MotionDetectorMMC
+  - ClothingNeckWearableCameraMMC # LuaM
+  - RCDMMC
+  - RPDMMC
+  - RCDAmmo
+
+- type: latheRecipePack
+  id: MonoMMCProductionStatic
+  recipes:
+  - MicroManipulatorStockPart
+  - MatterBinStockPart
+  - CapacitorStockPart
+  - Igniter
+  - PowerCellSmall
+  - PowerCellMedium
+  - NanoManipulatorStockPart
+  - AdvancedMatterBinStockPart
+  - AdvancedCapacitorStockPart
+
+- type: latheRecipePack
+  id: MonoMMCGearStatic
+  recipes:
+  - WeaponSubMachineGunMasamuneMMC
+  - WeaponPistolKuosameMMC
+  - ClothingOuterHardsuitMieyoMiningMMC
+
+- type: latheRecipePack
+  id: MonoMMCUtilityResearch
+  recipes:
+  - NaniteApplicatorMMC
+  - ShipRepairDeviceMMC
+  - ShipRepairDeviceAmmo
+  - AccessBreakerMMC
+  - HyposprayMMC
+  - SutureMMC
+  - MeshMMC
+
+- type: latheRecipePack
+  id: MonoMMCProductionResearch
+  recipes:
+  - PicoManipulatorStockPart
+  - SuperMatterBinStockPart
+  - SuperCapacitorStockPart
+
+- type: latheRecipePack
+  id: MonoMMCGearResearch
+  recipes:
+  - ClothingOuterHardsuitMieyoCombatMMC
+  - WeaponSubMachineGunSakuraMMC
+  - SecBreachingHammerMMC
+  - WeaponRifleOsakaMMC
+  #- WeaponRifleIzumoMMC
+  - WeaponShotgunMayonakaMMC
+  - AutosurgeonSandevistanMMC
+  - AutosurgeonAdvHeartMMC
+  - AutosurgeonMantisBladesMMC # LuaM: right and left merged
+  - ShipVoucherMieyoYukikaze
+  - ShipVoucherMieyoSenkusha
+  # LuaM-start:
+  - ShipVoucherMieyoSunaru
+  - ShipVoucherMieyoKibishi
+  - AutosurgeonCombatMedipenRecipe
+  - AutosurgeonStimulantRecipe
+  - AutosurgeonHumanityChipMk3Recipe
+  - AutosurgeonPlateletFactoriesMk2Recipe
+  # LuaM-end
+

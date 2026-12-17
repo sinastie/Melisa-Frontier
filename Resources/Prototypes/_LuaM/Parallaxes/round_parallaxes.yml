@@ -1,0 +1,8 @@
+- type: dataset
+  id: LuaMRoundParallaxes
+  values:
+  - SnowballStation
+  - FrontierStation
+  - KettleStation
+  - ExoStation
+  - Default

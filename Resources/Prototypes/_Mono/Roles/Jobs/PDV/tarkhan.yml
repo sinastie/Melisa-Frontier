@@ -1,0 +1,80 @@
+- type: job
+  id: PDVTarkhan
+  name: job-name-pdv-tarkhan
+  description: job-description-pdv-tarkhan
+  playTimeTracker: JobPDVTarkhan
+  whitelisted: true # LuaM
+  requirements:
+#  - !type:DepartmentTimeRequirement # Requires time in both factions # Commented by LuaM: whitelist only, no playtime
+#    department: Security # Commented by LuaM
+#    time: 14400 # 4 hours # mono # Commented by LuaM
+#  - !type:DepartmentTimeRequirement # Requires time in both factions # Commented by LuaM
+#    department: Antag # Commented by LuaM
+#    time: 108000 # 30 hours # mono # Commented by LuaM
+  # LuaM-start: no vox Tarkhans
+  - !type:SpeciesRequirement
+    inverted: true
+    species:
+    - Vox
+  # LuaM-end
+  - !type:TraitsRequirement # The trait doesn't do anything if you're PDV anyways, but this is 1 step closer to letting it actually give you points
+    inverted: true
+    traits:
+    - Heretic
+    - FederationWanted # LuaM
+  startingGear: PDVTarkhanGear
+  icon: JobIconPDVTarkhan
+  supervisors: job-supervisors-nobody
+  weight: 45
+  displayWeight: 45
+  assignedCompany: PDV
+  canBeAntag: false
+  setPreference: true
+  access:
+  - Pirate
+  - GrandVizier
+  - PDVCommand
+  - Mercenary
+  accessGroups:
+  - GeneralAccess
+  guides:
+  - ColossusNordfallRoles # LuaM: complete organization help
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - PirateNF
+    - type: ChatRank
+      rank: pdv-tarkhan
+  - !type:AddImplantSpecial
+    implants: [ FreelanceTrackingImplant ]
+  - !type:AddLanguageSpecial
+    languagesSpoken:
+    - Freespeak
+    languagesUnderstood:
+    - Freespeak
+
+- type: startingGear
+  id: PDVTarkhanGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitTarkhan # LuaM: ClothingUniformJumpsuitNfsdTacCream > ClothingUniformJumpsuitTarkhan
+    back: ClothingBackpackPDVTarkhan
+    ears: ClothingHeadsetAltTarkhan # LuaM: ClothingHeadsetAltVanguardCommand > ClothingHeadsetAltTarkhan
+    gloves: ClothingHandsGlovesTarkhan # LuaM: ClothingHandsGlovesTacticalCombatBlack > ClothingHandsGlovesTarkhan
+    outerClothing: ClothingOuterHardsuitTarkhan
+    suitstorage: JetpackTarkhanFilled # LuaM
+    shoes: ClothingShoesBootsMagTarkhan # LuaM: ClothingShoesBootsMagAshen > ClothingShoesBootsMagPDVAdvanced > ClothingShoesBootsMagTarkhan
+    mask: ClothingMaskGasTarkhan # LuaM
+    id: PDVTarkhanPDA
+    pocket1: CrowbarPocket
+    pocket2: RadioHandheldNF
+    belt: ClothingBeltWebbingsPDVTarkhan
+    neck: ClothingNeckIFFOrange
+  storage: # LuaM: the same uplink as the PDV commander
+    back:
+    - BookNordfallSOP # LuaM: faction service handbook
+    - BasePirateUplinkRadioPirateCaptain
+    - PDVHandheldOverwatchConsole # LuaM
+  inhand:
+  - UndeterminedPDVTarkhanKit

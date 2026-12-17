@@ -1,0 +1,18 @@
+- type: entity
+  parent: BaseItem
+  id: ProximitySensor
+  name: proximity sensor
+  description: Senses things in close proximity.
+  components:
+  - type: Sprite
+    sprite: Objects/Misc/proximity_sensor.rsi
+    state: icon
+  - type: Tag
+    tags:
+      - ProximitySensor
+  - type: PhysicalComposition # LuaM recyclable
+    materialComposition:
+      Steel: 100 # LuaM 200 > 100
+      Glass: 150 # LuaM 300 > 150
+  - type: StaticPrice
+    price: 40

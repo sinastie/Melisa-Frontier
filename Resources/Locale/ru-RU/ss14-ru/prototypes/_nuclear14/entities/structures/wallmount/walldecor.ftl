@@ -1,0 +1,15 @@
+ent-N14SignBase = { ent-BaseSign }
+    .desc = { ent-BaseSign.desc }
+ent-N14FlagWallChina = флаг
+    .desc = Китайский флаг.
+    .suffix = China
+ent-N14WallDecorClock = часы
+    .desc = Часы. Кажется, не работают.
+ent-N14WallDecorCalendar = календарь
+    .desc = Календарь на какой-то забытый год.
+ent-N14WallDecorCalendar1 = календарь
+    .desc = Пустой календарь на какой-то забытый год.
+ent-N14WallDecorCross = крест
+    .desc = Символ из другого времени.
+ent-N14WallDecorWallscreen = настенный экран
+    .desc = Группа мониторов, висящих на стене.

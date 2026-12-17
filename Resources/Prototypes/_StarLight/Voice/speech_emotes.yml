@@ -1,0 +1,38 @@
+- type: emote
+  id: Whine
+  name: chat-emote-name-whine
+  category: Vocal
+  icon: _LuaM/Interface/Emotes/whine.png # LuaM
+  available: false
+  chatMessages: ["chat-emote-msg-whine"]
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatTriggers:
+  - whine
+  - whines
+
+- type: emote
+  id: Yip
+  name: chat-emote-name-yip
+  category: Vocal
+  icon: _LuaM/Interface/Emotes/bark.png # LuaM
+  available: false
+  chatMessages: ["chat-emote-msg-yip"]
+  whitelist:
+    components:
+    - Vocal
+  blacklist:
+    components:
+    - BorgChassis
+  chatTriggers:
+  - yip
+  - yips
+  # LuaM start
+  - тяв
+  - тявк
+  - тявкнуть
+  # LuaM end

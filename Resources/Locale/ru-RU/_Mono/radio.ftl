@@ -1,0 +1,9 @@
+chat-radio-ussp = СССП
+chat-radio-ussp-command = Командование СССП
+chat-radio-letoferol = Рой Химеры
+chat-radio-cortical-borer = Рой Бореров
+chat-radio-remnants = Предтеч
+chat-radio-monolithic = Монолит
+chat-radio-viper = Вайпер
+chat-radio-mieyo = ММС
+chat-radio-mieyo-command = Командование ММС

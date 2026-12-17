@@ -1,0 +1,35 @@
+﻿mmc-bounty-name-econgood-generic = Экономические компоненты
+# LuaM-start
+mmc-bounty-name-compbins-t1 = { ent-MatterBinEconomy1 }
+mmc-bounty-name-compbins-t2 = { ent-MatterBinEconomy2 }
+mmc-bounty-name-compbins-t3 = { ent-MatterBinEconomy3 }
+mmc-bounty-name-capacitors-t1 = { ent-CapacitorEconomy1 }
+mmc-bounty-name-capacitors-t2 = { ent-CapacitorEconomy2 }
+mmc-bounty-name-capacitors-t3 = { ent-CapacitorEconomy3 }
+mmc-bounty-name-processor-t1 = { ent-MicroprocessorEconomy1 }
+mmc-bounty-name-processor-t2 = { ent-MicroprocessorEconomy2 }
+mmc-bounty-name-processor-t3 = { ent-MicroprocessorEconomy3 }
+mmc-bounty-name-compbricks-t1 = { ent-ComponentBrickEconomy1 }
+mmc-bounty-name-compbricks-t2 = { ent-ComponentBrickEconomy2 }
+mmc-bounty-name-compbricks-t3 = { ent-ComponentBrickEconomy3 }
+mmc-bounty-name-electromagnet-t1 = { ent-ElectromagnetEconomy1 }
+mmc-bounty-name-electromagnet-t2 = { ent-ElectromagnetEconomy2 }
+mmc-bounty-name-electromagnet-t3 = { ent-ElectromagnetEconomy3 }
+mmc-bounty-name-armor-t1 = { ent-ArmorPlateEconomy1 }
+mmc-bounty-name-armor-t2 = { ent-ArmorPlateEconomy2 }
+mmc-bounty-name-armor-t3 = { ent-ArmorPlateEconomy3 }
+mmc-bounty-name-armor-t4 = { ent-ArmorPlateEconomy4 }
+mmc-bounty-name-radio-t1 = { ent-RadioEconomy1 }
+mmc-bounty-name-radio-t2 = { ent-RadioEconomy2 }
+mmc-bounty-name-optics-t1 = { ent-OpticsEconomy1 }
+mmc-bounty-name-optics-t2 = { ent-OpticsEconomy2 }
+mmc-bounty-name-camera-t1 = { ent-CameraEconomy1 }
+mmc-bounty-name-motor-t1 = { ent-MotorEconomy1 }
+mmc-bounty-name-credits = { ent-SpaceCash }
+mmc-bounty-name-iridite = { ent-MaterialIridite }
+mmc-bounty-name-plastitanium = { ent-SheetPlastitanium }
+mmc-bounty-name-plasteel = { ent-SheetPlasteel }
+mmc-bounty-name-steel = { ent-SheetSteel }
+# LuaM-end
+mmc-bounty-desc-generic = Мы требуем доставить это обратно для оценки качества производства.
+mmc-bounty-desc-money = Докажите, что способны поддерживать прибыль, прежде чем мы снабдим вас ещё.

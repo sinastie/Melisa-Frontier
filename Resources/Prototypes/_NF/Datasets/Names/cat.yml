@@ -1,0 +1,51 @@
+# Original code REMOVED by LuaM. If you need to find the original code, look for a file with this (or similar) name in the original repository - https://github.com/Monolith-Station/Monolith
+
+# Unique pets
+- type: localizedDataset
+  id: NamesCatClarpy
+  values:
+    prefix: names-cat-clarpy-dataset-
+    count: 4
+
+- type: localizedDataset
+  id: NamesCatMistake
+  values:
+    prefix: names-cat-mistake-dataset-
+    count: 3
+
+# Other pets
+- type: localizedDataset
+  id: NamesCatCult
+  values:
+    prefix: names-cat-cult-dataset-
+    count: 20
+
+- type: localizedDataset
+  id: NamesCatSpace
+  values:
+    prefix: names-cat-space-dataset-
+    count: 43
+
+- type: localizedDataset
+  id: NamesCatCaracal
+  values:
+    prefix: names-cat-caracal-dataset-
+    count: 43
+
+- type: localizedDataset
+  id: NamesCatBingus
+  values:
+    prefix: names-cat-bingus-dataset-
+    count: 59
+
+- type: localizedDataset
+  id: NamesCatCalico
+  values:
+    prefix: names-cat-calico-dataset-
+    count: 60
+
+- type: localizedDataset
+  id: NamesCat
+  values:
+    prefix: names-cat-dataset-
+    count: 59

@@ -1,0 +1,242 @@
+<Document>
+	# Ядерный генератор
+
+	[color=GreenYellow]Ядерный генератор[/color] вырабатывает [color=gold]энергию[/color]: реакции деления в [color=GreenYellow]ядерном реакторе[/color] нагревают газ, а газ раскручивает газовую [color=DarkOrange]турбину[/color].
+
+	## Ядерный реактор
+	<Box>
+		<GuideEntityEmbed Entity="NuclearReactorNormal"/>
+	</Box>
+
+	[color=GreenYellow]Ядерный реактор[/color] — главный источник [color=OrangeRed]тепла[/color], из которого генератор получает [color=gold]энергию[/color].
+
+	Он устроен как решётка 7×7 из гнёзд под [color=gold]реакторные стержни[/color]. Инженеры вставляют в эти гнёзда стержни разных типов, изготовленные заранее.
+
+	Тепло выделяется при реакциях деления в [color=MediumVioletRed]топливных стержнях[/color] и передаётся [color=SkyBlue]газу-теплоносителю[/color] через [color=PaleVioletRed]газовые каналы[/color].
+
+	## Реакторные стержни
+	<Box>
+		<GuideEntityEmbed Entity="NuclearFabricator"/>
+	</Box>
+	<Box>
+		<GuideEntityEmbed Entity="CerenkiteReactorFuelRod" Caption="топливный стержень"/>
+		<GuideEntityEmbed Entity="BohrumReactorControlRod" Caption="управляющий стержень"/>
+		<GuideEntityEmbed Entity="SteelReactorGasChannel" Caption="газовый канал"/>
+		<GuideEntityEmbed Entity="SteelReactorHeatExchanger" Caption="теплообменник"/>
+	</Box>
+
+	[color=gold]Реакторные стержни[/color] вставляются в решётку [color=GreenYellow]реактора[/color] и заставляют его работать.
+
+	Они передают [color=OrangeRed]тепло[/color] и взаимодействуют с [color=DarkTurquoise]нейтронами[/color] внутри [color=GreenYellow]реактора[/color].
+
+	Когда [bold]температура[/bold] [color=gold]реакторного стержня[/color] достигает 1700 кельвинов, он начинает [color=Crimson]плавиться[/color].
+
+	Расплавленный стержень становится гораздо активнее и отдаёт [color=OrangeRed]тепло[/color] в [color=GreenYellow]реактор[/color], что может привести к полному [color=OrangeRed]расплавлению активной зоны[/color].
+
+	Горячие [color=gold]реакторные стержни[/color] могут вызвать серьёзные [color=OrangeRed]ожоги[/color].
+
+	Если стержень горячее [color=OrangeRed]80 °C[/color], брать его можно только в перчатках. От [color=MediumVioletRed]500 °C[/color] не спасут даже перчатки.
+
+	Есть четыре типа [color=gold]реакторных стержней[/color], их можно изготовить из разных материалов и вставить в решётку [color=GreenYellow]реактора[/color]: [color=Chartreuse]топливные стержни[/color], [color=LightSkyBlue]управляющие стержни[/color], [color=PaleVioletRed]газовые каналы[/color] и [color=Crimson]теплообменники[/color].
+
+	### Топливные стержни
+	[color=Chartreuse]Топливные стержни[/color] — источник [color=DarkTurquoise]нейтронов[/color] и [color=OrangeRed]тепла[/color] в [color=GreenYellow]реакторе[/color].
+
+	Они испускают [color=DarkTurquoise]нейтроны[/color] при самопроизвольном распаде и при столкновении с уже имеющимися [color=DarkTurquoise]нейтронами[/color], выделяя при этом [color=OrangeRed]тепло[/color].
+
+	Их эффективность и нестабильность определяются двумя характеристиками:
+	- [bold]Нейтронная радиоактивность[/bold]: создаёт [color=cyan]быстрые нейтроны[/color] и много [color=OrangeRed]тепла[/color]. Со временем переходит в обычную радиоактивность.
+	- [bold]Радиоактивность[/bold]: создаёт [color=DarkTurquoise]нейтроны[/color] и [color=OrangeRed]тепло[/color]. Со временем переходит в [color=LightSteelBlue]отработанное топливо[/color].
+
+	Ещё стержень хранит количество [bold][color=LightSteelBlue]отработанного топлива[/color][/bold]. На работу [color=Chartreuse]топливного стержня[/color] оно не влияет, но подсказывает, когда стержень пора менять.
+
+	<Box>
+		<GuideEntityEmbed Entity="NuclearCentrifuge"/>
+		<GuideEntityEmbed Entity="IngotPlutonium"/>
+	</Box>
+
+	Когда в [color=Chartreuse]топливном стержне[/color] накопится достаточно [bold][color=LightSteelBlue]отработанного топлива[/color][/bold], его можно переработать в ядерной центрифуге в [color=Magenta]плутоний[/color], а из плутония сделать [color=Magenta]плутониевые топливные стержни[/color].
+
+	### Управляющие стержни
+	[color=LightSkyBlue]Управляющие стержни[/color] регулируют поток [color=DarkTurquoise]нейтронов[/color] в [color=GreenYellow]реакторе[/color].
+
+	Их особенность в том, что их можно выдвигать и задвигать, меняя их эффективность.
+
+	Они управляют реакцией, ограничивая число [color=DarkTurquoise]нейтронов[/color], которые проходят сквозь них в [color=Chartreuse]топливный стержень[/color].
+
+	### Газовые каналы
+	[color=PaleVioletRed]Газовые каналы[/color] передают своё [color=OrangeRed]тепло[/color] [color=SkyBlue]газу-теплоносителю[/color], который проходит через них.
+
+	Каждый [color=PaleVioletRed]газовый канал[/color] увеличивает пропускную способность на [bold]100 л/с[/bold], и [color=GreenYellow]реактор[/color] может прогонять больше газа за раз.
+
+	### Теплообменники
+	[color=Crimson]Теплообменники[/color] направляют распространение [color=OrangeRed]тепла[/color] внутри [color=GreenYellow]реактора[/color].
+
+	Они отлично проводят [color=OrangeRed]тепло[/color] и не взаимодействуют с [color=DarkTurquoise]нейтронами[/color]. Поэтому ими удобно переносить [color=OrangeRed]тепло[/color] от [color=Chartreuse]топливного стержня[/color] к [color=PaleVioletRed]газовому каналу[/color], не мешая реакции деления.
+
+	## Управление реактором
+	[color=GreenYellow]Реактор[/color] управляется через свой интерфейс, который также показывает его состояние.
+
+	В интерфейсе [color=GreenYellow]реактора[/color] три основные панели: панель выбора, просмотр решётки и панель состояния.
+
+	### Панель выбора
+	На панели выбора вставляют стержни в решётку [color=GreenYellow]реактора[/color] и извлекают их оттуда.
+
+	Позиция по X и Y меняется кнопками +X, -X и +Y, -Y.
+
+	[color=gold]Реакторные стержни[/color] вставляются и убираются кнопкой «ВСТАВИТЬ» / «УБРАТЬ» под кнопками позиции.
+
+	Если в выбранной позиции стоит [color=gold]реакторный стержень[/color], панель показывает о нём:
+	- название;
+	- температуру ([color=OrangeRed]T[/color]);
+	- нейтронную радиоактивность ([color=Cyan]N[/color]);
+	- радиоактивность ([color=MediumSpringGreen]R[/color]);
+	- отработанное топливо ([color=LightSteelBlue]S[/color]).
+
+	Внизу панели отображается название детали, которую извлекли из [color=GreenYellow]реактора[/color] или которая готова к установке.
+
+	### Просмотр решётки
+	Просмотр решётки наглядно показывает состояние решётки [color=GreenYellow]реактора[/color].
+
+	Кнопкой «СМЕНИТЬ РЕЖИМ ПРОСМОТРА» переключаются режимы:
+	- просмотр температуры: [color=OrangeRed]температура[/color] деталей;
+	- просмотр нейтронов: число [color=DarkTurquoise]нейтронов[/color] в каждой позиции;
+	- просмотр целевых параметров: текущая [color=Gold]выбранная позиция[/color].
+
+	### Панель состояния
+	Панель состояния показывает данные по [color=GreenYellow]реактору[/color] в целом и позволяет управлять [color=LightSkyBlue]управляющими стержнями[/color].
+
+	[color=Red][bold]Шкала температуры[/bold][/color] показывает текущую температуру [color=GreenYellow]реактора[/color] в диапазоне от 0 до 2000 кельвинов.
+
+	Если [color=GreenYellow]реактор[/color] нагреется до 2000 кельвинов, начнётся [color=red]расплавление активной зоны[/color].
+
+	[color=MediumSpringGreen][bold]Шкала радиации[/bold][/color] показывает текущий уровень [color=MediumSpringGreen]радиации[/color] от [color=GreenYellow]реактора[/color] в диапазоне от 0 до 50 рад.
+
+	[color=OrangeRed][bold]Шкала тепловой мощности[/bold][/color] показывает примерную [color=OrangeRed]тепловую мощность[/color] [color=GreenYellow]реактора[/color] в диапазоне от 0 до 10 000 000 тепловых ватт (Вт).
+
+	[color=OrangeRed]Тепловая мощность[/color] неплохо показывает, сколько [color=gold]энергии[/color] [bold][color=DarkOrange]турбина[/color][/bold] сможет извлечь из газа.
+
+	Во время работы [color=GreenYellow]реактора[/color] [color=OrangeRed]тепловая мощность[/color] то растёт, то падает и редко держится на одном уровне.
+
+	[bold][color=LightSkyBlue]Шкалы управляющих стержней[/color][/bold] показывают фактическую и заданную глубину погружения [color=LightSkyBlue]управляющих стержней[/color] в [color=GreenYellow]реактор[/color]. Там же есть кнопки, чтобы её изменить.
+
+	## Охлаждение реактора
+	[color=GreenYellow]Реактор[/color] охлаждается газами, но некоторые газы в достаточном количестве влияют на работу [color=GreenYellow]реактора[/color]:
+
+	<Box>
+		<GuideEntityEmbed Entity="PlasmaCanister" Caption=""/>
+	</Box>
+	[color=#ff3300][bold]Плазма[/bold][/color] усиливает реакцию: создаёт больше [color=DarkTurquoise]нейтронов[/color] и распадается в [color=#13ff4b][bold]тритий[/bold][/color].
+
+	Если плазмы в [color=GreenYellow]реакторе[/color] слишком много, реакция может пойти вразнос и закончиться [color=red]расплавлением активной зоны[/color].
+
+	<Box>
+		<GuideEntityEmbed Entity="CarbonDioxideCanister" Caption=""/>
+	</Box>
+	[color=#4e4e4e][bold]Углекислый газ[/bold][/color] работает как замедлитель: он поглощает [color=DarkTurquoise]нейтроны[/color], которые с ним сталкиваются.
+
+	Им можно сдерживать реакцию с плазмой или замедлять [color=GreenYellow]реактор[/color].
+
+	<Box>
+		<GuideEntityEmbed Entity="TritiumCanister" Caption=""/>
+	</Box>
+	[color=#13ff4b][bold]Тритий[/bold][/color] в [color=GreenYellow]реакторе[/color] превращается в другие газы, случайным образом распадаясь в один из них:
+	- [color=#2887e8][bold]кислород[/bold][/color];
+	- [color=#FF0000][bold]азот[/bold][/color];
+	- [color=#56941e][bold]аммиак[/bold][/color];
+	- [color=#8f00ff][bold]оксид азота[/bold][/color];
+	- [color=#3a758c][bold]фрезон[/bold][/color].
+
+	При наличии [color=#2887e8][bold]кислорода[/bold][/color] и при температурах [color=GreenYellow]реактора[/color] [color=#13ff4b][bold]тритий[/bold][/color] начинает гореть и [color=red]выделяет очень много тепла[/color].
+
+	## Радиация реактора
+	<Box>
+		<GuideEntityEmbed Entity="SignRadiation" Caption=""/>
+	</Box>
+	Иногда из [color=GreenYellow]реактора[/color] утекает радиация, и она опасна для незащищённого экипажа.
+
+	Уровень радиации зависит от того, сколько [color=DarkTurquoise]нейтронов[/color] вылетает за пределы решётки [color=GreenYellow]реактора[/color].
+
+	<Box>
+		<GuideEntityEmbed Entity="ClosetRadiationSuit"/>
+		<GuideEntityEmbed Entity="ClothingOuterSuitRad"/>
+		<GuideEntityEmbed Entity="GeigerCounter"/>
+	</Box>
+
+	Работать рядом с [color=GreenYellow]реактором[/color] настоятельно рекомендуется в защите и за экранированием.
+
+
+	## Газовая турбина
+	<Box>
+		<GuideEntityEmbed Entity="Turbine"/>
+	</Box>
+
+	Энергия вырабатывается именно в газовой [color=DarkOrange]турбине[/color].
+
+	Она принимает горячий газ из [color=GreenYellow]реактора[/color], вырабатывает электричество и возвращает остывший газ обратно в [color=GreenYellow]реактор[/color].
+
+	Сколько энергии даст [color=DarkOrange]турбина[/color], зависит от заданных расхода и нагрузки [color=Goldenrod]статора[/color], а также от её [color=MediumTurquoise]оборотов[/color].
+
+	### Расход
+	Расход определяет, сколько газа проходит через [color=DarkOrange]турбину[/color] за секунду.
+
+	Чем выше расход, тем выше [color=MediumTurquoise]обороты[/color] [color=DarkOrange]турбины[/color].
+
+	Обычно расход выставляют так, чтобы через активную зону [color=GreenYellow]реактора[/color] проходил максимальный поток. Его можно посчитать так: 100 × число [color=PaleVioletRed]газовых каналов[/color] + 200.
+
+	### Нагрузка статора
+	Нагрузка [color=Goldenrod]статора[/color] определяет, сколько энергии даёт каждый оборот [color=DarkOrange]турбины[/color].
+
+	Чем выше нагрузка [color=Goldenrod]статора[/color], тем ниже [color=MediumTurquoise]обороты[/color] [color=DarkOrange]турбины[/color].
+
+	Обычно нагрузку [color=Goldenrod]статора[/color] подстраивают так, чтобы [color=DarkOrange]турбина[/color] держала оптимальные [color=MediumTurquoise]обороты[/color].
+
+	### Обороты
+	[color=MediumTurquoise]Обороты[/color] (об/мин, оборотов в минуту) показывают, как быстро вращается [color=DarkOrange]турбина[/color].
+
+	У [color=DarkOrange]турбины[/color] есть оптимальные [color=MediumTurquoise]обороты[/color], на которых она выдаёт больше всего энергии.
+
+	Если она вращается быстрее или медленнее оптимума, отдача падает.
+
+	## Индикаторы состояния турбины
+	У [color=DarkOrange]турбины[/color] есть индикаторы, которые предупреждают операторов об опасных режимах и неисправностях.
+
+	### Превышение оборотов
+	[color=MediumTurquoise]Обороты[/color] [color=DarkOrange]турбины[/color] слишком высокие.
+
+	При слишком высоких [color=MediumTurquoise]оборотах[/color] [color=DarkOrange]турбина[/color] начинает получать повреждения.
+
+	Если долго работать с [color=red]превышением оборотов[/color] или с [bold][color=crimson]сильным превышением оборотов[/color][/bold], [color=DarkOrange]турбина[/color] [color=red]разорвёт сама себя[/color].
+
+	Повреждения [color=DarkOrange]турбины[/color] чинятся [color=yellow]сварочным аппаратом[/color], но полный ремонт, скорее всего, займёт несколько попыток.
+
+	### Перегрев
+	Газ, поступающий в [color=DarkOrange]турбину[/color], слишком горячий.
+
+	Если газ на входе в [color=DarkOrange]турбину[/color] горячее [color=red]3000 кельвинов[/color], срабатывает [bold][color=red]аварийный клапан сброса[/color][/bold] и выпускает газ в помещение.
+
+	Этот горячий газ может сильно [color=red]обжечь[/color] людей, а если он горючий, то и вызвать [color=OrangeRed]пожар[/color].
+
+	### Срыв работы
+	Нагрузка статора слишком высокая или газ недостаточно горячий.
+
+	При [color=Orchid]срыве работы[/color] газ на входе в [color=DarkOrange]турбину[/color] «давит» недостаточно сильно, чтобы преодолеть сопротивление статора.
+
+	### Недогрев
+	Газ, поступающий в [color=DarkOrange]турбину[/color], слишком холодный.
+
+	Если газ не теплее комнатной температуры (20 °C), [color=DarkOrange]турбине[/color] нечего из него извлечь.
+
+
+	# Запуск ядерного генератора
+	Чтобы запустить [color=GreenYellow]ядерный генератор[/color], инженеры должны:
+	- заполнить контур охлаждения газом;
+	- выставить расход [color=DarkOrange]турбины[/color] под конфигурацию [color=GreenYellow]реактора[/color];
+	- вставить [color=Chartreuse]топливные стержни[/color] в свободные гнёзда решётки [color=GreenYellow]реактора[/color], обычно рядом с [color=LightSkyBlue]управляющими стержнями[/color] и в окружении [color=Crimson]теплообменников[/color] и [color=PaleVioletRed]газовых каналов[/color];
+	- выдвинуть [color=LightSkyBlue]управляющие стержни[/color], чтобы [color=GreenYellow]реактор[/color] начал нагреваться;
+	- пока [color=GreenYellow]реактор[/color] прогревается, подстраивать нагрузку [color=Goldenrod]статора[/color] [color=DarkOrange]турбины[/color], чтобы держать оптимальные [color=MediumTurquoise]обороты[/color];
+	- когда [color=DarkOrange]турбина[/color] даёт станции достаточно энергии, задвинуть [color=LightSkyBlue]управляющие стержни[/color] настолько, чтобы температура [color=GreenYellow]реактора[/color] держалась на месте.
+
+	Со временем радиоактивность [color=Chartreuse]топливных стержней[/color] падает, поэтому [color=LightSkyBlue]управляющие стержни[/color] придётся выдвигать сильнее или менять [color=Chartreuse]топливные стержни[/color].
+
+</Document>

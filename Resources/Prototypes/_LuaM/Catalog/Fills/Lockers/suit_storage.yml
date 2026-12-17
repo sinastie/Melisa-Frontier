@@ -1,0 +1,12 @@
+- type: entity
+  id: SuitStorageDMC
+  parent: SuitStorageBase
+  suffix: DMC, Filled
+  components:
+  - type: AccessReader
+    access: [[ "ChiefMedicalOfficer" ]]
+  - type: StorageFill
+    contents:
+    - id: JetpackTraumaLeaderFilled
+    - id: ClothingMaskGasTraumaLeader
+    # The T-53 hardsuit and the advanced ATU boots come with the Director of Care's loadout.

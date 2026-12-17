@@ -1,0 +1,17 @@
+- type: body
+  id: Carp
+  name: carp
+  root: torso
+  slots:
+    torso:
+      part: TorsoAnimal
+      connections:
+      - tail
+      organs:
+        lungs: OrganAnimalLungs # Immunity to airloss # LuaM: OrganSpaceAnimalLungs > OrganAnimalLungs
+        stomach: OrganAnimalStomach
+        liver: OrganAnimalLiver
+        heart: OrganAnimalHeart # Immunity to cold # LuaM: OrganSpaceAnimalHeart > OrganAnimalHeart
+        kidneys: OrganAnimalKidneys
+    tail:
+      part: TailCarp

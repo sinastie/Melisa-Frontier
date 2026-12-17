@@ -1,0 +1,17 @@
+ent-BaseWeaponRevolver = Дебаг-револьвер
+    .desc = Дерзай — налетай, целься и стреляй.
+ent-WeaponRevolverInspector = RNT-3 «Инспектор» (.357 магнум)
+    .desc = Лучший друг детектива. Использует патроны калибра .357 магнум.
+    .suffix = Револьвер
+ent-WeaponRevolverPython = R-2 «Питон» (.357 магнум)
+    .desc = Надёжный револьвер, предпочитаемый агентами Синдиката. Использует патроны калибра .357 магнум.
+    .suffix = Револьвер
+ent-WeaponRevolverPythonGatfruit = { ent-WeaponRevolverPython}
+    .desc = { ent-WeaponRevolverPython.desc }
+    .suffix = Револьвер, Дешёвый
+ent-WeaponRevolverPythonAP = { ent-WeaponRevolverPython }
+    .desc = { ent-WeaponRevolverPython.desc }
+    .suffix = Револьвер, Бронебойные
+ent-WeaponRevolverMatebaAP = { ent-WeaponRevolverMateba }
+    .suffix = Бронебойные
+    .desc = { ent-WeaponRevolverMateba.desc }

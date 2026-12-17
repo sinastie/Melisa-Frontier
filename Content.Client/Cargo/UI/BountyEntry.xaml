@@ -1,0 +1,30 @@
+﻿<BoxContainer xmlns="https://spacestation14.io"
+              xmlns:customControls="clr-namespace:Content.Client.Administration.UI.CustomControls"
+              Margin="10 10 10 0"
+              HorizontalExpand="True"
+              Visible="True">
+    <PanelContainer StyleClasses="AngleRect" HorizontalExpand="True">
+        <BoxContainer Orientation="Vertical"
+                      HorizontalExpand="True">
+            <BoxContainer Orientation="Horizontal">
+                <RichTextLabel Name="RewardLabel" HorizontalExpand="True"/>
+                <RichTextLabel Name="IdLabel" HorizontalAlignment="Right" Margin="10 0 5 0"/>
+            </BoxContainer>
+            <RichTextLabel Name="ManifestLabel" HorizontalExpand="True"/>
+            <BoxContainer Orientation="Horizontal" Margin="0 5 0 0">
+                <Button Name="PrintButton"
+                        Text="{Loc 'bounty-console-label-button-text'}"
+                        HorizontalExpand="True"
+                        StyleClasses="OpenRight"/>
+                <Button Name="SkipButton"
+                        Text="{Loc 'bounty-console-skip-button-text'}"
+                        HorizontalExpand="True"
+                        StyleClasses="OpenLeft"/>
+            </BoxContainer>
+            <customControls:HSeparator Margin="5 10 5 10"/>
+            <BoxContainer>
+                <RichTextLabel Name="DescriptionLabel"/>
+            </BoxContainer>
+        </BoxContainer>
+    </PanelContainer>
+</BoxContainer>

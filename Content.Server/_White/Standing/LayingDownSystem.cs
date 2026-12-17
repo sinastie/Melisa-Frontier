@@ -1,0 +1,39 @@
+using Content.Shared._White;
+using Content.Shared._White.Standing;
+using Content.Shared.CCVar;
+using Robust.Shared.Configuration;
+using Robust.Shared.Player; // LuaM
+
+namespace Content.Server.Standing;
+
+public sealed partial class LayingDownSystem : SharedLayingDownSystem
+{
+    [Dependency] private INetConfigurationManager _cfg = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeNetworkEvent<CheckAutoGetUpEvent>(OnCheckAutoGetUp);
+    }
+
+    private void OnCheckAutoGetUp(CheckAutoGetUpEvent ev, EntitySessionEventArgs args)
+    {
+        var uid = GetEntity(ev.User);
+
+        if (!TryComp(uid, out LayingDownComponent? layingDown))
+            return;
+
+        layingDown.AutoGetUp = _cfg.GetClientCVar(args.SenderSession.Channel, CCVars.AutoGetUp);
+        Dirty(uid, layingDown);
+    }
+
+    // LuaM-start
+    public override bool ShouldAutoGetUp(EntityUid uid, LayingDownComponent layingDown)
+    {
+        if (!TryComp<ActorComponent>(uid, out var actor))
+            return true;
+
+        return _cfg.GetClientCVar(actor.PlayerSession.Channel, CCVars.AutoGetUp);
+    }
+    // LuaM-end
+}

@@ -1,0 +1,227 @@
+- type: latheRecipePack
+  id: NFMercenaryTechfabDeprecatedStatic
+  recipes:
+# Shared lathe recipes
+# Basic tools
+  - Wirecutter
+  - Screwdriver
+  - Welder
+  - Wrench
+  - CrowbarGreen
+  - Multitool
+  - FlashlightLantern
+  - AppraisalTool
+  - HandLabeler
+  - Signaller
+  - ClothingMaskWeldingGas
+# Basic storage
+  - ToolboxArtisticNF
+  - ToolboxElectricalNF
+  - ToolboxMechanicalNF
+  - ToolboxEmergencyNF
+# LuaM-commented-start: removed base recipes
+## Basic parts
+  # - CableStack
+  # - LightTube
+  # - LedLightTube
+  # - SodiumLightTube
+  # - ExteriorLightTube
+  # - LightBulb
+  # - LedLightBulb
+  # - SodiumLightBulb
+  # - ExteriorLightBulb
+# LuaM-commented-end
+  - ConveyorBeltAssembly
+# LuaM-commented-start: removed base recipes
+  # - PowerCellSmall
+  # - PowerCellMedium
+## Basic electronics
+  # - SignalTimerElectronics
+  # - CellRechargerCircuitboard
+  # - BorgChargerCircuitboard
+# LuaM-commented-end
+  - WeaponCapacitorRechargerCircuitboard
+  - AmmoTechFabCircuitboardLuaM # LuaM
+  # - AirTank # Commented by LuaM: removed base recipes
+# Mercenary techfab
+## Clothing / Armor
+  - RiotShield
+# LuaM-commented-start: removed base recipes
+  # - ClothingNeckIFFNeutral
+  # - ClothingNeckIFFGreen
+  # - ClothingNeckIFFRed
+  # - ClothingNeckIFFBlue
+  # - ClothingNeckIFFOrange
+  # - ClothingNeckIFFPurple
+  # - ClothingHeadHelmetMercenary
+  # - ClothingHeadHelmetBasic
+  # - ClothingOuterVestWebMercenary
+  # - ClothingOuterVestWebMercenaryBlack
+# LuaM-commented-end
+  - ClothingNeckWearableCamera # LuaM
+  - ClothingBeltMercenaryWebbing
+  - ClothingBeltMilitaryWebbing
+  # - ClothingHandsMercenaryGlovesCombat # Commented by LuaM: removed base recipes
+  - ClothingHandsGlovesCombat
+  # - ClothingShoesBootsMercenary # Commented by LuaM: removed base recipes
+  - ClothingShoesBootsCombat
+  - ClothingShoesBootsJack
+  - ClothingEyesGlassesMercenary
+  # - ClothingEyesGlassesSunglasses # Commented by LuaM: removed base recipes
+  - ClothingMaskGasMercenary
+  - ClothingMaskBreathMedicalSecurity
+  - ClothingMaskGasSecurity
+  - ClothingBeltBandolier
+## EVA / Hardsuits
+  # - ClothingOuterEVASuitMercenary # Commented by LuaM: removed base recipes
+  # - ClothingOuterEVASuitPrivateSec # Commented by LuaM: removed base recipes
+## Storage
+  - MedkitCombat
+  - WeaponCaseShort
+  - WeaponCaseLong
+  - WeaponCaseHeavy
+  - WeaponCaseHeavyAmmo #Mono
+  - WeaponCaseShortAmmo
+  - WeaponCaseShortExplosives
+  - ArmorPlateStorageT1Recipe # LuaM
+## Weapons
+  - CombatKnife
+  - WeaponLaserSvalinn # After the changes made to windows shouldn't be that much of an issue now if it's widely available
+  - WeaponLaserPistolNF # After the changes made to windows shouldn't be that much of an issue now if it's widely available
+  - WeaponRevolverArgenti
+  - WeaponPistolMk58NF
+  - WeaponShotgunDoubleBarreled
+  - WeaponShotgunHelepolis
+  - WeaponRifleNovaliteC1
+  - WeaponRifleGestio
+  - WeaponSubMachineGunKnallstock # Mono
+  # - BaseBallBatNF # Commented by LuaM: removed base recipes
+  - CrossbowModern
+  - WeaponPistolPollock
+  - WeaponRifleSVSUSSP #Mono
+  - WeaponSniperMosinUSSP #Mono
+  - WeaponSubMachineGunAK220USSP #Mono
+  ## Cyborg Modules
+  - BorgModuleMercenary # mono
+
+
+- type: latheRecipePack
+  id: NFMercenaryTechfabDeprecated
+  recipes:
+# Shared lathe recipes
+## Advanced tools
+  - WelderExperimental
+  - JawsOfLife
+  - PowerDrill
+  - TrayGoggles # Mono
+  - JetpackVoid
+  - PowerCellHigh
+  # - PowerCellHyperNF
+  - PowerCellCombat # Mono edit
+  - PowerCellMicroreactor
+# Mercenary techfab
+## Armor
+  - ArmorPlateBlunt_Slash #Mono
+  - ArmorPlatePierce #Mono
+  - ArmorPlateHeat #Mono
+  - ArmorPlateSpeed #Mono
+  - TelescopicShield
+  # LuaM-commented-start:
+  # - ClothingOuterArmorBulletproofNF
+  # - ClothingOuterCoatBHTrench
+  # - ClothingOuterArmorPunkRandomized
+  # - ClothingOuterArmorPunkRed
+  # - ClothingOuterArmorPunkGreen
+  # - ClothingOuterArmorPunkOrange
+  # - ClothingOuterArmorElitePunkRandomized
+  # - ClothingBeltPunkRandomized
+  # - ClothingShoesBootsPunkRandomized
+  # - ClothingEyesPunkGoggles
+  # - ClothingEyesPunkInfoShades
+  # - ClothingMaskPunkHalf
+  # - ClothingUniformRandomPunkTanktop
+  # - ClothingUniformRandomPunkTanktopShorts
+  # - ClothingUniformRandomPunkCroptop
+  # - ClothingUniformRandomPunkCroptopShorts
+  # - ClothingOuterCoatLettermanRandomized
+  # - ClothingOuterCoatBomberRandomized
+  # LuaM-commented-end
+  - ClothingBackpackJack
+## EVA / Hardsuits
+  - ClothingOuterHardsuitCap
+  - ClothingOuterHardsuitMercenary
+  - ClothingOuterHardsuitPrivateSecurity
+  - ClothingOuterHardsuitScaf
+  - ClothingModsuitMercenaryPowerCell # Mono edit
+  - ClothingShoesBootsMagSecurity
+  - ClothingShoesBootsMagMercenary
+## Utilities
+  - ForensicPad
+  - ClothingEyesHudBountyHunter
+  - ClothingEyesPunkInfoShades
+  - PinpointerUniversalNF
+  - Handcuffs
+  - SignalTrigger
+  - PortableRecharger
+  - TimerTrigger
+  - VoiceTrigger
+  - TurboItemRechargerCircuitboard
+  - ClothingBackpackHolding
+  - ClothingBackpackSatchelHolding
+  - ClothingBackpackDuffelHolding
+  - ClothingBackpackMessengerHolding
+  - FlashlightSecliteNF
+  - ArmorPlateStorageT2Recipe # LuaM
+  - ShipVoucherXenoRecipe # LuaM
+## Weapons
+  - WeaponGrapplingGun
+  - KatanaNF
+  - KukriKnifeNF
+  - MacheteNF
+  - Stunbaton
+  - BolaNF
+  - ExplosivePayload
+  - FlashPayload
+  - ChemicalPayload
+  - WeaponShotgunKammererNF
+  - WeaponAdvancedLaser # After the changes made to windows shouldn't be that much of an issue now if it's widely available
+  - WeaponLaserCarbine
+  - WeaponDisabler
+  - WeaponDisablerSMG
+  - WeaponLaserCannon
+  - WeaponXrayCannon
+#Mono start
+  - WeaponLMGRatel
+  - WeaponSniperRepeater
+  - WeaponShotgunBigBuddy
+  - WeaponShotgunBigJohnny
+  - WeaponShotgunEnforcerMerc
+  - WeaponRifleVulcanMerc
+  - WeaponRiflePrometheus
+  - WeaponRifleVulcanFCMC
+  - WeaponSubMachineGunWt550
+  - WeaponSubMachineGunFirestarter
+  - WeaponSubMachineGunVector9x19mm
+  - WeaponSubMachineGunWt550
+  - WeaponRifleNtsfLtr
+  - WeaponSubMachineGunVectorNtsfHclm
+  - WeaponRadAx
+  - WeaponShockMaul
+  - HardlightShield
+  - WeaponRifleAk
+  - UllmanHardsuitPilot
+  - UllmanHardsuitEngineer
+  - UllmanHardsuitEnforcer
+  - UllmanHardsuitEnforcerMKII
+  - UllmanWeaponPulsePistol
+  - UllmanWeaponSmartMagnum
+  - UllmanWeaponPulseRifle
+  - UllmanWeaponPulseSniper
+  - UllmanMeleePlasmaBlade
+  - WeaponShotgunJack
+#Mono end
+
+- type: latheRecipePack
+  id: NFMercenaryTechfabDeprecatedEmag
+  recipes:
+  - Wirecutter

@@ -1,0 +1,227 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-4.0",
+  "copyright": "Sprites by bluestarwings (discord).",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "seal_white"
+    },
+    {
+      "name": "seal_leopard"
+    },
+    {
+      "name": "seal_brown"
+    },
+    {
+      "name": "seal_cream"
+    },
+    {
+      "name": "seal_orange"
+    },
+    {
+      "name": "seal_black"
+    },
+    {
+      "name": "seal_deval"
+    },
+    {
+      "name": "Blue_Seal"
+    },
+    {
+      "name": "seal_agony"
+    },
+    {
+      "name": "seal_green"
+    },
+    {
+      "name": "seal_pirate"
+    },
+    {
+      "name": "seal_ice"
+    },
+    {
+      "name": "seal_eggplant"
+    },
+    {
+      "name": "seal_banana"
+    },
+    {
+      "name": "Zakysik"
+    },
+    {
+      "name": "Awas_dar"
+    },
+    {
+      "name": "AwasDar"
+    },
+    {
+      "name": "equipped-HELMET",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "Nauch_seal"
+    },
+    {
+      "name": "seal_Bee"
+    },
+    {
+      "name": "seal_bread"
+    },
+    {
+      "name": "seal_white-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_white-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_leopard-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_leopard-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_brown-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_brown-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_cream-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_cream-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_orange-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_orange-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_black-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_black-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_deval-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_deval-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "Blue_Seal-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "Blue_Seal-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_agony-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_agony-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_green-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_green-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_pirate-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_pirate-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_ice-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_ice-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_eggplant-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_eggplant-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_banana-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_banana-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "Zakysik-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "Zakysik-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "Nauch_seal-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "Nauch_seal-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_Bee-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_Bee-inhand-right",
+      "directions": 4
+    },
+    {
+      "name": "seal_bread-inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "seal_bread-inhand-right",
+      "directions": 4
+    }
+  ]
+}

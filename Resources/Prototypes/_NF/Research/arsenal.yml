@@ -1,0 +1,129 @@
+# Tier 1
+
+# Mono edit
+- type: technology
+  id: BountyHunting
+  name: research-technology-bounty-hunting
+  entityIcon: Bola # LuaM: ClothingOuterCoatBHTrench > Bola
+  discipline: Arsenal
+  tier: 1
+  cost: 10000
+  recipeUnlocks:
+  - Stunbaton
+  - BolaNF
+  - Handcuffs
+#  - ClothingOuterArmorBulletproofNF # Commented by LuaM
+#  - ClothingOuterCoatBHTrench # Commented by LuaM
+  - PinpointerUniversalNF
+  - ClothingEyesHudBountyHunter
+  # - WeaponShotgunKammererNF # _Mono: Moved to merc weapon research
+  - ForensicPad
+  - FlashlightSecliteNF
+  - KatanaNF
+  - KukriKnifeNF
+  - MacheteNF
+#  - ClothingEyesPunkInfoShades # Commented by LuaM
+#  - ClothingOuterArmorPunkRandomized # Commented by LuaM
+#  - ClothingOuterArmorPunkRed # Commented by LuaM
+#  - ClothingOuterArmorPunkGreen # Commented by LuaM
+#  - ClothingOuterArmorPunkOrange # Commented by LuaM
+#  - ClothingOuterArmorElitePunkRandomized # Commented by LuaM
+#  - ClothingBeltPunkRandomized # Commented by LuaM
+#  - ClothingShoesBootsPunkRandomized # Commented by LuaM
+#  - ClothingEyesPunkGoggles # Commented by LuaM
+#  - ClothingEyesPunkInfoShades # Commented by LuaM
+#  - ClothingMaskPunkHalf # Commented by LuaM
+#  - ClothingUniformRandomPunkTanktop # Commented by LuaM
+#  - ClothingUniformRandomPunkTanktopShorts # Commented by LuaM
+#  - ClothingUniformRandomPunkCroptop # Commented by LuaM
+#  - ClothingUniformRandomPunkCroptopShorts # Commented by LuaM
+#  - ClothingOuterCoatLettermanRandomized # Commented by LuaM
+#  - ClothingOuterCoatBomberRandomized # Commented by LuaM
+  technologyPrerequisites:
+  - AdvancedRiotControl
+  position: 7, 11 # LuaM: 3, 2 > 7, 11
+
+# Tier 2
+
+- type: technology
+  id: MagnetsTechCombat
+  name: research-technology-magnets-tech-combat
+  entityIcon: ClothingShoesBootsMagSecurity
+  discipline: Arsenal # LuaM: Experimental > Arsenal
+  tier: 1
+  cost: 10000
+  recipeUnlocks:
+  - ClothingShoesBootsMagSecurity
+  - ClothingShoesBootsMagMercenary
+  technologyPrerequisites:
+  - MagnetsTech
+  # - AdvancedParts # Commented by LuaM
+  position: 4, 12 # LuaM: -3, -1 > 4, 12
+
+- type: technology
+  id: HardsuitsArmored
+  name: research-technology-hardsuits-armored
+  entityIcon: ClothingOuterHardsuitPrivateSecurity
+  discipline: Arsenal
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - ClothingOuterHardsuitMercenary
+  - ClothingOuterHardsuitPrivateSecurity
+  technologyPrerequisites:
+  - MagnetsTechCombat # LuaM: HardsuitsSpecialized > MagnetsTechCombat
+  # - HardsuitsAdvanced # Commented by LuaM
+  - ArmorAdvanced # LuaM
+  position: 4, 9 # LuaM: 2, 8 > 4, 9
+
+# Mono edit - research consolidation
+# - type: technology
+#   id: ArsenalStyle
+#   name: research-technology-arsenal-style
+#   entityIcon: Katana
+#   discipline: Arsenal
+#   tier: 2
+#   cost: 10000
+#   recipeUnlocks:
+#   - KatanaNF
+#   - KukriKnifeNF
+#   - MacheteNF
+#   - ClothingEyesPunkInfoShades
+#   - ClothingOuterArmorPunkRandomized
+#   - ClothingOuterArmorPunkRed
+#   - ClothingOuterArmorPunkGreen
+#   - ClothingOuterArmorPunkOrange
+#   - ClothingOuterArmorElitePunkRandomized
+#   - ClothingBeltPunkRandomized
+#   - ClothingShoesBootsPunkRandomized
+#   - ClothingEyesPunkGoggles
+#   - ClothingEyesPunkInfoShades
+#   - ClothingMaskPunkHalf
+#   - ClothingUniformRandomPunkTanktop
+#   - ClothingUniformRandomPunkTanktopShorts
+#   - ClothingUniformRandomPunkCroptop
+#   - ClothingUniformRandomPunkCroptopShorts
+#   - ClothingOuterCoatLettermanRandomized
+#   - ClothingOuterCoatBomberRandomized
+#   technologyPrerequisites:
+#   - BountyHunting
+#   position: 4, 2
+
+# Tier 3
+
+- type: technology
+  id: HardsuitsArmoredAdvanced
+  name: research-technology-hardsuits-armored-advanced
+  entityIcon: ClothingOuterHardsuitScaf
+  discipline: Arsenal
+  tier: 3
+  cost: 25000
+  recipeUnlocks:
+  - ClothingModsuitMercenaryPowerCell # Mono edit
+  - ClothingOuterHardsuitScaf
+  - BlueprintClothingOuterHardsuitScaf
+  technologyPrerequisites:
+  - HardsuitsArmored
+  - SuperParts
+  - HardsuitsAdvanced # LuaM
+  position: 4, 6 # LuaM: 3, 7 > 4, 6

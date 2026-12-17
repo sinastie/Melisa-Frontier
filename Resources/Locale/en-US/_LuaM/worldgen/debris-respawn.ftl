@@ -1,0 +1,1 @@
+debris-respawn-warning = In a minute the asteroids and wrecks nearby will be replaced with new ones. Everything left on them will be lost. Asteroids someone is standing on, with a docked shuttle or with an anchored gas extractor stay.

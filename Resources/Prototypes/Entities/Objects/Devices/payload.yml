@@ -1,0 +1,120 @@
+- type: entity
+  parent: BaseItem
+  abstract: true
+  id: BasePayload
+  components:
+  - type: Appearance
+  - type: Sprite
+  - type: Tag
+    tags:
+    - Payload
+  - type: Damageable
+    damageContainer: Inorganic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 50
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+
+- type: entity
+  name: explosive payload
+  parent: BasePayload
+  id: ExplosivePayload
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/payload.rsi
+    state: payload-explosive-armed
+  - type: Explosive
+    explosionType: Default
+    # same as the standard grenade, but those numbers were also just picked out of a hat.
+    maxIntensity: 10
+    intensitySlope: 3
+    totalIntensity: 120 # about a ~4 tile radius
+  - type: ExplodeOnTrigger
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Heat
+        damage: 75 # LuaM: 25 > 75, explosives are 3x tougher
+      behaviors:
+      - !type:ExplodeBehavior
+    - trigger:
+        !type:DamageTrigger
+        damage: 150 # LuaM: 50 > 150, explosives are 3x tougher
+      behaviors:
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: PhysicalComposition # LuaM recyclable
+    materialComposition:
+      Steel: 50 # LuaM 100 > 50
+      Plastic: 50 # LuaM 100 > 50
+      Glass: 25 # LuaM 50 > 25
+      Plasma: 25 # LuaM 50 > 25
+      Silver: 25 # LuaM 50 > 25
+
+- type: entity
+  name: chemical payload
+  parent: BasePayload
+  id: ChemicalPayload
+  description: A chemical payload. Has space to store two beakers. In combination with a trigger and a case, this can be used to initiate chemical reactions.
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/payload.rsi
+    state: payload-empty
+    layers:
+    - state: payload-empty
+      map: ["base"]
+  - type: ChemicalPayload
+    beakerSlotA: &slotDef
+      whitelist:
+        components:
+        - FitsInDispenser
+      swap: false
+    beakerSlotB: *slotDef
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ChemicalPayloadVisuals.Slots:
+        base:
+          None: { state: payload-empty }
+          Left: { state: payload-chemical-left }
+          Right: { state: payload-chemical-right }
+          Both: { state: payload-chemical-armed }
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      BeakerSlotA: !type:ContainerSlot
+      BeakerSlotB: !type:ContainerSlot
+  - type: StaticPrice
+    price: 60
+  - type: PhysicalComposition # LuaM recyclable
+    materialComposition:
+      Steel: 100 # LuaM 200 > 100
+      Plastic: 150 # LuaM 300 > 150
+      
+  
+
+- type: entity
+  name: flash payload
+  parent: BasePayload
+  id: FlashPayload
+  description: A single-use flash payload.
+  components:
+    - type: Sprite
+      sprite: Objects/Devices/payload.rsi
+      state: payload-flash-armed
+    - type: DeleteOnTrigger
+    - type: FlashOnTrigger
+      range: 6
+    - type: EmitSoundOnTrigger
+      sound:
+        path: "/Audio/Effects/flash_bang.ogg"
+    - type: PhysicalComposition # LuaM recyclable
+      materialComposition:
+        Steel: 25 # LuaM 50 > 25
+        Plastic: 50 # LuaM 100 > 50
+        Glass: 25 # LuaM 50 > 25

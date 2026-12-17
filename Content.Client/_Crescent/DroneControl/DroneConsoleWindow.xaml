@@ -1,0 +1,36 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                    xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                    xmlns:ui="clr-namespace:Content.Client.Shuttles.UI"
+                    Title="{Loc 'luam-drone-console-title'}"
+                    SetSize="1000 600"
+                    MinSize="800 500">
+    <!-- LuaM: localized Title, list header and buttons -->
+    <GridContainer Columns="2" HorizontalAlignment="Stretch" VerticalAlignment="Stretch">
+
+        <BoxContainer Orientation="Vertical"
+                      MinWidth="250"
+                      HorizontalExpand="False"
+                      Margin="5">
+            <controls:StripeBack>
+                <Label Text="{Loc 'luam-drone-console-linked-drones'}" FontColorOverride="LightGray" Align="Center"/>
+            </controls:StripeBack>
+            <ScrollContainer VerticalExpand="True">
+                <BoxContainer Name="DroneListContainer" Orientation="Vertical"/>
+            </ScrollContainer>
+
+            <BoxContainer Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Name="SelectAllBtn" Text="{Loc 'luam-drone-console-select-all'}" Margin="2"/>
+                <Button Name="DeselectAllBtn" Text="{Loc 'luam-drone-console-clear'}" Margin="2"/>
+            </BoxContainer>
+        </BoxContainer>
+
+        <!-- Mono - wrap -->
+        <LayoutContainer>
+            <ui:ShuttleNavControl Name="NavRadar"
+                                  HorizontalExpand="True"
+                                  VerticalExpand="True"
+                                  MinHeight="400"/>
+        </LayoutContainer>
+
+    </GridContainer>
+</controls:FancyWindow>

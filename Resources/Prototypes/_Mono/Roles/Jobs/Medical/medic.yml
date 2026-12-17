@@ -1,0 +1,54 @@
+- type: job
+  id: MdMedic
+  name: job-name-md-medic
+  description: job-description-md-medic
+  playTimeTracker: MdMedic
+  requirements:
+    - !type:OverallPlaytimeRequirement
+      time: 14400 # 4 hours. It's a paramedic role dude.
+    - !type:TraitsRequirement # LuaM: heretics can't take this job
+      inverted: true
+      traits:
+      - Heretic
+      - FederationWanted # LuaM
+  startingGear: MdMedicGear
+  alwaysUseSpawner: true
+  icon: "JobIconMedicalDoctor"
+  supervisors: job-supervisors-doc
+  weight: 170
+  displayWeight: 55 # Second from the top
+  assignedCompany: MD
+  canBeAntag: false
+  accessGroups:
+  - GeneralAccess
+  # - Medical # LuaM: the group has ChiefMedicalOfficer, the Director of Care access
+  access:
+  - Medical
+  - Chemistry # LuaM
+  guides:
+  - ColossusMedicalFaction # LuaM: Caelestinus > ColossusMedicalFaction
+  special:
+#  - !type:AddImplantSpecial  # LuaM commented
+#    implants: [ MindShieldImplant, TrackingImplant ]
+  - !type:AddComponentSpecial
+    components:
+      - type: NpcFactionMember
+        factions:
+        - MD
+      - type: SurgerySpeedModifier
+        SpeedModifier: 1.75
+      - type: ChatRank
+        rank: md-medic
+  - !type:GiveItemOnHolidaySpecial
+    holiday: FrontierBirthday
+    prototype: FrontierBirthdayGift
+
+- type: startingGear
+  id: MdMedicGear
+  equipment:
+    pocket1: HypoMini
+    pocket2: MedicalAppraisalTool
+  storage:
+    back:
+    - RubberStampDoctor
+    - BoxFolderMedicalDoctor

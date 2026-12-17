@@ -1,0 +1,18 @@
+- type: technology
+  id: SmartWeaponry
+  name: research-technology-smart-weaponry
+  entityIcon: WeaponSubMachineSmart
+  discipline: Arsenal
+  tier: 3
+  cost: 25000
+  recipeUnlocks:
+  - WeaponSubMachineSmart
+  - MagazineSmart
+  - MagazineSmartLMG
+  - AmmoBoxSmart # LuaM
+  - AmmoBoxSmartBig # LuaM
+  - ASMGTUniversallyHostile
+  technologyPrerequisites:
+  - BasicParts
+  - MercArmementAdvanced # LuaM
+  position: 13, 8 # LuaM: 2, 4 > 13, 8

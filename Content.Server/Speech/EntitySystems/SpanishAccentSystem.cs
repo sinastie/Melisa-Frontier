@@ -1,0 +1,61 @@
+using Content.Server.Speech.Components;
+
+namespace Content.Server.Speech.EntitySystems
+{
+    public sealed class SpanishAccentSystem : EntitySystem
+    {
+        public override void Initialize()
+        {
+            SubscribeLocalEvent<SpanishAccentComponent, AccentGetEvent>(OnAccent);
+        }
+
+        public string Accentuate(string message)
+        {
+            // Insert E before every S
+            message = InsertS(message);
+            message = InsertRussianS(message);  // LuaM; ReplacePunctuation (¡¿) removed
+            return message;
+        }
+
+        private string InsertS(string message)
+        {
+			// Replace every new Word that starts with s/S
+            var msg = message.Replace(" s", " es").Replace(" S", " Es");
+
+            // Still need to check if the beginning of the message starts
+            if (msg.StartsWith("s", StringComparison.Ordinal))
+            {
+                return msg.Remove(0, 1).Insert(0, "es");
+            }
+            else if (msg.StartsWith("S", StringComparison.Ordinal))
+            {
+                return msg.Remove(0, 1).Insert(0, "Es");
+            }
+
+            return msg;
+        }
+
+// LuaM-start
+        private string InsertRussianS(string message)
+        {
+            var msg = message.Replace(" с", " эс").Replace(" С", " Эс");
+
+            if (msg.StartsWith("с", StringComparison.Ordinal))
+            {
+                return msg.Remove(0, 1).Insert(0, "эс");
+            }
+            else if (msg.StartsWith("С", StringComparison.Ordinal))
+            {
+                return msg.Remove(0, 1).Insert(0, "Эс");
+            }
+
+            return msg;
+        }
+// LuaM-end
+
+        private void OnAccent(EntityUid uid, SpanishAccentComponent component, AccentGetEvent args)
+        {
+            args.Message = Accentuate(args.Message);
+        }
+    }
+}

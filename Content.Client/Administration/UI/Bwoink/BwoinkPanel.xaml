@@ -1,0 +1,20 @@
+﻿<BoxContainer
+    xmlns="https://spacestation14.io"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    Orientation="Vertical"
+    HorizontalExpand="True"
+    VerticalExpand="True"
+    SeparationOverride="6">
+    <!-- LuaM-start: Dead Space 14 AHelp visual -->
+    <OutputPanel Name="TextOutput"
+                 VerticalExpand="True"
+                 StyleClasses="DS14MenuTextArea" />
+    <RichTextLabel Name="TypingIndicator"
+                   Access="Public" />
+    <HistoryLineEdit Name="SenderLineEdit"
+                     StyleClasses="DS14MenuInput" />
+    <RichTextLabel Name="RelayedToDiscordLabel"
+                   Access="Public"
+                   Visible="False" />
+    <!-- LuaM-end -->
+</BoxContainer>

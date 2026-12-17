@@ -1,0 +1,15 @@
+ent-MeleeDebugSever = отладочный отрубатель
+    .desc = Отрубит тебе части тела через неделю.
+    .suffix = DEBUG
+ent-MeleeDebugSever100 = отладочный отрубатель 100 урона
+    .desc = { ent-MeleeDebugSever.desc }
+    .suffix = { ent-MeleeDebugSever.suffix }
+ent-MeleeDebugSever200 = отладочный отрубатель 200 урона
+    .desc = { ent-MeleeDebugSever.desc }
+    .suffix = { ent-MeleeDebugSever.suffix }
+ent-MeleeDebugBurner = отладочный поджигатель
+    .desc = Сожжёт тебе части тела.
+    .suffix = DEBUG
+ent-MeleeDebugBurner200 = отладочный поджигатель 200 урона
+    .desc = { ent-MeleeDebugBurner.desc }
+    .suffix = { ent-MeleeDebugBurner.suffix }

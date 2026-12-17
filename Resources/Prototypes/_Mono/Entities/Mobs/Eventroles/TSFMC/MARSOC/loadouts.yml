@@ -1,0 +1,54 @@
+- type: startingGear
+  id: MarsocOperativeGear
+  equipment:
+    jumpsuit: ClothingUniformTSFMC # LuaM: ClothingUniformTsfmcMopp > ClothingUniformTSFMC
+    back: ClothingBackpackHolding # LuaM: ClothingBackpackERTLeader > ClothingBackpackHolding
+    eyes: ClothingEyesHudNfsd
+    ears: ClothingHeadsetAltTsfmcMarsoc
+    gloves: ClothingHandsGlovesTacticalCombatBlack
+    outerClothing: ClothingOuterHardsuitM86Mk4
+    shoes: ClothingShoesBootsMagAdv
+    id: MarsocPDA
+    pocket1: CrowbarPocket
+    pocket2: WeaponPistolMk58
+    belt: ClothingBeltWebbingsNormalTSFMC
+    neck: ClothingNeckIFFCyan
+    suitstorage: JetpackVoidTSFFilled # LuaM: suitStorage > suitstorage, slot names are case-sensitive; OxygenTankFilled > JetpackVoidTSFFilled
+  inhand:
+  - WeaponLMGMR8B
+  - GunAttachmentGripErebusLAM
+  storage:
+    back:
+    - RadioHandheldNF
+    - BaseSecurityUplinkRadioMarsocGhost # LuaM: BaseSecurityUplinkRadioDeputy > BaseSecurityUplinkRadioMarsocGhost
+    - DoubleEmergencyOxygenTank
+    - MedkitCombatFilled
+    - MedkitCombatFilled
+    - SyringeCaseAltFilled
+    - JetpackMiniFilled
+    - EnergyShieldNfsd
+    - EnergySwordNfsd
+    - BluespaceLifelineImplanter
+    - PinpointerUniversal
+    # LuaM-start: overwatch, the MARSOC kit tools and the ERT medical pouch
+    - TSFHandheldOverwatchConsole
+    - JawsOfLifeTSF
+    - PowerDrillTSF
+    - WelderExperimentalTSF
+    - HandHeldMassScanner
+    - MedicalPouchFilledERT
+    - ArmorPlateStorageBlueSpace
+    - ArmorPlateStorageBlueSpace
+    - CQCManual
+    - PowerCellAntiqueProto
+    - PowerCellAntiqueProto
+    # LuaM-end
+    belt:
+    - Magazine8x65mmSKR
+    - Magazine8x65mmSKR
+    - Magazine8x65mmSKR
+    - Magazine8x65mmSKR
+    - AmmoBox8x65mmSKR
+    - AmmoBox8x65mmSKRIncendiary
+    - MotionDetectorBorg
+    - HandHeldMassScannerBorg

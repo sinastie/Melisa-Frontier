@@ -1,0 +1,73 @@
+- type: jukebox
+  id: across_the_void
+  name: Guillaume David - Across The Void
+  path:
+    path: /Audio/Lobby/across_the_void.ogg # LuaM
+
+- type: jukebox
+  id: dawsons_christian
+  name: Vic Tyler - Dawson's Christian
+  path:
+    path: /Audio/_Mono/Jukebox/dawsonschristian.ogg
+
+- type: jukebox
+  id: infinite_waters
+  name: The Blasting Company - Infinite Waters
+  path:
+    path: /Audio/_Mono/Jukebox/infinite_waters.ogg
+
+- type: jukebox
+  id: high_barbary
+  name: High Barbary on 90.4FM "The Brig"
+  path:
+    path: /Audio/_Mono/Jukebox/high_barbary.ogg
+
+- type: jukebox
+  id: koganusan
+  name: Simon Swerwer - Koganusan
+  path:
+    path: /Audio/_Mono/Jukebox/koganusan.ogg
+
+- type: jukebox
+  id: out_of_my_mind
+  name: Ray Collins Hot Club & Odd Chap - Out Of My Mind
+  path:
+    path: /Audio/_Mono/Jukebox/out_of_my_mind.ogg
+
+- type: jukebox
+  id: enkan
+  name: Enkan - Turjan Alyahn
+  path:
+    path: /Audio/_Mono/Jukebox/enkan.ogg
+
+- type: jukebox
+  id: folyo_merfold
+  name: Folyo Merfold - Turjan Alyahn
+  path:
+    path: /Audio/_Mono/Jukebox/folyo_merfold.ogg
+
+- type: jukebox
+  id: onirya
+  name: Onirya - Turjan Alyahn
+  path:
+    path: /Audio/_Mono/Jukebox/onirya.ogg
+
+- type: jukebox
+  id: tanc_a_lelek # reddit song ngl
+  name: Tanc A Lelek - Turjan Alyahn
+  path:
+    path: /Audio/_Mono/Jukebox/tanc_a_lelek.ogg
+
+# Some of the lobby songs.
+
+- type: jukebox
+  id: a_walk_in_the_woods
+  name: A Walk In The Woods - Michael Salvatori and Martin O'Donnell
+  path:
+    path: /Audio/Lobby/a_walk_in_the_woods.ogg
+
+- type: jukebox
+  id: in_amber_clad
+  name: In Amber Clad - Michael Salvatori and Martin O'Donnell
+  path:
+    path: /Audio/Lobby/in_amber_clad.ogg

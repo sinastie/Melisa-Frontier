@@ -1,0 +1,9 @@
+ent-BaseGunAttachmentGrip = рукоять
+    .desc = Немного помогает справляться с отдачей.
+    .suffix = Grip Attachment
+ent-BaseGunAttachmentSuppressor = глушитель
+    .desc = Делает выстрел чуть тише.
+    .suffix = Barrel Attachment
+ent-BaseGunAttachmentOptic = прицел
+    .desc = Ого, я вижу дальше!
+    .suffix = Optic Attachment

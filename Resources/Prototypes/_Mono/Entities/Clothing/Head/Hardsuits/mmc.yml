@@ -1,0 +1,56 @@
+- type: entity
+  parent: ClothingHeadHardsuitBase
+  id: ClothingHelmetHardsuitMieyoMining
+  name: MMC mining suit helmet
+  description: A basic EVA helmet designed for complex industrial operations in space.
+  components:
+  - type: Sprite
+    sprite: _Mono/Clothing/Head/Hardsuits/mmc_mining.rsi
+  - type: Clothing
+    sprite: _Mono/Clothing/Head/Hardsuits/mmc_mining.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.72
+    lowPressureMultiplier: 1000
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - Snout
+    - HeadTop
+    - HeadSide
+
+- type: entity
+  parent: ClothingHeadHardsuitBase
+  id: ClothingHelmetHardsuitMieyoCombat
+  name: MMC kurogane tacsuit helmet
+  description: A sensor suite disguised as a helmet. Great NVGs, average protection.
+  components:
+  - type: Sprite
+    sprite: _Mono/Clothing/Head/Hardsuits/mmc_combat.rsi
+  - type: Clothing
+    sprite: _Mono/Clothing/Head/Hardsuits/mmc_combat.rsi
+  - type: PressureProtection
+    highPressureMultiplier: 0.5
+    lowPressureMultiplier: 1000
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.9
+        Slash: 0.9
+        Piercing: 0.9
+        Heat: 0.9
+  - type: HideLayerClothing
+    slots:
+    - Hair
+    - Snout
+    - HeadTop
+    - HeadSide
+  - type: NightVision
+    relayOverlay: true
+    goggleEffect: true
+    viewCircleRadius: 1000
+    viewCircleCount: 3
+    viewCircleSpacing: 280
+    action: ActionToggleNightVision
+    phosphorColor: "#337a98"
+    lightingColor: "#0EFFFFFF"
+    amplification: 2.0

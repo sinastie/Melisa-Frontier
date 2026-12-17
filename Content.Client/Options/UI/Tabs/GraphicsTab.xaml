@@ -1,0 +1,110 @@
+﻿<tabs:GraphicsTab xmlns="https://spacestation14.io"
+          xmlns:tabs="clr-namespace:Content.Client.Options.UI.Tabs"
+          xmlns:ui="clr-namespace:Content.Client.Options.UI">
+    <BoxContainer Orientation="Vertical">
+        <ScrollContainer VerticalExpand="True">
+            <BoxContainer Orientation="Vertical" Margin="8 8 8 8">
+                <!-- Display -->
+                <Label Text="{Loc 'ui-options-display-label'}" StyleClasses="LabelKeyText"/>
+                <CheckBox Name="VSyncCheckBox" Text="{Loc 'ui-options-vsync'}" />
+                <CheckBox Name="FullscreenCheckBox" Text="{Loc 'ui-options-fullscreen'}" />
+
+                <!-- Quality -->
+                <Label Text="{Loc 'ui-options-quality-label'}" StyleClasses="LabelKeyText"/>
+                <ui:OptionDropDown Name="DropDownLightingQuality" Title="{Loc 'ui-options-lighting-label'}" />
+                <CheckBox Name="ViewportLowResCheckBox" Text="{Loc 'ui-options-vp-low-res'}" />
+                <CheckBox Name="ParallaxLowQualityCheckBox" Text="{Loc 'ui-options-parallax-low-quality'}" />
+                <CheckBox Name="AmbientOcclusionCheckBox" Text="{Loc 'ui-options-ambient-occlusion'}" />
+                <!-- Far Horizons start -->
+                <CheckBox Name="RenderStarSystemCheckBox" Text="{Loc 'ui-options-render-star-system'}" />
+                <!-- Far Horizons end -->
+                <!-- Lua start -->
+                <ui:OptionDropDown Name="DropDownAmbientSpaceQuality" Title="{Loc 'ui-options-ambient-space-label'}" />
+                <CheckBox Name="AmbientSpaceLayerLowerCheckBox" Text="{Loc 'ui-options-ambient-space-layer-lower'}" />
+                <CheckBox Name="AmbientSpaceLayerMidCheckBox" Text="{Loc 'ui-options-ambient-space-layer-mid'}" />
+                <CheckBox Name="AmbientSpaceLayerUpperCheckBox" Text="{Loc 'ui-options-ambient-space-layer-upper'}" />
+                <ui:OptionSlider Name="AmbientSpaceDensitySlider" Title="{Loc 'ui-options-ambient-space-density'}" />
+                <!-- Lua end -->
+                <ui:OptionDropDown Name="DropDownParticleQuality" Title="{Loc 'ui-options-particle-quality-label'}" /> <!-- LuaM: explosions and effects -->
+                <!-- LuaM-start: post effects -->
+                <Label Text="{Loc 'ui-options-luam-effects-label'}" StyleClasses="LabelKeyText"/>
+                <CheckBox Name="GlowCheckBox"
+                          Text="{Loc 'ui-options-luam-glow'}"
+                          ToolTip="{Loc 'ui-options-luam-glow-tooltip'}" />
+                <ui:OptionSlider Name="GlowIntensitySlider" Title="{Loc 'ui-options-luam-glow-intensity'}" />
+                <CheckBox Name="GlowStreaksCheckBox"
+                          Text="{Loc 'ui-options-luam-glow-streaks'}"
+                          ToolTip="{Loc 'ui-options-luam-glow-streaks-tooltip'}" />
+                <CheckBox Name="HeatHazeCheckBox"
+                          Text="{Loc 'ui-options-luam-heat-haze'}"
+                          ToolTip="{Loc 'ui-options-luam-heat-haze-tooltip'}" />
+                <CheckBox Name="ShockwavesCheckBox"
+                          Text="{Loc 'ui-options-luam-shockwaves'}"
+                          ToolTip="{Loc 'ui-options-luam-shockwaves-tooltip'}" />
+                <CheckBox Name="ProjectileTrailsCheckBox"
+                          Text="{Loc 'ui-options-luam-projectile-trails'}"
+                          ToolTip="{Loc 'ui-options-luam-projectile-trails-tooltip'}" />
+                <CheckBox Name="SpeedBlurCheckBox"
+                          Text="{Loc 'ui-options-luam-speed-blur'}"
+                          ToolTip="{Loc 'ui-options-luam-speed-blur-tooltip'}" />
+                <CheckBox Name="DamageAberrationCheckBox"
+                          Text="{Loc 'ui-options-luam-damage-aberration'}"
+                          ToolTip="{Loc 'ui-options-luam-damage-aberration-tooltip'}" />
+                <CheckBox Name="FilmGrainCheckBox"
+                          Text="{Loc 'ui-options-luam-film-grain'}"
+                          ToolTip="{Loc 'ui-options-luam-film-grain-tooltip'}" />
+                <CheckBox Name="DustMotesCheckBox"
+                          Text="{Loc 'ui-options-luam-dust-motes'}"
+                          ToolTip="{Loc 'ui-options-luam-dust-motes-tooltip'}" />
+                <CheckBox Name="PuddleReflectionsCheckBox"
+                          Text="{Loc 'ui-options-luam-puddle-reflections'}"
+                          ToolTip="{Loc 'ui-options-luam-puddle-reflections-tooltip'}" />
+                <CheckBox Name="EntityShadowsCheckBox"
+                          Text="{Loc 'ui-options-luam-entity-shadows'}"
+                          ToolTip="{Loc 'ui-options-luam-entity-shadows-tooltip'}" />
+                <CheckBox Name="BloodEffectsCheckBox"
+                          Text="{Loc 'ui-options-luam-blood-effects'}"
+                          ToolTip="{Loc 'ui-options-luam-blood-effects-tooltip'}" />
+                <CheckBox Name="LaserEffectsCheckBox"
+                          Text="{Loc 'ui-options-luam-laser-effects'}"
+                          ToolTip="{Loc 'ui-options-luam-laser-effects-tooltip'}" />
+                <CheckBox Name="ThrusterEffectsCheckBox"
+                          Text="{Loc 'ui-options-luam-thruster-effects'}"
+                          ToolTip="{Loc 'ui-options-luam-thruster-effects-tooltip'}" />
+                <CheckBox Name="HitFlashCheckBox"
+                          Text="{Loc 'ui-options-luam-hit-flash'}"
+                          ToolTip="{Loc 'ui-options-luam-hit-flash-tooltip'}" />
+                <CheckBox Name="ShaderFireCheckBox"
+                          Text="{Loc 'ui-options-luam-shader-fire'}"
+                          ToolTip="{Loc 'ui-options-luam-shader-fire-tooltip'}" />
+                <!-- LuaM-end -->
+
+                <!-- Interface -->
+                <Label Text="{Loc 'ui-options-interface-label'}" StyleClasses="LabelKeyText"/>
+                <!-- LuaM: client HUD layout editor -->
+                <Button Name="HudLayoutButton" Text="{Loc 'hud-layout-open'}" HorizontalAlignment="Left" />
+                <!-- LuaM-start: UI scale as a slider, OptionDropDown DropDownUIScale > slider + auto checkbox -->
+                <ui:OptionSlider Name="UIScaleSlider" Title="{Loc 'ui-options-scale-label'}" />
+                <CheckBox Name="UIScaleAutoCheckBox" />
+                <!-- LuaM-end -->
+                <CheckBox Name="ViewportStretchCheckBox" Text="{Loc 'ui-options-vp-stretch'}" />
+                <ui:OptionSlider Name="ViewportScaleSlider" Title="{Loc ui-options-vp-scale}" />
+                <ui:OptionSlider Name="ViewportWidthSlider" Title="{Loc ui-options-vp-width}" />
+                <CheckBox Name="IntegerScalingCheckBox"
+                          Text="{Loc 'ui-options-vp-integer-scaling'}"
+                          ToolTip="{Loc 'ui-options-vp-integer-scaling-tooltip'}" />
+                <CheckBox Name="ViewportVerticalFitCheckBox"
+                          Text="{Loc 'ui-options-vp-vertical-fit'}"
+                          ToolTip="{Loc 'ui-options-vp-vertical-fit-tooltip'}" />
+                <CheckBox Name="AdvancedHotbarCheckBox"
+                          Text="{Loc 'ui-options-advanced-hotbar'}"
+                          ToolTip="{Loc 'ui-options-advanced-hotbar-tooltip'}" /> <!-- LuaM -->
+
+                <!-- Misc -->
+                <Label Text="{Loc 'ui-options-misc-label'}" StyleClasses="LabelKeyText"/>
+                <CheckBox Name="FpsCounterCheckBox" Text="{Loc 'ui-options-fps-counter'}" />
+            </BoxContainer>
+        </ScrollContainer>
+        <ui:OptionsTabControlRow Name="Control" Access="Public" />
+    </BoxContainer>
+</tabs:GraphicsTab>

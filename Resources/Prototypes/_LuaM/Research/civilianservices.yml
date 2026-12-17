@@ -1,0 +1,137 @@
+# Tier1
+- type: technology
+  id: PortableScreenTimer
+  name: research-technology-timer
+  entityIcon: PortableScreenTimer
+  discipline: CivilianServices
+  tier: 1
+  cost: 8500
+  recipeUnlocks:
+  - PortableScreenTimer
+  technologyPrerequisites:
+  - AudioVisualCommunication
+  position: 6, 11
+
+# Tier 2
+- type: technology
+  id: AdvancedHydroponics
+  name: research-technology-advanced-hydroponics
+  entityIcon: PlantAnalyzer
+  discipline: CivilianServices
+  tier: 2
+  cost: 25000
+  recipeUnlocks:
+  - PlantAnalyzer
+  - PlantBagOfHolding
+  - BorgModuleGardening
+  - BorgModuleHarvesting
+  - NFBlueprintPlantAnalyzer
+  - NFBlueprintPlantBagOfHolding
+  technologyPrerequisites:
+  - Hydroponics
+  - AdvancedParts
+  position: 4, 10
+
+- type: technology
+  id: HypoMini
+  name: research-technology-mini-hypo
+  entityIcon: HypoMini
+  discipline: CivilianServices
+  tier: 2
+  cost: 12500
+  recipeUnlocks:
+  - HypoMini
+  technologyPrerequisites:
+  - IndustrialMedicine
+  position: 10, 12
+
+# Tier 3
+- type: technology
+  id: Implants
+  name: research-technology-implants
+  entityIcon: JawsOfLifeRightArm
+  discipline: CivilianServices
+  tier: 3
+  cost: 25000
+  recipeUnlocks:
+  - JawsOfLifeLeftArm
+  - JawsOfLifeRightArm
+  - SpeedLeftLeg
+  - SpeedRightLeg
+  - DexLeftHand
+  - DexRightHand
+  technologyPrerequisites:
+  - CyberneticEnhancements
+  position: 6, 7
+
+- type: technology
+  id: CyberneticOrgans
+  name: research-technology-cybernetic-organs
+  entityIcon: BasicCyberneticLungs
+  discipline: CivilianServices
+  tier: 3
+  cost: 25000
+  recipeUnlocks:
+  - BasicCyberneticHeart
+  - BasicCyberneticLungs
+  technologyPrerequisites:
+  - Implants
+  position: 6, 6
+
+- type: technology
+  id: CyberneticLiver
+  name: research-technology-cybernetic-liver
+  entityIcon: BasicCyberneticLiver
+  discipline: CivilianServices
+  tier: 3
+  cost: 15000
+  recipeUnlocks:
+  - BasicCyberneticLiver
+  technologyPrerequisites:
+  - CyberneticOrgans
+  position: 5, 6
+
+- type: technology
+  id: UpgradedCyberneticOrgans
+  name: research-technology-upgraded-cybernetic-organs
+  entityIcon: UpgradedCyberneticHeart
+  discipline: CivilianServices
+  tier: 3
+  cost: 50000
+  recipeUnlocks:
+  - UpgradedCyberneticHeart
+  - UpgradedCyberneticLungs
+  - AutosurgeonHumanityChipMk1Recipe
+  - AutosurgeonDermalArmorRecipe
+  - AutosurgeonPlateletFactoriesRecipe
+  - AutosurgeonMantisBladesPlasteelRecipe
+  technologyPrerequisites:
+  - HighEndSurgery
+  position: 6, 4
+
+- type: technology
+  id: HypoBrigmedic
+  name: research-technology-hypo-brigmedic
+  entityIcon: HypoBrigmedic
+  discipline: CivilianServices
+  tier: 3
+  cost: 25000
+  recipeUnlocks:
+  - HypoBrigmedic
+  technologyPrerequisites:
+  - HypoMini
+  position: 10, 9
+
+- type: technology
+  id: HypoMiniLimitedEdition
+  name: research-technology-mini-hypo-lim
+  entityIcon: HypoMiniLimitedEdition
+  discipline: CivilianServices
+  tier: 3
+  cost: 35000
+  recipeUnlocks:
+  - HypoMiniLimitedEdition
+  technologyPrerequisites:
+  - HypoBrigmedic
+  - BluespaceChemistry
+  position: 10, 8

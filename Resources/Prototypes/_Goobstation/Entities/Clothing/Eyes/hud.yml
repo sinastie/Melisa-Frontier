@@ -1,0 +1,25 @@
+﻿- type: entity
+  parent: ClothingEyesHudOmni
+  id: ClothingEyesHudChrono
+  name: futuristic visor
+  description: A visior from the future, capable of displaying almost anything.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Clothing/Eyes/Hud/chrono.rsi
+  - type: Clothing
+    sprite: _Goobstation/Clothing/Eyes/Hud/chrono.rsi
+  - type: Tag
+    tags:
+    - SafetyDepositBlacklist # LuaM
+    - PetWearable
+    
+- type: entity
+  parent: ClothingEyesHudChrono
+  id: ClothingEyesHudChronoUnremoveable
+  suffix: Unremoveable
+  components:
+  - type: Unremoveable
+  - type: Tag
+    tags:
+    - SafetyDepositBlacklist # LuaM
+    - PetWearable

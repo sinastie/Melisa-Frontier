@@ -1,0 +1,48 @@
+# Author Info
+# GitHub: tonotom1
+# Discord: rws
+
+# Shuttle Notes:
+# hi
+
+- type: vessel
+  id: Takeaway
+  parent: BaseVessel
+  name: UW Takeaway
+  description: An aptly named medium botanical-kitchen vessel with a customer-facing gantry for ordering to-go. Also comes with dine-in.
+  locDescription: vessel-takeaway-desc # LuaM
+  price: 67000 # LuaM: 80968 > 67000, appraised at ~57627
+  category: Medium
+  group: Shipyard
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/takeaway.yml
+  guidebookPage: ShipyardTakeaway
+  class:
+  - Civilian
+  - Kitchen
+  - Botany
+  engine:
+  - Uranium
+  - Solar
+  addComponents:
+  - type: SolarPoweredGrid
+    doNotCull: true
+
+- type: gameMap
+  id: Takeaway
+  mapName: 'UW Takeaway'
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/takeaway.yml
+  minPlayers: 0
+  stations:
+    Takeaway:
+      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Takeaway CIV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            # Pilot: [ 0, 0 ]
+            # Mercenary: [ 0, 0 ]

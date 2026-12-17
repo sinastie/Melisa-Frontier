@@ -1,0 +1,90 @@
+- type: latheRecipePack
+  id: MonoTSFGearDynamic
+  recipes:
+  - ClothingOuterHardsuitM82cTsf
+  - ClothingOuterHardsuitM82bTsf
+  - ClothingOuterHardsuitM86Tsf
+  - ClothingOuterHardsuitM92XTsf
+  - ClothingEyesNightVisionGoggles
+  # LuaM-start:
+  - ArmorPlateStorageT4TSFRecipe
+  - ClothingBackpackERTLeaderRecipe
+  - ClothingShoesBootsMagTSFRecipe
+  - ClothingShoesBootsMagAdvTSFRecipe
+  - JetpackTSFRecipe
+  - JetpackVoidTSFRecipe
+  - ClothingMaskGasTSFRecipe
+  - JawsOfLifeTSFRecipe
+  - PowerDrillTSFRecipe
+  - WelderExperimentalTSFRecipe
+  - ClothingShoesBootsSpeedTSFRecipe # the speed boots tech disk
+  # LuaM-end
+  - ClothingUniformTsfmcMoppTsf # LuaM
+  - ClothingHandsGlovesMoppTsf # LuaM
+
+- type: latheRecipePack
+  id: MonoTSFWeaponsDynamicMelee
+  recipes:
+  - EnergyShieldTSF
+  - CrowbarPocketTSF
+  - EnergySwordTSF # LuaM
+
+- type: latheRecipePack
+  id: MonoTSFWeaponsDynamicRanged
+  recipes:
+  - WeaponRifleLecterTSF
+  - WeaponSubMachineGunDrozdTSF
+  - WeaponRifleAnnieTSF
+  #- WeaponLMGMR8BTSF
+  - WeaponRifleMR8CTSF
+  - WeaponRifleXlr556Tsf
+  - WeaponLMGGrizzlyTSF
+  - WeaponDEWCalico
+  - WeaponDEWSmilodon
+  #- WeaponLauncherTSFOsiris
+  - WeaponLauncherTSFAnubis
+  # - WeaponAMRShenzhenTSF # LuaM: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+  - WeaponRifleRiversongTSF
+  - WeaponRifleDragonfangTSF
+  # LuaM-start: NT Vector and its .357 magnum magazines
+  - WeaponSubMachineGunVectorNtsfHclmTSF
+  - Magazine357_magnumSubMachineGunFMJ
+  - Magazine357_magnumSubMachineGunEmpty
+  - Magazine357_magnumSubMachineGunPractice
+  - Magazine357_magnumSubMachineGunRubber
+  - Magazine357_magnumSubMachineGunHP
+  - Magazine357_magnumSubMachineGunIncendiary
+  - Magazine357_magnumSubMachineGunUranium
+  - Magazine357_magnumSubMachineGunPlasteelAP
+  # LuaM-end
+
+- type: latheRecipePack
+  id: MonoTSFVouchersDynamic
+  recipes:
+  - ShipVoucherTsfT0Recipe
+  - ShipVoucherTsfT1Recipe
+  - ShipVoucherTsfT2Recipe
+  - ShipVoucherPolarisRecipe
+  - ShipVoucherLudaRecipe
+
+- type: latheRecipePack
+  id: MonoTSFMiscDynamic
+  recipes:
+  - ForensicsScannerTSF
+  - DemagTSF
+#  - SutureTSF # Commented by LuaM
+#  - MeshTSF # Commented by LuaM
+  - NanolaminateFoamGrenadeTSF
+  - PortableRecharger
+  - MotionDetectorTSF
+  - BasicBorgCombatModuleTSF
+  - AdvancedBorgCombatModuleTSF
+  - AutosurgeonSandevistanTSF
+  # LuaM-start: humanity chips
+  - AutosurgeonHumanityChipMk2Recipe
+  # LuaM-end
+  - AutosurgeonDermalArmorReflectiveRecipe # LuaM
+  - AutosurgeonMantisBladesMaxTacRecipe # LuaM
+  - ThermalCyberneticEyesTSF # LuaM
+#  - AutosurgeonShuntTSF
+  - Hypospray # LuaM

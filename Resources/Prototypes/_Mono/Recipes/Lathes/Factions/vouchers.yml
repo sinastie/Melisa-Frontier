@@ -1,0 +1,7 @@
+- type: latheRecipe
+  abstract: true
+  id: BaseVoucherRecipe
+  categories:
+  - Vouchers
+  completetime: 5
+  materialDiscountScale: 0.2

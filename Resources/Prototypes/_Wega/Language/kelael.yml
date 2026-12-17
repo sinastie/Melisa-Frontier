@@ -1,0 +1,43 @@
+# Spoken by Arkans (Demon species).
+- type: language
+  id: Kelael
+  isVisibleLanguage: true
+  speech:
+    color: "#c9a7ebdd"
+  # LuaM-start
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 3
+    replacement:
+    - ae
+    - ai
+    - el
+    - ia
+    - il
+    - ar
+    - la
+    - le
+    - li
+    - na
+    - ne
+    - ra
+    - ri
+    - sa
+    - se
+    - si
+    - va
+    - ve
+    - ael
+    - lae
+    - iae
+    - nai
+    - rae
+    - sel
+    - vel
+    - lir
+    - aur
+    - eir
+    - ion
+    - sae
+  # LuaM-end

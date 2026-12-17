@@ -1,0 +1,78 @@
+# The TSFMC techfab made into packs.
+
+- type: latheRecipePack
+  id: NFNfsdTechfabDeprecatedStatic
+  recipes:
+  # LuaM-start:
+  # Basic tools
+  - Wirecutter
+  - Screwdriver
+  - Welder
+  - Wrench
+  - CrowbarGreen
+  - Multitool
+  - FlashlightLantern
+  - AppraisalTool
+  - HandLabeler
+  - Signaller
+  - ClothingMaskWeldingGas
+  # Basic storage
+  - ToolboxArtisticNF
+  - ToolboxElectricalNF
+  - ToolboxMechanicalNF
+  - ToolboxEmergencyNF
+  # LuaM-end
+  - ClothingEyesHudNfsd
+  - CombatKnife
+  - Flash
+  - ForensicPad
+  - Handcuffs
+  - RiotShield
+  - Stunbaton
+  - TargetClown
+  - TargetHuman
+  - TargetSyndicate
+  - WeaponDisablerPractice
+#      - WeaponFlareGunSecurity
+  - WeaponLaserCarbinePractice
+  - Zipties
+  - ThrusterNfsdMachineCircuitboard
+  - SmallThrusterMachineCircuitboard
+  - GyroscopeNfsdMachineCircuitboard
+  - SmallGyroscopeNfsdMachineCircuitboard
+  - ClothingOuterHardsuitEVAPrisoner
+  - WeaponDisabler
+  - ContrabandAppraisalTool
+  - HoloprojectorNfsd
+  - ClothingBackpackElectropack
+  - PowerCageRechargerCircuitboard
+  - PowerCageHigh
+  - PowerCageMedium
+  - PowerCageSmall
+  - Signaller
+  # LuaM-start:
+  - ClothingNeckWearableCameraTSF
+  - ArmorPlateStorageT1Recipe
+  # LuaM-end
+
+- type: latheRecipePack
+  id: NFNfsdTechfabDeprecated
+  recipes:
+  - ExplosivePayload
+  - FlashPayload
+  - PortableRecharger
+  - SignalTrigger
+  - TelescopicShield
+  - TimerTrigger
+  - Truncheon
+  - VoiceTrigger
+  - WeaponAdvancedLaser
+  - WeaponDisablerSMG
+  - WeaponLaserCannon
+  - WeaponLaserCarbine
+  - WeaponXrayCannon
+
+- type: latheRecipePack
+  id: NFNfsdTechfabDeprecatedEmag
+  recipes:
+  - Wirecutter

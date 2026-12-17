@@ -1,0 +1,14 @@
+ent-OrganSpaceAnimalLungs = лёгкие космического животного
+    .desc = { ent-OrganAnimalLungs.desc }
+ent-OrganSpaceAnimalHeart = сердце космического животного
+    .desc = { ent-OrganAnimalHeart.desc }
+ent-OrganGoliathHeart = сердце голиафа
+    .desc = { ent-OrganAnimalHeart.desc }
+ent-OrganDragonHeart = сердце дракона
+    .desc = Бьётся даже в вакууме. Тому, кто носит его в груди, не страшны перепады давления.
+ent-OrganDragonLungs = драконьи легкие
+    .desc = { ent-OrganAnimalLungs.desc }
+ent-OrganLaserEyes = лазерные глаза раптора
+    .desc = { ent-OrganHumanEyes.desc }
+ent-OrganCobraHeart = железа кобры
+    .desc = { ent-OrganAnimalHeart.desc }

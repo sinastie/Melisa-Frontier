@@ -1,0 +1,41 @@
+#Author: Starch(!)
+
+- type: vessel
+  id: Tayfun
+  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  name: NCS Tayfun
+  description: An armored gunship with 4 90mms, 2 30mms, and 2 VESPERA missile pods.
+  locDescription: vessel-tayfun-desc # LuaM
+  price: 64000 # LuaM: 98532 > 64000, appraised at ~55216
+  purchasable: false # voucher only
+  category: Medium
+  group: Ussp
+  access: USSP
+  shuttlePath: /SharedMaps/_Mono/Shuttles/USSP/tayfun.yml
+  guidebookPage: Null
+  class:
+  - Pursuit
+  - Patrol
+  - Escort
+  - Corvette
+  engine:
+  - AME
+
+- type: gameMap
+  id: Tayfun
+  mapName: 'Tayfun'
+  mapPath: /SharedMaps/_Mono/Shuttles/USSP/tayfun.yml
+  minPlayers: 0
+  stations:
+    Tayfun:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Tayfun USSP{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+           USSPSergeant: [ 0, 0 ]
+           USSPRifleman: [ 0, 0 ]

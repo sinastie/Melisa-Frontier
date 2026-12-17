@@ -1,0 +1,10 @@
+ent-SafetyDepositBoxBase = { ent-BaseStorageItem }
+    .desc = { ent-BaseStorageItem.desc }
+ent-SafetyDepositBoxSmall = сейфовая ячейка (малая)
+    .desc = Небольшой защищённый ящик для хранения ценностей. Вмещает предметы 2x2.
+ent-SafetyDepositBoxMedium = сейфовая ячейка (средняя)
+    .desc = Защищённый ящик среднего размера для хранения ценностей. Вмещает предметы 2x4.
+ent-SafetyDepositBoxLarge = сейфовая ячейка (большая)
+    .desc = Большой защищённый ящик для хранения ценностей. Вмещает предметы 2x6.
+ent-SafetyDepositConsole = консоль сейфовых ячеек
+    .desc = Консоль для покупки сейфовых ячеек и управления ими.

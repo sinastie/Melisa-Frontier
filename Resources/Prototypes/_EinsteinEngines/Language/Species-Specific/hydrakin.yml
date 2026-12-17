@@ -1,0 +1,42 @@
+# Spoken by Hydrakin. Have fun.
+- type: language
+  id: Hydraspeak
+  isVisibleLanguage: true
+  speech:
+    color: "#6e6cfedd"
+    # fontId: MinecraftEnchantment # LuaM
+  # LuaM-start
+  obfuscation:
+    !type:SyllableObfuscation
+    minSyllables: 1
+    maxSyllables: 3
+    replacement:
+    - hi
+    - dra
+    - va
+    - tha
+    - thra
+    - tri
+    - kri
+    - rri
+    - chi
+    - chir
+    - tvi
+    - kee
+    - kia
+    - ree
+    - tee
+    - wee
+    - vee
+    - ssi
+    - ti
+    - ki
+    - ri
+    - vi
+    - rra
+    - tch
+    - rrk
+    - "'a"
+    - "'i"
+    - "kh'"
+  # LuaM-end

@@ -1,0 +1,14 @@
+ent-ActionRevertPolymorph = Вернуться
+    .desc = Вернитесь в свою изначальную форму.
+ent-ActionPolymorph = { "" }
+    .desc = { "" }
+ent-ActionPolymorphWizardSpider = Полиморф в паука
+    .desc = Превращает вас в паука.
+ent-ActionPolymorphWizardRod = Форма жезла
+    .desc = ДЗЫНЬ!
+ent-ActionPolymorphJaunt = Эфирный рывок
+    .desc = Растворитесь в эфирном плане, чтобы быстро скрыться!
+ent-ActionPolymorphJauntII = Эфирный рывок II
+    .desc = Растворитесь в эфирном плане, чтобы скрыться ещё быстрее!
+ent-ActionPolymorphJauntIII = Эфирный рывок III
+    .desc = Вы вообще ещё осязаемы?

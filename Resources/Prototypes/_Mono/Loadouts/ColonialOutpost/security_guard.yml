@@ -1,0 +1,158 @@
+- type: loadoutGroup
+  id: MonoSecurityGuardOuterClothing
+  name: loadout-group-contractor-outerclothing
+  hidden: true # No point in showing this, it gets auto-selected.
+  minLimit: 1
+  loadouts:
+  - MonoSecurityGuardVestSlim
+  fallbacks:
+  - MonoSecurityGuardVestSlim
+
+- type: loadout
+  id: MonoSecurityGuardVestSlim
+  equipment:
+    outerClothing: ClothingOuterArmorBPVestPolyvalent
+
+- type: loadoutGroup
+  id: MonoSecurityGuardBelt
+  name: loadout-group-contractor-belt
+  minLimit: 1
+  loadouts:
+  - MonoSecurityGuardWebbing
+  - MonoSecurityGuardAssaultBelt
+  - MonoSecurityGuardSecurityCarrier
+  - MonoSecurityGuardSecurityCarrierLarge
+  fallbacks:
+  - MonoSecurityGuardWebbing
+
+- type: loadout
+  id: MonoSecurityGuardWebbing
+  #name: security carrier (filled) # Commented by LuaM
+  equipment:
+    belt: ClothingBeltSecurityWebbingFilled
+
+- type: loadout
+  id: MonoSecurityGuardSecurityCarrier
+  equipment:
+    belt: ClothingBeltWebbingsNormalBlack
+
+- type: loadout
+  id: MonoSecurityGuardSecurityCarrierLarge
+  equipment:
+    belt: ClothingBeltWebbingsBigBlack
+
+- type: loadout
+  id: MonoSecurityGuardAssaultBelt
+  #name: assault belt # Commented by LuaM
+  equipment:
+    belt: ClothingBeltAssault
+
+- type: loadoutGroup
+  id: MonoSecurityGuardGaiter
+  name: loadout-group-contractor-face
+  minLimit: 0 # LuaM
+  loadouts:
+  - MonoSecurityGuardNeckGaiter
+  - MonoSecurityGuardNeckGaiterRed
+  - MonoSecurityGuardGasMask # LuaM
+  fallbacks:
+  - MonoSecurityGuardNeckGaiter
+
+- type: loadout
+  id: MonoSecurityGuardNeckGaiter
+  price: 100 # LuaM
+  storage:
+    back:
+    - ClothingMaskNeckGaiter
+
+- type: loadout
+  id: MonoSecurityGuardNeckGaiterRed
+  price: 100 # LuaM
+  storage:
+    back:
+    - ClothingMaskNeckGaiterRed
+
+# LuaM-start: the Colossus security gas mask
+- type: loadout
+  id: MonoSecurityGuardGasMask
+  price: 450
+  storage:
+    back:
+    - ClothingMaskGasColossus
+# LuaM-end
+
+- type: loadoutGroup
+  id: MonoSecurityGuardHud
+  name: loadout-group-contractor-glasses
+  hidden: true # No point in showing this, it gets auto-selected.
+  loadouts:
+  - MonoSecHUD
+  fallbacks:
+  - MonoSecHUD
+
+- type: loadout
+  id: MonoSecHUD
+  equipment:
+    eyes: ClothingEyesHudSecurity
+
+- type: loadoutGroup
+  id: MonoSecurityGuardShoes
+  name: loadout-group-contractor-shoes
+  hidden: true # No point in showing this, it gets auto-selected.
+  minLimit: 1
+  loadouts:
+  - MonoSecurityGuardJackboots
+  fallbacks:
+  - MonoSecurityGuardJackboots
+
+- type: loadout
+  id: MonoSecurityGuardJackboots
+  equipment:
+    shoes: ClothingShoesBootsJackFilled
+
+- type: loadoutGroup
+  id: MonoSecurityGuardJumpsuit
+  name: loadout-group-contractor-jumpsuit
+  minLimit: 1
+  loadouts:
+  - MonoSecJumpsuitRed
+  - MonoSecJumpsuitMaroon
+  fallbacks:
+  - MonoSecJumpsuitRed
+
+- type: loadout
+  id: MonoSecJumpsuitRed
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMilitaryColorRed
+
+- type: loadout
+  id: MonoSecJumpsuitMaroon
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitMilitaryColorMaroon
+
+- type: loadoutGroup
+  id: MonoSecurityGuardBack
+  name: loadout-group-contractor-backpack
+  minLimit: 1
+  loadouts:
+  - MonoSecurityGuardBackpack
+  - MonoSecurityGuardSatchel
+  - MonoSecurityGuardDuffel
+  # - MercenaryClothingModsuitSecurityPowerCell # Commented by LuaM
+  fallbacks:
+  - MonoSecurityGuardBackpack
+
+- type: loadout
+  id: MonoSecurityGuardBackpack
+  equipment:
+    back: ClothingBackpackSecurity
+
+- type: loadout
+  id: MonoSecurityGuardSatchel
+  equipment:
+    back: ClothingBackpackSatchelSecurity
+
+- type: loadout
+  id: MonoSecurityGuardDuffel
+  equipment:
+    back: ClothingBackpackDuffelSecurity

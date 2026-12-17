@@ -1,0 +1,12 @@
+ent-ClothingEyesNightVisionGogglesGen1 = очки ночного видения (GEN1)
+    .desc = { ent-ClothingEyesNightVisionGoggles.desc }
+    .suffix = DEBUG
+ent-ClothingEyesNightVisionGogglesGen2 = очки ночного видения (GEN2)
+    .desc = { ent-ClothingEyesNightVisionGoggles.desc }
+    .suffix = DEBUG
+ent-ClothingEyesNightVisionGogglesGen3 = очки ночного видения (GEN3)
+    .desc = { ent-ClothingEyesNightVisionGoggles.desc }
+    .suffix = DEBUG
+ent-ClothingEyesNightVisionGogglesGen4 = очки ночного видения (GEN4)
+    .desc = { ent-ClothingEyesNightVisionGoggles.desc }
+    .suffix = DEBUG

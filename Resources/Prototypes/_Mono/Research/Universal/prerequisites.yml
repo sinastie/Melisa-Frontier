@@ -1,0 +1,108 @@
+# - type: technology
+#  id: UniversalBallisticSci1
+#  name: research-technology-universal-ballistic-1
+#  entityIcon: AbstractResearchIconBallistic1
+#  discipline: FactionUniversal
+#  tier: 1
+#  cost: 30000
+#  position: 7, 14
+
+# - type: technology
+#  id: UniversalBallisticSci2
+#  name: research-technology-universal-ballistic-2
+#  entityIcon: AbstractResearchIconBallistic2
+#  discipline: FactionUniversal
+#  tier: 2
+#  cost: 80000
+#  technologyPrerequisites:
+#  - UniversalBallisticSci1
+#  position: 9, 14
+
+- type: technology
+  id: UniversalMaterialResearchT1
+  name: research-technology-universal-engsci-1
+  entityIcon: SheetSteel
+  discipline: FactionUniversal
+  tier: 1
+  cost: 25000 # LuaM: 5000 > 25000
+  position: 8, 13 # LuaM: 10, 0 > 8, 13
+  recipeUnlocks:
+  - AmmoBox762x39mmBigFMJ
+  - AmmoBox762x51mmBigFMJ
+  - AmmoBox762x54mmRBigFMJ
+  - AmmoBox9x19mmBigFMJ
+  - AmmoBox45_ACPBigFMJ
+  - AmmoBox357_magnumBigFMJ
+  - AmmoBox46x30mmBigFMJ
+  - AmmoBox556x45mmBigFMJ
+  - AmmoBox12_gaugeBigBuckshot # LuaM
+  - AmmoBox23x75mmBigBuckshot # LuaM
+  # LuaM-start: big boxes of the ammo variants
+  - AmmoBox9x19mmBigPractice
+  - AmmoBox9x19mmBigRubber
+  - AmmoBox9x19mmBigHP
+  - AmmoBox45_ACPBigPractice
+  - AmmoBox45_ACPBigRubber
+  - AmmoBox45_ACPBigHP
+  - AmmoBox46x30mmBigPractice
+  - AmmoBox46x30mmBigRubber
+  - AmmoBox46x30mmBigHP
+  - AmmoBox357_magnumBigPractice
+  - AmmoBox357_magnumBigRubber
+  - AmmoBox357_magnumBigHP
+  - AmmoBox556x45mmBigPractice
+  - AmmoBox556x45mmBigRubber
+  - AmmoBox556x45mmBigHP
+  - AmmoBox762x39mmBigPractice
+  - AmmoBox762x39mmBigRubber
+  - AmmoBox762x39mmBigHP
+  - AmmoBox762x51mmBigPractice
+  - AmmoBox762x51mmBigRubber
+  - AmmoBox762x51mmBigHP
+  - AmmoBox762x54mmRBigPractice
+  - AmmoBox762x54mmRBigRubber
+  - AmmoBox762x54mmRBigHP
+  - AmmoBox12_gaugeBigBeanbag
+  - AmmoBox12_gaugeBigSlug
+  - AmmoBox12_gaugeBigPractice
+  - AmmoBox12_gaugeBigOOBuckshot
+  - AmmoBox23x75mmBigBeanbag
+  - AmmoBox23x75mmBigSlug
+  - AmmoBox23x75mmBigPractice
+  - AmmoBox23x75mmBigOOBuckshot
+  # LuaM-end
+  technologyPrerequisites:
+  - AdvancedParts
+
+# LuaM-commented-start:
+# - type: technology
+#   id: UniversalMaterialResearchT2
+#   name: research-technology-universal-engsci-2
+#   entityIcon: SheetPlasteel
+#   discipline: FactionUniversal
+#   tier: 2
+#   cost: 50000
+#   technologyPrerequisites:
+#   - UniversalMaterialResearchT1
+#   position: 8, 10 # LuaM: 10, 6 > 8, 10
+#   recipeUnlocks:
+#   - AmmoBox762x39mmBigFMJ
+#   - AmmoBox762x51mmBigFMJ
+#   - AmmoBox762x54mmRBigFMJ
+#   - AmmoBox9x19mmBigFMJ
+#   - AmmoBox45_ACPBigFMJ
+#   - AmmoBox45_magnumBigFMJ
+#   - AmmoBox46x30mmBigFMJ
+#   - AmmoBox556x45mmBigFMJ
+
+# - type: technology
+#   id: UniversalMaterialResearchT3
+#   name: research-technology-universal-engsci-3
+#   entityIcon: SheetPlastitanium
+#   discipline: FactionUniversal
+#   tier: 2
+#   cost: 100000
+#   technologyPrerequisites:
+#   - UniversalMaterialResearchT2
+#   position: 8, 7 # LuaM: 10, 11 > 8, 7
+# LuaM-commented-end

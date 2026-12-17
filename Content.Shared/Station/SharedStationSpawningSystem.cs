@@ -1,0 +1,275 @@
+using System.Linq;
+using Content.Shared.Hands.Components;
+using Content.Shared.Hands.EntitySystems;
+using Content.Shared.Inventory;
+using Content.Shared.Item;
+using Content.Shared.NameIdentifier;
+using Content.Shared.Preferences.Loadouts;
+using Content.Shared.Roles;
+using Content.Shared.Storage;
+using Content.Shared.Storage.EntitySystems;
+using Robust.Shared.Collections;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
+using Robust.Shared.Utility;
+
+namespace Content.Shared.Station;
+
+public abstract partial class SharedStationSpawningSystem : EntitySystem
+{
+    [Dependency] protected IPrototypeManager PrototypeManager = default!;
+    [Dependency] private IRobustRandom _random = default!;
+    [Dependency] protected InventorySystem InventorySystem = default!;
+    [Dependency] private SharedHandsSystem _handsSystem = default!;
+    [Dependency] private MetaDataSystem _metadata = default!;
+    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private SharedTransformSystem _xformSystem = default!;
+
+    private EntityQuery<HandsComponent> _handsQuery;
+    private EntityQuery<InventoryComponent> _inventoryQuery;
+    private EntityQuery<StorageComponent> _storageQuery;
+    private EntityQuery<TransformComponent> _xformQuery;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        _handsQuery = GetEntityQuery<HandsComponent>();
+        _inventoryQuery = GetEntityQuery<InventoryComponent>();
+        _storageQuery = GetEntityQuery<StorageComponent>();
+        _xformQuery = GetEntityQuery<TransformComponent>();
+    }
+
+    /// <summary>
+    ///     Equips the data from a `RoleLoadout` onto an entity.
+    /// </summary>
+    /// <remarks>
+    ///     Frontier: must run on the server, requires bank access.
+    ///     Frontier: currently not charging the player for this.
+    /// </remarks>
+    public void EquipRoleLoadout(EntityUid entity, RoleLoadout loadout, RoleLoadoutPrototype roleProto)
+    {
+        // Order loadout selections by the order they appear on the prototype.
+        foreach (var group in loadout.SelectedLoadouts.OrderBy(x => roleProto.Groups.FindIndex(e => e == x.Key)))
+        {
+            List<ProtoId<LoadoutPrototype>> equippedItems = new(); //Frontier - track purchased items (list: few items)
+            foreach (var items in group.Value)
+            {
+                if (!PrototypeManager.TryIndex(items.Prototype, out var loadoutProto))
+                {
+                    Log.Error($"Unable to find loadout prototype for {items.Prototype}");
+                    continue;
+                }
+
+                EquipStartingGear(entity, loadoutProto, raiseEvent: false);
+                equippedItems.Add(loadoutProto.ID); // Frontier
+            }
+
+            // If a character cannot afford their current job loadout, ensure they have fallback items for mandatory categories.
+            if (PrototypeManager.TryIndex(group.Key, out var groupPrototype) &&
+                equippedItems.Count < groupPrototype.MinLimit)
+            {
+                foreach (var fallback in groupPrototype.Fallbacks)
+                {
+                    // Do not duplicate items in loadout
+                    if (equippedItems.Contains(fallback))
+                    {
+                        continue;
+                    }
+
+                    if (!PrototypeManager.TryIndex(fallback, out var loadoutProto))
+                    {
+                        Log.Error($"Unable to find loadout prototype for fallback {fallback}");
+                        continue;
+                    }
+
+                    EquipStartingGear(entity, loadoutProto, raiseEvent: false);
+                    equippedItems.Add(fallback);
+                    // Minimum number of items equipped, no need to load more prototypes.
+                    if (equippedItems.Count >= groupPrototype.MinLimit)
+                        break;
+                }
+            }
+            // End Frontier
+        }
+
+        EquipRoleName(entity, loadout, roleProto);
+    }
+
+    /// <summary>
+    /// Applies the role's name as applicable to the entity.
+    /// </summary>
+    public void EquipRoleName(EntityUid entity, RoleLoadout loadout, RoleLoadoutPrototype roleProto)
+    {
+        string? name = null;
+
+        if (roleProto.CanCustomizeName)
+        {
+            name = loadout.EntityName;
+        }
+
+        if (string.IsNullOrEmpty(name) && PrototypeManager.TryIndex(roleProto.NameDataset, out var nameData))
+        {
+            name = Loc.GetString(_random.Pick(nameData.Values));
+        }
+
+        // Frontier: apply name modifiers
+        if (TryComp<NameIdentifierComponent>(entity, out var nameIdentifier))
+        {
+            // Append our name identifier (why have a pseudonym for a role that has a complete name identifier group?)
+            name = $"{name} {nameIdentifier.FullIdentifier}";
+        }
+        // End Frontier
+
+        if (!string.IsNullOrEmpty(name))
+        {
+            _metadata.SetEntityName(entity, name);
+        }
+    }
+
+    public void EquipStartingGear(EntityUid entity, LoadoutPrototype loadout, bool raiseEvent = true, List<EntityUid>? spawnedStorageItems = null, List<(string Slot, EntProtoId Proto)>? deferredStorage = null) // LuaM: spawnedStorageItems, deferredStorage
+    {
+        EquipStartingGear(entity, loadout.StartingGear, raiseEvent);
+        EquipStartingGear(entity, (IEquipmentLoadout) loadout, raiseEvent, spawnedStorageItems, deferredStorage); // LuaM: spawnedStorageItems, deferredStorage
+
+        // Mono - loadout comps
+        EntityManager.AddComponents(entity, loadout.Components);
+    }
+
+    // LuaM-start
+    /// <summary>
+    /// Gives the storage items that were deferred because their slot was empty.
+    /// They go into the slot storage, or into a free hand, or stay at the feet.
+    /// </summary>
+    public void EquipDeferredStorage(EntityUid entity, List<(string Slot, EntProtoId Proto)> deferred, List<EntityUid>? spawnedStorageItems = null)
+    {
+        if (deferred.Count == 0 || TerminatingOrDeleted(entity))
+            return;
+
+        var coords = _xformSystem.GetMapCoordinates(entity);
+        _inventoryQuery.TryComp(entity, out var inventoryComp);
+        _handsQuery.TryComp(entity, out var handsComponent);
+
+        foreach (var (slotName, entProto) in deferred)
+        {
+            var spawnedEntity = Spawn(entProto, coords);
+            spawnedStorageItems?.Add(spawnedEntity);
+
+            if (inventoryComp != null
+                && InventorySystem.TryGetSlotEntity(entity, slotName, out var slotEnt, inventoryComponent: inventoryComp)
+                && _storageQuery.TryComp(slotEnt, out var storage)
+                && _storage.Insert(slotEnt.Value, spawnedEntity, out _, storageComp: storage, playSound: false))
+                continue;
+
+            if (handsComponent != null && _handsSystem.TryGetEmptyHand(entity, out var emptyHand, handsComponent))
+                _handsSystem.TryPickup(entity, spawnedEntity, emptyHand, checkActionBlocker: false, handsComp: handsComponent);
+        }
+    }
+    // LuaM-end
+
+    /// <summary>
+    /// <see cref="EquipStartingGear(Robust.Shared.GameObjects.EntityUid,System.Nullable{Robust.Shared.Prototypes.ProtoId{Content.Shared.Roles.StartingGearPrototype}},bool)"/>
+    /// </summary>
+    public void EquipStartingGear(EntityUid entity, ProtoId<StartingGearPrototype>? startingGear, bool raiseEvent = true)
+    {
+        PrototypeManager.TryIndex(startingGear, out var gearProto);
+        EquipStartingGear(entity, gearProto, raiseEvent);
+    }
+
+    /// <summary>
+    /// <see cref="EquipStartingGear(Robust.Shared.GameObjects.EntityUid,System.Nullable{Robust.Shared.Prototypes.ProtoId{Content.Shared.Roles.StartingGearPrototype}},bool)"/>
+    /// </summary>
+    public void EquipStartingGear(EntityUid entity, StartingGearPrototype? startingGear, bool raiseEvent = true)
+    {
+        EquipStartingGear(entity, (IEquipmentLoadout?) startingGear, raiseEvent);
+    }
+
+    /// <summary>
+    /// Equips starting gear onto the given entity.
+    /// </summary>
+    /// <param name="entity">Entity to load out.</param>
+    /// <param name="startingGear">Starting gear to use.</param>
+    /// <param name="raiseEvent">Should we raise the event for equipped. Set to false if you will call this manually</param>
+    /// <param name="spawnedStorageItems">LuaM: if set, gets every entity spawned from the gear's storage list, even ones that did not fit into the storage.</param>
+    /// <param name="deferredStorage">LuaM: if set, gets the storage items whose slot is still empty instead of skipping them, see <see cref="EquipDeferredStorage"/>.</param>
+    public void EquipStartingGear(EntityUid entity, IEquipmentLoadout? startingGear, bool raiseEvent = true, List<EntityUid>? spawnedStorageItems = null, List<(string Slot, EntProtoId Proto)>? deferredStorage = null) // LuaM: spawnedStorageItems, deferredStorage
+    {
+        if (startingGear == null)
+            return;
+
+        // LuaM-start
+        if (TerminatingOrDeleted(entity))
+            return;
+        // LuaM-end
+
+        var xform = _xformQuery.GetComponent(entity);
+
+        if (InventorySystem.TryGetSlots(entity, out var slotDefinitions))
+        {
+            foreach (var slot in slotDefinitions)
+            {
+                var equipmentStr = startingGear.GetGear(slot.Name);
+                if (!string.IsNullOrEmpty(equipmentStr))
+                {
+                    var equipmentEntity = Spawn(equipmentStr, xform.Coordinates);
+                    InventorySystem.TryEquip(entity, equipmentEntity, slot.Name, silent: true, force: true);
+                }
+            }
+        }
+
+        if (_handsQuery.TryComp(entity, out var handsComponent))
+        {
+            var inhand = startingGear.Inhand;
+            var coords = xform.Coordinates;
+            foreach (var prototype in inhand)
+            {
+                var inhandEntity = Spawn(prototype, coords);
+
+                if (_handsSystem.TryGetEmptyHand(entity, out var emptyHand, handsComponent))
+                {
+                    _handsSystem.TryPickup(entity, inhandEntity, emptyHand, checkActionBlocker: false, handsComp: handsComponent);
+                }
+            }
+        }
+
+        if (startingGear.Storage.Count > 0)
+        {
+            var coords = _xformSystem.GetMapCoordinates(entity);
+            _inventoryQuery.TryComp(entity, out var inventoryComp);
+
+            foreach (var (slotName, entProtos) in startingGear.Storage)
+            {
+                if (entProtos == null || entProtos.Count == 0)
+                    continue;
+
+                if (inventoryComp != null &&
+                    InventorySystem.TryGetSlotEntity(entity, slotName, out var slotEnt, inventoryComponent: inventoryComp) &&
+                    _storageQuery.TryComp(slotEnt, out var storage))
+                {
+
+                    foreach (var entProto in entProtos)
+                    {
+                        var spawnedEntity = Spawn(entProto, coords);
+                        spawnedStorageItems?.Add(spawnedEntity); // LuaM
+
+                        _storage.Insert(slotEnt.Value, spawnedEntity, out _, storageComp: storage, playSound: false);
+                    }
+                }
+                // LuaM-start: the backpack can come later from the job starting gear
+                else if (deferredStorage != null)
+                {
+                    foreach (var entProto in entProtos)
+                    {
+                        deferredStorage.Add((slotName, entProto));
+                    }
+                }
+                // LuaM-end
+            }
+        }
+
+        if (raiseEvent)
+        {
+            var ev = new StartingGearEquippedEvent(entity);
+            RaiseLocalEvent(entity, ref ev);
+        }
+    }
+}

@@ -1,0 +1,11 @@
+ent-AirlockHatchUSSP = СССП, Закрыт
+ent-AirlockHatchUSSPSecure = СССП охранный, Закрыт
+ent-AirlockHatchUSSPCommand = СССП командный, Закрыт
+ent-AirlockHatchGrandVizierLocked = Командор Авангарда, Закрыт
+ent-AirlockHatchPDVCommandLocked = Авангард командный, Закрыт
+ent-AirlockHatchViper = { ent-AirlockHatchSyndicate }
+    .desc = { ent-AirlockHatchSyndicate.desc }
+    .suffix = Viper Group, Закрыт
+ent-AirlockHatchViperCommand = { ent-AirlockHatchSyndicate }
+    .desc = { ent-AirlockHatchSyndicate.desc }
+    .suffix = Командование Viper Group, Закрыт

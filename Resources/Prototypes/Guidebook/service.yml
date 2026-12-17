@@ -1,0 +1,28 @@
+# LuaM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: Service
+  name: guide-entry-colossus-service # LuaM: guide-entry-service > guide-entry-colossus-service
+  text: "/ServerInfo/_LuaM/Guidebook/Start/Activities.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Service.xml > /ServerInfo/_LuaM/Guidebook/Start/Activities.xml
+  filterEnabled: True
+# LuaM-end
+
+- type: guideEntry
+  id: Bartender
+  name: guide-entry-bartender
+  text: "/ServerInfo/Guidebook/Service/Bartender.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: Botany
+  name: guide-entry-botany
+  text: "/ServerInfo/Guidebook/Service/Botany.xml"
+
+- type: guideEntry
+  id: Chef
+  name: guide-entry-chef
+  text: "/ServerInfo/Guidebook/Service/Chef.xml"
+
+- type: guideEntry
+  id: Janitorial
+  name: guide-entry-janitorial
+  text: "/ServerInfo/Guidebook/Service/Janitorial.xml"

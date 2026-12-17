@@ -1,0 +1,15 @@
+ent-AtmosFixBlockerMarker = маркер атмос-фикса (вакуум)
+    .desc = Вакуум, 20°C
+ent-AtmosFixOxygenMarker = маркер атмос-фикса (кислород)
+    .desc = Кислород при давлении газодобытчика, 20°C
+ent-AtmosFixNitrogenMarker = маркер атмос-фикса (азот)
+    .desc = Азот при давлении газодобытчика, 20°C
+ent-AtmosFixPlasmaMarker = маркер атмос-фикса (плазма)
+    .desc = Плазма при давлении газодобытчика, 20°C
+ent-AtmosFixInstantPlasmaFireMarker = маркер атмос-фикса (мгновенный плазменный пожар)
+    .desc = МГНОВЕННЫЙ ПЛАЗМЕННЫЙ ПОЖАР
+ent-AtmosFixFreezerMarker = маркер атмос-фикса (морозильник)
+    .desc = Устанавливает температуру воздуха 235K для морозильника, с небольшим запасом на настройку.
+ent-AtmosFixVoxMarker = { ent-AtmosFixNitrogenMarker }
+    .desc = Азот при 101 кПа, 20°C
+    .suffix = Vox Atmosphere

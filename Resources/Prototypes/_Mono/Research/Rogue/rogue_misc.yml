@@ -1,0 +1,161 @@
+- type: technology
+  id: PdvTierOneVouchers
+  name: research-technology-rogue-tier-one-vouchers
+  entityIcon: ShipVoucherPdvT0
+  discipline: RogueEquipment # LuaM RogueShipyard > RogueEquipment
+  tier: 1
+  cost: 40000
+  recipeUnlocks:
+  - ShipVoucherPdvT0Recipe
+  - ShipVoucherPdvT1Recipe
+  technologyPrerequisites:
+  # - UniversalMaterialResearchT1 # Commented by LuaM
+  - RogueJaws # LuaM
+  position: 9, 8 # LuaM: 11, 1 > 9, 8
+
+- type: technology
+  id: PdvTierTwoVouchers
+  name: research-technology-rogue-tier-two-vouchers
+  entityIcon: ShipVoucherPdvT2
+  discipline: RogueEquipment # LuaM RogueShipyard > RogueEquipment
+  tier: 1
+  cost: 60000
+  recipeUnlocks:
+  - ShipVoucherPdvT2Recipe
+  - InertiaVoucherRogue
+  - MockVoucherRogue
+  - SnakeletVoucherRogue
+  technologyPrerequisites:
+  - PdvTierOneVouchers
+  # - UniversalMaterialResearchT2 # Commented by LuaM
+  position: 9, 9 # LuaM: 11, 7 > 9, 9
+
+- type: technology
+  id: PdvTierThreeVouchers
+  name: research-technology-rogue-tier-three-vouchers
+  entityIcon: ShipVoucherSaturn
+  discipline: RogueEquipment # LuaM RogueShipyard > RogueEquipment
+  tier: 3
+  cost: 150000
+  recipeUnlocks:
+  - ShipVoucherKortikT3Recipe
+  - ShipVoucherEuropaT3Recipe
+  - ShipVoucherSaturnRecipe
+  technologyPrerequisites:
+  - PdvTierTwoVouchers
+  # - UniversalMaterialResearchT3 # Commented by LuaM
+  position: 9, 10 # LuaM: 11, 12 > 9, 10
+
+- type: technology
+  id: RogueJaws
+  name: research-technology-rogue-jaws
+  entityIcon: JawsOfLifePDV # LuaM: JawsOfLife > JawsOfLifePDV
+  discipline: RogueEquipment # LuaM RogueGear > RogueEquipment
+  tier: 1
+  cost: 10000
+  recipeUnlocks:
+  # LuaM-start: JawsOfLifeRogue > the PDV tools
+  - JawsOfLifePDVRecipe
+  - PowerDrillPDVRecipe
+  - WelderExperimentalPDVRecipe
+  - AgentIDCardPDVRecipe
+  # LuaM-end
+  # - NaniteApplicatorSyndicate # Commented by LuaM
+  technologyPrerequisites:
+  - UniversalMaterialResearchT1
+  position: 7, 7 # LuaM: 12, -1 > 7, 7
+
+- type: technology
+  id: RogueHypospray
+  name: research-technology-rogue-hypospray
+  entityIcon: SyndiHypo # LuaM: Hypospray > SyndiHypo
+  discipline: RogueEquipment # LuaM RogueGear > RogueEquipment
+  tier: 2
+  cost: 25000 # LuaM: 10000 > 25000
+  recipeUnlocks:
+  - HyposprayRogue
+  technologyPrerequisites:
+  # - UniversalMaterialResearchT1 # Commented by LuaM
+  - RogueJaws # LuaM
+  - HypoMiniLimitedEdition # LuaM
+  position: 7, 6 # LuaM: 12, -2 > 7, 6
+
+- type: technology
+  id: RogueEmag
+  name: research-technology-rogue-emag
+  entityIcon: Emag
+  discipline: RogueEquipment # LuaM RogueGear > RogueEquipment
+  tier: 2
+  cost: 25000
+  recipeUnlocks:
+  - EmagRogue
+  - AccessBreakerRogue
+  technologyPrerequisites:
+  # - UniversalMaterialResearchT2 # Commented by LuaM
+  - RogueJaws # LuaM
+  position: 7, 8 # LuaM: 12, 10 > 7, 8
+
+# Commented by LuaM
+#- type: technology
+#  id: RogueThermals
+#  name: research-technology-rogue-thermals
+#  entityIcon: ClothingEyesThermalVisionGoggles
+#  discipline: RogueGear
+#  tier: 1
+#  cost: 15000
+#  recipeUnlocks:
+#  - ClothingEyesThermalVisionGoggles
+#  technologyPrerequisites:
+#  - UniversalMaterialResearchT1
+#  position: 12, -3
+
+- type: technology
+  id: PDVBasicBorgModule
+  name: research-technology-pdv-basic-module
+  entityIcon: BorgModulePDVStandardWeapon
+  discipline: RogueEquipment # LuaM RogueGear > RogueEquipment
+  tier: 1
+  cost: 10000
+  recipeUnlocks:
+  - BasicBorgCombatModulePDV
+  - BorgIFFPDV
+  technologyPrerequisites:
+  # - UniversalMaterialResearchT1 # Commented by LuaM
+  - RogueJaws # LuaM
+  position: 9, 6 # LuaM: 12, -4 > 9, 6
+
+- type: technology
+  id: PDVBasicBionics
+  name: research-technology-pdv-ias
+  entityIcon: OrganInternalAirSystem
+  discipline: RogueEquipment # LuaM RogueGear > RogueEquipment
+  tier: 2
+  cost: 20000
+  recipeUnlocks:
+  - AutosurgeonIASPDV
+  - AutosurgeonAdvHeartPDV
+  - AutosurgeonDermalArmorPDV
+  # LuaM-start: humanity chips
+  - AutosurgeonHumanityChipMk2Recipe
+  - AutosurgeonPlateletFactoriesMk3Recipe
+  - AutosurgeonOpticalCamoPDVRecipe
+  - AutosurgeonBerserkHeartPDVRecipe
+  # LuaM-end
+  technologyPrerequisites:
+  - RogueHypospray # LuaM
+  - AdvancedTreatment
+  # - UniversalMaterialResearchT2
+  position: 7, 5 # LuaM -3, -21 > 7, 5
+
+- type: technology
+  id: PDVAdvancedBorgModule
+  name: research-technology-pdv-advanced-module
+  entityIcon: BorgModulePDVAdvancedWeapon
+  discipline: RogueEquipment # LuaM RogueGear > RogueEquipment
+  tier: 3
+  cost: 40000 # LuaM: 65000 > 40000
+  recipeUnlocks:
+  - AdvancedBorgCombatModulePDV
+  technologyPrerequisites:
+  - PDVBasicBorgModule
+  position: 9, 5 # LuaM: 12, 15 > 9, 5

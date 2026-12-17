@@ -1,0 +1,44 @@
+# Author Info
+# GitHub:
+# Discord: Checkraze
+
+# Maintainer Info
+# GitHub: ???
+# Discord: ???
+
+# Notes:
+#
+- type: pointOfInterest
+  id: Edison
+  parent: [BasePOI, BaseRepairablePOI]
+  name: 'Электростанция Эдисона' # LuaM: 'Edison Power Plant' > 'Электростанция Эдисона'
+  minimumDistance: 5650
+  maximumDistance: 7400
+  spawnGroup: Required
+  gridPath: /Maps/_NF/POI/edison.yml
+  addComponents:
+  - type: IFF
+    color: "#3737F8"
+  - type: SolarPoweredGrid
+    trackOnInit: true
+    doNotCull: true
+
+- type: gameMap
+  id: Edison
+  mapName: 'Электростанция Эдисона' # LuaM: 'Edison Power Plant' > 'Электростанция Эдисона'
+  mapPath: /Maps/_NF/POI/edison.yml
+  minPlayers: 0
+  stations:
+    Edison:
+      gridComponents: # LuaM
+      - type: VesselInfo
+        description: "Электростанция, питающая окрестности сектора. Здесь генерируют, используют и продают огромные объёмы энергии."
+      stationProto: RecordsFrontierOutpost
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Электростанция Эдисона' # LuaM: 'Edison Power Plant' > 'Электростанция Эдисона'
+        # - type: StationJobs
+          # availableJobs:
+            # # Pilot: [ 0, 0 ]
+            # Mercenary: [ 0, 0 ]
+            # Contractor: [ 0, 0 ]

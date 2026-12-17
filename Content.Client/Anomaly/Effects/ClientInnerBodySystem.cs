@@ -1,0 +1,51 @@
+using Content.Shared.Anomaly.Components;
+using Content.Shared.Anomaly.Effects;
+using Content.Shared.Body.Components;
+using Robust.Client.GameObjects;
+
+namespace Content.Client.Anomaly.Effects;
+
+public sealed partial class ClientInnerBodyAnomalySystem : SharedInnerBodyAnomalySystem
+{
+    [Dependency] private SpriteSystem _sprite = default!;
+    public override void Initialize()
+    {
+        SubscribeLocalEvent<InnerBodyAnomalyComponent, AfterAutoHandleStateEvent>(OnAfterHandleState);
+        SubscribeLocalEvent<InnerBodyAnomalyComponent, ComponentShutdown>(OnCompShutdown);
+    }
+
+    private void OnAfterHandleState(Entity<InnerBodyAnomalyComponent> ent, ref AfterAutoHandleStateEvent args)
+    {
+        if (!TryComp<SpriteComponent>(ent, out var sprite))
+            return;
+
+        if (ent.Comp.FallbackSprite is null)
+            return;
+
+        if (!_sprite.LayerMapTryGet((ent, sprite), ent.Comp.LayerMap, out var index, false))
+            index = _sprite.LayerMapReserve((ent, sprite), ent.Comp.LayerMap);
+
+        if (TryComp<BodyComponent>(ent, out var body) &&
+            body.Prototype is not null &&
+            ent.Comp.SpeciesSprites.TryGetValue(body.Prototype.Value, out var speciesSprite))
+        {
+            _sprite.LayerSetSprite((ent, sprite), index, speciesSprite);
+        }
+        else
+        {
+            _sprite.LayerSetSprite((ent, sprite), index, ent.Comp.FallbackSprite);
+        }
+
+        _sprite.LayerSetVisible((ent, sprite), index, true);
+        sprite.LayerSetShader(index, "unshaded");
+    }
+
+    private void OnCompShutdown(Entity<InnerBodyAnomalyComponent> ent, ref ComponentShutdown args)
+    {
+        if (!TryComp<SpriteComponent>(ent, out var sprite))
+            return;
+
+        var index = _sprite.LayerMapGet((ent, sprite), ent.Comp.LayerMap);
+        _sprite.LayerSetVisible((ent, sprite), index, false);
+    }
+}

@@ -1,0 +1,14 @@
+ent-MilitaryTechfabMachineCircuitboard = плата военного многоцелевого сборщика
+    .desc = Печатная плата для военного сборщика.
+ent-SecurityTechFabCaelestinusMachineCircuitboard = { ent-SecurityTechFabCircuitboard }
+    .desc = { ent-SecurityTechFabCircuitboard.desc }
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-USSPTechfabMachineCircuitboard = плата полевого сборщика СССП
+    .desc = Печатная плата для сборщика СССП.
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-VGTechfabMachineCircuitboard = плата прецизионного станка «Вайпер»
+    .desc = Печатная плата для прецизионного станка «Вайпер».
+    .suffix = { ent-BaseMachineCircuitboard.suffix }
+ent-MMCTechfabMachineCircuitboard = плата многоцелевого сборщика ММС
+    .desc = Печатная плата для многоцелевого сборщика ММС.
+    .suffix = { ent-BaseMachineCircuitboard.suffix }

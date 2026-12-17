@@ -1,0 +1,41 @@
+- type: vessel
+  id: Mercury
+  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  name: TSF-SKR Mercury
+  description: Naval designation Type-32D Guided Missile Corvette. Equipped with 4 heavy frontal facing Paladin AShM pods, and 2 light PD guns.
+  locName: vessel-mercury-name # LuaM
+  locDescription: vessel-mercury-desc # LuaM
+  price: 226300 # LuaM: 500000 > 216000 > 216200 > 226300, blast doors, capital walls, appraised at ~196436
+  purchasable: false # voucher only - T2
+  category: Medium
+  group: Security
+  access: Security
+  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/mercury.yml
+  guidebookPage: Null
+  class:
+  - Patrol
+  - AntiShipMissileCarrier
+  - Brawler
+  - Corvette
+  engine:
+  - AME
+
+- type: gameMap
+  id: Mercury
+  mapName: 'Mercury'
+  mapPath: /SharedMaps/_Mono/Shuttles/TSF/mercury.yml
+  minPlayers: 0
+  stations:
+    Mercury:
+      stationProto: StandardFrontierSecurityVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Mercury TSF{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          Deputy: [ 0, 0 ]
+          TsfBorg: [ 0, 0 ]
+

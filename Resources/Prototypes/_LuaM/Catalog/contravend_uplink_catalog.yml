@@ -1,0 +1,31 @@
+# Implants
+
+- type: listing
+  id: UplinkContrabandCombatMedipenAutosurgeon
+  name: uplink-combat-medipen-autosurgeon-name
+  description: uplink-combat-medipen-autosurgeon-desc
+  productEntity: AutosurgeonCombatMedipenFlatpack
+  cost:
+    Telecrystal: 25
+  categories:
+  - UplinkImplants
+  conditions:
+  - !type:StoreWhitelistCondition # ContraVend only
+    whitelist:
+      components:
+      - VendingMachine
+
+- type: listing
+  id: UplinkContrabandStimulantAutosurgeon
+  name: uplink-stimulant-autosurgeon-name
+  description: uplink-stimulant-autosurgeon-desc
+  productEntity: AutosurgeonStimulantFlatpack
+  cost:
+    Telecrystal: 25
+  categories:
+  - UplinkImplants
+  conditions:
+  - !type:StoreWhitelistCondition # ContraVend only
+    whitelist:
+      components:
+      - VendingMachine

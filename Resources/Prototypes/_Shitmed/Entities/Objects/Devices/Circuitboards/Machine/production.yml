@@ -1,0 +1,49 @@
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: AutodocCircuitboard
+  name: autodoc machine board
+  description: A machine printed circuit board for an autodoc.
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+  # LuaM-end
+  - type: MachineBoard
+    prototype: Autodoc
+    requirements: # LuaM: stack parts with MachinePart are only accepted here
+      Manipulator: 4
+    stackRequirements:
+      Cable: 3
+      Steel: 10
+    # tagRequirements: # Mono # Commented by LuaM: industry parts are only for MMC
+      # ComponentBrickEconomy1: # Commented by LuaM: industry parts are only for MMC
+      #   amount: 2
+      #   defaultPrototype: ComponentBrickEconomy1
+      # MicroprocessorEconomy3: # Commented by LuaM: industry parts are only for MMC
+      #   amount: 1
+      #   defaultPrototype: MicroprocessorEconomy3
+      # MotorEconomy1: # Commented by LuaM: industry parts are only for MMC
+      #   amount: 4
+      #   defaultPrototype: MotorEconomy1
+
+- type: entity
+  parent: AutodocCircuitboard
+  id: AutodocSyndieCircuitboard
+  suffix: Syndie
+  components:
+  - type: MachineBoard
+    prototype: AutodocSyndie
+
+- type: entity
+  parent: BaseMachineCircuitboard
+  id: OperatingTableCircuitboard
+  name: operating table machine board
+  description: A machine printed circuit board for an operating table.
+  components:
+  - type: MachineBoard
+    prototype: OperatingTable
+    stackRequirements:
+      Cable: 3
+      Silver: 2
+      Steel: 4

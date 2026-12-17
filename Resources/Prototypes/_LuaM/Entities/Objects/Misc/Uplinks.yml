@@ -1,0 +1,58 @@
+- type: entity
+  parent:
+    - BaseItem
+    - StoreMMCPresetUplink
+  id: BaseMMCUplinkRadio
+  name: MMC uplink
+  description: Industrial-looking radio...
+  suffix: Empty
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+    layers:
+    - state: old-radio
+  - type: Item
+    sprite: Objects/Devices/communication.rsi
+    heldPrefix: old-radio
+  - type: CompanyAccessReader
+    requiredCompanies:
+    - MMC
+
+- type: entity
+  parent:
+    - BaseItem
+    - StoreMMCPresetUplink
+  id: BaseMMCUplinkRadioDebug
+  name: MMC uplink
+  description: Industrial-looking radio...
+  suffix: DEBUG
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+    layers:
+    - state: old-radio
+  - type: Item
+    sprite: Objects/Devices/communication.rsi
+    heldPrefix: old-radio
+  - type: Store
+    balance:
+      MMCIndustrialCredit: 99999
+
+# Uplinks of the MARSOC and Tarkhan ghost roles: the colonel and commander uplinks with 500 to spend.
+- type: entity
+  parent: BaseSecurityUplinkRadioSheriff
+  id: BaseSecurityUplinkRadioMarsocGhost
+  suffix: MARSOC 500
+  components:
+  - type: Store
+    balance:
+      FederationMilitaryCredit: 500
+
+- type: entity
+  parent: BasePirateUplinkRadioPirateCaptain
+  id: BasePirateUplinkTarkhanGhost
+  suffix: Tarkhan 500
+  components:
+  - type: Store
+    balance:
+      Doubloon: 500

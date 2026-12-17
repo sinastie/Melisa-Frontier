@@ -1,0 +1,51 @@
+- type: body
+  parent: Human
+  id: HumanSyntheticOrgans
+  name: "human"
+  root: torso
+  slots:
+    head:
+      part: HeadHuman
+      connections:
+      - torso
+      organs:
+        brain: OrganHumanBrain
+        eyes: OrganHumanEyes
+    torso:
+      part: TorsoHuman
+      connections:
+      - right arm # LuaM: right_arm > right arm
+      - left arm # LuaM: left_arm > left arm
+      - right leg # LuaM: right_leg > right leg
+      - left leg # LuaM left_leg > left leg
+      - head # LuaM
+      organs:
+        heart: OrganSyntheticHeart
+        lungs: OrganHumanLungs
+        stomach: OrganHumanStomach
+        liver: OrganSyntheticLiver
+        kidneys: OrganSyntheticKidneys
+    right arm: # LuaM: right_arm > right arm
+      part: RightArmHuman
+      connections:
+      - right hand # LuaM: right_hand > right hand
+    left arm: # LuaM: left_arm > left arm
+      part: LeftArmHuman
+      connections:
+      - left hand # LuaM: left_hand > left hand
+    right hand: # LuaM: right_hand > right hand
+      part: RightHandHuman
+    left hand: # LuaM: left_hand > left hand
+      part: LeftHandHuman
+    right leg: # LuaM: right_leg > right leg
+      part: RightLegHuman
+      connections:
+      - right foot # LuaM: right_foot > right foot
+    left leg: # LuaM: left_leg > left leg
+      part: LeftLegHuman
+      connections:
+      - left foot # LuaM: left_foot > left foot
+    right foot: # LuaM: right_foot > right foot
+      part: RightFootHuman
+    left foot: # LuaM: left_foot > left foot 
+      part: LeftFootHuman

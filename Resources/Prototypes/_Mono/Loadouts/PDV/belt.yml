@@ -1,0 +1,15 @@
+- type: loadout
+  id: PDVClothingBeltWebbingsNormalBlack
+  equipment:
+    belt: ClothingBeltWebbingsNormalBlack
+
+- type: loadout
+  id: PDVClothingBeltWebbingsBigBlack
+  price: 1250 # LuaM
+  equipment:
+    belt: ClothingBeltWebbingsBigBlack
+
+- type: loadout
+  id: PDVClothingBeltWebbingInfantry
+  equipment:
+    belt: ClothingBeltPDVInfantry

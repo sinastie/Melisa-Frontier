@@ -1,0 +1,33 @@
+- type: entity
+  id: ActionToggleMantisBlades
+  name: Toggle Mantis Blades
+  description: Extend or retract the mantis blades in both of your arms.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: InstantAction
+    checkCanInteract: false
+    useDelay: 2
+    icon: { sprite: _Goobstation/Objects/Weapons/Melee/mantis_blade.rsi, state: icon }
+    itemIconStyle: NoItem
+    sound: !type:SoundPathSpecifier
+      path: /Audio/Items/unsheath.ogg
+    event: !type:ToggleMantisBladesEvent
+
+- type: entity
+  id: ActionMantisBladeDash
+  name: mantis blade dash
+  description: Dash forward with both mantis blades extended.
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: WorldTargetAction
+    checkCanAccess: false
+    range: 0
+    useDelay: 15
+    icon: { sprite: _Goobstation/Objects/Weapons/Melee/mantis_blade.rsi, state: icon }
+    itemIconStyle: NoItem
+    sound: !type:SoundPathSpecifier
+      path: /Audio/_Goobstation/Weapons/MantisBlades/mantis_extend.ogg
+    event: !type:DashActionEvent
+      distance: 4
+      affectedBySpeed: false
+      impact: true # knocks down the first creature hit

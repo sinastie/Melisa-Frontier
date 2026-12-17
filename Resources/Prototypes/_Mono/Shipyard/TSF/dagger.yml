@@ -1,0 +1,41 @@
+- type: vessel
+  id: Dagger
+  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  name: TSF-SKR Dagger
+  description: Straight from the shipyards of Sol, this ship is equipped with a single M381 mass driver as its main armament for long-range fire support. Don't let them get close.
+  locName: vessel-dagger-name # LuaM
+  locDescription: vessel-dagger-desc # LuaM
+  limit: 3
+  hyperwarLimit: 6
+  price: 113000 # LuaM: 150000 > 113000, appraised at ~98135
+  purchasable: false # voucher only - T1
+  category: Medium
+  group: Security
+  access: Security
+  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/dagger.yml
+  guidebookPage: Null
+  class:
+  - Patrol
+  - Escort
+  engine:
+  - AME
+
+- type: gameMap
+  id: Dagger
+  mapName: 'Dagger'
+  mapPath: /SharedMaps/_Mono/Shuttles/TSF/dagger.yml
+  minPlayers: 0
+  stations:
+    Dagger:
+      stationProto: StandardFrontierSecurityVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Dagger TSF{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          Deputy: [ 0, 0 ]
+          TsfBorg: [ 0, 0 ]
+

@@ -1,0 +1,17 @@
+objective-condition-steal-title-no-owner = Украсть { $itemName }.
+objective-condition-steal-title-alive-no-owner = Украсть { $itemName }.
+objective-condition-steal-title = Украсть { $itemName }, владелец: { $owner }.
+objective-condition-steal-description = Нам нужно, чтобы вы украли { $itemName }. Не попадитесь.
+objective-condition-steal-station = станция
+objective-condition-steal-Ian = корги главы персонала
+objective-condition-thief-description = { CAPITALIZE($itemName) } станет отличным пополнением моей коллекции!
+objective-condition-thief-animal-description = { CAPITALIZE($itemName) } станет отличным пополнением моей коллекции! Главное - живым.
+objective-condition-thief-multiply-description = Мне нужно собрать { $count } { $itemName } и увезти их с собой.
+objective-condition-steal-pdv = Авангарда Нордфолла
+objective-condition-steal-tsf = ТСФ
+objective-condition-steal-title-faction = Добудьте { $itemName } { $owner }.
+objective-condition-steal-title-faction-no-owner = Добудьте { $itemName }.
+objective-condition-steal-description-faction = Убедитесь, что хотя бы один человек в вашей компании/фракции или вы сами владеете { $itemName }.
+objective-condition-steal-description-faction-beacon-crocus = Убедитесь, что хотя бы один человек в вашей компании/фракции или вы сами владеете { $itemName }, либо оно находится в радиусе маяка эвакуации.
+objective-condition-steal-multiply-description-faction = Убедитесь, что хотя бы один человек в вашей компании/фракции или вы сами владеете { $count }x { $itemName } (любыми).
+objective-condition-steal-multiply-description-faction-crocus = Убедитесь, что хотя бы один человек в вашей компании/фракции или вы сами владеете { $count }x { $itemName } (любыми), либо они находятся в радиусе маяка эвакуации.

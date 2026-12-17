@@ -1,0 +1,176 @@
+- type: technology
+  id: MechBasic
+  name: research-technology-mechs-base
+  entityIcon: MechRipleyBattery
+  discipline: MechaEngineering
+  tier: 1
+  cost: 15000 # LuaM: 12000 > 15000
+  recipeUnlocks:
+  - RipleyHarness
+  - RipleyLArm
+  - RipleyRArm
+  - RipleyLLeg
+  - RipleyRLeg
+  - RipleyCentralElectronics
+  - RipleyPeripheralsElectronics
+  - MechEquipmentGrabber
+  - RipleyMKIIHarness
+  - RipleyUpgradeKit
+  - ClarkeHarness
+  - ClarkeHead
+  - ClarkeLArm
+  - ClarkeRArm
+  - ClarkeTreads
+  - ClarkeCentralElectronics
+  - ClarkePeripheralsElectronics
+  technologyPrerequisites:
+  - AdvancedParts
+  position: 8, 12 # LuaM: 2, 10 > 8, 12
+
+# - type: technology
+#  id: HONKWeapons
+#  name: research-technology-honk-weapons
+#  entityIcon: WeaponMechSpecialBananaMortar
+#  discipline: MechaEngineering
+#  tier: 1
+#  cost: 6000
+#  recipeUnlocks:
+#  - MechEquipmentHonkerBananaMortar
+#  - MechEquipmentHonkerMousetrapMortar
+#  position: -7, 6
+
+- type: technology
+  id: MechCombat
+  name: research-technology-mechs-combat
+  entityIcon: MechGygaxBattery
+  discipline: MechaEngineering
+  tier: 2
+  cost: 35000 # LuaM: 32500 > 35000
+  recipeUnlocks:
+  - GygaxCentralElectronics
+  - GygaxPeripheralsElectronics
+  - GygaxTargetingElectronics
+  - WeaponMechCombatUltraRifle
+  - WeaponMechCombatMissileRack8
+  - WeaponMechCombatFlashbangLauncher
+  #LuaM - start
+  # - GygaxHarness
+  # - GygaxArmor
+  # - GygaxHead
+  # - GygaxLArm
+  # - GygaxLLeg
+  # - GygaxRArm
+  # - GygaxRLeg
+  # - DurandHarness
+  # - DurandArmor
+  # - DurandHead
+  # - DurandLArm
+  # - DurandLLeg
+  # - DurandRArm
+  # - DurandRLeg
+  #LuaM - end
+  - DurandCentralElectronics
+  - DurandPeripheralsElectronics
+  - DurandTargetingElectronics
+  - WeaponMechCombatShotgun
+  - WeaponMechCombatShotgunIncendiary
+  - WeaponMechChainSword
+  technologyPrerequisites:
+  - SuperParts
+  - MechBasic
+  position: 8, 10 # LuaM: 2, 11 > 8, 10
+
+- type: technology
+  id: Broadsword
+  name: research-technology-broadsword
+  entityIcon: AFInterceptor
+  discipline: MechaEngineering
+  tier: 2
+  cost: 50000
+  recipeUnlocks:
+  #LuaM - start
+  # - BroadswordHarness
+  # - BroadswordHead
+  # - BroadswordLArm
+  # - BroadswordLLeg
+  # - BroadswordRArm
+  # - BroadswordRLeg
+  #LuaM - end
+  - BroadswordCentralElectronics
+  - BroadswordPeripheralsElectronics
+  - BroadswordTargetingElectronics
+  - LightMechaAutocannon
+  - LightMechaSMG
+  - LightMechaShotgun
+  - PowerCageMech
+  #- IFFMechaBlueSquare
+  #- IFFMechaBlueCircle
+  #- IFFMechaBlueTriangle
+  #- IFFMechaRedSquare
+  #- IFFMechaRedCircle
+  #- IFFMechaRedTriangle
+  #- IFFMechaYellowSquare
+  #- IFFMechaYellowCircle
+  #- IFFMechaYellowTriangle
+  #- IFFMechaGreenSquare
+  #- IFFMechaGreenCircle
+  #- IFFMechaGreenTriangle
+  technologyPrerequisites:
+  - MechCombat
+  position: 8, 9 # LuaM: 3, 11 > 8, 9
+
+- type: technology
+  id: BroadswordSubtypes
+  name: research-technology-broadsword-subtypes
+  entityIcon: AFInterceptorM
+  discipline: MechaEngineering
+  tier: 1
+  cost: 35000
+  recipeUnlocks:
+  # - HalberdHarness #LuaM commented
+  - MediumMechDMR
+  - MediumMechCoilgun
+  - MediumMechTOW
+  technologyPrerequisites:
+  - Broadsword
+  position: 9, 8 # LuaM: 3, 12 > 9, 8
+
+- type: technology
+  id: Flail
+  name: research-technology-flail
+  entityIcon: AFFlail
+  discipline: MechaEngineering
+  tier: 3
+  cost: 75000 # LuaM: 50000 > 75000
+  recipeUnlocks:
+  - FlailHarness
+  - FlailHead
+  - FlailLArm
+  - FlailLLeg
+  - FlailRArm
+  - FlailRLeg
+  - FlailCentralElectronics
+  - FlailPeripheralsElectronics
+  - FlailTargetingElectronics
+  - HeavyMechRPG
+#  - HeavyMechCannon # Commented by LuaM
+#  - HeavyMechProjector # Commented by LuaM
+  technologyPrerequisites:
+  - Broadsword
+  position: 8, 6 # LuaM: 4, 11 > 8, 6
+
+- type: technology
+  id: FlailSubtypes
+  name: research-technology-flail-subtypes
+  entityIcon: AFFlailE
+  discipline: MechaEngineering
+  tier: 3
+  cost: 45000 # LuaM: 30000 > 45000
+  recipeUnlocks:
+  - MaceHarness
+  - SpyglassHarness
+  - EWACMechaFlares
+  - EWACMechaJammer
+  technologyPrerequisites:
+  - Flail
+  position: 9, 6 # LuaM: 4, 12 > 9, 6

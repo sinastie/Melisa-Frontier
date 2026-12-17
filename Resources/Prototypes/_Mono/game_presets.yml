@@ -1,0 +1,264 @@
+- type: gamePreset
+  id: MonoStandard
+  alias:
+    - standard
+    - monostandard
+    - monogreenshift
+    - MonoGreenshift
+  name: mono-standard-title
+  description: mono-standard-description
+  showInVote: true
+  rules:
+  - NFAdventure
+  - BasicStationEventScheduler
+  - BluespaceEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
+  - BluespaceSalvageEventScheduler
+  - SmugglingEventScheduler
+  - FrontierRoundstartVariation
+  - MonoMonolithicEventsScheduler
+  - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
+  - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - ManualPortstrikeTsfPdv
+  - StarSystemKyphrus
+# LuaM-start: Standard has no outside threat, so the vaults, the syndicate cache, the unidentified shuttles and the monolith fragments run twice as often
+  - LuaMStandardBluespaceExtraEventScheduler
+  - LuaMStandardMonolithicExtraEventsScheduler
+  - LuaMStandardMonolithFragmentLargeScheduler # the huge monolith fragment, at 1:30 and 6:00
+# LuaM-end
+#  - PortstrikeAnnounceRuleHour3 # LuaM: auto portstrike removed, manual only (faction heads)
+
+- type: gamePreset
+  id: MonoRogueTSF
+  name: mono-roguetsf-title
+  description: mono-roguetsf-description
+  showInVote: false # For admin usage really. General player opinion is that this was pretty boring.
+  rules:
+  - NFAdventure
+  - BasicStationEventScheduler
+  - BluespaceEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
+  - BluespaceSalvageEventScheduler
+  - SmugglingEventScheduler
+  - FrontierRoundstartVariation
+  - MonoMonolithicEventsScheduler
+  - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
+  - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
+  - ManualPortstrikeTsfPdv
+  - StarSystemKyphrus
+#  - PortstrikeAnnounceRuleHour3 # LuaM: auto portstrike removed, manual only (faction heads)
+
+- type: gamePreset
+  id: MonoRogueUSSP
+  name: mono-rogueussp-title
+  description: mono-rogueussp-description
+  showInVote: false # For admin usage really. General player opinion is that this was pretty boring.
+  rules:
+  - NFAdventure
+  - BasicStationEventScheduler
+  - BluespaceEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
+  - BluespaceSalvageEventScheduler
+  - SmugglingEventScheduler
+  - FrontierRoundstartVariation
+  - MonoMonolithicEventsScheduler
+  - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
+  - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
+  - StarSystemKyphrus
+#  - PortstrikeAnnounceRuleHour3 # LuaM: auto portstrike removed, manual only (faction heads)
+
+- type: gamePreset
+  id: MonoTSFUSSP
+  name: mono-tsfussp-title
+  description: mono-tsfussp-description
+  showInVote: false # For admin usage really. General player opinion is that this was pretty boring.
+  rules:
+  - NFAdventure
+  - BasicStationEventScheduler
+  - BluespaceEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
+  - BluespaceSalvageEventScheduler
+  - SmugglingEventScheduler
+  - FrontierRoundstartVariation
+  - MonoMonolithicEventsScheduler
+  - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
+  - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
+  - StarSystemKyphrus
+#  - PortstrikeAnnounceRuleHour3 # LuaM: auto portstrike removed, manual only (faction heads)
+
+- type: gamePreset
+  id: MonoADS
+  name: mono-ads-title
+  description: mono-ads-description
+  showInVote: true # mono: "deprecate remnants (for now)" 8/31/2026 # LuaM: false > true
+  rules:
+  - NFAdventure
+  - BasicStationEventScheduler
+  - BluespaceEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
+  - BluespaceSalvageEventScheduler
+  - SmugglingEventScheduler
+  - FrontierRoundstartVariation
+  - MonoAISTCShuttleSpawnerScheduler
+  - MonoAISTCShuttleSpawnerSchedulerTier2
+  - MonoAsakimSTCShuttleSpawnerScheduler # LuaM: uncommented
+  - MonoMonolithicEventsScheduler
+  - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
+  - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
+  - ManualPortstrikeTsfPdv
+  - StarSystemKyphrus
+#  - PortstrikeAnnounceRuleHour3 # LuaM: auto portstrike removed, manual only (faction heads)
+
+- type: gamePreset
+  id: MonoChimera
+  weight: 0.75 # mono: needs 25% of votes
+  name: mono-chimera-title
+  description: mono-chimera-description
+  showInVote: false # replaced by new-Biothreat. this old gamemode was just Standard with chimera spawns anyways.
+  rules:
+  - NFAdventure
+  - BasicStationEventScheduler
+  - BluespaceEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
+  - BluespaceSalvageEventScheduler
+  - SmugglingEventScheduler
+  - FrontierRoundstartVariation
+  - MonoChimeraSTCShuttleSpawnerScheduler
+  - MonoMonolithicEventsScheduler
+  - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
+  - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
+  - ManualPortstrikeTsfPdv
+  - StarSystemKyphrus
+
+# Commented by LuaM: merged into MonoChimeraTsfPdv (_LuaM/game_presets.yml)
+#- type: gamePreset
+#  id: MonoChimeraTsf
+#  weight: 0.5
+#  name: mono-chimera-tsf-title
+#  description: mono-chimera-tsf-description
+#  showInVote: true
+#  rules:
+#  - NFAdventure
+#  - BasicStationEventScheduler
+#  - BluespaceEventScheduler
+#  - BluespaceDungeonEventScheduler
+#  - BluespaceSalvageEventScheduler
+#  - SmugglingEventScheduler
+#  - FrontierRoundstartVariation
+#  - MonoChimeraSTCShuttleSpawnerScheduler
+#  - MonoChimeraSTCShuttleSpawnerSchedulerTier2
+#  - MonoMonolithicEventsScheduler
+#  - RoundEndRuleHour3
+#  - HalcyonBiodome
+#  - StarSystemKyphrus
+
+# Commented by LuaM: merged into MonoChimeraTsfPdv (_LuaM/game_presets.yml)
+#- type: gamePreset
+#  id: MonoChimeraPdv
+#  weight: 0.5
+#  name: mono-chimera-pdv-title
+#  description: mono-chimera-pdv-description
+#  showInVote: true
+#  rules:
+#  - NFAdventure
+#  - BasicStationEventScheduler
+#  - BluespaceEventScheduler
+#  - BluespaceDungeonEventScheduler
+#  - BluespaceSalvageEventScheduler
+#  - SmugglingEventScheduler
+#  - FrontierRoundstartVariation
+#  - MonoChimeraSTCShuttleSpawnerScheduler
+#  - MonoChimeraSTCShuttleSpawnerSchedulerTier2
+#  - MonoMonolithicEventsScheduler
+#  - RoundEndRuleHour3
+#  - HeliosBiodome
+#  - StarSystemKyphrus
+#  - PortstrikeAnnounceRuleHour3 # LuaM: PortstrikeAnnounceRuleHour4 > PortstrikeAnnounceRuleHour3
+
+- type: gamePreset
+  id: MonoMixed
+  name: mono-mixed-title
+  description: mono-mixed-description
+  showInVote: false # it was just old-Biothreat and the deprecated Remnants in one
+  weight: 0.43 # LuaM: 0.35 > 0.43, needs ~70% of votes against a weight 1 mode
+  rules:
+  - NFAdventure
+  - BasicStationEventScheduler
+  - BluespaceEventScheduler
+#  - StarSystemKyphrus # LuaM: moved to the end, like in the other presets
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
+  - BluespaceSalvageEventScheduler
+  - SmugglingEventScheduler
+  - FrontierRoundstartVariation
+  - MonoChimeraSTCShuttleSpawnerSchedulerSlow
+  - MonoAISTCShuttleSpawnerSchedulerSlow
+  - MonoAISTCShuttleSpawnerSchedulerTier2Slow
+  - MonoAsakimSTCShuttleSpawnerSchedulerSlow # LuaM: uncommented
+  - MonoMonolithicEventsScheduler
+  - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
+  - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
+  - ManualPortstrikeTsfPdv
+  - StarSystemKyphrus
+#  - PortstrikeAnnounceRuleHour3 # LuaM: auto portstrike removed, manual only (faction heads)
+
+- type: gamePreset
+  id: MonoAllAtOnce
+  name: mono-allatonce-title
+  description: mono-allatonce-description
+  showInVote: false # we ball # LuaM: true > false
+  weight: 0.25 # requires 80% votes
+  rules:
+  - NFAdventure
+  - BasicStationEventScheduler
+  - BluespaceEventScheduler
+#  - BluespaceDungeonEventScheduler # LuaM: planetoids removed
+  - BluespaceSalvageEventScheduler
+  - SmugglingEventScheduler
+  - FrontierRoundstartVariation
+  - MonoChimeraSTCShuttleSpawnerSchedulerApocalypse
+  - MonoAISTCShuttleSpawnerSchedulerApocalypse
+  #- MonoAsakimSTCShuttleSpawnerSchedulerApocalypse
+  - MonoMonolithicEventsScheduler
+  - LuaMSectorAnomalyScheduler # LuaM: sector darkness or brightness, about once per 3-4 shifts
+  - LuaMNebulaShift # LuaM: hazardous nebulae pass their weather to harmless ones every 40-60 minutes
+  - LuaMMonolithFragmentLargeScheduler # LuaM: the huge monolith fragment, once per shift at 1:30
+  - RoundEndRuleHour3
+  - ManualPortstrikeTsfPdv
+  - StarSystemKyphrus
+
+- type: gamePreset
+  id: MonoRogueTSFHyperwar
+  name: mono-roguetsf-hyperwar-title
+  description: mono-roguetsf-hyperwar-description
+  showInVote: false # we ball # LuaM: true > false
+  weight: 0.15 # Giant majority needed
+  supportedMaps: HyperwarMapPool
+  rules:
+  - NFAdventure
+  - Hyperwar
+  - RoundEndRuleHour3
+#  - PortstrikeAnnounceRuleHour2 # LuaM: auto portstrike removed, manual only (faction heads)
+  - StarSystemKyphrus
+
+# Commented by LuaM: infantry roles and Crocus mode are disabled
+#- type: gamePreset
+#  id: MonoCrocus
+#  alias:
+#  - crocus
+#  - monocrocus
+#  name: mono-crocus-title
+#  description: mono-crocus-description
+#  showInVote: false
+#  weight: 0.2 # Giant majority needed
+#  supportedMaps: CrocusMapPool
+#  rules:
+#  - PDVObjectivesCrocus
+#  - RoundEndRuleHour2
+#  - CrocusAnnouncementMinuteRoundStart
+#  - CrocusAnnouncementMinute10m

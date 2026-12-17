@@ -1,0 +1,310 @@
+# TSF
+
+- type: entity
+  parent: BaseAutosurgeon
+  id: AutosurgeonSandevistanTSF
+  name: TSF autosurgeon (WJY-21X sandevistan)
+  description: Wires a reverse-engineered MMC Sandevistan into the central nervous system. Doesn't cool down as fast as the real thing.
+  components:
+  - type: AutoSurgeon
+    targetBodyPart: Torso
+    targetOrgan: Cns # LuaM: Heart > Cns
+    newPartProto: OrganCNSTSFSandevistan
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: AutosurgeonSandevistanTSFFlatpack
+  name: TSF autosurgeon (WJY-21X sandevistan) flatpack
+  description: A flatpack used for constructing a TSF autosurgeon.
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusCyberneticOrgans
+  # LuaM-end
+  - type: Flatpack
+    entity: AutosurgeonSandevistanTSF
+  - type: StaticPrice
+    price: 15000
+  - type: Sprite
+    layers:
+    - state: medical_lathe
+
+- type: entity
+  parent: BaseAutosurgeon
+  id: AutosurgeonShuntTSF
+  name: TSF autosurgeon (KR-22 shunt device)
+  description: Wires a highly experimental shunt device into the central nervous system. Thats some scary tech.
+  components:
+  - type: AutoSurgeon
+    targetBodyPart: Torso
+    targetOrgan: Cns # LuaM: Heart > Cns
+    newPartProto: OrganCNSTSFShunt
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: AutosurgeonShuntTSFFlatpack
+  name: TSF autosurgeon (KR-22 shunt device) flatpack
+  description: A flatpack used for constructing a TSF autosurgeon.
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusCyberneticOrgans
+  # LuaM-end
+  - type: Flatpack
+    entity: AutosurgeonShuntTSF
+  - type: StaticPrice
+    price: 50000
+  - type: Sprite
+    layers:
+    - state: medical_lathe
+
+# PDV
+
+- type: entity
+  parent: BaseAutosurgeon
+  id: AutosurgeonIASPDV
+  name: PDV autosurgeon (LS-210 IAS)
+  description: Replaces the lungs with an advanced internal-air-system. Capable of filtering out most atmos gases and increasing respiratory efficiency greatly.
+  components:
+  - type: AutoSurgeon
+    targetBodyPart: Torso
+    targetOrgan: Lungs
+    newPartProto: OrganInternalAirSystem
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: AutosurgeonIASPDVFlatpack
+  name: PDV autosurgeon (LS-210 IAS) flatpack
+  description: A flatpack used for constructing a PDV autosurgeon.
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusCyberneticOrgans
+  # LuaM-end
+  - type: Flatpack
+    entity: AutosurgeonIASPDV
+  - type: StaticPrice
+    price: 4000
+  - type: Sprite
+    layers:
+    - state: medical_lathe
+
+
+# Dermal armor
+
+- type: entity
+  parent: BaseAutosurgeonMieyo
+  id: AutosurgeonDermalArmorPDV
+  name: PDV autosurgeon (E-SAPI dermal armor)
+  description: Implants an array of E-SAPI armor plates into the body. Makes you more vulnerable to shock and a bit slower, but makes you more resistant to bullets and heat. # LuaM: heat moved to the resistances, 5% slowdown
+  components:
+  - type: AutoSurgeon # LuaM: the armor is an organ in the subdermal armor slot now
+    targetBodyPart: Torso
+    targetOrgan: Subdermal
+    newPartProto: OrganDermalArmorPDV
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: AutosurgeonDermalArmorPDVFlatpack
+  name: PDV autosurgeon (E-SAPI dermal armor) flatpack
+  description: A flatpack used for constructing a PDV autosurgeon.
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusCyberneticOrgans
+  # LuaM-end
+  - type: Flatpack
+    entity: AutosurgeonDermalArmorPDV
+  - type: StaticPrice
+    price: 2500
+  - type: Sprite
+    layers:
+    - state: medical_lathe
+
+- type: entity
+  parent: BaseAutosurgeon
+  id: AutosurgeonAdvHeartPDV
+  name: PDV autosurgeon (VV/KE prosthetic heart)
+  description: Replaces the heart with a more powerful one. Lets you process reagents faster and take more damage before going down, but lowers your stamina and processes medicine slower.
+  components:
+  - type: AutoSurgeon
+    targetBodyPart: Torso
+    targetOrgan: Heart
+    newPartProto: OrganPDVAdvancedHeart
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: AutosurgeonAdvHeartPDVFlatpack
+  name: PDV autosurgeon (VV/KE prosthetic heart) flatpack
+  description: A flatpack used for constructing a PDV autosurgeon.
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusCyberneticOrgans
+  # LuaM-end
+  - type: Flatpack
+    entity: AutosurgeonAdvHeartPDV
+  - type: StaticPrice
+    price: 3000
+  - type: Sprite
+    layers:
+    - state: medical_lathe
+
+# Mieyo
+
+- type: entity
+  parent: BaseAutosurgeon
+  id: BaseAutosurgeonMieyo
+  abstract: true
+  components:
+  - type: Sprite
+    state: icon-mmc
+
+- type: entity
+  parent: BaseAutosurgeonMieyo
+  id: AutosurgeonAdvHeartMMC
+  name: MMC autosurgeon (EVT-001 Sakimoto)
+  description: Wires a strange implant into the central nervous system. The exact manner of how is unknown, but it allows the user to channel a form of latent energy into a single hit.
+  components:
+  - type: AutoSurgeon
+    targetBodyPart: Torso
+    targetOrgan: Cns # LuaM: Heart > Cns
+    newPartProto: OrganCNSMMCSakimoto
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: AutosurgeonAdvHeartMMCFlatpack
+  name: MMC autosurgeon (EVT-001 Sakimoto) flatpack
+  description: A flatpack used for constructing a MMC autosurgeon.
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusCyberneticOrgans
+  # LuaM-end
+  - type: Flatpack
+    entity: AutosurgeonAdvHeartMMC
+  - type: StaticPrice
+    price: 5000
+  - type: Sprite
+    layers:
+    - state: medical_lathe
+
+# Dash
+# This one is kinda broken right now for some reason. I think it's because of gravity refactor.
+
+- type: entity
+  parent: BaseAutosurgeonMieyo
+  id: AutosurgeonMuscleFibersMieyo
+  name: MMC autosurgeon (muscle fibers suite)
+  description: Implants a suite of muscle enhancements into the body. Now you can dash around like a pro.
+  components:
+  - type: AutoSurgeon
+    targetBodyPart: Torso
+    humanityCost: 1 # LuaM
+    componentsToUser:
+    - type: DashAction
+      actionProto: ActionDashMuscleFibersImplant
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: AutosurgeonMuscleFibersMieyoFlatpack
+  name: MMC autosurgeon (muscle fibers suite) flatpack
+  description: A flatpack used for constructing a MMC autosurgeon.
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusCyberneticOrgans
+  # LuaM-end
+  - type: Flatpack
+    entity: AutosurgeonMuscleFibersMieyo
+  - type: StaticPrice
+    price: 2500
+  - type: Sprite
+    layers:
+    - state: medical_lathe
+
+# Mantis blades
+# LuaM: the right and left autosurgeons are merged, the blades now go into the arm implant slot of both arms
+
+- type: entity
+  parent: BaseAutosurgeonMieyo
+  id: AutosurgeonMantisBladesMieyo
+  name: MMC autosurgeon (mantis blades)
+  description: Implants a pair of covert deployable mantis blades into both of your arms. That's really cool.
+  components:
+  # LuaM-start: contextual cybernetics guide.
+  - type: GuideHelp
+    guides: # LuaM: contextual guidebook route
+    - ColossusSurgery
+    - ColossusMantisBlades
+  # LuaM-end
+  - type: AutoSurgeon
+    targetBodyPart: Arm
+    organForEachPart: OrganArmMantisBlade
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: AutosurgeonMantisBladesMieyoFlatpack
+  name: MMC autosurgeon (mantis blades) flatpack
+  description: A flatpack used for constructing a MMC autosurgeon.
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusMantisBlades
+  # LuaM-end
+  - type: Flatpack
+    entity: AutosurgeonMantisBladesMieyo
+  - type: StaticPrice
+    price: 5000
+  - type: Sprite
+    layers:
+    - state: medical_lathe
+
+# Sandevistan
+
+- type: entity
+  parent: BaseAutosurgeonMieyo
+  id: AutosurgeonSandevistanMieyo
+  name: MMC autosurgeon (EVT-002 Lotus)
+  description: Wires a strange implant into the central nervous system. It's a sterile bag full of a series of autoinjectors, electroneural links, and thermomachines designed to allow the user to push themselves to the limit.
+  components:
+  - type: AutoSurgeon
+    targetBodyPart: Torso
+    targetOrgan: Cns # LuaM: Heart > Cns
+    newPartProto: OrganCNSMMCSandevistan
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: AutosurgeonSandevistanMieyoFlatpack
+  name: MMC autosurgeon (EVT-002 Lotus) flatpack
+  description: A flatpack used for constructing a MMC autosurgeon.
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusSurgery
+    - ColossusCyberneticOrgans
+  # LuaM-end
+  - type: Flatpack
+    entity: AutosurgeonSandevistanMieyo
+  - type: StaticPrice
+    price: 20000
+  - type: Sprite
+    layers:
+    - state: medical_lathe

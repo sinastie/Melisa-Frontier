@@ -1,0 +1,40 @@
+#T1
+- type: loadout
+  id: ContractorAppraisalCartridge
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 700 # Mono # LuaM: 0 > 700
+  storage:
+    back:
+    - AppraisalCartridge
+
+- type: loadout
+  id: ContractorMedTekCartridge
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 1500 # Mono # LuaM: 0 > 1500
+  storage:
+    back:
+    - MedTekCartridge
+
+- type: loadout
+  id: ContractorNetProbeCartridge
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 600 # Mono # LuaM: 0 > 600
+  storage:
+    back:
+    - NetProbeCartridge
+
+- type: loadout
+  id: ContractorLogProbeCartridge
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 750 # Mono # LuaM: 0 > 750
+  storage:
+    back:
+    - LogProbeCartridge

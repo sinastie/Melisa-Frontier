@@ -1,0 +1,60 @@
+# LuaM-start: maintained guidebook page and navigation.
+- type: guideEntry
+  id: Science
+  name: guide-entry-colossus-science # LuaM: guide-entry-science > guide-entry-colossus-science
+  text: "/ServerInfo/_LuaM/Guidebook/Research/Index.xml" # LuaM: /ServerInfo/_LuaM/Guidebook/Science.xml > /ServerInfo/_LuaM/Guidebook/Research/Index.xml
+# LuaM-end
+
+- type: guideEntry
+  id: Technologies
+  name: guide-entry-technologies
+  text: "/ServerInfo/Guidebook/Science/Technologies.xml"
+  filterEnabled: True
+
+- type: guideEntry
+  id: AnomalousResearch
+  name: guide-entry-anomalous-research
+  text: "/ServerInfo/Guidebook/Science/AnomalousResearch.xml"
+  children:
+  - APE
+  - ScannersAndVessels
+
+- type: guideEntry
+  id: ScannersAndVessels
+  name: guide-entry-scanners-and-vessels
+  text: "/ServerInfo/Guidebook/Science/ScannersAndVessels.xml"
+
+- type: guideEntry
+  id: APE
+  name: guide-entry-ape
+  text: "/ServerInfo/Guidebook/Science/APE.xml"
+
+- type: guideEntry
+  id: Xenoarchaeology
+  name: guide-entry-xenoarchaeology
+  text: "/ServerInfo/_NF/Guidebook/Science/Xenoarchaeology.xml" # Frontier: added _NF folder
+  children:
+  - ArtifactReports
+
+- type: guideEntry
+  id: Robotics
+  name: guide-entry-robotics
+  text: "/ServerInfo/Guidebook/Science/Robotics.xml"
+  children:
+  - Cyborgs
+  - MechsBase #Mono
+
+- type: guideEntry
+  id: ArtifactReports
+  name: guide-entry-artifact-reports
+  text: "/ServerInfo/Guidebook/Science/ArtifactReports.xml"
+
+- type: guideEntry
+  id: MachineUpgrading
+  name: guide-entry-machine-upgrading
+  text: "/ServerInfo/Guidebook/Science/MachineUpgrading.xml"
+
+- type: guideEntry
+  id: Cyborgs
+  name: guide-entry-cyborgs
+  text: "/ServerInfo/Guidebook/Science/Cyborgs.xml"

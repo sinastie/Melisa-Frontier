@@ -1,0 +1,34 @@
+- type: roleLoadout
+  id: JobMdMedic
+  groups:
+  - MelisaBra
+  - MelisaPants
+  - MelisaSocks
+  - MercenaryHead # LuaM: ContractorHead > MercenaryHead
+  - MercenaryNeck # LuaM: ContractorNeck > MercenaryNeck
+  - LuaMMdMedicJumpsuit # LuaM: MdMedicJumpsuit > LuaMMdMedicJumpsuit
+  - LuaMMdMedicGloves # LuaM: MdMedicGloves > LuaMMdMedicGloves
+  - LuaMMdMedicBackpack # LuaM: MdMedicBackpack > LuaMMdMedicBackpack
+  - MercenaryOuterClothing # LuaM: ContractorOuterClothing > MercenaryOuterClothing
+  - MercenaryShoes # LuaM: ContractorShoes > MercenaryShoes
+  - MercenaryFace # LuaM: ContractorFace > MercenaryFace
+  - MercenaryGlasses # LuaM: ContractorGlasses > MercenaryGlasses
+  - MercenaryBelt # LuaM: ContractorBelt > MercenaryBelt
+  - MdMedicEars
+  - ContractorBoxSurvival
+  - MdMedicPDA
+  - ContractorFullFirearm # LuaM: MercenaryFirearm > ContractorFullFirearm
+  - ContractorFullPistol # LuaM: MercenaryPistol > ContractorFullPistol
+  - ContractorFullMag # LuaM: MercenaryMag > ContractorFullMag
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorEncryptionKey
+  - ContractorFun
+  - ContractorTrinkets
+  - ContractorBureaucracy
+  - NFSpeciesSpecific
+  - ContractorArmorPlates
+  - MercenaryBalaclava # LuaM
+  - CivGunCaseSpecial # LuaM

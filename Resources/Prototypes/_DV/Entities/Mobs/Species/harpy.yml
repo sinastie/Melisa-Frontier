@@ -1,0 +1,452 @@
+- type: entity
+  save: false
+  name: Urist McHarpy
+  parent: BaseMobHuman
+  id: MobHarpyBase
+  suffix: Harpy # LuaM
+  abstract: true
+  components:
+  # WOLFGATE(Planets) START: z-level flight is back on, which Monolith#4812 turned off
+  - type: CEZFlyer # Mono: z-level flight
+    flightSpeed: 0.5
+    flightMoveSpeedModifier: 0.5
+    hoverStaminaDrain: 5
+  # WOLFGATE END
+  - type: CEControllableFlight
+    startFlightDoAfter: 1.5
+  - type: HarpySinger
+  - type: Instrument
+    allowPercussion: false
+    program: 52
+  - type: SwappableInstrument
+    instrumentList:
+      "Voice": {52: 0}
+      "Trumpet": {56: 0}
+      "Electric": {27: 0}
+      "Bass": {33: 0}
+      "Rock": {29: 0}
+      "Acoustic": {24: 0}
+      "Flute": {73: 0}
+      "Sax": {66: 0}
+      "Piano": {1: 0}
+      "Church Organ": {19: 0}
+      "Harp": {46: 0}
+  - type: UserInterface
+    interfaces:
+      enum.InstrumentUiKey.Key:
+        type: InstrumentBoundUserInterface
+      enum.HumanoidMarkingModifierKey.Key:
+        type: HumanoidMarkingModifierBoundUserInterface
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+      enum.SurgeryUIKey.Key: # Shitmed
+        type: SurgeryBui
+  - type: Sprite
+    scale: 0.9, 0.9
+    layers:
+    - map: [ "enum.HumanoidVisualLayers.Chest" ]
+    - map: [ "enum.HumanoidVisualLayers.Head" ]
+    - map: [ "enum.HumanoidVisualLayers.Snout" ]
+    - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+    - map: [ "enum.HumanoidVisualLayers.RArm" ] # Frontier: return to top near LArm
+    - map: [ "enum.HumanoidVisualLayers.LArm" ]
+    - map: [ "enum.HumanoidVisualLayers.RLeg" ]
+    - map: [ "enum.HumanoidVisualLayers.LLeg" ]
+    - map: [ "underpants" ]
+    - map: [ "undershirt" ]
+    - map: [ "socks" ]
+    - map: [ "socks" ]
+    - map: [ "pants" ]
+    - map: [ "bra" ]
+    - map: [ "jumpsuit" ]
+    - map: [ "balaclava" ]
+    - map: ["enum.HumanoidVisualLayers.LFoot"]
+    - map: ["enum.HumanoidVisualLayers.RFoot"]
+    - map: ["enum.HumanoidVisualLayers.LHand"]
+    - map: ["enum.HumanoidVisualLayers.RHand"]
+    - map: [ "enum.HumanoidVisualLayers.Handcuffs" ]
+      color: "#ffffff"
+      sprite: Objects/Misc/handcuffs.rsi
+      state: body-overlay-2
+      visible: false
+    - map: [ "id" ]
+    - map: [ "gloves" ]
+    - map: [ "ears" ]
+    - map: [ "outerClothing" ]
+    - map: [ "shoes" ]
+    - map: [ "eyes" ]
+    - map: [ "belt" ]
+    - map: [ "back" ]
+    - map: [ "neck" ]
+    - map: [ "neck2" ]
+    - map: [ "neck3" ]
+    - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
+    - map: [ "enum.HumanoidVisualLayers.Tail" ]
+    - map: [ "helmetcover" ]
+    - map: [ "helmetattachment" ]
+    - map: [ "pocket1" ]
+    - map: [ "pocket2" ]
+    - map: [ "clownedon" ] # Dynamically generated
+      sprite: "Effects/creampie.rsi"
+      state: "creampie_human"
+      visible: false
+    - map: [ "enum.HumanoidVisualLayers.RArmExtension" ] # Frontier
+    - map: [ "mask" ]
+    - map: [ "enum.HumanoidVisualLayers.Hair" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
+    - map: [ "head" ]
+    - map: [ enum.InstrumentVisuals.Layer ]
+      sprite: _DV/Effects/harpysinger.rsi
+      state: singing_music_notes
+      visible: false
+  - type: HumanoidAppearance
+    species: Harpy
+  - type: Fixtures
+    fixtures:
+      # LuaM-start
+      mobPush:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.35
+        density: 0
+        hard: false
+        mask:
+        - MobPushTarget
+      # LuaM-end
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.32
+        density: 90
+        restitution: 0.0
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+  - type: Body
+    prototype: Harpy
+  - type: Damageable
+    damageModifierSet: Harpy
+  - type: MeleeWeapon
+    soundHit:
+      collection: AlienClaw
+    animation: WeaponArcClaw
+    damage:
+      types:
+        Piercing: 5
+  - type: Speech
+    speechSounds: Harpy
+    speechVerb: Harpy
+    allowedEmotes: ['Meow', 'Hiss', 'Mew', 'Purr', 'Growl', 'Bark', 'Snarl', 'Whine', 'Howl', 'Awoo', 'HarpyHonk', 'HarpyRing', 'HarpyPew', 'HarpyBang', 'HarpyBeep', 'HarpyRev', 'HarpyCaw', 'Squish', 'Chitter', 'Squeak', 'Click', 'Belch', 'Squish', Bagawk, 'Chirp', 'Bubble', 'Pop', 'Yip', 'HarpyToy'] # Frontier: add Belch, Squish # LuaM: add Chirp, Bubble, Pop, Yip, HarpyToy
+  - type: Vocal
+    sounds:
+      Male: SoundsHarpy
+      Female: SoundsHarpy
+      Unsexed: SoundsHarpy
+  # LuaM start
+  - type: HarpyMimicry
+    sounds:
+      HarpyBang:
+      - name: harpy-mimicry-pistol
+        icon: WeaponPistolViper
+        sound:
+          path: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+          params:
+            volume: -5
+      - name: harpy-mimicry-mk58
+        icon: WeaponPistolMk58
+        sound:
+          path: /Audio/Weapons/Guns/Gunshots/mk58.ogg
+          params:
+            volume: -5
+      - name: harpy-mimicry-c20r
+        icon: WeaponSubMachineGunC20r
+        sound:
+          path: /Audio/Weapons/Guns/Gunshots/c-20r.ogg
+          params:
+            volume: -5
+      - name: harpy-mimicry-atreides
+        icon: WeaponSubMachineGunAtreides
+        sound:
+          path: /Audio/Weapons/Guns/Gunshots/atreides.ogg
+          params:
+            volume: -5
+      - name: harpy-mimicry-blastdoor
+        icon: BlastDoor
+        sound:
+          path: /Audio/Machines/blastdoor.ogg
+      - name: harpy-mimicry-vending
+        icon: VendingMachineCola
+        sound:
+          path: /Audio/Machines/machine_vend.ogg
+      HarpyPew:
+      - name: harpy-mimicry-laser
+        icon: WeaponLaserCarbine
+        sound:
+          path: /Audio/_LuaM/Weapons/Guns/EG-P/shot.ogg
+          params:
+            volume: -5
+      - name: harpy-mimicry-laser-cannon
+        icon: WeaponLaserCannon
+        sound:
+          path: /Audio/Weapons/Guns/Gunshots/laser3.ogg
+          params:
+            volume: -5
+      - name: harpy-mimicry-taser
+        icon: WeaponTaser
+        sound:
+          path: /Audio/Weapons/Guns/Gunshots/taser.ogg
+      - name: harpy-mimicry-disabler
+        icon: WeaponDisabler
+        sound:
+          path: /Audio/Weapons/Guns/Gunshots/taser2.ogg
+      - name: harpy-mimicry-emitter
+        icon: Emitter
+        sound:
+          path: /Audio/Weapons/emitter.ogg
+          params:
+            volume: -5
+      HarpyRing:
+      - name: harpy-mimicry-desk-bell
+        icon: DeskBell
+        sound:
+          path: /Audio/Items/desk_bell_ring.ogg
+      - name: harpy-mimicry-holopad
+        icon: Holopad
+        sound:
+          path: /Audio/Machines/double_ring.ogg
+      HarpyBeep:
+      - name: harpy-mimicry-defibrillator
+        icon: Defibrillator
+        sound:
+          path: /Audio/Items/Defib/defib_ready.ogg
+      - name: harpy-mimicry-health-analyzer
+        icon: HandheldHealthAnalyzer
+        sound:
+          path: /Audio/Items/Medical/healthscanner.ogg
+      - name: harpy-mimicry-airlock-deny
+        icon: Airlock
+        sound:
+          path: /Audio/Machines/airlock_deny.ogg
+      - name: harpy-mimicry-vending-jingle
+        icon: VendingMachineCola
+        sound:
+          path: /Audio/Machines/vending_jingle.ogg
+      HarpyHonk:
+      - name: harpy-mimicry-bikehorn
+        icon: BikeHorn
+        sound:
+          path: /Audio/Items/bikehorn.ogg
+          params:
+            volume: -5
+      - name: harpy-mimicry-goose
+        icon: MobGoose
+        sound:
+          path: /Audio/Animals/goose_honk.ogg
+          params:
+            volume: -5
+      Hiss:
+      - name: harpy-mimicry-airlock
+        icon: Airlock
+        sound:
+          path: /Audio/Machines/airlock_open.ogg
+      - name: harpy-mimicry-welder
+        icon: Welder
+        sound:
+          path: /Audio/Items/welder.ogg
+      - name: harpy-mimicry-hypospray
+        icon: Hypospray
+        sound:
+          path: /Audio/Items/hypospray.ogg
+      - name: harpy-mimicry-spray
+        icon: SprayBottle
+        sound:
+          path: /Audio/Effects/spray.ogg
+      - name: harpy-mimicry-disposal
+        icon: DisposalUnit
+        sound:
+          path: /Audio/Machines/disposalflush.ogg
+      - name: harpy-mimicry-ratchet
+        icon: Wrench
+        sound:
+          path: /Audio/Items/ratchet.ogg
+      Click:
+      - name: harpy-mimicry-flashlight
+        icon: FlashlightLantern
+        sound:
+          path: /Audio/Items/flashlight_on.ogg
+      - name: harpy-mimicry-screwdriver
+        icon: Screwdriver
+        sound:
+          path: /Audio/Machines/screwdriveropen.ogg
+      - name: harpy-mimicry-pistol-cock
+        icon: WeaponPistolMk58
+        sound:
+          path: /Audio/Weapons/Guns/Cock/pistol_cock.ogg # LuaM
+      HarpyToy:
+      - name: harpy-mimicry-toy-shark
+        icon: PlushieSharkBlue
+        sound:
+          path: /Audio/Items/Toys/rawr.ogg
+      - name: harpy-mimicry-toy-duck
+        icon: ToyRubberDuck
+        sound:
+          path: /Audio/Items/Toys/quack.ogg
+      - name: harpy-mimicry-toy-xeno
+        icon: PlushieXeno
+        sound:
+          path: /Audio/Weapons/Xeno/alien_spitacid.ogg
+      - name: harpy-mimicry-toy-carp
+        icon: PlushieCarp
+        sound:
+          path: /Audio/Effects/bite.ogg
+      - name: harpy-mimicry-toy-lizard
+        icon: PlushieLizard
+        sound:
+          path: /Audio/Items/Toys/weh.ogg
+      - name: harpy-mimicry-toy-mouse
+        icon: PlushieHampter
+        sound:
+          path: /Audio/Items/Toys/mousesqueek.ogg
+      - name: harpy-mimicry-toy-hew
+        icon: PlushieLizardInversed
+        sound:
+          path: /Audio/Items/Toys/hew.ogg
+  # LuaM end
+  - type: LanguageKnowledge # Einstein Engines - Language
+    speaks:
+    - TauCetiBasic
+    - ValyrianStandard
+    understands:
+    - TauCetiBasic
+    - ValyrianStandard
+  - type: InstrumentVisuals
+  - type: GenericVisualizer
+    visuals:
+      enum.InstrumentVisuals.Playing:
+        enum.InstrumentVisuals.Layer:
+          False: {visible: false}
+          True: {visible: true}
+  - type: MovementSpeedModifier
+    #    baseWalkSpeed: 2.5 # Frontier
+    #    baseSprintSpeed: 5.0 # Frontier
+    weightlessAcceleration: 2.5
+  - type: Inventory
+    speciesId: harpy
+    displacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Harpy/displacement.rsi
+            state: jumpsuit
+      outerClothing: # LuaM
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Harpy/displacement.rsi
+            state: outerClothing
+    femaleDisplacements: {} # Frontier: female jumpsuit displacement
+  - type: HarpyVisuals
+  - type: UltraVision
+#  - type: Tag # Frontier
+#    tags: # Frontier
+#    - CanPilot # Frontier
+#    - FootstepSound # Frontier
+#    - DoorBumpOpener # Frontier
+
+- type: entity
+  save: false
+  name: Urist McHands
+  parent: MobHumanDummy
+  suffix: Harpy # LuaM
+  id: MobHarpyDummy
+  categories: [ HideSpawnMenu ]
+  description: A dummy Harpy meant to be used in character setup.
+  components:
+  - type: HumanoidAppearance
+    species: Harpy
+  - type: Inventory
+    speciesId: harpy
+    displacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: _DV/Mobs/Species/Harpy/displacement.rsi
+            state: jumpsuit
+      outerClothing: # LuaM
+        sizeMaps:
+          32:
+            sprite: _LuaM/Mobs/Species/Harpy/displacement.rsi
+            state: outerClothing
+    femaleDisplacements: {} # Frontier: female jumpsuit displacement
+  - type: Sprite
+    scale: 0.9, 0.9
+    layers:
+    - map: [ "enum.HumanoidVisualLayers.Chest" ]
+    - map: [ "enum.HumanoidVisualLayers.Head" ]
+    - map: [ "enum.HumanoidVisualLayers.Snout" ]
+    - map: [ "enum.HumanoidVisualLayers.Eyes" ]
+    - map: [ "enum.HumanoidVisualLayers.RArm" ] # Frontier: return to top near LArm
+    - map: [ "enum.HumanoidVisualLayers.LArm" ]
+    - map: [ "enum.HumanoidVisualLayers.RLeg" ]
+    - map: [ "enum.HumanoidVisualLayers.LLeg" ]
+    - map: [ "underpants" ]
+    - map: [ "undershirt" ]
+    - map: [ "socks" ]
+    - map: [ "socks" ]
+    - map: [ "pants" ]
+    - map: [ "bra" ]
+    - map: [ "jumpsuit" ]
+    - map: [ "balaclava" ]
+    - map: ["enum.HumanoidVisualLayers.LFoot"]
+    - map: ["enum.HumanoidVisualLayers.RFoot"]
+    - map: ["enum.HumanoidVisualLayers.LHand"]
+    - map: ["enum.HumanoidVisualLayers.RHand"]
+    - map: [ "id" ]
+    - map: [ "gloves" ]
+    - map: [ "ears" ]
+    - map: [ "outerClothing" ]
+    - map: [ "shoes" ]
+    - map: [ "eyes" ]
+    - map: [ "belt" ]
+    - map: [ "neck" ]
+    - map: [ "neck2" ]
+    - map: [ "neck3" ]
+    - map: [ "back" ]
+    - map: [ "enum.HumanoidVisualLayers.FacialHair" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadSide" ]
+    - map: [ "enum.HumanoidVisualLayers.HeadTop" ]
+    - map: [ "enum.HumanoidVisualLayers.Tail" ]
+    - map: [ "helmetcover" ]
+    - map: [ "helmetattachment" ]
+    - map: [ "pocket1" ]
+    - map: [ "pocket2" ]
+    - map: [ "clownedon" ] # Dynamically generated
+      sprite: "Effects/creampie.rsi"
+      state: "creampie_human"
+      visible: false
+    - map: [ "enum.HumanoidVisualLayers.RArmExtension" ] # Frontier
+    - map: [ "mask" ]
+    - map: [ "enum.HumanoidVisualLayers.Hair" ]
+    - map: [ "head" ]
+
+- type: entity
+  id: ActionHarpyPlayMidi
+  name: Play MIDI
+  description: Sing your heart out! Right click yourself to set an instrument.
+  components:
+  - type: InstantAction
+    checkCanInteract: false
+    icon: _DV/Interface/Actions/harpy_sing.png
+    event: !type:OpenUiActionEvent
+      key: enum.InstrumentUiKey.Key
+
+- type: entity
+  id: ActionSyrinxChangeVoiceMask
+  name: Set name
+  description: Change the name others hear to something else.
+  components:
+  - type: InstantAction
+    icon: _DV/Interface/Actions/harpy_syrinx.png
+    itemIconStyle: BigAction
+    event: !type:VoiceMaskSetNameEvent

@@ -1,0 +1,9 @@
+- type: entity
+  id: ActionBlackFlash
+  name: Black Flash
+  description: Throw a hit with all of your strength. This will drain a lot of stamina.
+  components:
+  - type: InstantAction
+    icon: _LuaM/Interface/Actions/black_flash.png # LuaM
+    iconOn: _LuaM/Interface/Actions/black_flash_on.png # LuaM
+    event: !type:BlackFlashActionEvent

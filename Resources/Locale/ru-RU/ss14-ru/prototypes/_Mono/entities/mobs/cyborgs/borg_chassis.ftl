@@ -1,0 +1,27 @@
+ent-BorgChassisSelectablePDV = киборг Авангарда
+    .desc = Специализированный киборг, используемый Авангардом.
+ent-PDVBorgChassisAssault = штурмовой киборг Авангарда
+    .desc = { ent-BorgChassisSelectablePDV.desc }
+ent-PDVBorgChassisEngineer = инженерный киборг Авангарда
+    .desc = { ent-BorgChassisSelectablePDV.desc }
+ent-PDVBorgChassisMedical = медицинский киборг Авангарда
+    .desc = { ent-BorgChassisSelectablePDV.desc }
+
+ent-BorgChassisSelectableTSF = киборг ТСФ
+    .desc = Специализированный киборг, используемый ТСФ.
+ent-TSFBorgChassisAssault = штурмовой киборг ТСФ
+    .desc = { ent-BorgChassisSelectableTSF.desc }
+ent-TSFBorgChassisEngineer = инженерный киборг ТСФ
+    .desc = { ent-BorgChassisSelectableTSF.desc }
+ent-TSFBorgChassisMedical = медицинский киборг ТСФ
+    .desc = { ent-BorgChassisSelectableTSF.desc }
+ent-BorgChassisSelectableXenoborg = ксеноборг
+    .desc = Гибрид человека и машины, стремящийся к самовоспроизводству. Обожает извлекать мозги и вставлять их в новые шасси ксеноборгов, чтобы пополнить свою армию. Этот — из нерешительных: специализацию ещё не выбрал.
+ent-XenoborgChassisEngineer = ксеноборг-инженер
+    .desc = { ent-BorgChassisSelectableXenoborg.desc }
+ent-XenoborgChassisHeavy = тяжёлый ксеноборг
+    .desc = { ent-BorgChassisSelectableXenoborg.desc }
+ent-XenoborgChassisScout = ксеноборг-разведчик
+    .desc = { ent-BorgChassisSelectableXenoborg.desc }
+ent-XenoborgChassisStealth = ксеноборг-невидимка
+    .desc = { ent-BorgChassisSelectableXenoborg.desc }

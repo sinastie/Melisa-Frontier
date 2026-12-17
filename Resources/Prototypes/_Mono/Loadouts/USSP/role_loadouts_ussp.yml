@@ -1,0 +1,107 @@
+- type: roleLoadout
+  id: JobUSSPRifleman
+  groups:
+  - MelisaBra
+  - MelisaPants
+  - MelisaSocks
+  - USSPHead
+  - USSPJumpsuit
+  - USSPNeck
+  - USSPGloves
+  - USSPBackpack
+  - USSPOuterClothing
+  - USSPShoes # LuaM: TsfmcShoes > USSPShoes, the mercenary shoes as well
+  - USSPFace # LuaM: TsfmcFace > USSPFace, the mercenary masks as well
+  - USSPBalaclava
+  - USSPGlasses
+  - USSPBelt
+  - USSPEars
+  - ContractorEncryptionKey
+  - NfsdBoxSurvival
+  - USSPRiflemanPDA
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorTrinkets
+  - ContractorFun # LuaM
+  - USSPBureaucracy
+  - NfsdSpeciesSpecific
+  - ContractorArmorPlates
+  - UsspFirearm
+  - ContractorFullPistol # LuaM
+  - UsspMag
+  - CivGunCaseSpecial # LuaM
+#  - UsspRanksRifleman # Commented by LuaM: chat ranks are off for now
+
+- type: roleLoadout
+  id: JobUSSPSergeant
+  groups:
+  - MelisaBra
+  - MelisaPants
+  - MelisaSocks
+  - USSPHeadOfficer
+  - USSPJumpsuitOfficer
+  - USSPNeck
+  - USSPGloves
+  - USSPBackpack
+  - USSPOuterClothingOfficer
+  - USSPShoes # LuaM: TsfmcShoes > USSPShoes, the mercenary shoes as well
+  - USSPFace # LuaM: TsfmcFace > USSPFace, the mercenary masks as well
+  - USSPBalaclava
+  - USSPGlasses
+  - USSPBeltOfficer
+  - USSPEarsCommand
+  - ContractorEncryptionKey
+  - NfsdBoxSurvival
+  - USSPSergeantPDA
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorTrinkets
+  - ContractorFun # LuaM
+  - USSPBureaucracy
+  - NfsdSpeciesSpecific
+  - ContractorArmorPlates
+  - UsspFirearm
+  - ContractorFullPistol # LuaM
+  - UsspMag
+  - CivGunCaseSpecial # LuaM
+#  - UsspRanksSerzhant # Commented by LuaM: chat ranks are off for now
+
+- type: roleLoadout
+  id: JobUSSPCommissar
+  groups:
+  - MelisaBra
+  - MelisaPants
+  - MelisaSocks
+  - USSPHeadCommissar
+  - USSPJumpsuitOfficer
+  - USSPNeck
+  - USSPCommissarGloves
+  - USSPBackpack
+  - USSPOuterClothingOfficer
+  - USSPShoes # LuaM: TsfmcShoes > USSPShoes, the mercenary shoes as well
+  - USSPFace # LuaM: TsfmcFace > USSPFace, the mercenary masks as well
+  - USSPBalaclava
+  - USSPGlasses
+  - USSPBeltOfficer
+  - USSPEarsCommand
+  - ContractorEncryptionKey
+  - NfsdBoxSurvival
+  - USSPCommissarPDA
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorTrinkets
+  - ContractorFun # LuaM
+  - USSPBureaucracy
+  - NfsdSpeciesSpecific
+  - ContractorArmorPlates
+  - UsspFirearm
+  - ContractorFullPistol # LuaM
+  - UsspMag
+  - CivGunCaseSpecial # LuaM
+#  - UsspRanksCommissar # Commented by LuaM: chat ranks are off for now

@@ -1,0 +1,38 @@
+# Author Info
+# GitHub: Checkraze (https://github.com/cheakraze)
+# Discord: Checkraze
+
+# Maintainer Info
+# GitHub: ???
+# Discord: ???
+
+# Notes:
+# Down at your local saloon
+- type: pointOfInterest
+  id: Tinnia
+  parent: [BasePOI, BaseRepairablePOI]
+  name: "Ресторан Тиннии" # LuaM: "Tinnia's Rest" > "Ресторан Тиннии"
+  minimumDistance: 3400
+  maximumDistance: 5800
+  spawnGroup: RestStop
+  gridPath: /Maps/_LuaM/POI/TiniaLuaM.yml #LuaM: /Maps/_NF/POI/tinnia.yml > /Maps/_LuaM/POI/TiniaLuaM.yml
+  addComponents:
+  - type: StationTransit
+  - type: SolarPoweredGrid
+    trackOnInit: true
+    doNotCull: true
+
+- type: gameMap
+  id: Tinnia
+  mapName: "Tinnia's Rest"
+  mapPath: /Maps/_LuaM/POI/TiniaLuaM.yml #LuaM: /Maps/_NF/POI/tinnia.yml > /Maps/_LuaM/POI/TiniaLuaM.yml
+  minPlayers: 0
+  stations:
+    Tinnia:
+      gridComponents: # LuaM
+      - type: VesselInfo
+        description: "Уютный ресторан для путников, где можно перевести дух между перелётами."
+      stationProto: DeadDropFrontierOutpost
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: "Tinnia's Rest"

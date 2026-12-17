@@ -1,0 +1,16 @@
+ent-BaseCartridge68x52mmCaseless = патрон (6.8x52мм STANAG безгильзовый)
+    .desc = Новый промежуточный безгильзовый патрон, разработанный в рамках недавних программ стандартизации ТСФ, с использованием опыта безгильзовых боеприпасов корпоративных войн для повышения характеристик винтовок по всем секторам.
+ent-Cartridge68x52mmCaseless = патрон (6.8x52мм STANAG безгильзовый)
+    .desc = { ent-BaseCartridge68x52mmCaseless.desc }
+ent-Cartridge68x52mmCaselessRubber =  патрон (6.8x52мм STANAG безгильзовый травматическиий)
+    .desc = { ent-BaseCartridge68x52mmCaseless.desc }
+ent-Cartridge68x52mmCaselessPractice = патрон (6.8x52мм STANAG безгильзовый учебный)
+    .desc = { ent-BaseCartridge68x52mmCaseless.desc }
+ent-Cartridge68x52mmCaselessHP = патрон (6.8x52мм STANAG безгильзовый экспансивный)
+    .desc = { ent-BaseCartridge68x52mmCaseless.desc }
+ent-Cartridge68x52mmCaselessRIP = патрон (6.8x52мм STANAG безгильзовый RIP)
+    .desc = { ent-BaseCartridge68x52mmCaseless.desc }
+ent-Cartridge68x52mmCaselessPlasteelAP = патрон (6.8x52мм STANAG безгильзовый бронебойный)
+    .desc = { ent-BaseCartridge68x52mmCaseless.desc }
+ent-Cartridge68x52mmCaselessPlasma = патрон (6.8x52мм STANAG безгильзовый плазменный)
+    .desc = { ent-BaseCartridge68x52mmCaseless.desc }

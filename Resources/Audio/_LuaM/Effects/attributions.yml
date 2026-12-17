@@ -1,0 +1,16 @@
+- files: ["tintedwindowswitch.ogg"]
+  license: "Custom"
+  copyright: "switch_button_push_on_off_24, taken from PPG game resources and converted from WAV to OGG by c_quarian (discord)"
+  source: "https://store.steampowered.com/app/1118200/People_Playground/"
+- files: ["jump.ogg"]
+  license: "Custom"
+  copyright: "from free audio library"
+  source: "https://zvukogram.com/zvuk/117834/"
+- files: ["concussion.ogg"]
+  license: "Custom"
+  copyright: "from free audio library, converted from MP3 to mono OGG"
+  source: "https://zvukogram.com/"
+- files: ["armor_plate_crack.ogg"]
+  license: "CC0-1.0"
+  copyright: "Original procedural sound effect for Monolith-DS, generated with Codex in 2026. Synthesized from filtered noise and damped oscillators, no external samples."
+  source: "NA"

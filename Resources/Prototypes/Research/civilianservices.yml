@@ -1,0 +1,314 @@
+# Tier 1
+
+- type: technology
+  id: Hydroponics
+  name: research-technology-basic-hydroponics
+  entityIcon: hydroponicsTray
+  discipline: CivilianServices
+  tier: 1
+  cost: 10000 # LuaM: 5000 > 10000
+  recipeUnlocks:
+#  - BorgModuleGardening # Commented by LuaM
+#  - BorgModuleHarvesting # Commented by LuaM
+#  - PlantBagOfHolding # Commented by LuaM
+  - SeedExtractorMachineCircuitboard
+  - HydroponicsTrayMachineCircuitboard
+  - ReagentGrinderIndustrialMachineCircuitboard
+#  - PlantAnalyzer # Frontier # Commented by LuaM
+#  - NFBlueprintPlantAnalyzer # Frontier # Commented by LuaM
+#  - NFBlueprintPlantBagOfHolding # Frontier # Commented by LuaM
+  # Mono edit start
+  - FauxTileAstroGrass
+  - FauxTileMowedAstroGrass
+  - FauxTileJungleAstroGrass
+  - FauxTileAstroIce
+  - FauxTileAstroSnow
+  - FauxTileAstroAsteroidSand
+  technologyPrerequisites:
+  - FoodService # LuaM: BasicParts > FoodService
+  position: 4, 11 # LuaM: 3, -1 > 4, 11
+
+- type: technology
+  id: CritterMechs
+  name: research-technology-critter-mechs
+  entityIcon: MechHamtrBattery
+  discipline: MechaEngineering # LuaM: CivilianServices > MechaEngineering
+  tier: 1
+  cost: 15000 # LuaM: 5000 > 15000
+  recipeUnlocks:
+  - HamtrHarness
+  - HamtrLArm
+  - HamtrRArm
+  - HamtrLLeg
+  - HamtrRLeg
+  - HamtrCentralElectronics
+  - HamtrPeripheralsElectronics
+  - MechEquipmentGrabberSmall
+  - VimHarness
+  technologyPrerequisites:
+  - MechBasic
+  position: 6, 11 # LuaM: 3, 10 > 6, 11
+
+- type: technology
+  id: AudioVisualCommunication
+  name: research-technology-audio-visual-communication
+  entityIcon: ComputerTelevision # Mono
+  discipline: CivilianServices
+  tier: 1
+  cost: 7500 # Mono
+  recipeUnlocks:
+  - SurveillanceCameraRouterCircuitboard
+  #  - SurveillanceCameraWirelessRouterCircuitboard # Frontier - Removal of range limits made it useless to build
+  - SurveillanceWirelessCameraMovableCircuitboard
+  - SurveillanceWirelessCameraAnchoredCircuitboard
+  - SurveillanceCameraMonitorCircuitboard
+  - SurveillanceWirelessCameraMonitorCircuitboard
+  - TelecomServerCircuitboard
+  #  - HolopadMachineCircuitboard # Frontier: needs work before use
+  # Mono edit
+  - ComputerTelevisionCircuitboard
+  - SynthesizerInstrument
+  - DawInstrumentMachineCircuitboard
+  - MassMediaCircuitboard
+  - JukeboxCircuitBoard
+  # Mono edit end
+  technologyPrerequisites:
+  - BasicParts
+  position: 6, 12 # LuaM: 2, -2 > 6, 13
+
+# Mono edit - research consolidation
+# - type: technology
+#   id: AdvancedEntertainment
+#   name: research-technology-advanced-entertainment
+#   entityIcon: ComputerTelevision
+#   discipline: CivilianServices
+#   tier: 1
+#   cost: 5000
+#   recipeUnlocks:
+#   - ComputerTelevisionCircuitboard
+#   - SynthesizerInstrument
+#   - DawInstrumentMachineCircuitboard
+#   - MassMediaCircuitboard
+#   - JukeboxCircuitBoard
+#   technologyPrerequisites:
+#   - AudioVisualCommunication
+#   position: 6, -2
+
+# Mono edit - research consolidation
+# - type: technology
+#   id: RoboticCleanliness
+#   name: research-technology-robotic-cleanliness
+#   entityIcon: BorgChassisJanitor
+#   discipline: CivilianServices
+#   tier: 1
+#   cost: 5000
+#   recipeUnlocks:
+#   - BorgModuleAdvancedCleaning
+#   technologyPrerequisites:
+#   - BasicParts
+#   position: 5, -1
+
+# - type: technology
+#   id: MeatManipulation
+#   name: research-technology-meat-manipulation
+#   entityIcon: FatExtractor
+#   discipline: CivilianServices
+#   tier: 1
+#   cost: 7500
+#   recipeUnlocks:
+#   - FatExtractorMachineCircuitboard
+#   - BiogeneratorMachineCircuitboard
+#   - BiofabricatorMachineCircuitboard # mono
+#   - BiomassReclaimerMachineCircuitboard
+#   technologyPrerequisites:
+#   - AdvancedParts
+#   position: -3, 10
+
+# Tier 2
+
+# Mono edit - research consolidation
+# - type: technology
+#   id: FauxAstroTiles
+#   name: research-technology-faux-astro-tiles
+#   entityIcon: FloorTileItemAstroGrass
+#   discipline: CivilianServices
+#   tier: 2
+#   cost: 10000
+#   recipeUnlocks:
+#   - FauxTileAstroGrass
+#   - FauxTileMowedAstroGrass
+#   - FauxTileJungleAstroGrass
+#   - FauxTileAstroIce
+#   - FauxTileAstroSnow
+#   - FauxTileAstroAsteroidSand
+#   technologyPrerequisites:
+#   - Hydroponics
+#   position: 3, -2
+
+- type: technology
+  id: BiochemicalStasis
+  name: research-technology-biochemical-stasis
+  entityIcon: StasisBed
+  discipline: CivilianServices
+  tier: 2
+  cost: 10000
+  recipeUnlocks:
+  - StasisBedMachineCircuitboard
+  - CryoPodMachineCircuitboard
+  - CryostasisBeaker
+  - SyringeCryostasis
+  technologyPrerequisites:
+  - IndustrialMedicine
+  position: 8, 10 # LuaM: -4, 11 > 8, 10
+
+# Shitmed Change Start
+- type: technology
+  id: AdvancedTreatment
+  name: research-technology-advanced-treatment
+  entityIcon: EnergyScalpel
+  discipline: CivilianServices
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - BorgModuleAdvancedTreatment
+  - BorgModuleDefibrillator
+  - BorgModuleAdvancedParamedic # Frontier
+  - EnergyScalpel
+  - EnergyCautery
+  - AdvancedRetractor
+  - BorgModuleAdvancedSurgery
+  - DefibrillatorCompact # Mono
+  technologyPrerequisites:
+  - SuperParts
+  - BiochemicalStasis # LuaM: IndustrialMedicine > BiochemicalStasis
+  position: 7, 9 # LuaM: -2, 11 > 7, 9
+
+- type: technology
+  id: CyberneticEnhancements
+  name: research-technology-cybernetic-enhancements
+  entityIcon: SecurityCyberneticEyes
+  discipline: CivilianServices
+  tier: 2
+  cost: 20000
+  recipeUnlocks:
+#  - JawsOfLifeLeftArm # Commented by LuaM
+#  - JawsOfLifeRightArm
+#  - SpeedLeftLeg
+#  - SpeedRightLeg
+#  - DexLeftHand
+#  - DexRightHand
+  - BasicCyberneticEyes
+  - SecurityCyberneticEyes
+  - MedicalCyberneticEyes
+  - DiagnosticCyberneticEyes # LuaM
+  technologyPrerequisites:
+  - AdvancedTreatment
+  position: 6, 8 # LuaM: -2, 12 > 6, 8
+# Shitmed Change End
+
+# Mono edit
+- type: technology
+  id: AdvancedCleaning
+  name: research-technology-advanced-cleaning
+  entityIcon: AdvMopItem
+  discipline: CivilianServices
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - AdvMopItem
+  - MegaSprayBottle
+  - NFBlueprintAdvMopItem # Frontier
+  - ReinforcedJug # Frontier
+  - BorgModuleAdvancedCleaning
+  - WeaponSprayNozzle
+  - ClothingBackpackWaterTank
+  - JanicartFlatpack
+  technologyPrerequisites:
+  - BasicParts
+  position: 2, 10 # LuaM: 2, -3 > 2, 11
+
+- type: technology
+  id: HONKMech
+  name: research-technology-honk-mech
+  entityIcon: MechHonkerFilled
+  discipline: MechaEngineering # LuaM: CivilianServices > MechaEngineering
+  tier: 2
+  cost: 25000 # LuaM: 15000 > 25000
+  recipeUnlocks:
+  - HonkerHarness
+  - HonkerLArm
+  - HonkerRArm
+  - HonkerLLeg
+  - HonkerRLeg
+  - HonkerCentralElectronics
+  - HonkerPeripheralsElectronics
+  - HonkerTargetingElectronics
+  - MechEquipmentHorn
+  - MechEquipmentHonkerBananaMortar
+  - MechEquipmentHonkerMousetrapMortar
+  technologyPrerequisites:
+  - CritterMechs
+  position: 6, 9 # LuaM: 4, 10> 6, 9
+
+# Mono edit - research consolidation
+# - type: technology
+#   id: AdvancedSpray
+#   name: research-technology-advanced-spray
+#   entityIcon: WeaponSprayNozzle
+#   discipline: CivilianServices
+#   tier: 2
+#   cost: 10000
+#   recipeUnlocks:
+#   - WeaponSprayNozzle
+#   - ClothingBackpackWaterTank
+#   technologyPrerequisites:
+#   - AdvancedParts
+#   - AdvancedCleaning
+#   position: 5, -4
+
+    # Tier 3
+
+    # - type: technology # Frontier
+    # id: BluespaceCargoTransport
+    # name: research-technology-bluespace-cargo-transport
+    # icon:
+    # sprite: Structures/cargo_telepad.rsi
+  # state: display
+  # discipline: CivilianServices
+  # tier: 3
+  # cost: 15000
+  # recipeUnlocks:
+  # - CargoTelepadMachineCircuitboard
+
+#- type: technology
+#  id: QuantumFiberWeaving
+#  name: research-technology-quantum-fiber-weaving
+#  icon:
+#    sprite: Clothing/Shoes/Boots/speedboots.rsi
+#    state: icon
+#  discipline: CivilianServices
+#  tier: 3
+#  cost: 15000 # Frontier - 10000<15000
+#  recipeUnlocks:
+#  - ClothingShoesBootsSpeed
+
+- type: technology
+  id: BluespaceChemistry
+  name: research-technology-bluespace-chemistry
+  entityIcon: BluespaceBeaker
+  discipline: CivilianServices
+  tier: 3
+  cost: 35000
+  recipeUnlocks:
+  - BluespaceBeaker
+  - SyringeBluespace
+  - JugBluespace # Frontier
+  - VialBluespace # Frontier
+  - NFBlueprintBluespaceBeaker # Frontier
+  - NFBlueprintSyringeBluespace # Frontier
+  - NFBlueprintJugBluespace # Frontier
+  - NFBlueprintVialBluespace # Frontier
+  technologyPrerequisites:
+#  - SuperParts # Commented by LuaM
+  - BiochemicalStasis
+  position: 8, 8 # LuaM: -4, 12 > 8, 8

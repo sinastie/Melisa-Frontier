@@ -1,0 +1,26 @@
+- type: entity
+  categories: [ HideSpawnMenu ]
+  parent: BaseBullet
+  id: Bullet145x114mm
+  name: bullet (14.5x114mm)
+  components:
+  - type: Projectile
+    damage:
+      types:
+        Piercing: 80
+        Structural: 500
+    ignoreResistances: true
+    # LuaM-start: passes through people and walls up to reinforced ones
+    # penetrationThreshold: 500
+    # penetrationDamageTypeRequirement:
+    # - Structural
+    penetrationThreshold: 3000
+    penetrateMobs: true
+    penetrateMaxThickness: 5
+    # LuaM-end
+  - type: StaminaDamageOnCollide
+    damage: 60
+  - type: PersonalShieldBreaker # LuaM: as the hitscan it replaced
+  - type: Tracer
+    color: "#FFFFFFFF"
+    length: 3

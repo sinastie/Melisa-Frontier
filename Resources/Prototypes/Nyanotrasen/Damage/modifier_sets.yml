@@ -1,0 +1,13 @@
+- type: damageModifierSet
+  id: Oni
+  coefficients:
+    Blunt: 0.85
+    Slash: 0.85
+    Piercing: 0.85
+
+- type: damageModifierSet
+  id: Felinid
+  coefficients:
+    Blunt: 1 # 1.15 -> 1.1 by Mono, LuaM: 1.1 > 1
+    Slash: 1 # 1.15 -> 1.1 by Mono, LuaM: 1.1 > 1
+    Piercing: 1 # disabled by Mono

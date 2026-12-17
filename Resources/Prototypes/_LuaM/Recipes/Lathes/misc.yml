@@ -1,0 +1,43 @@
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: FireExtinguisherMini
+  result: FireExtinguisherMiniEmpty
+  name: lathe-recipe-FireExtinguisherMini-name
+  materials:
+    Steel: 150
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: JerryCan
+  result: JerryCan
+  name: lathe-recipe-JerryCan-name
+  materials:
+    Plastic: 250
+
+- type: latheRecipe
+  parent: BaseToolRecipe
+  id: PortableScreenTimer
+  result: PortableScreenTimer
+  materials:
+    Wood: 300
+    Steel: 100
+    Glass: 200
+    Silver: 50
+
+# Priced like the jaws of life
+- type: latheRecipe
+  id: ClothingNeckHearingAid
+  result: ClothingNeckHearingAid
+  categories:
+  - Neck
+  completetime: 6
+  materials:
+    Steel: 1000
+    Glass: 500
+    Plasma: 300
+    Gold: 50
+
+- type: latheRecipe
+  parent: ClothingNeckHearingAid
+  id: ClothingNeckHearingSensor
+  result: ClothingNeckHearingSensor

@@ -1,0 +1,44 @@
+- type: loadoutGroup
+  id: ColonialLiaisonFirearm
+  name: loadout-group-weapon-civilian
+  minLimit: 0 # LuaM: 1 > 0
+  loadouts:
+  - StationRepWeaponEnergyShotgun
+  - SecurityGuardIrohLoadout
+  fallbacks:
+  - StationRepWeaponEnergyShotgun
+
+- type: loadoutGroup
+  id: SecurityGuardFirearm
+  name: loadout-group-weapon
+  minLimit: 0
+  loadouts:
+  - SecurityGuardIrohLoadout
+  - SecurityGuardVectorLoadout
+  - SecurityGuardKammererLoadout
+  - SecurityGuardEnforcerLoadout
+  - SecurityGuardDisablerSMGLoadout
+  - SecurityGuardEnergyGunLoadout
+  fallbacks:
+  - SecurityGuardIrohLoadout
+
+- type: loadoutGroup
+  id: SecurityGuardPistol
+  name: loadout-group-pistol
+  minLimit: 1
+  loadouts:
+  - SecurityGuardMk58Loadout #MK58
+  fallbacks:
+  - SecurityGuardMk58Loadout
+
+- type: loadoutGroup
+  id: SecurityGuardAmmo
+  name: loadout-group-magazine
+  minLimit: 1
+  loadouts:
+  - SecurityGuardAcpPistolRubberAmmoLoadout #MK58
+  - SecurityGuardAcpSmgAmmoRubberLoadout #Vector
+  - SecurityGuardBeanbagAmmoLoadout #Beanbag
+  - SecurityGuard556x45mmAmmoLoadout # iroh
+  fallbacks:
+  - SecurityGuard556x45mmAmmoLoadout

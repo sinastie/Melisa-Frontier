@@ -1,0 +1,490 @@
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherTsfT0Recipe
+  result: ShipVoucherTsfT0
+  completetime: 30
+  materialDiscountScale: 0.2
+  materials:
+    Steel: 5000
+    Copper: 5000
+    Plasteel: 5000
+    Glass: 5000
+    Plasma: 2500
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherTsfT1Recipe
+  result: ShipVoucherTsfT1
+  completetime: 50
+  materialDiscountScale: 0.2
+  materials:
+    Steel: 5000
+    Copper: 5000
+    Plasteel: 2500
+    Lithium: 2500
+    Glass: 2500
+    Plasma: 2500
+    Gold: 2500
+    Silver: 2500
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherTsfT2Recipe
+  result: ShipVoucherTsfT2
+  completetime: 100
+  materialDiscountScale: 0.2
+  materials: # LuaM: -33%
+    Steel: 6700 # LuaM: 10000 > 6700
+    Copper: 6700 # LuaM: 10000 > 6700
+    Plasteel: 3350 # LuaM: 5000 > 3350
+    Lithium: 6700 # LuaM: 10000 > 6700
+    Glass: 3350 # LuaM: 5000 > 3350
+    Plasma: 3350 # LuaM: 5000 > 3350
+    Gold: 3350 # LuaM: 5000 > 3350
+    Silver: 3350 # LuaM: 5000 > 3350
+    Plastitanium: 670 # LuaM: 1000 > 670
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ZephyrVoucherTSF
+  result: ShipVoucherZephyr
+  completetime: 130
+  materials:
+    Steel: 6500
+    Plasteel: 4500
+    Plastic: 3000
+    Glass: 1000
+    Plasma: 1500
+    Uranium: 1500
+    Silver: 3000
+    Gold: 3000
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherPolarisRecipe
+  result: ShipVoucherPolaris
+  completetime: 100
+  materialDiscountScale: 0.2
+  materials: # LuaM: -33%
+    Steel: 10050 # LuaM: 15000 > 10050
+    Copper: 10050 # LuaM: 15000 > 10050
+    Plasteel: 8040 # LuaM: 12000 > 8040
+    Lithium: 10050 # LuaM: 15000 > 10050
+    Glass: 3350 # LuaM: 5000 > 3350
+    Plasma: 3350 # LuaM: 5000 > 3350
+    Gold: 3350 # LuaM: 5000 > 3350
+    Silver: 3350 # LuaM: 5000 > 3350
+    Plastitanium: 1340 # LuaM: 2000 > 1340
+    UraniumDepleted: 670 # LuaM: 1000 > 670
+    UraniumFissile: 170 # LuaM: 250 > 170
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherLudaRecipe
+  result: ShipVoucherLuda
+  completetime: 240
+  materialDiscountScale: 0.2
+  materials: # LuaM: -33%
+    Steel: 20100 # LuaM: 30000 > 20100
+    Copper: 10050 # LuaM: 15000 > 10050
+    Plasteel: 16750 # LuaM: 25000 > 16750
+    Lithium: 10050 # LuaM: 15000 > 10050
+    Glass: 3350 # LuaM: 5000 > 3350
+    Plasma: 3350 # LuaM: 5000 > 3350
+    Gold: 3350 # LuaM: 5000 > 3350
+    Silver: 3350 # LuaM: 5000 > 3350
+    Plastitanium: 2010 # LuaM: 3000 > 2010
+    UraniumDepleted: 2010 # LuaM: 3000 > 2010
+    UraniumFissile: 670 # LuaM: 1000 > 670
+
+# PDV
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherPdvT0Recipe
+  result: ShipVoucherPdvT0
+  completetime: 30
+  materialDiscountScale: 0.2
+  materials:
+    Steel: 5000
+    Copper: 5000
+    Plasteel: 5000
+    Glass: 5000
+    Plasma: 2500
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherPdvT1Recipe
+  result: ShipVoucherPdvT1
+  completetime: 50
+  materialDiscountScale: 0.2
+  # LuaM-start: materials equalized with ShipVoucherTsfT1Recipe
+  materials:
+    Steel: 5000
+    Copper: 5000
+    Plasteel: 2500
+    Lithium: 2500
+    Glass: 2500
+    Plasma: 2500
+    Gold: 2500
+    Silver: 2500
+  # LuaM-end
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherPdvT2Recipe
+  result: ShipVoucherPdvT2
+  completetime: 100
+  materialDiscountScale: 0.2 # LuaM
+  # LuaM-start: materials equalized with ShipVoucherTsfT2Recipe
+  materials:
+    Steel: 6700
+    Copper: 6700
+    Plasteel: 3350
+    Lithium: 6700
+    Glass: 3350
+    Plasma: 3350
+    Gold: 3350
+    Silver: 3350
+    Plastitanium: 670
+  # LuaM-end
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherKortikT3Recipe
+  result: ShipVoucherKortikT3
+  completetime: 100
+  materialDiscountScale: 0.2
+  # LuaM-start: materials equalized with ShipVoucherPolarisRecipe
+  materials:
+    Steel: 10050
+    Copper: 10050
+    Plasteel: 8040
+    Lithium: 10050
+    Glass: 3350
+    Plasma: 3350
+    Gold: 3350
+    Silver: 3350
+    Plastitanium: 1340
+    UraniumDepleted: 670
+    UraniumFissile: 170
+  # LuaM-end
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherEuropaT3Recipe
+  result: ShipVoucherEuropaT3
+  completetime: 100
+  materialDiscountScale: 0.2
+  # LuaM-start: materials equalized with ShipVoucherPolarisRecipe
+  materials:
+    Steel: 10050
+    Copper: 10050
+    Plasteel: 8040
+    Lithium: 10050
+    Glass: 3350
+    Plasma: 3350
+    Gold: 3350
+    Silver: 3350
+    Plastitanium: 1340
+    UraniumDepleted: 670
+    UraniumFissile: 170
+  # LuaM-end
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherSaturnRecipe
+  result: ShipVoucherSaturn
+  completetime: 240
+  materialDiscountScale: 0.2
+  # LuaM-start: materials equalized with ShipVoucherLudaRecipe
+  materials:
+    Steel: 20100
+    Copper: 10050
+    Plasteel: 16750
+    Lithium: 10050
+    Glass: 3350
+    Plasma: 3350
+    Gold: 3350
+    Silver: 3350
+    Plastitanium: 2010
+    UraniumDepleted: 2010
+    UraniumFissile: 670
+  # LuaM-end
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: MockVoucherRogue
+  result: ShipVoucherMock
+  completetime: 30 # LuaM
+  materialDiscountScale: 0.2 # LuaM
+  materials: # LuaM: replased PdvComposite
+    Steel: 5000
+    Copper: 5000
+    Plasteel: 5000
+    Glass: 5000
+    Plasma: 2500
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: InertiaVoucherRogue
+  result: ShipVoucherInertia
+  completetime: 30
+  materialDiscountScale: 0.2
+  materials: # LuaM: replased PdvComposite
+    Steel: 5000
+    Copper: 5000
+    Plasteel: 5000
+    Glass: 5000
+    Plasma: 2500
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: SnakeletVoucherRogue
+  result: ShipVoucherSnakelet
+  completetime: 30 # LuaM
+  materialDiscountScale: 0.2 # LuaM
+  materials: # LuaM: replased PdvComposite
+    Steel: 5000
+    Copper: 5000
+    Plasteel: 5000
+    Glass: 5000
+    Plasma: 2500
+
+#USSP
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherUsspT0Recipe
+  result: ShipVoucherUSSPT0
+  completetime: 10
+  materialDiscountScale: 0.2
+  materials:
+    Steel: 5000
+    Copper: 5000
+    Plasteel: 5000
+    Glass: 5000
+    Plasma: 2500
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherUsspDrakon
+  result: ShipVoucherDrakon
+  completetime: 10
+  materialDiscountScale: 0.2
+  # LuaM-start: materials equalized with ShipVoucherTsfT2Recipe
+  materials:
+    Steel: 6700
+    Copper: 6700
+    Plasteel: 3350
+    Lithium: 6700
+    Glass: 3350
+    Plasma: 3350
+    Gold: 3350
+    Silver: 3350
+    Plastitanium: 670
+  # LuaM-end
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherUsspTayfun
+  result: ShipVoucherTayfun
+  completetime: 10
+  materialDiscountScale: 0.2
+  # LuaM-start: materials equalized with ShipVoucherTsfT2Recipe
+  materials:
+    Steel: 6700
+    Copper: 6700
+    Plasteel: 3350
+    Lithium: 6700
+    Glass: 3350
+    Plasma: 3350
+    Gold: 3350
+    Silver: 3350
+    Plastitanium: 670
+  # LuaM-end
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherUsspBuran
+  result: ShipVoucherBuran
+  completetime: 25
+  materialDiscountScale: 0.2
+  # LuaM-start: materials equalized with ShipVoucherPolarisRecipe
+  materials:
+    Steel: 10050
+    Copper: 10050
+    Plasteel: 8040
+    Lithium: 10050
+    Glass: 3350
+    Plasma: 3350
+    Gold: 3350
+    Silver: 3350
+    Plastitanium: 1340
+    UraniumDepleted: 670
+    UraniumFissile: 170
+  # LuaM-end
+
+# MMC
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherMieyoYukikaze
+  result: ShipVoucherMieyoYukikaze
+  completetime: 30
+  materialDiscountScale: 0.2
+  materials:
+    Steel: 10000
+    Copper: 10000
+    Plasteel: 5000
+    Lithium: 10000
+    Glass: 5000
+    Plasma: 5000
+    Gold: 5000
+    Silver: 5000
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherMieyoSenkusha
+  result: ShipVoucherMieyoSenkusha
+  completetime: 30
+  materialDiscountScale: 0.2
+  materials: # more steel less copper/lithium
+    Steel: 20000
+    Copper: 5000
+    Plasteel: 5000
+    Lithium: 5000
+    Glass: 5000
+    Plasma: 5000
+    Gold: 5000
+    Silver: 5000
+
+# Viper Group
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherVGWolf
+  result: ShipVoucherVGWolf
+  completetime: 100
+  materialDiscountScale: 0.2
+  # LuaM-start: materials equalized with ShipVoucherTsfT2Recipe
+  materials:
+    Steel: 6700
+    Copper: 6700
+    Plasteel: 3350
+    Lithium: 6700
+    Glass: 3350
+    Plasma: 3350
+    Gold: 3350
+    Silver: 3350
+    Plastitanium: 670
+  # LuaM-end
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherVGKeelback
+  result: ShipVoucherVGKeelback
+  completetime: 180
+  materialDiscountScale: 0.2
+  # LuaM-start: materials equalized with ShipVoucherTsfT2Recipe
+  materials:
+    Steel: 6700
+    Copper: 6700
+    Plasteel: 3350
+    Lithium: 6700
+    Glass: 3350
+    Plasma: 3350
+    Gold: 3350
+    Silver: 3350
+    Plastitanium: 670
+  # LuaM-end
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherVGLancehead
+  result: ShipVoucherVGLancehead
+  completetime: 180
+  materialDiscountScale: 0.2
+  # LuaM-start: materials equalized with ShipVoucherTsfT2Recipe
+  materials:
+    Steel: 6700
+    Copper: 6700
+    Plasteel: 3350
+    Lithium: 6700
+    Glass: 3350
+    Plasma: 3350
+    Gold: 3350
+    Silver: 3350
+    Plastitanium: 670
+  # LuaM-end
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherVGLeviathan
+  result: ShipVoucherVGLeviathan
+  completetime: 240
+  materialDiscountScale: 0.2
+  # LuaM-start: materials equalized with ShipVoucherPolarisRecipe
+  materials:
+    Steel: 10050
+    Copper: 10050
+    Plasteel: 8040
+    Lithium: 10050
+    Glass: 3350
+    Plasma: 3350
+    Gold: 3350
+    Silver: 3350
+    Plastitanium: 1340
+    UraniumDepleted: 670
+    UraniumFissile: 170
+  # LuaM-end
+
+# Caelestinus
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherCaelestinusT0Recipe
+  result: ShipVoucherCaelestinusT0
+  completetime: 30
+  materialDiscountScale: 0.2
+  materials:
+    Steel: 5000
+    Copper: 5000
+    Plasteel: 5000
+    Glass: 5000
+    Plasma: 2500
+
+# LuaM-commented-start:
+# - type: latheRecipe
+#   parent: BaseVoucherRecipe
+#   id: ShipVoucherCaelestinusT0RecipeAlternative
+#   result: ShipVoucherCaelestinusT0
+#   completetime: 15 # faster for your trouble
+#   entities:
+#     MonolithicCrystalSmall: 1
+# LuaM-commented-end
+
+- type: latheRecipe
+  parent: BaseVoucherRecipe
+  id: ShipVoucherCaelestinusT1Recipe
+  result: ShipVoucherCaelestinusT1
+  completetime: 50
+  materialDiscountScale: 0.2
+  materials: # Make cheaper once it requires research!
+    Steel: 7500
+    Copper: 7500
+    Plasteel: 4000
+    Lithium: 4000
+    Glass: 4000
+    Plasma: 4000
+    Gold: 4000
+    Silver: 4000
+
+# LuaM-commented-start:
+# - type: latheRecipe
+#   parent: BaseVoucherRecipe
+#   id: ShipVoucherCaelestinusT1RecipeAlternative
+#   result: ShipVoucherCaelestinusT1
+#   completetime: 30 # faster for your trouble
+#   entities:
+#     MonolithicCrystalSmall: 4
+# LuaM-commented-end

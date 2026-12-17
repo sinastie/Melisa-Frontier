@@ -1,0 +1,12 @@
+ent-PulsedPlasma = PulsedPlasma
+ent-UllmanPulse = импульс
+ent-UllmanPulseHeavy = тяжёлый импульс
+ent-RiflePulse = RiflePulse
+ent-BasicBallisticHitscan = { ent-BasicHitscan }
+    .desc = { ent-BasicHitscan.desc }
+ent-PiercingBallisticHitscan = { "" }
+    .desc = { "" }
+ent-Coilgun134x92mm = { ent-BasicBallisticHitscan }
+    .desc = { ent-BasicBallisticHitscan.desc }
+ent-145x114mmEMPExplosion = { "" }
+    .desc = { "" }

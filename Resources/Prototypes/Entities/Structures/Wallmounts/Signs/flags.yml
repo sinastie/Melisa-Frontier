@@ -1,0 +1,65 @@
+- type: entity
+  parent: BaseSign
+  id: BaseFlag
+  abstract: true
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Sprite
+    drawdepth: WallMountedItems
+    sprite: Structures/Wallmounts/flags.rsi
+
+- type: entity
+  parent: BaseFlag
+  id: BlankFlag
+  name: blank flag
+  description: Some piece of white cloth. Definitely not the flag of France.
+  components:
+  - type: Sprite
+    state: blank_flag
+
+- type: entity
+  parent: BaseFlag
+  id: NTFlag
+  name: NanoTrasen flag # LuaM
+  description: The flag still reads “Glory to NanoTrasen!” It outlasted the corporation. # LuaM
+  components:
+  - type: Sprite
+    state: NT_flag
+
+- type: entity
+  parent: BaseFlag
+  id: SyndieFlag
+  name: syndicate flag
+  description: Smells bloody. An old slogan reads “Death to NanoTrasen!” # LuaM
+  components:
+  - type: Sprite
+    state: syndie_flag
+    
+- type: entity
+  parent: BaseFlag
+  id: LGBTQFlag
+  name: LGBTQ flag
+  description: "\"Be gay do crime\" flag."
+  components:
+  - type: Sprite
+    state: lgbtq_flag
+    
+# LuaM: replaced by the pirate banner (BannerPirates), see mono_migration.yml
+#- type: entity
+#  parent: BaseFlag
+#  id: PirateFlag
+#  name: pirate flag
+#  description: Raise the jolly roger, scallywags!
+#  components:
+#  - type: Sprite
+#    state: pirate_flag
+
+- type: entity
+  parent: BaseFlag
+  id: UNSAFlag
+  name: UNSA flag
+  description: Flag of the Universal States of America. Yeehaw.
+  components:
+  - type: Sprite
+    state: UNSA_flag

@@ -1,0 +1,34 @@
+- type: entity
+  parent: ClothingBackpackSatchelLeather
+  id: ClothingBackpackSatchelLeatherFilledNavyOfficer
+  suffix: Filled, Winter Solstice # LuaM
+  components:
+  - type: StorageFill
+    contents:
+    - id: HyperFlash
+    - id: WeaponPulsePistol
+    - id: RubberStampWinterSolstice #mono
+
+- type: entity
+  parent: ClothingBackpackSatchelLeather
+  id: ClothingBackpackSatchelLeatherFilledSpecOps
+  suffix: Filled, Winter Solstice, Nuclear Authentication Kit # LuaM
+  components:
+  - type: StorageFill
+    contents:
+    - id: WeaponPulsePistol
+    - id: BoxFolderNuclearCodes # ka-BOOM
+    - id: NukeOverride
+    - id: HyperFlash
+    - id: RubberStampWinterSolstice # mono
+
+- type: entity
+  parent: ClothingBackpackChameleon
+  id: ClothingBackpackChameleonFilledUndercover
+  components:
+  - type: StorageFill
+    contents:
+    - id: ExecutiveIDCardChameleon
+    - id: WeaponPulsePistol
+    - id: HyperFlash
+    - id: RubberStampWinterSolstice # mono

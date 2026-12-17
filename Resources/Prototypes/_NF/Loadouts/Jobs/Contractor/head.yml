@@ -1,0 +1,665 @@
+- type: loadout
+  id: ContractorClothingHeadHelmetEVALarge
+  price: 250 # Mono # LuaM: 0 > 250
+  equipment:
+    head: ClothingHeadHelmetEVALarge
+
+- type: loadout
+  id: ContractorClothingHeadBandBlack
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadBandBlack
+
+- type: loadout
+  id: ContractorClothingHeadBandBlue
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadBandBlue
+
+- type: loadout
+  id: ContractorClothingHeadBandGreen
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadBandGreen
+
+- type: loadout
+  id: ContractorClothingHeadBandRed
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadBandRed
+
+- type: loadout
+  id: ContractorClothingHeadBandSkull
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadBandSkull
+
+- type: loadout
+  id: ContractorClothingHeadHatGreysoft
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatGreysoft
+
+- type: loadout
+  id: ContractorClothingHeadHatBluesoft
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBluesoft
+
+- type: loadout
+  id: ContractorClothingHeadHatYellowsoft
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatYellowsoft
+
+- type: loadout
+  id: ContractorClothingHeadHatGreensoft
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatGreensoft
+
+- type: loadout
+  id: ContractorClothingHeadHatOrangesoft
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatOrangesoft
+
+- type: loadout
+  id: ContractorClothingHeadHatRedsoft
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatRedsoft
+
+- type: loadout
+  id: ContractorClothingHeadHatBlacksoft
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBlacksoft
+
+- type: loadout
+  id: ContractorClothingHeadHatPurplesoft
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatPurplesoft
+
+- type: loadout
+  id: ContractorClothingHeadHatCorpsoft
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCorpsoft
+
+- type: loadout
+  id: ContractorClothingHeadBandGrey
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadBandGrey
+
+- type: loadout
+  id: ContractorClothingHeadHatUshanka
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatUshanka
+
+- type: loadout
+  id: ContractorClothingHeadHatHardhatYellow
+  price: 200 # Mono # LuaM: 0 > 200
+  equipment:
+    head: ClothingHeadHatHardhatYellow
+
+- type: loadout
+  id: ContractorClothingHeadHatChef
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatChef
+
+- type: loadout
+  id: ContractorClothingHeadHatCargosoft
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCargosoft
+
+- type: loadout
+  id: ContractorClothingHeadBandBotany
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadBandBotany
+
+#T1
+- type: loadout
+  id: ContractorClothingHeadHatHoodBioScientist
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatHoodBioScientist
+
+- type: loadout
+  id: ContractorClothingHeadRastaHat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadRastaHat
+
+- type: loadout
+  id: ContractorClothingHeadHatSombrero
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatSombrero
+
+- type: loadout
+  id: ContractorClothingHeadFishCap
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadFishCap
+
+- type: loadout
+  id: ContractorClothingHeadHatTrucker
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatTrucker
+
+- type: loadout
+  id: ContractorClothingHeadHatCasa
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCasa
+
+- type: loadout
+  id: ContractorClothingHeadHatBowlerHat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBowlerHat
+
+- type: loadout
+  id: ContractorClothingHeadHatGreyFlatcap
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatGreyFlatcap
+
+- type: loadout
+  id: ContractorClothingHeadHatBrownFlatcap
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBrownFlatcap
+
+- type: loadout
+  id: ContractorClothingHeadHatParamedicsoft
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatParamedicsoft
+
+- type: loadout
+  id: ContractorClothingHeadNurseHat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadNurseHat
+
+- type: loadout
+  id: ContractorClothingHeadHatBeretMedic
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBeretMedic
+
+- type: loadout
+  id: ContractorClothingHeadHatSurgcapGreen
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatSurgcapGreen
+
+- type: loadout
+  id: ContractorClothingHeadHatSurgcapBlue
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatSurgcapBlue
+
+- type: loadout
+  id: ContractorClothingHeadHatSurgcapPurple
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatSurgcapPurple
+
+- type: loadout
+  id: ContractorClothingHeadHatFedoraGrey
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatFedoraGrey
+
+- type: loadout
+  id: ContractorClothingHeadHatFedoraBrown
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatFedoraBrown
+
+
+#T2
+- type: loadout
+  id: ContractorClothingHeadHatCaptain
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCaptain
+
+- type: loadout
+  id: ContractorClothingHeadHatCapcap
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCapcap
+
+- type: loadout
+  id: ContractorClothingHeadTinfoil
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadTinfoil
+
+- type: loadout
+  id: ContractorClothingHeadHatBeretRND
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBeretRND
+
+- type: loadout
+  id: ContractorClothingHeadHatBeretEngineering
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBeretEngineering
+
+- type: loadout
+  id: ContractorClothingHeadHatBeretSeniorPhysician
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBeretSeniorPhysician
+
+- type: loadout
+  id: ContractorClothingHeadHatBeretCmo
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBeretCmo
+
+- type: loadout
+  id: ContractorClothingHeadHatBeretQM
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBeretQM
+
+- type: loadout
+  id: ContractorClothingHeadHatQMsoft
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatQMsoft
+
+- type: loadout
+  id: ContractorClothingHeadHatCardinal
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCardinal
+
+- type: loadout
+  id: ContractorClothingHeadHatHoodNunHood
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatHoodNunHood
+
+- type: loadout
+  id: ContractorClothingHeadSafari
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadSafari
+
+- type: loadout
+  id: ContractorClothingHeadHatJester
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatJester
+
+- type: loadout
+  id: ContractorClothingHeadHatJesterAlt
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatJesterAlt
+
+- type: loadout
+  id: ContractorClothingHeadHatBeret
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBeret
+
+- type: loadout
+  id: ContractorClothingHeadHatBeretFrench
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBeretFrench
+
+- type: loadout
+  id: ContractorClothingHeadHatMimesoft
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatMimesoft
+
+- type: loadout
+  id: ContractorClothingHeadHatPilgrim
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatPilgrim
+
+- type: loadout
+  id: ContractorClothingHeadHatStrawHat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatStrawHat
+
+- type: loadout
+  id: ContractorClothingHeadHatCowboyBlack
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCowboyBlack
+
+- type: loadout
+  id: ContractorClothingHeadHatCowboyBrown
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCowboyBrown
+
+- type: loadout
+  id: ContractorClothingHeadHatCowboyGrey
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCowboyGrey
+
+- type: loadout
+  id: ContractorClothingHeadHatCowboyBountyHunter
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCowboyBountyHunter
+
+- type: loadout
+  id: ContractorClothingHeadHatBH
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatBH
+
+- type: loadout
+  id: ContractorClothingHeadHatCowboyRed
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCowboyRed
+
+- type: loadout
+  id: ContractorClothingHeadHatCowboyWhite
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatCowboyWhite
+
+- type: loadout
+  id: ContractorClothingHeadHatWideBrimmed
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatWideBrimmed
+
+# Mono Begin
+
+- type: loadout
+  id: ContractorClothingHeadHatWideBrimmedWhite
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatWideBrimmedWhite
+
+- type: loadout
+  id: ContractorClothingHeadHatWideBrimmedPurple
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatWideBrimmedPurple
+
+- type: loadout
+  id: ContractorClothingHeadHatWideBrimmedRed
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatWideBrimmedRed
+
+- type: loadout
+  id: ContractorClothingHeadHatWideBrimmedGreen
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatWideBrimmedGreen
+
+- type: loadout
+  id: ContractorClothingHeadHatWideBrimmedBlue
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatWideBrimmedBlue
+
+- type: loadout
+  id: ContractorClothingHeadHatWideBrimmedYellow
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatWideBrimmedYellow
+
+- type: loadout
+  id: ContractorClothingHeadHatUNSABeer
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 2500 # LuaM: 1100 > 2500
+  equipment:
+    head: ClothingHeadHatUNSABeer
+
+# Mono End
+
+- type: loadout
+  id: ContractorClothingHeadHatWitchhunter
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatWitchhunter
+
+- type: loadout
+  id: ContractorClothingHeadHatBishopMitre
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 500 # Mono # LuaM: 0 > 500
+  equipment:
+    head: ClothingHeadHatBishopMitre
+
+- type: loadout
+  id: ContractorClothingHeadHatKippah
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatKippah
+
+- type: loadout
+  id: ContractorClothingHeadHatPlaguedoctor
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatPlaguedoctor
+
+#T3 for lols
+- type: loadout
+  id: ContractorPlunger
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 200 # Mono # LuaM: 0 > 200
+  equipment:
+    head: Plunger
+
+- type: loadout
+  id: ContractorClothingHeadHatCone
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 200 # Mono # LuaM: 0 > 200
+  equipment:
+    head: ClothingHeadHatCone
+
+- type: loadout
+  id: ContractorClothingHeadBandGold
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 10000 # Mono # LuaM: 0 > 10000
+  equipment:
+    head: ClothingHeadBandGold
+
+- type: loadout
+  id: ContractorClothingHeadHatTophat
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    head: ClothingHeadHatTophat
+ 

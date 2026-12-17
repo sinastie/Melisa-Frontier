@@ -1,0 +1,9 @@
+ent-WeaponMechDebugBallistic = отладочный бах
+    .desc = { ent-BaseMechWeaponRange.desc }
+    .suffix = Mech Weapon, DEBUG, Ballistic
+ent-WeaponMechDebugLaser = отладочный пиу
+    .desc = Оружие, использующее свет, усиленный вынужденным излучением.
+    .suffix = Mech Weapon, DEBUG, Laser
+ent-WeaponMechDebugDisabler = отладочный тью
+    .desc = Оружие самообороны, изматывающее органические цели, пока те не свалятся с ног.
+    .suffix = Mech Weapon, DEBUG, Disabler

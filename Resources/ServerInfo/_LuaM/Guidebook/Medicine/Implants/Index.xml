@@ -1,0 +1,18 @@
+<Document>
+# Органы, протезы и импланты
+
+[bold]Выберите[/bold] часть тела: в таблицах указаны совместимость, человечность, эффект и ограничения каждой модели.
+
+<GuideEntityCards>
+<GuideTexture Entity="BasicCyberneticEyes" Caption="Голова"/>
+<GuideTexture Entity="BasicCyberneticHeart" Caption="Органы туловища"/>
+<GuideTexture Entity="OrganArmMantisBlade" Caption="Конечности"/>
+</GuideEntityCards>
+
+
+В таблицах человечность указана [bold]за один орган, имплант или часть тела[/bold]. Одноимённый органный слот вмещает один вариант; разные слоты не заменяют друг друга. Служебные подкожные импланты не занимают слот подкожной брони. Совместимость зависит от строения конкретного тела.
+
+[textlink="Как установить или снять" link="ColossusSurgery"]
+
+<GuideHub Root="ColossusCybernetics"/>
+</Document>

@@ -1,0 +1,12 @@
+ent-BulletEnergyGun45_magnum = заряд .45 магнум
+ent-HeavyPulse = тяжёлый импульсный заряд
+ent-HeavyPulseExp = взрывной импульсный заряд
+ent-BulletLaserSlug = энергетическая пуля
+ent-BulletLaserPellet = энергия
+ent-BulletLaserSpreadMono = энергия
+ent-BulletMonolithicGestalt = заряд гештальта
+    .desc = Ззз...ть?
+ent-BulletMonolithicGolomRanged = шип голума
+    .desc = Кристалл из наночастиц, похоже на энергию жёсткого света. Изучение могло бы перевернуть не одну отрасль. К сожалению, он летит прямо в тебя!
+ent-BulletEnergyGun357_magnum = заряд .357 магнум
+    .desc = { ent-BaseBullet.desc }

@@ -1,0 +1,63 @@
+- type: job
+  id: USSPCommissar
+  name: job-name-ussp-commissar
+  description: job-description-ussp-commissar
+  playTimeTracker: JobUSSPCommissar
+  requirements:
+  - !type:TraitsRequirement # LuaM: heretics and people wanted by the Federation can't take this job
+    inverted: true
+    traits:
+    - Heretic
+    - FederationWanted
+  # - !type:DepartmentTimeRequirement # Disabled until newgens get hours in
+  #   department: UnionOfSovietSocialistPlanets
+  #   time: 72000 # 20 hours
+  # - !type:RoleTimeRequirement
+  #   role: JobUSSPSergeant
+  #   time: 10800 # 3 hrs
+  - !type:OverallPlaytimeRequirement
+    time: 144000 # 40 hrs
+  startingGear: USSPCommissarGear
+  alwaysUseSpawner: true
+  hideConsoleVisibility: true
+  icon: "JobIconUSSPCommissar"
+  supervisors: job-supervisors-ussp-highcomm
+  assignedCompany: USSP
+  canBeAntag: false
+  weight: 40
+  displayWeight: 40
+  guides:
+  - ColossusUSSPRoles # LuaM: complete organization help
+  special:
+  - !type:AddImplantSpecial
+    implants: [ UsspTrackingImplant, LuaMFreeportTrackingImplant ] # LuaM: LuaMFreeportTrackingImplant
+  - !type:AddComponentSpecial
+    components:
+    - type: MailDisabled
+    - type: SpecialSectorStationRecord
+      recordGeneration: FalseRecord
+    - type: NpcFactionMember
+      factions:
+      - USSP
+  - !type:AddLanguageSpecial
+    languagesSpoken:
+    - NovaCygniBasic
+    languagesUnderstood:
+    - NovaCygniBasic
+  accessGroups:
+  - GeneralAccess
+  - USSPAA
+  - ViperHigh # LuaM: VG and USSP share their access
+
+- type: startingGear
+  id: USSPCommissarGear
+  equipment:
+    pocket1: WeaponRevolverMatebaAP
+    pocket2: SpeedLoader357_magnumPlasteelAP # LuaM: SpeedLoader357_magnumAP removed
+  storage:
+    back:
+    - RadioHandheldNF
+    - RubberStampUSSPTaccomm
+    - BookUSSPLaw
+    - BookTheCommonCauseFirstEdition
+    - USSPHandheldOverwatchConsole

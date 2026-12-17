@@ -1,0 +1,15 @@
+ent-BaseMagazine40mm = гранатный магазин (40мм)
+    .desc = Магазин для 40-мм гранат.
+ent-Magazine40mmEmpty = гранатный магазин (40мм)
+    .desc = Магазин для 40-мм гранат.
+    .suffix = Пустой
+ent-Magazine40mmFrag = кассета осколочных 40-мм гранат
+    .desc = { ent-BaseMagazine40mm.desc }
+ent-Magazine40mmEMP = кассета ЭМИ 40-мм гранат
+    .desc = { ent-BaseMagazine40mm.desc }
+ent-Magazine40mmFlash = кассета светошумовых 40-мм гранат
+    .desc = { ent-BaseMagazine40mm.desc }
+ent-Magazine40mmBlast = кассета фугасных 40-мм гранат
+    .desc = { ent-BaseMagazine40mm.desc }
+ent-Magazine40mmBaton = кассета травматических 40-мм гранат
+    .desc = { ent-BaseMagazine40mm.desc }

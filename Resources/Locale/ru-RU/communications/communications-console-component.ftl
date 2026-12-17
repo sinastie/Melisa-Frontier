@@ -1,0 +1,31 @@
+# User interface
+comms-console-menu-title = Консоль связи
+comms-console-menu-announcement-placeholder = Текст объявления...
+comms-console-menu-announcement-button = Сделать объявление
+comms-console-menu-broadcast-button = Трансляция
+comms-console-menu-call-shuttle = Завершить смену
+comms-console-menu-recall-shuttle = Отозвать
+comms-console-menu-time-remaining = Оставшееся время: { $time }
+# Popup
+comms-console-permission-denied = В доступе отказано
+comms-console-shuttle-unavailable = В настоящее время шаттл недоступен
+comms-console-message-too-long = Сообщение слишком длинное
+comms-console-alert-level-increase-disabled = На этой консоли повышение уровня угрозы отключено.
+# Placeholder values
+comms-console-announcement-sent-by = Отправитель
+comms-console-announcement-unknown-sender = Неизвестный
+# Comms console variant titles
+comms-console-announcement-title-station = Консоль связи
+comms-console-announcement-title-centcom = Управление Секторальным Флотом
+comms-console-announcement-title-nukie = Ядерные оперативники Синдиката
+comms-console-menu-announcement-button-tooltip = Отправить ваше сообщение как общесекторное радиооповещение.
+comms-console-menu-broadcast-button-tooltip = Транслировать сообщение на настенные экраны по всему сектору. Примечание: вмещают только 10 символов!
+# Frontier: station<sector
+comms-console-menu-alert-level-button-tooltip = Изменить уровень угрозы в секторе. Применяется немедленно после выбора.
+comms-console-menu-emergency-shuttle-button-tooltip = Досрочно завершает смену или отменяет её завршение. Отмена доступна только при достаточном количестве времени до конца.
+comms-console-announcement-title-station-ai = Станционный ИИ
+comms-console-announcement-title-wizard = Волшебник
+
+# Mono
+comms-console-announcement-title-rogue = Авангард Нордфолла
+comms-console-announcement-title-mieyo = Производственный концерн ММС

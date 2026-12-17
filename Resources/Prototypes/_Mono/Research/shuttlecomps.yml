@@ -1,0 +1,37 @@
+- type: technology
+  id: ShuttleAdvancedComponents
+  name: research-technology-shuttle-advanced-components
+  entityIcon: ComputerAdvancedRadar
+  discipline: Industrial # LuaM: CivilianServices > Industrial
+  tier: 3
+  cost: 55000
+  recipeUnlocks:
+#  - ShieldControlComputerCircuitboard
+#  - MachineShieldMS225Circuitboard
+  - GunneryControlComputerCircuitboard
+  - MachineGCSLowCircuitboard
+  - MachineGCSMediumCircuitboard
+  - MachineGCSHighCircuitboard
+  - AdvancedRadarConsoleCircuitboard
+  # - ComputerIFFCircuitboard # LuaM: only VG and Syndicate ships have this console
+  - MachineDriveCTLA25Circuitboard
+  - LargeThrusterMachineCircuitboard
+  technologyPrerequisites:
+  - Shuttlecraft
+  - SuperParts
+  position: 6, 10 # LuaM: -6, 7 > 6, 10
+
+- type: technology
+  id: ShuttleCtlaAdvancedDriveResearch
+  name: research-technology-bluespace-drive-ctla-advanced
+  entityIcon: MachineFTLDrive50
+  discipline: Industrial # LuaM: CivilianServices > Industrial
+  tier: 3
+  cost: 45000
+  recipeUnlocks:
+  - MachineDriveCTLA25sCircuitboard
+  - MachineDriveCTLA50Circuitboard
+  technologyPrerequisites:
+  - ShuttleAdvancedComponents
+#  - PortableFission # Commented by LuaM
+  position: 6, 9 # LuaM: -6, 9 > 6, 9

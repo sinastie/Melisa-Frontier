@@ -1,0 +1,11 @@
+- type: soundCollection
+  id: MonoLobbyMusic
+  files:
+    - /Audio/Lobby/when_day_breaks.ogg
+    - /Audio/Lobby/bucsi_singularity.ogg
+    - /Audio/Lobby/across_the_void.ogg
+    - /Audio/Lobby/in_amber_clad.ogg
+    - /Audio/Lobby/a_walk_in_the_woods.ogg
+    - /Audio/Lobby/monument.ogg # A..... MONOLITH EVEN.......
+    - /Audio/_Mono/Jukebox/enkan.ogg
+    - /Audio/_Mono/Jukebox/onirya.ogg

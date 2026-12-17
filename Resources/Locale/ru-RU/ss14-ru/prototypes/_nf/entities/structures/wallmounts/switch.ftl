@@ -1,0 +1,9 @@
+ent-LockableButtonMailCarrier = { ent-LockableButton }
+    .suffix = Почта
+    .desc = { ent-LockableButton.desc }
+ent-LockableButtonPirate = { ent-LockableButton }
+    .suffix = Авангард
+    .desc = { ent-LockableButton.desc }
+ent-LockableButtonTSFMC = { ent-LockableButton }
+    .suffix = ТСФ
+    .desc = { ent-LockableButton.desc }

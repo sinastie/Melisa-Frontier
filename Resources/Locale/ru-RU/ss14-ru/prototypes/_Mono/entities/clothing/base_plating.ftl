@@ -1,0 +1,9 @@
+ent-ClothingArmorPlate = пластина брони
+ent-ClothingArmorPlateLight = лёгкая
+ent-ClothingArmorPlateMedium = средняя
+ent-ClothingArmorPlateTactical = тактическая
+ent-ClothingArmorPlatePlastitanium = пластитаниевая
+ent-ClothingArmorPlateBlunt_Slash = { ent-ClothingArmorPlate }
+ent-ClothingArmorPlatePierce = { ent-ClothingArmorPlate }
+ent-ClothingArmorPlateHeat = { ent-ClothingArmorPlate }
+ent-ClothingArmorPlateSpeed = { ent-ClothingArmorPlate }

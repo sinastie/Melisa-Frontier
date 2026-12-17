@@ -1,0 +1,17 @@
+- files: ["cave.png", "cavedrought.png"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "Mojave-Sun, taken at commit 0587dd16e28108bdf0b0a28e2caae4319845e861"
+  source: "https://github.com/Mojave-Sun/mojave-sun-13"
+
+- files: ["grassdark.png", "grasslight.png"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "Fortuna commit 2a9408a47e2f83d945335e4feeeeafb552173e6f, grasslight and dirt by Peptide based on grassdark.png and dirt."
+  source: "https://github.com/FortunaSS13/Fortuna"
+
+# Attributions for tiles added to Nuclear 14 only. For all SS14 attributions see previous directory.
+
+- files: ["hexacrete-dark.png"]
+  license: "CC-BY-NC-SA-3.0"
+  copyright: "Taken from Baystation12 at commit https://github.com/Baystation12/Baystation12/commit/fe960417590b6a33b279464551b153b062a9d900"
+  source: "https://github.com/Baystation12/Baystation12"
+

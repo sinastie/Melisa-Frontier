@@ -1,0 +1,13 @@
+ent-ComputerShipyardUSSP = консоль верфи СССП
+    .desc = Используется для покупки кораблей из военно-морского резерва СССП.
+ent-ComputerShipyardSHM = консоль верфи SHM
+    .desc = Используется для передачи кораблей из резервов сотрудников SHM.
+ent-ComputerShipyardDrakeIndustries = консоль верфи Drake Industries
+    .desc = Используется аффилированными с Drake Industries для покупки специализированных грузовых шаттлов.
+ent-ComputerShipyardViper = консоль верфи «Вайпер»
+    .desc = Используется для импорта кораблей от различных производителей.
+ent-ComputerShipyardMMC = консоль верфи ММС
+    .desc = Выдаёт корабли из резервов ММС.
+ent-ComputerShipyardZvezda = консоль верфи «Звезды»
+    .desc = Используется для покупки и продажи «шаттлов».
+    .suffix = { ent-BaseCarrierComputer.suffix }

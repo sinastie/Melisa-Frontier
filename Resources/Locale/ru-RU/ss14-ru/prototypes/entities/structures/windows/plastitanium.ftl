@@ -1,0 +1,15 @@
+ent-PlastitaniumWindowBase = пластитановое окно
+    .desc = Смотри не заляпай.
+ent-PlastitaniumWindowSquareBase = пластитановое окно
+    .desc = { ent-PlastitaniumWindowBase.desc }
+ent-PlastitaniumWindow = пластитановое стекло
+    .desc = { ent-Window.desc }
+ent-PlastitaniumWindowDiagonalBase = пластитановое окно
+    .suffix = Диагональ
+    .desc = { ent-PlastitaniumWindowBase.desc }
+ent-PlastitaniumWindowDiagonal = { ent-PlastitaniumWindowDiagonalBase }
+    .suffix = Диагональ
+    .desc = { ent-PlastitaniumWindow.desc }
+ent-PlastitaniumWindowDiagonalIndestructible = { ent-PlastitaniumWindowDiagonalBase }
+    .suffix = Диагональ, Неразрушимое
+    .desc = { ent-PlastitaniumWindowIndestructible.desc }

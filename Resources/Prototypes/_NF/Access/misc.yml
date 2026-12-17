@@ -1,0 +1,13 @@
+- type: accessGroup
+  id: GeneralAccess
+  tags:
+  - Maintenance
+  - External
+  - Mercenary # mono
+
+- type: accessGroup
+  id: GeneralCommandAccess
+  tags:
+  - Maintenance
+  - External
+  - Command

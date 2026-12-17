@@ -1,0 +1,140 @@
+- type: entity
+  id: RandomDrinkGlass
+  name: random drink spawner
+  suffix: Glass
+  parent: MarkerBase
+  placement:
+    mode: AlignTileAny
+  components:
+  - type: Sprite
+    layers:
+      - state: red
+      - sprite: Objects/Consumable/Drinks/beerglass.rsi
+        state: icon
+  - type: RandomSpawner
+  #small item
+    prototypes:
+      - DrinkAbsintheGlass
+      - DrinkAleGlass
+      - DrinkAlienBrainHemorrhage # Lua
+      - DrinkAloe
+      - DrinkAndalusia
+      - DrinkAntifreeze
+      - DrinkArnoldPalmer
+      - DrinkB52Glass
+      - DrinkBahamaMama
+      - DrinkBananaHonkGlass
+      - DrinkBarefootGlass
+      - DrinkBeerglass
+      - DrinkBerryJuice
+      - DrinkBlackRussianGlass
+      - DrinkBlueCuracaoGlass
+      - DrinkBlueHawaiianGlass
+      - DrinkBloodyMaryGlass
+      - DrinkBooger
+      - DrinkBraveBullGlass
+      - DrinkBronxGlass # Lua
+      - BudgetInsulsDrinkGlass
+      - DrinkCarrotJuice
+      - DrinkCoconutRum
+      - DrinkChocolateGlass
+      - DrinkCognacGlass
+      - DrinkCosmopolitan
+      - DrinkCrushDepthGlass # Lua
+      - DrinkCubaLibreGlass
+      - DrinkDarkandStormyGlass # Lua
+      - DrinkDeadRumGlass
+      - DrinkDevilsKiss
+      - DrinkDriestMartiniGlass
+      - DrinkDrGibbGlass
+      - DrinkElectricSharkGlass # Lua
+      - DrinkErikaSurprise
+      - DrinkFourteenLokoGlass
+      - DrinkGargleBlasterGlass
+      - DrinkGinFizzGlass
+      - DrinkGinGlass
+      - DrinkGinTonicglass
+      - DrinkGildlagerGlass
+      - DrinkGrapeJuice
+      - DrinkGreenTeaGlass
+      - DrinkGrogGlass
+      - DrinkHippiesDelightGlass
+      - DrinkIcedCoffeeGlass
+      - DrinkIcedGreenTeaGlass
+      - DrinkIcedBeerGlass
+      - DrinkIceCreamGlass
+      - IrishBoolGlass
+      - DrinkIrishSlammer
+      - DrinkIrishCoffeeGlass
+      - DrinkLemonadeGlass
+      - DrinkJackRoseGlass # Lua
+      - DrinkJungleBirdGlass # Lua
+      - DrinkKalimotxoGlass # Lua
+      - DrinkKiraSpecial
+      - DrinkLongIslandIcedTeaGlass
+      - DrinkManhattanGlass
+      - DrinkManlyDorfGlass
+      - DrinkMargaritaGlass
+      - DrinkMartiniGlass
+      - DrinkMeadGlass
+      - DrinkMilkshake
+      - DrinkMojito
+      - DrinkMonkeyBusinessGlass # Lua
+      - DrinkNTCahors
+      - DrinkPainkillerGlass
+      - DrinkPatronGlass
+      - DrinkPinaColadaGlass
+      - DrinkPoscaGlass
+      - DrinkRadlerGlass # Lua
+      - DrinkRedMeadGlass
+      - DrinkRewriter
+      - DrinkRoyRogersGlass
+      - DrinkRootBeerFloatGlass
+      - RubberneckGlass
+      - DrinkRumGlass
+      - DrinkSakeGlass
+      - DrinkSbitenGlass
+      - DrinkScrewdriverCocktailGlass
+      - DrinkShirleyTempleGlass
+      - DrinkSuiDreamGlass
+      - DrinkSingulo
+      - DrinkSoyLatte
+      - DrinkSyndicatebomb
+      - DrinkTequilaSunriseGlass
+      - DrinkThreeMileIslandGlass
+      - DrinkTortugaGlass # Lua
+      - DrinkToxinsSpecialGlass
+      - DrinkVampiroGlass # Lua
+      - DrinkVodkaMartiniGlass
+      - DrinkVodkaRedBool
+      - DrinkVodkaTonicGlass
+      - DrinkWatermelonJuice
+      - DrinkWatermelonWakeup
+      - DrinkWhiskeyColaGlass
+      - DrinkWhiskeySodaGlass
+      - DrinkWhiteRussianGlass
+      - DrinkWineGlass
+      - XenoBasherGlass
+      - DrinkShakeBlue
+      - DrinkShakeWhite
+      - DrinkTheMartinez
+      - DrinkMoonshineGlass
+    chance: 0.8
+    offset: 0.0
+    #rare
+    rarePrototypes:
+      - DrinkAcidSpitGlass
+      - DrinkAlliesCocktail
+      - DrinkAmasecGlass
+      - DrinkAtomicBombGlass
+      - DrinkDemonsBlood
+      - DrinkDoctorsDelightGlass
+      - DrinkNeurotoxinGlass
+      - DrinkNuclearColaGlass
+      - DrinkSilencerGlass
+      - DrinkShakeMeat
+      - DrinkShakeRobo
+      - DrinkHoochGlass
+      - DrinkBeepskySmashGlass
+      - DrinkBacchusBlessing # Lua
+    rareChance: 0.05

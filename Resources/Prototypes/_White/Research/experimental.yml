@@ -1,0 +1,29 @@
+# Tier 2
+
+- type: technology
+  id: NightVisionTech
+  name: research-technology-night-vision
+  entityIcon: ClothingEyesNightVisionGoggles
+  discipline: Experimental
+  tier: 2
+  cost: 15000 # LuaM: 20000 > 15000
+  recipeUnlocks:
+  - ClothingEyesNightVisionGoggles
+  - ClothingHelmetAttachmentNVGsBasic
+  technologyPrerequisites:
+  - SuperParts
+  position: 10, 4 # LuaM: 1, 15 > 10, 4
+
+- type: technology
+  id: ThermalVisionTech
+  name: research-technology-thermal-vision
+  entityIcon: ClothingEyesThermalVisionGoggles
+  discipline: Experimental
+  tier: 2
+  cost: 25000 # LuaM: 15000 > 25000
+  recipeUnlocks:
+  - ClothingEyesThermalVisionGoggles
+  - ClothingHelmetAttachmentInfraredBasic
+  technologyPrerequisites:
+  - NightVisionTech
+  position: 11, 4 # LuaM: 2, 15 > 11, 4

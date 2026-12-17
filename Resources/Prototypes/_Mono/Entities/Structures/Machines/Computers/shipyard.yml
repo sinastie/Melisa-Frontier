@@ -1,0 +1,192 @@
+- type: entity
+  id: ComputerShipyardUSSP
+  parent: ComputerShipyardBase
+  name: USSP shipyard console
+  description: Used to buy ships from USSP naval reserves.
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Ussp
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Ussp:
+        type: ShipyardConsoleBoundUserInterface
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_ussp
+    - map: ["computerLayerKeys"]
+      state: telesci_key
+  - type: ShipyardConsole
+    shipyardChannel: Ussp
+    secretShipyardChannel: Nfsd
+    ignoreBaseSaleRate: true # Fixed 70% sale rate.
+    canTransferDeed: false
+
+- type: entity
+  id: ComputerShipyardSHM
+  parent: ComputerShipyardBase
+  name: SHM shipyard console
+  description: Used to transfer ships from the SHM employ reserves.
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.SHM
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.SHM:
+        type: ShipyardConsoleBoundUserInterface
+  - type: Sprite
+    sprite: _Mono/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_SHM
+    - map: ["computerLayerKeys"]
+      state: gunnery_keys
+  - type: ShipyardConsole # LuaM: был внутри слоёв спрайта
+    shipyardChannel: Traffic # LuaM: SHM > Traffic, канала SHM нет
+    secretShipyardChannel: Nfsd
+    canTransferDeed: false
+
+- type: entity
+  id: ComputerShipyardDrakeIndustries
+  parent: ComputerShipyardBase
+  name: drake industries shipyard console
+  description: Used by Drake Industries affiliates to purchase specialty cargo shuttles.
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.DrakeIndustries
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.DrakeIndustries:
+        type: ShipyardConsoleBoundUserInterface
+  - type: Sprite
+    sprite: _Mono/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_DrakeIndustries
+    - map: ["computerLayerKeys"]
+      state: gunnery_keys
+  - type: ShipyardConsole # LuaM: был внутри слоёв спрайта
+    shipyardChannel: Traffic # LuaM: SHM > Traffic, канала SHM нет
+    secretShipyardChannel: Nfsd
+    canTransferDeed: false
+
+- type: entity
+  id: ComputerShipyardViper
+  parent: ComputerShipyardBase
+  name: Viper Group shipyard console
+  description: Used to import ships from various manufacturers.
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Viper
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Viper:
+        type: ShipyardConsoleBoundUserInterface
+  - type: Sprite
+    sprite: _Mono/Structures/Machines/computers.rsi
+    layers: #Reusing as the DI computer sprites aren't in use to my knowledge.
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_DrakeIndustries
+    - map: ["computerLayerKeys"]
+      state: gunnery_keys
+  - type: ShipyardConsole
+    shipyardChannel: Traffic
+    ignoreBaseSaleRate: false
+    canTransferDeed: false
+
+- type: entity
+  id: ComputerShipyardMMC
+  parent: ComputerShipyardBase
+  name: MMC shipyard console
+  description: Used to transfer ships from the MMC employ reserves.
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Mieyo
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Mieyo:
+        type: ShipyardConsoleBoundUserInterface
+  - type: Sprite
+    sprite: _Mono/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_MMC
+    - map: ["computerLayerKeys"]
+      state: gunnery_keys
+  - type: ShipyardConsole # LuaM: был внутри слоёв спрайта
+    shipyardChannel: Mieyo
+    canTransferDeed: false
+
+- type: entity
+  id: ComputerShipyardZvezda
+  parent: BaseCarrierComputer # Don't tell anyone.
+  name: zvezda shipyard console
+  description: Used to purchase and sell "shuttles".
+  components:
+  - type: ShipyardListing
+    #hullmods: # Dont uncomment until wall rotations from replacement are fixed. I'm piss lazy right now.
+    #- DecayedHull
+    shuttles:
+    - Horsefly
+    - Mite
+    - Mudskipper
+    - Tick
+    - Sellsword
+    - Xinhua
+    - Duran
+    - Sabinemk2
+    - Guppy
+    - Sakuratsu
+    - Tiger
+    - Zhuangzi
+    - Shuilian
+    #LuaM remove - Skalpel
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_scrapyard
+    - map: ["computerLayerKeys"]
+      state: telesci_key
+  - type: CompanyAccessReader
+    requiredCompanies:
+    - TSF
+    - TSFHighComm # LuaM
+    inverted: true

@@ -1,0 +1,12 @@
+ent-CopperOre = малахит
+    .suffix = Полный
+    .desc = { ent-OreBase.desc }
+ent-CopperOre1 = { ent-CopperOre }
+    .suffix = 1
+    .desc = { ent-CopperOre.desc }
+ent-LithiumOre = литиевая руда
+    .suffix = Полный
+    .desc = { ent-OreBase.desc }
+ent-LithiumOre1 = { ent-LithiumOre }
+    .suffix = 1
+    .desc = { ent-LithiumOre.desc }

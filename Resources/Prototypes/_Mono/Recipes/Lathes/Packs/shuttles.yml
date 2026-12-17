@@ -1,0 +1,21 @@
+- type: latheRecipePack
+  id: MonoAdvancedShuttleComponents
+  recipes:
+#  - ShieldControlComputerCircuitboard
+  - GunneryControlComputerCircuitboard
+#  - MachineShieldMS225Circuitboard
+  - MachineDriveCTLA25Circuitboard
+  - MachineDriveCTLA25sCircuitboard
+  - MachineDriveCTLA50Circuitboard
+  - MachineGCSLowCircuitboard
+  - MachineGCSMediumCircuitboard
+  - MachineGCSHighCircuitboard
+  - MilitaryTechfabMachineCircuitboard # LuaM
+  - AdvancedRadarConsoleCircuitboard
+  # - ComputerIFFCircuitboard # LuaM: only VG and Syndicate ships have this console
+  - MachineShieldMS100Circuitboard
+  - MachineShieldMS250Circuitboard
+  - MachineShieldMS500Circuitboard
+  - LargeThrusterMachineCircuitboard
+  - MachineAmmoLoaderCircuitboard # LuaM
+  - MachineAmmoLoaderSmallCircuitboard # LuaM

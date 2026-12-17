@@ -1,0 +1,9 @@
+ent-MobBoomroach = бумтаракамоль
+    .desc = У этой маленькой таракамоли на спине привязан China-Lake! Зачем и как?
+    .suffix = { ent-SimpleMobBase.suffix }
+ent-MobImperiRoach = имперотаракамоль
+    .desc = Перепрофилированный и отлично обученный элитный боец Авангарда. Осторожно: взрывной характер.
+    .suffix = { ent-SimpleMobBase.suffix }
+ent-MobOwORoach = OwO-таракамоль
+    .desc = Генетический эксперимент по скрещиванию таракамолей и кошек. Слишком далеко зашли или недостаточно далеко?
+    .suffix = { ent-SimpleMobBase.suffix }

@@ -1,0 +1,66 @@
+- type: radioChannel
+  id: Ussp
+  name: chat-radio-ussp
+  keycode: 'з' # LuaM: p > з
+  frequency: 1723
+  color: "#b2224b"
+  longRange: true
+
+# - type: radioChannel
+#  id: UsspCommand
+#  name: chat-radio-ussp-command
+#  keycode: 'i'
+#  frequency: 1725
+#  color: "#ff0026"
+#  longRange: true
+
+- type: radioChannel
+  id: Letoferol
+  name: chat-radio-letoferol
+  keycode: 'д' # LuaM: l > д
+  color: "#fcba03"
+  longRange: true
+
+- type: radioChannel
+  id: CorticalBorer
+  name: chat-radio-cortical-borer
+  keycode: 'я' # LuaM: z > я
+  color: "#d842fc"
+  longRange: true
+
+- type: radioChannel
+  id: Remnants
+  name: chat-radio-remnants
+  keycode: 'у' # LuaM: j > у
+  color: "#21b0a4"
+  longRange: true
+
+- type: radioChannel
+  id: Viper
+  name: chat-radio-viper
+  keycode: 'ш' # LuaM: i > ш
+  frequency: 1753
+  color: "#ff4242" #Brighter color used for visual clarity.
+  longRange: true
+
+- type: radioChannel
+  id: Freeport
+  name: chat-radio-freeport
+  keycode: 'щ' # LuaM: o > щ
+  frequency: 1761
+  color: "#b87333"
+  longRange: true
+
+- type: radioChannel
+  id: Mieyo
+  name: chat-radio-mieyo
+  keycode: 'э' # LuaM: a > э
+  frequency: 1532
+  color: "#fca503"
+
+- type: radioChannel
+  id: MieyoCommand
+  name: chat-radio-mieyo-command
+  keycode: '1'
+  frequency: 1536
+  color: "#AAAAAA"

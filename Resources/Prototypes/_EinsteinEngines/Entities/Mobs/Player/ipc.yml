@@ -1,0 +1,160 @@
+- type: entity
+  id: MobIPC
+  parent: PlayerSiliconHumanoidBase
+  name: Urist McPositronic
+  description: A positronic brain in a metal body.
+  components:
+  - type: RpPanelOwner # LuaM
+  - type: LanguageKnowledge # Einstein Engines - Languages
+    speaks:
+    - TauCetiBasic
+    - RobotTalk
+    understands:
+    - TauCetiBasic
+    - RobotTalk
+  - type: HarpySinger
+  - type: Instrument
+    allowPercussion: true
+    allowProgramChange: true
+    program: 52
+  - type: SwappableInstrument
+    instrumentList:
+      "Daw": { 0: 0 }
+  - type: UserInterface
+    interfaces:
+      enum.InstrumentUiKey.Key:
+        type: InstrumentBoundUserInterface
+      enum.VoiceMaskUIKey.Key:
+        type: VoiceMaskBoundUserInterface
+      enum.HumanoidMarkingModifierKey.Key:
+        type: HumanoidMarkingModifierBoundUserInterface
+      enum.StrippingUiKey.Key:
+        type: StrippableBoundUserInterface
+      enum.SurgeryUIKey.Key: # Shitmed
+        type: SurgeryBui
+      enum.HeadsetChannelsUiKey.Key: # LuaM
+        type: HeadsetChannelsBoundUserInterface
+  - type: PowerCellSlot
+    cellSlotId: cell_slot
+    fitsInCharger: true
+  - type: ItemSlots
+    slots:
+      cell_slot:
+        locked: true
+        name: power-cell-slot-component-slot-name-default
+        startingItem: PowerCellMedium
+        blacklist: # LuaM: mech power cages are far too big for an IPC
+          tags:
+          - PowerCage
+  - type: BatterySlotRequiresLock
+    itemSlot: cell_slot
+  - type: EncryptionHolderRequiresLock
+  - type: SiliconEmitSoundOnDrained
+    sound: "/Audio/_Goobstation/Voice/IPC/energy_low.ogg" # Goobstation - ipc audio
+    minInterval: 8
+    maxInterval: 12
+    popUp: "silicon-power-low"
+  - type: Lock
+    locked: true
+    lockOnClick: false
+    unlockOnClick: false
+    lockTime: 5
+    unlockTime: 5
+  - type: InteractionPopup
+    successChance: 1
+    interactSuccessString: hugging-success-generic
+    interactSuccessSound: /Audio/Effects/thudswoosh.ogg
+    messagePerceivedByOthers: hugging-success-generic-others
+  - type: NpcFactionMember
+    factions:
+    - NanoTrasen
+  - type: StandingState
+  - type: MobState
+    allowedStates:
+    - Alive
+    - Dead # why did EE just not remove the state and instead made them crit at 119.999???
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      150: Dead # LuaM - 100 -> 150
+    stateAlertDict:
+      Alive: BorgHealth
+      Critical: BorgCrit
+      Dead: BorgDead
+  - type: TypingIndicator
+    proto: robot
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTypeTrigger
+        damageType: Blunt
+        damage: 400
+      behaviors:
+      - !type:GibBehavior { }
+  # LuaM: IPCs are not slowed down by damage
+  # - type: SlowOnDamage
+  #   speedModifierThresholds:
+  #     90: 0.8 # LuaM 60 -> 90 / 0.7 -> 0.8
+  #     115: 0.5 # LuaM 90 -> 115
+  #     140: 0.3 # LuaM 120 -> 140
+  - type: SiliconDownOnDead
+  - type: Inventory
+    templateId: ipc
+  - type: GuideHelp
+    guides:
+    - IPC
+  - type: Silicon
+    entityType: enum.SiliconType.Player
+    batteryPowered: true
+    drainPerSecond: 0.65 # 1.5 -> 0.65 - Mono
+    chargeThresholdMid: 0.80
+    chargeThresholdLow: 0.35
+    chargeThresholdCritical: 0.10
+    speedModifierThresholds:
+      4: 1
+      3: 1
+      2: 0.80
+      1: 0.45
+      0: 0.00
+  - type: BatteryDrinker
+  - type: EncryptionKeyHolder
+    keySlots: 18 # LuaM - 8 -> 18
+    examineWhileLocked: false
+    keysExtractionMethod: Cutting
+    keysUnlocked: false
+  - type: ActiveRadio
+  - type: IntrinsicRadioReceiver
+  - type: IntrinsicRadioTransmitter
+  # LuaM start: same channels UI and built-in tunable radio as headsets
+  - type: HeadsetChannelToggle
+  - type: HeadsetTunableRadio
+  # LuaM end
+  # LuaM-start: random error sound on shutdown, from damage or overheating alike
+  - type: DeathSound
+    sound:
+      collection: IpcShutdownError
+  # LuaM-end
+  - type: DeadStartupButton
+    sound:
+      path: /Audio/_EinsteinEngines/Effects/Silicon/startup.ogg
+  # Erro de linter
+  #   - type: Wires
+  #     layoutId: IPC
+  - type: EmitBuzzWhileDamaged
+  - type: DamagedSiliconSpeech # LuaM
+  - type: CanHostGuardian
+  - type: WeldingHealable
+  - type: RetroMonitorView # Mono
+
+- type: entity
+  save: false
+  name: Urist McPositronic
+  parent: MobHumanDummy
+  id: MobIPCDummy
+  categories: [ HideSpawnMenu ] # Goobstation
+  description: A dummy IPC meant to be used in character setup.
+  components:
+  - type: HumanoidAppearance
+    species: IPC
+  - type: Inventory
+    templateId: ipc

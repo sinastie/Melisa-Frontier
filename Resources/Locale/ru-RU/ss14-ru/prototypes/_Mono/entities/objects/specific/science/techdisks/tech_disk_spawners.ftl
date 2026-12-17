@@ -1,0 +1,9 @@
+ent-SpawnLootTechDisksT1 = случайные технодиски T1
+ent-SpawnLootTechDisksT2Faction = случайные фракционные техдиски T2
+    .desc = { ent-MarkerBasePlaceFree.desc }
+ent-SpawnLootTechDisksT2Mech = случайные техдиски мехов T2
+    .desc = { ent-MarkerBasePlaceFree.desc }
+ent-SpawnLootTechDisksT3Mech = случайные техдиски мехов T3
+    .desc = { ent-MarkerBasePlaceFree.desc }
+ent-SpawnLootTechDisksT3Fracture = случайные техдиски «Разлома» T3
+    .desc = { ent-MarkerBasePlaceFree.desc }

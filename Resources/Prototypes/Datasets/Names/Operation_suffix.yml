@@ -1,0 +1,6 @@
+# LuaM: dataset > localizedDataset, the Russian names already live in datasets/names/operation_suffix.ftl
+- type: localizedDataset
+  id: operationSuffix
+  values:
+    prefix: names-operation-suffix-dataset-
+    count: 102

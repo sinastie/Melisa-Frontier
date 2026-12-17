@@ -1,0 +1,88 @@
+- type: technology
+  id: XenopsychologyResearch
+  name: research-technology-xenopsychology
+  entityIcon: MachineCarpCaller
+  discipline: Experimental
+  tier: 1
+  cost: 35000
+  recipeUnlocks:
+  - CarpCallerMachineCircuitboard
+  - ClothingOuterHardsuitCarp
+  technologyPrerequisites:
+  - BasicParts
+  position: 5, 11 # LuaM: 1, -5 > 5, 11
+
+- type: technology
+  id: BluespaceTethering
+  name: research-technology-bluespace-tethering
+  entityIcon: ClothingShoesBootsMagVoid
+  discipline: Experimental
+  tier: 2 # normal magboots are t1 so t2
+  cost: 25000
+  recipeUnlocks:
+  - ClothingShoesBootsMagVoid
+  technologyPrerequisites:
+  - MagnetsTech
+  position: 7, 6 # LuaM: -2, -2 > 7, 6
+
+- type: technology
+  id: BasicResearch
+  name: research-technology-basic-research
+  entityIcon: AnomalyScanner
+  discipline: Experimental
+  tier: 1
+  cost: 8000
+  recipeUnlocks:
+  - AnomalyScanner
+  - AnomalyLocator
+  - AnomalyLocatorWide
+  - BorgModuleAnomaly
+  - APECircuitboard
+  - AnomalyVesselCircuitboard
+  - NodeScanner
+  - BorgModuleArtifact
+  - AnalysisComputerCircuitboard
+  - ArtifactAnalyzerMachineCircuitboard
+  - ProximitySensor
+  technologyPrerequisites:
+  - BasicParts
+  position: 10, 11 # LuaM: -1, -1 > 10, 11
+
+- type: technology
+  id: BasicParts
+  name: research-technology-basic-parts
+  entityIcon: CapacitorStockPart
+  discipline: Experimental
+  tier: 1
+  cost: 5000
+  position: 8, 12 # LuaM: 0, 0 > 8, 12
+
+- type: technology
+  id: AdvancedResearch
+  name: research-technology-advanced-research
+  entityIcon: WeaponPistolCHIMP
+  discipline: Experimental
+  tier: 2
+  cost: 17500
+  recipeUnlocks:
+  - WeaponGauntletGorilla
+  - ArtifactCrusherMachineCircuitboard
+  - WeaponPistolCHIMP
+  # - AnomalySynchronizerCircuitboard # LuaM
+  - AnomalyVesselExperimentalCircuitboard
+  technologyPrerequisites:
+  - BasicResearch
+  position: 10, 10 # LuaM: -1, -2 > 10, 10
+
+- type: technology
+  id: DataFarmingTechnology
+  name: research-technology-data-farms
+  entityIcon: DatafarmCrypto
+  discipline: Experimental
+  tier: 3
+  cost: 25000
+  recipeUnlocks:
+  - DataFarmCryptoCircuitboard # LuaM: DataFarmResearchCircuitboard > DataFarmCryptoCircuitboard
+  technologyPrerequisites:
+  - SuperParts
+  position: 7, 3 # LuaM: 1, 18 > 7, 3

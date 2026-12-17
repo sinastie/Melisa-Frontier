@@ -1,0 +1,837 @@
+- type: loadout
+  id: MelisaLoadoutClothingBraAdjutant
+  equipment:
+    bra: ClothingBraAdjutant
+
+- type: loadout
+  id: MelisaLoadoutClothingBraAssblastusa
+  equipment:
+    bra: ClothingBraAssblastusa
+
+- type: loadout
+  id: MelisaLoadoutClothingBraBikini
+  equipment:
+    bra: ClothingBraBikini
+
+- type: loadout
+  id: MelisaLoadoutClothingBraBlack
+  equipment:
+    bra: ClothingBraBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingBraBlueshield
+  equipment:
+    bra: ClothingBraBlueshield
+
+- type: loadout
+  id: MelisaLoadoutClothingBraBralette
+  equipment:
+    bra: ClothingBraBralette
+
+- type: loadout
+  id: MelisaLoadoutClothingBraCMO
+  equipment:
+    bra: ClothingBraCMO
+
+- type: loadout
+  id: MelisaLoadoutClothingBraCaptain
+  equipment:
+    bra: ClothingBraCaptain
+
+- type: loadout
+  id: MelisaLoadoutClothingBraCaptainBlack
+  equipment:
+    bra: ClothingBraCaptainBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingBraCaptainWhite
+  equipment:
+    bra: ClothingBraCaptainWhite
+
+- type: loadout
+  id: MelisaLoadoutClothingBraCentComm
+  equipment:
+    bra: ClothingBraCentComm
+
+- type: loadout
+  id: MelisaLoadoutClothingBraChiefEngineer
+  equipment:
+    bra: ClothingBraChiefEngineer
+
+- type: loadout
+  id: MelisaLoadoutClothingBraChristmas
+  equipment:
+    bra: ClothingBraChristmas
+
+- type: loadout
+  id: MelisaLoadoutClothingBraCommie
+  equipment:
+    bra: ClothingBraCommie
+
+- type: loadout
+  id: MelisaLoadoutClothingBraHeadOfPersonnel
+  equipment:
+    bra: ClothingBraHeadOfPersonnel
+
+- type: loadout
+  id: MelisaLoadoutClothingBraHeadOfSecurity
+  equipment:
+    bra: ClothingBraHeadOfSecurity
+
+- type: loadout
+  id: MelisaLoadoutClothingBraKinky
+  equipment:
+    bra: ClothingBraKinky
+
+- type: loadout
+  id: MelisaLoadoutClothingBraLace
+  equipment:
+    bra: ClothingBraLace
+
+- type: loadout
+  id: MelisaLoadoutClothingBraNanoTrasenRepresentative
+  equipment:
+    bra: ClothingBraNanoTrasenRepresentative
+
+- type: loadout
+  id: MelisaLoadoutClothingBraNekoBlack
+  equipment:
+    bra: ClothingBraNekoBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingBraNekoWhite
+  equipment:
+    bra: ClothingBraNekoWhite
+
+- type: loadout
+  id: MelisaLoadoutClothingBraPink
+  equipment:
+    bra: ClothingBraPink
+
+- type: loadout
+  id: MelisaLoadoutClothingBraPurple
+  equipment:
+    bra: ClothingBraPurple
+
+- type: loadout
+  id: MelisaLoadoutClothingBraQuartermaster
+  equipment:
+    bra: ClothingBraQuartermaster
+
+- type: loadout
+  id: MelisaLoadoutClothingBraResearchDirector
+  equipment:
+    bra: ClothingBraResearchDirector
+
+- type: loadout
+  id: MelisaLoadoutClothingBraSport
+  equipment:
+    bra: ClothingBraSport
+
+- type: loadout
+  id: MelisaLoadoutClothingBraStrapless
+  equipment:
+    bra: ClothingBraStrapless
+
+- type: loadout
+  id: MelisaLoadoutClothingBraThong
+  equipment:
+    bra: ClothingBraThong
+
+- type: loadout
+  id: MelisaLoadoutClothingBraTshirtBlack
+  equipment:
+    bra: ClothingBraTshirtBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingBraTshirtBlue
+  equipment:
+    bra: ClothingBraTshirtBlue
+
+- type: loadout
+  id: MelisaLoadoutClothingBraTshirtBrown
+  equipment:
+    bra: ClothingBraTshirtBrown
+
+- type: loadout
+  id: MelisaLoadoutClothingBraTshirtGreen
+  equipment:
+    bra: ClothingBraTshirtGreen
+
+- type: loadout
+  id: MelisaLoadoutClothingBraTshirtGrey
+  equipment:
+    bra: ClothingBraTshirtGrey
+
+- type: loadout
+  id: MelisaLoadoutClothingBraTshirtLightBlue
+  equipment:
+    bra: ClothingBraTshirtLightBlue
+
+- type: loadout
+  id: MelisaLoadoutClothingBraTshirtOrange
+  equipment:
+    bra: ClothingBraTshirtOrange
+
+- type: loadout
+  id: MelisaLoadoutClothingBraTshirtPurple
+  equipment:
+    bra: ClothingBraTshirtPurple
+
+- type: loadout
+  id: MelisaLoadoutClothingBraTshirtRed
+  equipment:
+    bra: ClothingBraTshirtRed
+
+- type: loadout
+  id: MelisaLoadoutClothingBraTshirtWhite
+  equipment:
+    bra: ClothingBraTshirtWhite
+
+- type: loadout
+  id: MelisaLoadoutClothingBraTshirtYellow
+  equipment:
+    bra: ClothingBraTshirtYellow
+
+- type: loadout
+  id: MelisaLoadoutClothingBraUk
+  equipment:
+    bra: ClothingBraUk
+
+- type: loadout
+  id: MelisaLoadoutClothingFishnet
+  equipment:
+    socks: ClothingFishnet
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeAce
+  equipment:
+    socks: ClothingKneeAce
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeAsblastusa
+  equipment:
+    socks: ClothingKneeAsblastusa
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeBee
+  equipment:
+    socks: ClothingKneeBee
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeBlack
+  equipment:
+    socks: ClothingKneeBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeCommie
+  equipment:
+    socks: ClothingKneeCommie
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeFishnet
+  equipment:
+    socks: ClothingKneeFishnet
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeRainbow
+  equipment:
+    socks: ClothingKneeRainbow
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeStriped
+  equipment:
+    socks: ClothingKneeStriped
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeThin
+  equipment:
+    socks: ClothingKneeThin
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeTrans
+  equipment:
+    socks: ClothingKneeTrans
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeUk
+  equipment:
+    socks: ClothingKneeUk
+
+- type: loadout
+  id: MelisaLoadoutClothingKneeWhite
+  equipment:
+    socks: ClothingKneeWhite
+
+- type: loadout
+  id: MelisaLoadoutClothingNormBlack
+  equipment:
+    socks: ClothingNormBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingNormWhite
+  equipment:
+    socks: ClothingNormWhite
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManAdjutant
+  equipment:
+    pants: ClothingPantsManAdjutant
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManAssblastusa
+  equipment:
+    pants: ClothingPantsManAssblastusa
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManBlueshield
+  equipment:
+    pants: ClothingPantsManBlueshield
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManBoxers
+  equipment:
+    pants: ClothingPantsManBoxers
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManBriefs
+  equipment:
+    pants: ClothingPantsManBriefs
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManCMO
+  equipment:
+    pants: ClothingPantsManCMO
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManCaptain
+  equipment:
+    pants: ClothingPantsManCaptain
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManCaptainBlack
+  equipment:
+    pants: ClothingPantsManCaptainBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManCaptainWhite
+  equipment:
+    pants: ClothingPantsManCaptainWhite
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManCentComm
+  equipment:
+    pants: ClothingPantsManCentComm
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManChiefEngineer
+  equipment:
+    pants: ClothingPantsManChiefEngineer
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManChristmas
+  equipment:
+    pants: ClothingPantsManChristmas
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManCommie
+  equipment:
+    pants: ClothingPantsManCommie
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManHeadOfPersonnel
+  equipment:
+    pants: ClothingPantsManHeadOfPersonnel
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManHeadOfSecurity
+  equipment:
+    pants: ClothingPantsManHeadOfSecurity
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManHearts
+  equipment:
+    pants: ClothingPantsManHearts
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManKinky
+  equipment:
+    pants: ClothingPantsManKinky
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManLongjohns
+  equipment:
+    pants: ClothingPantsManLongjohns
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManMankini
+  equipment:
+    pants: ClothingPantsManMankini
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManNanoTrasenRepresentative
+  equipment:
+    pants: ClothingPantsManNanoTrasenRepresentative
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManQuartermaster
+  equipment:
+    pants: ClothingPantsManQuartermaster
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManResearchDirector
+  equipment:
+    pants: ClothingPantsManResearchDirector
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManStripe
+  equipment:
+    pants: ClothingPantsManStripe
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsManUk
+  equipment:
+    pants: ClothingPantsManUk
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanAdjutant
+  equipment:
+    pants: ClothingPantsWomanAdjutant
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanAssblastusa
+  equipment:
+    pants: ClothingPantsWomanAssblastusa
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanBikini
+  equipment:
+    pants: ClothingPantsWomanBikini
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanBlack
+  equipment:
+    pants: ClothingPantsWomanBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanBlueshield
+  equipment:
+    pants: ClothingPantsWomanBlueshield
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanBralette
+  equipment:
+    pants: ClothingPantsWomanBralette
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanCMO
+  equipment:
+    pants: ClothingPantsWomanCMO
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanCaptain
+  equipment:
+    pants: ClothingPantsWomanCaptain
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanCaptainBlack
+  equipment:
+    pants: ClothingPantsWomanCaptainBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanCaptainWhite
+  equipment:
+    pants: ClothingPantsWomanCaptainWhite
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanCentComm
+  equipment:
+    pants: ClothingPantsWomanCentComm
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanChiefEngineer
+  equipment:
+    pants: ClothingPantsWomanChiefEngineer
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanChristmas
+  equipment:
+    pants: ClothingPantsWomanChristmas
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanCommie
+  equipment:
+    pants: ClothingPantsWomanCommie
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanHeadOfPersonnel
+  equipment:
+    pants: ClothingPantsWomanHeadOfPersonnel
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanHeadOfSecurity
+  equipment:
+    pants: ClothingPantsWomanHeadOfSecurity
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanKinky
+  equipment:
+    pants: ClothingPantsWomanKinky
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanLace
+  equipment:
+    pants: ClothingPantsWomanLace
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanNanoTrasenRepresentative
+  equipment:
+    pants: ClothingPantsWomanNanoTrasenRepresentative
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanNekoBlack
+  equipment:
+    pants: ClothingPantsWomanNekoBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanNekoWhite
+  equipment:
+    pants: ClothingPantsWomanNekoWhite
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanPink
+  equipment:
+    pants: ClothingPantsWomanPink
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanPurple
+  equipment:
+    pants: ClothingPantsWomanPurple
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanQuartermaster
+  equipment:
+    pants: ClothingPantsWomanQuartermaster
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanResearchDirector
+  equipment:
+    pants: ClothingPantsWomanResearchDirector
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanSport
+  equipment:
+    pants: ClothingPantsWomanSport
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanStrapless
+  equipment:
+    pants: ClothingPantsWomanStrapless
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanThong
+  equipment:
+    pants: ClothingPantsWomanThong
+
+- type: loadout
+  id: MelisaLoadoutClothingPantsWomanUk
+  equipment:
+    pants: ClothingPantsWomanUk
+
+- type: loadout
+  id: MelisaLoadoutClothingPantyhose
+  equipment:
+    socks: ClothingPantyhose
+
+- type: loadout
+  id: MelisaLoadoutClothingShortBlack
+  equipment:
+    socks: ClothingShortBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingShortWhite
+  equipment:
+    socks: ClothingShortWhite
+
+- type: loadout
+  id: MelisaLoadoutClothingStockingsBlackSheer
+  equipment:
+    socks: ClothingStockingsBlackSheer
+
+- type: loadout
+  id: MelisaLoadoutClothingStockingsBlue
+  equipment:
+    socks: ClothingStockingsBlue
+
+- type: loadout
+  id: MelisaLoadoutClothingStockingsCyan
+  equipment:
+    socks: ClothingStockingsCyan
+
+- type: loadout
+  id: MelisaLoadoutClothingStockingsDpink
+  equipment:
+    socks: ClothingStockingsDpink
+
+- type: loadout
+  id: MelisaLoadoutClothingStockingsGarter
+  equipment:
+    socks: ClothingStockingsGarter
+
+- type: loadout
+  id: MelisaLoadoutClothingStockingsGreen
+  equipment:
+    socks: ClothingStockingsGreen
+
+- type: loadout
+  id: MelisaLoadoutClothingStockingsOrange
+  equipment:
+    socks: ClothingStockingsOrange
+
+- type: loadout
+  id: MelisaLoadoutClothingStockingsPurple
+  equipment:
+    socks: ClothingStockingsPurple
+
+- type: loadout
+  id: MelisaLoadoutClothingStockingsWhiteSheer
+  equipment:
+    socks: ClothingStockingsWhiteSheer
+
+- type: loadout
+  id: MelisaLoadoutClothingStockingslpink
+  equipment:
+    socks: ClothingStockingslpink
+
+- type: loadout
+  id: MelisaLoadoutClothingThighAce
+  equipment:
+    socks: ClothingThighAce
+
+- type: loadout
+  id: MelisaLoadoutClothingThighAsblastusa
+  equipment:
+    socks: ClothingThighAsblastusa
+
+- type: loadout
+  id: MelisaLoadoutClothingThighBee
+  equipment:
+    socks: ClothingThighBee
+
+- type: loadout
+  id: MelisaLoadoutClothingThighBlack
+  equipment:
+    socks: ClothingThighBlack
+
+- type: loadout
+  id: MelisaLoadoutClothingThighChristmas
+  equipment:
+    socks: ClothingThighChristmas
+
+- type: loadout
+  id: MelisaLoadoutClothingThighCommie
+  equipment:
+    socks: ClothingThighCommie
+
+- type: loadout
+  id: MelisaLoadoutClothingThighFishnet
+  equipment:
+    socks: ClothingThighFishnet
+
+- type: loadout
+  id: MelisaLoadoutClothingThighRainbow
+  equipment:
+    socks: ClothingThighRainbow
+
+- type: loadout
+  id: MelisaLoadoutClothingThighStriped
+  equipment:
+    socks: ClothingThighStriped
+
+- type: loadout
+  id: MelisaLoadoutClothingThighThin
+  equipment:
+    socks: ClothingThighThin
+
+- type: loadout
+  id: MelisaLoadoutClothingThighTrans
+  equipment:
+    socks: ClothingThighTrans
+
+- type: loadout
+  id: MelisaLoadoutClothingThighUk
+  equipment:
+    socks: ClothingThighUk
+
+- type: loadout
+  id: MelisaLoadoutClothingThighWhite
+  equipment:
+    socks: ClothingThighWhite
+
+- type: loadout
+  id: MelisaLoadoutClothingUnderSocksBee
+  equipment:
+    socks: ClothingUnderSocksBee
+
+- type: loadout
+  id: MelisaLoadoutClothingUnderSocksCoder
+  equipment:
+    socks: ClothingUnderSocksCoder
+
+- type: loadoutGroup
+  id: MelisaBra
+  name: loadout-group-melisa-bra
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - MelisaLoadoutClothingBraAdjutant
+  - MelisaLoadoutClothingBraAssblastusa
+  - MelisaLoadoutClothingBraBikini
+  - MelisaLoadoutClothingBraBlack
+  - MelisaLoadoutClothingBraBlueshield
+  - MelisaLoadoutClothingBraBralette
+  - MelisaLoadoutClothingBraCMO
+  - MelisaLoadoutClothingBraCaptain
+  - MelisaLoadoutClothingBraCaptainBlack
+  - MelisaLoadoutClothingBraCaptainWhite
+  - MelisaLoadoutClothingBraCentComm
+  - MelisaLoadoutClothingBraChiefEngineer
+  - MelisaLoadoutClothingBraChristmas
+  - MelisaLoadoutClothingBraCommie
+  - MelisaLoadoutClothingBraHeadOfPersonnel
+  - MelisaLoadoutClothingBraHeadOfSecurity
+  - MelisaLoadoutClothingBraKinky
+  - MelisaLoadoutClothingBraLace
+  - MelisaLoadoutClothingBraNanoTrasenRepresentative
+  - MelisaLoadoutClothingBraNekoBlack
+  - MelisaLoadoutClothingBraNekoWhite
+  - MelisaLoadoutClothingBraPink
+  - MelisaLoadoutClothingBraPurple
+  - MelisaLoadoutClothingBraQuartermaster
+  - MelisaLoadoutClothingBraResearchDirector
+  - MelisaLoadoutClothingBraSport
+  - MelisaLoadoutClothingBraStrapless
+  - MelisaLoadoutClothingBraThong
+  - MelisaLoadoutClothingBraTshirtBlack
+  - MelisaLoadoutClothingBraTshirtBlue
+  - MelisaLoadoutClothingBraTshirtBrown
+  - MelisaLoadoutClothingBraTshirtGreen
+  - MelisaLoadoutClothingBraTshirtGrey
+  - MelisaLoadoutClothingBraTshirtLightBlue
+  - MelisaLoadoutClothingBraTshirtOrange
+  - MelisaLoadoutClothingBraTshirtPurple
+  - MelisaLoadoutClothingBraTshirtRed
+  - MelisaLoadoutClothingBraTshirtWhite
+  - MelisaLoadoutClothingBraTshirtYellow
+  - MelisaLoadoutClothingBraUk
+
+- type: loadoutGroup
+  id: MelisaPants
+  name: loadout-group-melisa-pants
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - MelisaLoadoutClothingPantsManAdjutant
+  - MelisaLoadoutClothingPantsManAssblastusa
+  - MelisaLoadoutClothingPantsManBlueshield
+  - MelisaLoadoutClothingPantsManBoxers
+  - MelisaLoadoutClothingPantsManBriefs
+  - MelisaLoadoutClothingPantsManCMO
+  - MelisaLoadoutClothingPantsManCaptain
+  - MelisaLoadoutClothingPantsManCaptainBlack
+  - MelisaLoadoutClothingPantsManCaptainWhite
+  - MelisaLoadoutClothingPantsManCentComm
+  - MelisaLoadoutClothingPantsManChiefEngineer
+  - MelisaLoadoutClothingPantsManChristmas
+  - MelisaLoadoutClothingPantsManCommie
+  - MelisaLoadoutClothingPantsManHeadOfPersonnel
+  - MelisaLoadoutClothingPantsManHeadOfSecurity
+  - MelisaLoadoutClothingPantsManHearts
+  - MelisaLoadoutClothingPantsManKinky
+  - MelisaLoadoutClothingPantsManLongjohns
+  - MelisaLoadoutClothingPantsManMankini
+  - MelisaLoadoutClothingPantsManNanoTrasenRepresentative
+  - MelisaLoadoutClothingPantsManQuartermaster
+  - MelisaLoadoutClothingPantsManResearchDirector
+  - MelisaLoadoutClothingPantsManStripe
+  - MelisaLoadoutClothingPantsManUk
+  - MelisaLoadoutClothingPantsWomanAdjutant
+  - MelisaLoadoutClothingPantsWomanAssblastusa
+  - MelisaLoadoutClothingPantsWomanBikini
+  - MelisaLoadoutClothingPantsWomanBlack
+  - MelisaLoadoutClothingPantsWomanBlueshield
+  - MelisaLoadoutClothingPantsWomanBralette
+  - MelisaLoadoutClothingPantsWomanCMO
+  - MelisaLoadoutClothingPantsWomanCaptain
+  - MelisaLoadoutClothingPantsWomanCaptainBlack
+  - MelisaLoadoutClothingPantsWomanCaptainWhite
+  - MelisaLoadoutClothingPantsWomanCentComm
+  - MelisaLoadoutClothingPantsWomanChiefEngineer
+  - MelisaLoadoutClothingPantsWomanChristmas
+  - MelisaLoadoutClothingPantsWomanCommie
+  - MelisaLoadoutClothingPantsWomanHeadOfPersonnel
+  - MelisaLoadoutClothingPantsWomanHeadOfSecurity
+  - MelisaLoadoutClothingPantsWomanKinky
+  - MelisaLoadoutClothingPantsWomanLace
+  - MelisaLoadoutClothingPantsWomanNanoTrasenRepresentative
+  - MelisaLoadoutClothingPantsWomanNekoBlack
+  - MelisaLoadoutClothingPantsWomanNekoWhite
+  - MelisaLoadoutClothingPantsWomanPink
+  - MelisaLoadoutClothingPantsWomanPurple
+  - MelisaLoadoutClothingPantsWomanQuartermaster
+  - MelisaLoadoutClothingPantsWomanResearchDirector
+  - MelisaLoadoutClothingPantsWomanSport
+  - MelisaLoadoutClothingPantsWomanStrapless
+  - MelisaLoadoutClothingPantsWomanThong
+  - MelisaLoadoutClothingPantsWomanUk
+
+- type: loadoutGroup
+  id: MelisaSocks
+  name: loadout-group-melisa-socks
+  minLimit: 0
+  maxLimit: 1
+  loadouts:
+  - MelisaLoadoutClothingFishnet
+  - MelisaLoadoutClothingKneeAce
+  - MelisaLoadoutClothingKneeAsblastusa
+  - MelisaLoadoutClothingKneeBee
+  - MelisaLoadoutClothingKneeBlack
+  - MelisaLoadoutClothingKneeCommie
+  - MelisaLoadoutClothingKneeFishnet
+  - MelisaLoadoutClothingKneeRainbow
+  - MelisaLoadoutClothingKneeStriped
+  - MelisaLoadoutClothingKneeThin
+  - MelisaLoadoutClothingKneeTrans
+  - MelisaLoadoutClothingKneeUk
+  - MelisaLoadoutClothingKneeWhite
+  - MelisaLoadoutClothingNormBlack
+  - MelisaLoadoutClothingNormWhite
+  - MelisaLoadoutClothingPantyhose
+  - MelisaLoadoutClothingShortBlack
+  - MelisaLoadoutClothingShortWhite
+  - MelisaLoadoutClothingStockingsBlackSheer
+  - MelisaLoadoutClothingStockingsBlue
+  - MelisaLoadoutClothingStockingsCyan
+  - MelisaLoadoutClothingStockingsDpink
+  - MelisaLoadoutClothingStockingsGarter
+  - MelisaLoadoutClothingStockingsGreen
+  - MelisaLoadoutClothingStockingsOrange
+  - MelisaLoadoutClothingStockingsPurple
+  - MelisaLoadoutClothingStockingsWhiteSheer
+  - MelisaLoadoutClothingStockingslpink
+  - MelisaLoadoutClothingThighAce
+  - MelisaLoadoutClothingThighAsblastusa
+  - MelisaLoadoutClothingThighBee
+  - MelisaLoadoutClothingThighBlack
+  - MelisaLoadoutClothingThighChristmas
+  - MelisaLoadoutClothingThighCommie
+  - MelisaLoadoutClothingThighFishnet
+  - MelisaLoadoutClothingThighRainbow
+  - MelisaLoadoutClothingThighStriped
+  - MelisaLoadoutClothingThighThin
+  - MelisaLoadoutClothingThighTrans
+  - MelisaLoadoutClothingThighUk
+  - MelisaLoadoutClothingThighWhite
+  - MelisaLoadoutClothingUnderSocksBee
+  - MelisaLoadoutClothingUnderSocksCoder
+

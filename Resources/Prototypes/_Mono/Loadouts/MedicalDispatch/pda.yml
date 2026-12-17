@@ -1,0 +1,9 @@
+- type: loadout
+  id: MdMedicMedicalPDA
+  equipment:
+    id: ERMedicalPDA
+
+- type: loadout
+  id: MdMedicSeniorPhysicianPDA
+  equipment:
+    id: ERSeniorPhysicianPDA

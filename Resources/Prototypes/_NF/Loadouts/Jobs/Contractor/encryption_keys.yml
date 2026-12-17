@@ -1,0 +1,32 @@
+#T0
+- type: loadout
+  id: ContractorEncryptionKeyTraffic
+  storage:
+    back:
+    - EncryptionKeyTraffic
+
+- type: loadout
+  id: ContractorEncryptionKeyMedical
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: NFNotDoc
+  price: 50 # Mono # LuaM: 0 > 50
+  storage:
+    back:
+    - EncryptionKeyMedical
+
+# LuaM: ContractorEncryptionKeyCargo removed, no supply key
+
+- type: loadout
+  id: ContractorEncryptionKeyEngineering
+  price: 150 # Mono # LuaM: 0 > 150
+  storage:
+    back:
+    - EncryptionKeyEngineering
+
+- type: loadout
+  id: ContractorEncryptionKeyScience
+  price: 150 # Mono # LuaM: 0 > 150
+  storage:
+    back:
+    - EncryptionKeyScience

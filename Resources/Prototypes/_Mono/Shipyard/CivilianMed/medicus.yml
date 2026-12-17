@@ -1,0 +1,45 @@
+# Author Info
+# GitHub: tonotom1
+# Discord: rws
+
+# Shuttle Notes:
+# hi
+
+- type: vessel
+  id: Medicus
+  parent: BaseVessel
+  name: UW Medicus #medisus
+  description: A trustworthy medical vessel equipped with cryogenics, botany, chemistry, and paramedic capabilities.
+  locDescription: vessel-medicus-desc # LuaM
+  price: 83000 # LuaM: 119000 > 83000, appraised at ~72121
+  category: Medium
+  group: Medical
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMed/medicus.yml
+  guidebookPage: null
+  class:
+  - Medical
+  - Chemistry
+  - Botany
+  engine:
+  - Uranium
+
+- type: gameMap
+  id: Medicus
+  mapName: 'UW Medicus'
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMed/medicus.yml
+  minPlayers: 0
+  stations:
+    Medicus:
+      stationProto: StandardFrontierVessel
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Medicus MED{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]
+            MdMedic: [ 0, 0 ]
+            # Pilot: [ 0, 0 ]
+            # Mercenary: [ 0, 0 ]

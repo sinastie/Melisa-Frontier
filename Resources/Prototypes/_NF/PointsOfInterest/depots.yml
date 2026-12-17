@@ -1,0 +1,73 @@
+# Author Info
+# GitHub: Checkraze (https://github.com/cheakraze)
+# Discord: ???
+
+# Maintainer Info
+# GitHub: ???
+# Discord: ???
+
+# Notes:
+# Basic Cargo Depot selling point for economy and great wealth
+- type: pointOfInterest
+  id: CargoDepot
+  parent: [BasePOI, BaseRepairablePOI]
+  name: Торговый Аванпост # LuaM: Cargo Depot > Торговый Аванпост
+  minimumDistance: 8000
+  maximumDistance: 10000
+  spawnGroup: CargoDepot
+  gridPath: /Maps/_NF/POI/cargodepot.yml
+  addComponents: &cargoComponents
+  - type: IFF
+    color: "#37C837"
+  - type: ProtectedGrid
+    preventArtifactTriggers: true
+  - type: SolarPoweredGrid
+    trackOnInit: true
+    doNotCull: true
+  - type: WorldGenDistanceCarver
+    distanceThresholds:
+      # Dead zone
+      - maxDistance: 500
+        prob: 0.0
+      - maxDistance: 1000
+        prob: 0.3
+
+- type: pointOfInterest
+  id: CargoDepotAlt
+  parent: [BasePOI, BaseRepairablePOI]
+  name: Торговый Аванпост # LuaM: Cargo Depot > Торговый Аванпост
+  minimumDistance: 8000
+  maximumDistance: 10000
+  spawnGroup: CargoDepot
+  gridPath: /Maps/_NF/POI/cargodepotalt.yml
+  addComponents: *cargoComponents
+
+- type: gameMap
+  id: CargoDepot
+  mapName: 'Торговый Аванпост' # Has a letter appended in PointOfInterestSystem # LuaM: 'Cargo Depot' > 'Торговый Аванпост'
+  mapPath: /Maps/_NF/POI/cargodepotalt.yml
+  minPlayers: 0
+  stations:
+    CargoDepot:
+      gridComponents: # LuaM
+      - type: VesselInfo
+        description: "Торговый аванпост, принимающий грузы со всего сектора. Сюда везут товары по манифестам."
+      stationProto: StandardFrontierOutpost
+      components: &cargoStationComponents
+        - type: StationNameSetup
+          mapNameTemplate: 'Торговый Аванпост' # Has a letter appended in PointOfInterestSystem # LuaM: 'Cargo Depot' > 'Торговый Аванпост'
+        - type: TradeCrateDestination
+          destinationProto: CargoA # Redefined in PointOfInterestSystem
+
+- type: gameMap
+  id: CargoDepotAlt
+  mapName: 'Торговый Аванпост' # Has a letter appended in PointOfInterestSystem # LuaM: 'Cargo Depot' > 'Торговый Аванпост'
+  mapPath: /Maps/_NF/POI/cargodepotalt.yml
+  minPlayers: 0
+  stations:
+    CargoDepotAlt:
+      gridComponents: # LuaM
+      - type: VesselInfo
+        description: "Торговый аванпост, принимающий грузы со всего сектора. Сюда везут товары по манифестам."
+      stationProto: StandardFrontierOutpost
+      components: *cargoStationComponents

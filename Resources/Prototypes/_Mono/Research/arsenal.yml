@@ -1,0 +1,56 @@
+- type: technology
+  id: MercArmementAdvanced
+  name: research-technology-merc-armement-advanced
+  entityIcon: WeaponLMGRatel
+  discipline: Arsenal
+  tier: 2
+  cost: 25000
+  recipeUnlocks:
+  - WeaponLMGRatel
+  - WeaponShotgunBigBuddy
+  - WeaponShotgunJack
+  - ClothingBackpackJack
+  technologyPrerequisites:
+  - MercArmementSimple
+#  - AdvancedParts # Commented by LuaM
+  position: 12, 8 # LuaM: 3, 1 > 12, 8
+
+- type: technology
+  id: MercArmementSimple
+  name: research-technology-merc-armement-simple
+  entityIcon: WeaponSubMachineGunVector9x19mm
+  discipline: Arsenal
+  tier: 2
+  cost: 15000
+  recipeUnlocks:
+  - WeaponShotgunBigJohnny
+  - WeaponShotgunEnforcerMerc
+  - WeaponRifleVulcanMerc
+  - WeaponSubMachineGunVector9x19mm
+  - WeaponSubMachineGunFirestarter
+  - WeaponRifleAk
+  - WeaponSubMachineGunWt550
+  - WeaponRiflePrometheus
+  - WeaponRifleVulcanFCMC
+  - WeaponShotgunKammererNF
+  - WeaponSniperRepeater
+  technologyPrerequisites:
+  - BasicParts
+  - WeaponizedLaserManipulation # LuaM
+  position: 12, 10 # LuaM: 2, 1 > 12, 10
+
+- type: technology
+  id: AdvancedMeleeCombatOptions
+  name: research-technology-advanced-melee-combat-options
+  entityIcon: WeaponRadAx
+  discipline: Arsenal
+  tier: 3
+  cost: 15000
+  recipeUnlocks:
+  - WeaponRadAx # Monolith
+  - HardlightShield
+  - WeaponShockMaul
+  technologyPrerequisites:
+  - MercArmementAdvanced # LuaM: AdvancedRiotControl > MercArmementAdvanced
+  - PortableMicrofusionWeaponry # LuaM: SuperParts > PortableMicrofusionWeaponry
+  position: 14, 7 # LuaM: 4, 2 >  14, 7

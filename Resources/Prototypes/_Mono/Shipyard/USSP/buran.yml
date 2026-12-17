@@ -1,0 +1,44 @@
+#Author: Hverabrao on Github and Discord.
+
+- type: vessel
+  id: Buran
+  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  name: VEF Buran
+  description: USSP capital-sized frigate with tremendous broadside firepower and thick armor. Glory to commissariat.
+  locDescription: vessel-buran-desc # LuaM
+  limit: 2
+  price: 295400 # LuaM: 330809 > 295000 > 295400, blast doors, appraised at ~256122
+  purchasable: false # voucher only
+  category: Large
+  group: Ussp
+  access: USSP
+  shuttlePath: /SharedMaps/_Mono/Shuttles/USSP/buran.yml
+  guidebookPage: ShipyardNFROperation
+  class:
+  - Frigate
+  - Brawler
+  engine:
+  - NFR
+
+- type: gameMap
+  id: Buran
+  mapName: 'Buran'
+  mapPath: /SharedMaps/_Mono/Shuttles/USSP/buran.yml
+  minPlayers: 0
+  stations:
+    Buran:
+      stationProto: StandardFrontierVessel
+      gridComponents:
+      - type: VesselInfo
+        description: "Outdated, yet still reliable."
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Buran USSP{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+           USSPSergeant: [ 0, 0 ]
+           USSPRifleman: [ 0, 0 ]
+

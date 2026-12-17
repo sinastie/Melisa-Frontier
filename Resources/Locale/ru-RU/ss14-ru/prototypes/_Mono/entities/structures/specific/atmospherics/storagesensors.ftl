@@ -1,0 +1,10 @@
+ent-AirSensorDistroStoreBase = { "" }
+    .suffix = Хранилище распределения
+ent-AirSensorIndustrialStoreBase = { "" }
+    .suffix = Промышленное хранилище
+ent-AirSensorDistroStore = { ent-AirSensor }
+    .desc = { ent-AirSensor.desc }
+    .suffix = { ent-AirSensorDistroStoreBase.suffix }
+ent-AirSensorIndustrialStore = { ent-AirSensor }
+    .desc = { ent-AirSensor.desc }
+    .suffix = { ent-AirSensorIndustrialStoreBase.suffix }

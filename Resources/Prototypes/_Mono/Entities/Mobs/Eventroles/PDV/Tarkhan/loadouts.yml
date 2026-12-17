@@ -1,0 +1,30 @@
+- type: startingGear
+  id: PDVTarkhanGearEvent
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitTarkhan # LuaM: ClothingUniformJumpsuitNfsdTacCream > ClothingUniformJumpsuitTarkhan
+    back: ClothingBackpackHolding # LuaM: ClothingBackpackPDVTarkhan > ClothingBackpackHolding
+    ears: ClothingHeadsetAltTarkhan # LuaM: ClothingHeadsetAltVanguardCommand > ClothingHeadsetAltTarkhan
+    gloves: ClothingHandsGlovesTarkhan # LuaM: ClothingHandsGlovesTacticalCombatBlack > ClothingHandsGlovesTarkhan
+    outerClothing: ClothingOuterHardsuitTarkhan
+    suitstorage: JetpackTarkhanFilled # LuaM
+    shoes: ClothingShoesBootsMagTarkhan # LuaM: ClothingShoesBootsMagAshen > ClothingShoesBootsMagPDVAdvanced > ClothingShoesBootsMagTarkhan
+    mask: ClothingMaskGasTarkhan # LuaM
+    id: PDVTarkhanPDA
+    pocket1: CrowbarPocket
+    pocket2: RadioHandheldNF
+    belt: ClothingBeltWebbingsPDVTarkhan
+    neck: ClothingNeckIFFOrange
+  # LuaM-start
+  storage:
+    back:
+    - PDVHandheldOverwatchConsole
+    - MedicalPouchFilledERT
+    - BasePirateUplinkTarkhanGhost
+    - ArmorPlateStorageBlueSpace
+    - ArmorPlateStorageBlueSpace
+    - CQCManual
+    - PowerCellAntiqueProto
+    - PowerCellAntiqueProto
+  # LuaM-end
+  inhand:
+  - UndeterminedPDVTarkhanKit

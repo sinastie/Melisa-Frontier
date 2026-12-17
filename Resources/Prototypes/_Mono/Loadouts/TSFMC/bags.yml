@@ -1,0 +1,33 @@
+- type: loadout
+  id: TsfmcClothingBackpack
+  equipment:
+    back: ClothingBackpackTsfmc
+
+- type: loadout
+  id: TsfmcClothingSatchel
+  equipment:
+    back: ClothingBackpackSatchelTsfmc
+
+- type: loadout
+  id: TsfmcClothingDuffel
+  equipment:
+    back: ClothingBackpackDuffelTsfmc
+
+- type: loadout
+  id: TsfmcEngiClothingModsuit2
+  price: 5000 # LuaM
+  equipment:
+    back: ClothingModsuitEngineerPowerCell
+
+- type: loadout
+  id: TsfmcEngiClothingModsuit
+  price: 5000 # LuaM
+  equipment:
+    back: ClothingModsuitVoltaPowerCell
+
+# LuaM-start: the colonel wears the former MARSOC bag
+- type: loadout
+  id: TsfmcClothingBackpackColonel
+  equipment:
+    back: ClothingBackpackERTLeader
+# LuaM-end

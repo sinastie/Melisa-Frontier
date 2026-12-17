@@ -1,0 +1,97 @@
+# 40mm grenades of the PDV
+- type: latheRecipe
+  id: 40mmGrenadeFragmentationPDV
+  result: 40mmGrenadeFragmentation
+  categories:
+  - MiscAmmo
+  - Ammo
+  completetime: 3
+  materials:
+    Steel: 600
+    Plastic: 300
+    Gold: 100
+
+- type: latheRecipe
+  id: 40mmGrenadeBatonPDV
+  result: 40mmGrenadeBaton
+  categories:
+  - MiscAmmo
+  - Ammo
+  completetime: 3
+  materials:
+    Steel: 150
+    Plastic: 150
+
+- type: latheRecipe
+  id: Magazine635x40mmCaselessBigRecipe
+  result: Magazine635x40mmCaselessBig
+  completetime: 30
+  materials:
+    Plasteel: 1500
+    Steel: 1000
+
+- type: latheRecipe
+  id: Magazine635x40mmCaselessBigPlasmarecipe
+  result: Magazine635x40mmCaselessBigPlasma
+  completetime: 30
+  materials:
+    Plasteel: 1500
+    Steel: 1000
+    UraniumDepleted: 300
+  reagents:
+    Plasma: 120
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBox635x40mmCaselessPlasma
+  categories:
+  - Ammo
+  materials:
+    Steel: 1000
+    UraniumDepleted: 300
+  reagents:
+    Plasma: 120
+  result: AmmoBox635x40mmCaselessPlasma
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBox635x40mmCaselessHP
+  categories:
+  - Ammo
+  materials:
+    Steel: 1000
+  result: AmmoBox635x40mmCaselessHP
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBox635x40mmCaselessRIP
+  categories:
+  - Ammo
+  materials:
+    Steel: 1000
+    UraniumDepleted: 300
+  result: AmmoBox635x40mmCaselessRIP
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBox635x40mmCaselessAP
+  categories:
+  - Ammo
+  materials:
+    Steel: 1000
+    Plasteel: 375
+  result: AmmoBox635x40mmCaselessAP
+
+- type: latheRecipe
+  parent: BaseAmmoRecipe
+  id: AmmoBox635x40mmCaselessRubber
+  categories:
+  - Ammo
+  materials:
+    Steel: 100
+  result: AmmoBox635x40mmCaselessRubber
+
+- type: latheRecipe
+  parent: BaseAmmoRubberPistolCaliberAmmoBoxRecipe
+  id: MagazineAsmgtUniversal9x19mmRubber
+  result: MagazineAsmgtUniversal9x19mmRubber

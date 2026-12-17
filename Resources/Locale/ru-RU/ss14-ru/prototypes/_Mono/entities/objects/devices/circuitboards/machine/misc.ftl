@@ -1,0 +1,15 @@
+ent-CarpCallerMachineCircuitboard = приманка космических карпов (машинная плата)
+    .desc = Печатная плата машины для сброки приманки космических карпов.
+    .suffix = Машинная плата
+ent-ContainmentFieldGeneratorCircuitboard = генератор сдерживающего поля (машинная плата)
+    .desc = Печатная плата машины для сброки генератора сдерживающего поля.
+    .suffix = Машинная плата
+ent-SmartfridgeCircuitboard = умный холодильника (машинная плата)
+    .desc = Печатная плата машины для сброки умного холодильника.
+    .suffix = Машинная плата
+ent-SmartArmoryCircuitboard = умный арсенал (машинная плата)
+    .desc = Печатная плата для сброки умного арсенала.
+    .suffix = Машинная плата
+ent-ShipDrillMachineCircuitboard = плата корабельного бура
+    .desc = { ent-BaseMachineCircuitboard.desc }
+    .suffix = { ent-BaseMachineCircuitboard.suffix }

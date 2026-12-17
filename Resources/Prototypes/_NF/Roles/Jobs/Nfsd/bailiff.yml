@@ -1,0 +1,67 @@
+- type: job
+  id: Bailiff
+  name: job-name-bailiff
+  description: job-description-bailiff
+  playTimeTracker: JobWarden
+  requirements: # mono - lowers all of these tbh
+    - !type:OverallPlaytimeRequirement
+      time: 72000 # 20 hours
+    - !type:DepartmentTimeRequirement
+      department: Security
+      time: 36000 # 10 hours
+    - !type:RoleTimeRequirement
+      role: JobSeniorOfficer
+      time: 10800 # 3 hours
+    - !type:TraitsRequirement # The trait is intended for members of the civilian population or other neutral groups. TSF are already all implicitly heretics.
+      inverted: true
+      traits:
+      - Heretic
+      - FederationWanted # LuaM
+  startingGear: BailiffGear
+  icon: JobIconTSFCaptain
+  supervisors: job-supervisors-sheriff
+  weight: 150
+  displayWeight: 60
+  assignedCompany: TSF
+  canBeAntag: false
+  access:
+  - Armory
+  - Sergeant
+  - Bailiff
+  # - Medical # LuaM: the Colossus medbay
+  - Chemistry
+  - TsfmcEngineering # Mono
+  accessGroups:
+  - GeneralNfsdAccess
+  guides:
+  - ColossusTSFRoles # LuaM: complete organization help
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - TSFMC
+  - !type:AddImplantSpecial
+    implants: [ MindShieldImplant, TrackingImplant ]
+  - !type:AddLanguageSpecial
+    languagesSpoken:
+    - SolCommon
+    languagesUnderstood:
+    - SolCommon
+  - !type:GiveItemOnHolidaySpecial
+    holiday: FrontierBirthday
+    prototype: FrontierBirthdayGift
+
+- type: startingGear
+  id: BailiffGear
+#  equipment:
+#    pocket1: WeaponPistolMk58 #WeaponPistolMk58Nonlethal
+  storage:
+    back:
+#    - Magazine45_ACPPistolFMJ # Mono
+    - BaseSecurityUplinkRadioCaptain
+#    - ShipVoucherNfsdBailiff # Mono
+#    - RubberStampBailiff # Commented by LuaM
+    - RadioHandheldNF # Mono
+    - RubberStampTSFCaptain # Mono
+    - BookTSFSOP

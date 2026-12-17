@@ -1,0 +1,10 @@
+ent-ClothingHeadHelmetHardsuitViperGroupStandard = шлем скафандра JACKAL mk.II Viper
+    .desc = Шлем скафандра с характерными маркировками группы Viper. Имеет встроенную систему ночного видения.
+ent-ClothingHeadHelmetHardsuitViperGroupMedic = шлем скафандра IMP mk.III Viper
+    .desc = Шлем скафандра с характерными маркировками группы Viper. Имеет встроенный медицинский HUD, дополненный системами теплового импульса.
+ent-ClothingHeadHelmetHardsuitViperGroupJuggernaut = шлем скафандра IMP mk.IV Viper
+    .desc = Шлем скафандра с фирменной раскраской «Вайпер». Оснащён встроенным интерфейсом опознавания и системой ночного видения.
+ent-ClothingHeadHelmetHardsuitViperGroupShield = шлем скафандра MEDUSA mk.VI Viper
+    .desc = Шлем скафандра с фирменной раскраской «Вайпер». Оснащён встроенным интерфейсом опознавания и системой ночного видения.
+ent-ClothingHeadHelmetHardsuitViperGroupInitiate = шлем скафандра BROOD mk.I Viper
+    .desc = Шлем скафандра с фирменной раскраской «Вайпер». Оснащён встроенной навигационной системой и защищёнными от вспышек визорами.

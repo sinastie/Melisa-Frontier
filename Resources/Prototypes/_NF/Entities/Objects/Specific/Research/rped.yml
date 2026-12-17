@@ -1,0 +1,29 @@
+- type: entity
+  parent: BaseStorageItem
+  id: RPED
+  name: RPED
+  description: A Rapid Part Exchange Device, perfect for quickly upgrading machines.
+  components:
+  # LuaM-start: contextual equipment guide.
+  - type: GuideHelp
+    guides:
+    - IndustryMachineParts
+  # LuaM-end
+  - type: Sprite
+    sprite: _NF/Objects/Specific/Research/rped.rsi
+    state: icon
+  - type: Item
+    sprite: _NF/Objects/Specific/Research/rped.rsi
+    size: Normal
+  - type: PartExchanger
+  - type: RpedPickupMode # LuaM
+  - type: Storage
+    grid:
+    - 0,0,3,3 # Upstream (when it existed): 0,0,15,5 - area: 144 < 16
+    quickInsert: true
+    areaInsert: true
+    whitelist:
+      components:
+      - MachinePart
+      - PowerCell # LuaM: batteries for RpedPickupMode
+  # - type: Dumpable  # Mono

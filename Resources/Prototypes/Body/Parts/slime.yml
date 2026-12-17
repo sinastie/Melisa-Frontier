@@ -1,0 +1,110 @@
+# Shitmed Change: Removed components from each part, instead using composition for sprites
+- type: entity
+  id: PartSlime
+  parent: [BaseItem, BasePart]
+  name: "slime body part"
+  abstract: true
+  components: # Shitmed Change
+  - type: Sprite
+    sprite: Mobs/Species/Slime/parts.rsi
+  - type: Icon
+    sprite: Mobs/Species/Slime/parts.rsi
+  - type: BodyPart
+    species: SlimePerson
+  - type: Extractable # Mono Shitmed
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 3
+      - ReagentId: Slime
+        Quantity: 10
+
+- type: entity
+  id: TorsoSlime
+  name: "slime torso"
+  parent: [PartSlime, BaseTorso]
+  components:
+  - type: Extractable # Mono Shitmed
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 10
+      - ReagentId: Slime
+        Quantity: 20
+
+- type: entity
+  id: HeadSlime
+  name: "slime head"
+  parent: [PartSlime, BaseHead]
+  components:
+  - type: Extractable # Mono Shitmed
+    juiceSolution:
+      reagents:
+      - ReagentId: Fat
+        Quantity: 5
+      - ReagentId: Slime
+        Quantity: 10
+
+- type: entity
+  id: LeftArmSlime
+  name: "left slime arm"
+  parent: [PartSlime, BaseLeftArm]
+  components:
+  - type: BodyPart # LuaM: slime limbs sever at 25 less damage.
+    severIntegrity: 135
+
+- type: entity
+  id: RightArmSlime
+  name: "right slime arm"
+  parent: [PartSlime, BaseRightArm]
+  components:
+  - type: BodyPart # LuaM: slime limbs sever at 25 less damage.
+    severIntegrity: 135
+
+- type: entity
+  id: LeftHandSlime
+  name: "left slime hand"
+  parent: [PartSlime, BaseLeftHand]
+  components:
+  - type: BodyPart # LuaM: slime extremities sever at 25 less damage.
+    severIntegrity: 105
+
+- type: entity
+  id: RightHandSlime
+  name: "right slime hand"
+  parent: [PartSlime, BaseRightHand]
+  components:
+  - type: BodyPart # LuaM: slime extremities sever at 25 less damage.
+    severIntegrity: 105
+
+- type: entity
+  id: LeftLegSlime
+  name: "left slime leg"
+  parent: [PartSlime, BaseLeftLeg]
+  components:
+  - type: BodyPart # LuaM: slime limbs sever at 25 less damage.
+    severIntegrity: 135
+
+- type: entity
+  id: RightLegSlime
+  name: "right slime leg"
+  parent: [PartSlime, BaseRightLeg]
+  components:
+  - type: BodyPart # LuaM: slime limbs sever at 25 less damage.
+    severIntegrity: 135
+
+- type: entity
+  id: LeftFootSlime
+  name: "left slime foot"
+  parent: [PartSlime, BaseLeftFoot]
+  components:
+  - type: BodyPart # LuaM: slime extremities sever at 25 less damage.
+    severIntegrity: 105
+
+- type: entity
+  id: RightFootSlime
+  name: "right slime foot"
+  parent: [PartSlime, BaseRightFoot]
+  components:
+  - type: BodyPart # LuaM: slime extremities sever at 25 less damage.
+    severIntegrity: 105

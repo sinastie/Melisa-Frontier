@@ -1,0 +1,149 @@
+CrescentMothershipComputer: null # missing from map
+ShipyardLiquidatorInfo: null # missing from map
+ShipyardCeresInfo: null
+StationEfficiencyCircuitBoard : null # item removed by wizden
+40mmGrenadeIncendiary: 40mmGrenadeThermobaric # item removed
+40mmGrenadeStinger: 40mmGrenadeBaton # item removed
+40mmGrenadeShrapnel: 40mmGrenadeFragmentation # item removed
+CircularShieldConsole: null # entity removed
+CircularShieldBase: ShieldGeneratorSmall
+
+# rogue->PDV AI core
+PlayerStationAiRogue: PlayerStationAiPDV
+
+# missile launchers rename.
+
+ShipMissileASM557: ShipMissileASM250
+ShipMissileASM302: ShipMissileASM150
+ShipMissileASM417: MissileProjectile50mmHE
+
+# shipgun caliber changes
+
+220mmCartridge: 220mmCartridgeAPHE
+VesperaMagazine: MissileMagazine50mmHE
+255mmCartridge: 255mmCartridgeAPHE
+Magazine57mm: Magazine57mmHE
+Magazine90mm: 90mmMagazineHE
+
+# bullets
+
+57mmBullet: 57mmBulletHE
+90mmBullet: 90mmBulletHE
+ShipCyrexaProjectile: 220mmBulletAPHE
+ShipBoforsProjectile: 255mmBulletAPHE
+
+# 2026-05-10 - https://github.com/Monolith-Station/Monolith/pull/3951
+
+SpeedLoader45_magnumRubber: SpeedLoader357_magnumRubber
+SpeedLoader45_magnumFMJ: SpeedLoader357_magnumFMJ
+SpeedLoader45_magnumAP: SpeedLoader357_magnumPlasteelAP # LuaM: SpeedLoader357_magnumAP removed
+SpeedLoader45_magnumPractice: SpeedLoader357_magnumPractice
+AmmoBox45_magnumFMJ: AmmoBox357_magnumFMJ
+AmmoBox45_magnumBigFMJ: AmmoBox357_magnumBigFMJ
+AmmoBox45_magnumPractice: AmmoBox357_magnumPractice
+BoxMagazine45_magnumFMJ: BoxMagazine357_magnumFMJ
+Magazine45_magnumPistolFMJ: null
+
+WeaponPistolN1984: WeaponRevolverMateba
+WeaponRevolverLucky: WeaponRevolverInspector
+WeaponRevolverFaith: WeaponRevolverInspector
+WeaponRevolverFitz: WeaponRevolverInspector
+WeaponRevolverDeckardExpeditionGrifty: WeaponRevolverInspector
+WeaponRevolverDeckard: WeaponRevolverInspector
+WeaponRevolverPirate: WeaponRevolverInspector
+
+# Hyperlink books
+
+HyperlinkBookSpaceLaw: null
+HyperlinkBookNfsdSop: null
+
+
+# base planet water replaced by CE water (z-level safe landing + distortion)
+FloorWaterEntity: CEWater
+
+# LuaM-start: thermobath disabled, hotplate restored
+# #hotplate -> thermobath
+# ChemistryHotplate: MachineThermobath
+# HotplateMachineCircuitboard: ThermobathMachineCircuitboard
+# ChemistryHotplateFlatpack: MachineThermobathFlatpack
+MachineThermobath: ChemistryHotplate
+ThermobathMachineCircuitboard: HotplateMachineCircuitboard
+MachineThermobathFlatpack: ChemistryHotplateFlatpack
+# LuaM-end
+
+# Shipyard culling
+MiningCarrierComputer: null
+HiveCarrierComputer: null
+TSFCarrierComputer: null
+LedokolAttachmentComputer: null
+WindreignCarrierComputer: null
+RavagerCarrierComputer: null
+# BalorCarrierComputer: null # Commented by LuaM: Balor is back with its drone console
+
+# 25/09/2026 - Bounty rework
+ComputerPirateBountyRedemption: BaseComputer # no longer has a purpose
+ComputerPirateBountyRedemptionTabletop: ComputerTabletopFrame # ditto
+
+# LuaM: wallening (#4485) reverted - map new salvage airlocks back to pre-wallening ones
+AirlockSalvage: AirlockMining
+AirlockSalvageGlass: AirlockMiningGlass
+
+# LuaM: content removed upstream (Monolith #4624 shipyard refactor, #4018 USSP update)
+LedokolAttatchmentComputer: null
+SpawnPointUSSPCorporal: SpawnPointUSSPRifleman
+SpawnPointUSSPMedic: SpawnPointUSSPRifleman
+ShipVoucherEuropa: ShipVoucherEuropaT3
+ShipVoucherMercury: ShipVoucherTsfT1
+ShipVoucherTarantula: ShipVoucherTsfT1
+ShipVoucherNeptune: ShipVoucherPdvT1
+ShipVoucherAldebaran: ShipVoucherTsfT1
+ShipVoucherSentinel: ShipVoucherTsfT1
+ShipVoucherAndromeda: ShipVoucherTsfT2
+ShipVoucherBastion: ShipVoucherPdvT1
+ShipVoucherFenrir: ShipVoucherPdvT1
+ShipVoucherVulture: ShipVoucherPdvT2
+ShipVoucherScorpionART: ShipVoucherPdvT1
+ShipVoucherScorpionMSL: ShipVoucherPdvT1
+ShipVoucherArrow: ShipVoucherTsfT2
+# LuaM: disabled role spawn points are kept (HideSpawnMenu), so they are not migrated away
+# SpawnPointTSFCivilian:
+# SpawnPointPDVInfantry:
+# SpawnPointTsfInfantry:
+
+# LuaM: only the universal superheavy hardpoint is kept, heavy ones become it
+HardpointDebugSuperlight: null
+HardpointDebugLight: null
+HardpointDebugMedium: null
+HardpointDebugHeavy: HardpointUniversalSuperheavy
+HardpointBallisticSuperlight: null
+HardpointBallisticLight: null
+HardpointBallisticMedium: null
+HardpointBallisticHeavy: HardpointUniversalSuperheavy
+HardpointEnergySuperlight: null
+HardpointEnergyLight: null
+HardpointEnergyMedium: null
+HardpointEnergyHeavy: HardpointUniversalSuperheavy
+HardpointMissileSuperlight: null
+HardpointMissileLight: null
+HardpointMissileMedium: null
+HardpointMissileHeavy: HardpointUniversalSuperheavy
+HardpointDebugSuperheavy: HardpointUniversalSuperheavy
+HardpointBallisticSuperheavy: HardpointUniversalSuperheavy
+HardpointEnergySuperheavy: HardpointUniversalSuperheavy
+HardpointMissileSuperheavy: HardpointUniversalSuperheavy
+
+# LuaM: the old wall pirate flag is replaced by the pirate banner
+PirateFlag: BannerPirates
+
+# LuaM-start: Hristov, Shenzhen and Hunter-101 disabled, their ammo stays
+WeaponSniperHristov: null
+WeaponSniperHristovEmpty: null
+WeaponSniperHristovEMPHE: null
+WeaponAMRShenzhen: null
+WeaponAMRShenzhenEmpty: null
+WeaponSniperHunter101: null
+WeaponCaseHunter101Registered: null
+TechDiskHristov: null
+WeaponCaseLongHristovExpedition: null
+BriefcaseSyndieSniperBundleFilled: null
+# LuaM-end

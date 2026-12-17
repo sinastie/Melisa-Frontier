@@ -1,0 +1,54 @@
+- type: startingGear
+  id: AsakimGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitNinja
+    back: ClothingBackpackSatchelHolding # LuaM: ClothingBackpackERTLeader > ClothingBackpackSatchelHolding
+    gloves: ClothingHandsGlovesCombat
+    outerClothing: ClothingOuterHardsuitAsakimUnremoveable
+    shoes: ClothingShoesBootsMagAsakim
+    pocket1: MedicalPouchFilledERT # LuaM: CrowbarPocket > MedicalPouchFilledERT
+    pocket2: Hypospray # LuaM: DoubleEmergencyOxygenTankFilled > Hypospray
+    belt: ClothingBeltWebbingsBigBlack
+    id: ADSAsakimIDCard # LuaM add
+    suitstorage: OxygenTankFilled # LuaM: suitStorage > suitstorage, slot names are case-sensitive
+    ears: ClothingHeadsetChameleon # LuaM add
+  inhand:
+  - WeaponRifleAsakimAutopulser
+  - WeaponPhaseBlade
+  storage:
+    back:
+  #  - DoubleEmergencyOxygenTankFilled # Commented by LuaM
+  #  - MedkitCombatFilled # Commented by LuaM
+  #  - MedkitCombatFilled # Commented by LuaM
+  #  - SyringeCaseAltFilled # Commented by LuaM
+    - JetpackADMFilled # LuaM: JetpackMiniFilled > JetpackADMFilled
+    - AutosurgeonImplantFreedomFlatpack
+    - CognizineChemistryBottle
+  #  - Syringe # Commented by LuaM
+    - RadioHandheldNF
+  # LuaM start
+    - MonoMRE
+    - MonoMRE
+    - MonoMRE
+    - MonoMRE
+    - OmnimedTool
+    - ClothingHandsGlovesSurgical
+    - PinpointerUniversal
+    - EnergyShield
+    - AutosurgeonImplantScramFlatpack
+    - MedkitCombatFilled
+    - MedkitCombatFilled
+    - MedkitCombatFilled
+    - MedkitCombatFilled
+  # LuaM end
+    belt:
+   # - CombatMedipen # Commented by LuaM
+   # - CombatMedipen # Commented by LuaM
+   # - CombatMedipen # Commented by LuaM
+   # - CombatMedipen # Commented by LuaM
+    - HandHeldMassScannerBorg
+    - PowerDrill
+    - JawsOfLife
+    - WelderExperimental
+    - RCDRecharging # LuaM add
+    - NaniteApplicatorSyndicate # LuaM add

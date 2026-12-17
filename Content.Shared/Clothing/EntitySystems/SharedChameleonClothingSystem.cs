@@ -1,0 +1,165 @@
+using Content.Shared.Access.Components;
+using Content.Shared.Clothing.Components;
+using Content.Shared.Contraband;
+using Content.Shared.Inventory;
+using Content.Shared.Interaction.Components; // LuaM
+using Content.Shared.Inventory.Events;
+using Content.Shared.Item;
+using Content.Shared.Tag;
+using Content.Shared.Verbs;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Utility;
+
+namespace Content.Shared.Clothing.EntitySystems;
+
+public abstract partial class SharedChameleonClothingSystem : EntitySystem
+{
+    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private ClothingSystem _clothingSystem = default!;
+    [Dependency] private ContrabandSystem _contraband = default!;
+    [Dependency] private MetaDataSystem _metaData = default!;
+    [Dependency] private SharedItemSystem _itemSystem = default!;
+    [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private TagSystem _tag = default!;
+    [Dependency] protected SharedUserInterfaceSystem UI = default!;
+
+    public override void Initialize()
+    {
+        base.Initialize();
+        SubscribeLocalEvent<ChameleonClothingComponent, GotEquippedEvent>(OnGotEquipped);
+        SubscribeLocalEvent<ChameleonClothingComponent, GotUnequippedEvent>(OnGotUnequipped);
+        SubscribeLocalEvent<ChameleonClothingComponent, GetVerbsEvent<InteractionVerb>>(OnVerb);
+    }
+
+    private void OnGotEquipped(EntityUid uid, ChameleonClothingComponent component, GotEquippedEvent args)
+    {
+        component.User = args.Equipee;
+    }
+
+    private void OnGotUnequipped(EntityUid uid, ChameleonClothingComponent component, GotUnequippedEvent args)
+    {
+        component.User = null;
+    }
+
+    // Updates chameleon visuals and meta information.
+    // This function is called on a server after user selected new outfit.
+    // And after that on a client after state was updated.
+    // This 100% makes sure that server and client have exactly same data.
+    protected void UpdateVisuals(EntityUid uid, ChameleonClothingComponent component)
+    {
+        if (string.IsNullOrEmpty(component.Default) ||
+            !_proto.TryIndex(component.Default, out EntityPrototype? proto))
+            return;
+
+        // world sprite icon
+        UpdateSprite(uid, proto);
+
+        // copy name and description, unless its an ID card
+        if (!HasComp<IdCardComponent>(uid))
+        {
+            var meta = MetaData(uid);
+            _metaData.SetEntityName(uid, proto.Name, meta);
+            _metaData.SetEntityDescription(uid, proto.Description, meta);
+        }
+
+        // --  LuaM: одежду копировать до предмета, иначе перерисовка берёт новый RSI со старыми слоями
+        // clothing sprite logic
+        if (TryComp(uid, out ClothingComponent? clothing) &&
+            proto.TryComp(out ClothingComponent? otherClothing, Factory))
+        {
+            _clothingSystem.CopyVisuals(uid, otherClothing, clothing);
+        }
+
+        // item sprite logic
+        if (TryComp(uid, out ItemComponent? item) &&
+            proto.TryComp(out ItemComponent? otherItem, Factory))
+        {
+            _itemSystem.CopyVisuals(uid, otherItem, item);
+        }
+
+        // appearance data logic
+        if (TryComp(uid, out AppearanceComponent? appearance) &&
+            proto.TryComp(out AppearanceComponent? appearanceOther, Factory))
+        {
+            _appearance.AppendData(appearanceOther, uid);
+            Dirty(uid, appearance);
+        }
+
+        // properly mark contraband
+        if (proto.TryComp(out ContrabandComponent? contra, Factory))
+        {
+            EnsureComp<ContrabandComponent>(uid, out var current);
+            _contraband.CopyDetails(uid, contra, current);
+        }
+        else
+        {
+            RemComp<ContrabandComponent>(uid);
+        }
+    }
+
+    private void OnVerb(Entity<ChameleonClothingComponent> ent, ref GetVerbsEvent<InteractionVerb> args)
+    {
+        if (!args.CanAccess || !args.CanInteract || ent.Comp.User != args.User)
+            return;
+
+        // Can't pass args from a ref event inside of lambdas
+        var user = args.User;
+
+        args.Verbs.Add(new InteractionVerb()
+        {
+            Text = Loc.GetString("chameleon-component-verb-text"),
+            Icon = new SpriteSpecifier.Texture(new("/Textures/Interface/VerbIcons/settings.svg.192dpi.png")),
+            Act = () => UI.TryToggleUi(ent.Owner, ChameleonUiKey.Key, user)
+        });
+    }
+
+    protected virtual void UpdateSprite(EntityUid uid, EntityPrototype proto) { }
+
+    // LuaM-start
+    private static readonly string[] ChameleonExcludedIdParts =
+    {
+        "Chameleon", "DeathSquad", "Deathsquad", "ERT", "Centcom", "CentCom", "Admin", "Debug", "Unremoveable",
+    };
+
+    private bool IsLuaMChameleonCandidate(EntityPrototype proto)
+    {
+        if (!proto.ID.StartsWith("Clothing", StringComparison.Ordinal))
+            return false;
+
+        foreach (var part in ChameleonExcludedIdParts)
+        {
+            if (proto.ID.Contains(part, StringComparison.Ordinal))
+                return false;
+        }
+
+        return !proto.HasComp<ChameleonClothingComponent>(Factory)
+               && !proto.HasComp<UnremoveableComponent>(Factory);
+    }
+    // LuaM-end
+
+    /// <summary>
+    ///     Check if this entity prototype is valid target for chameleon item.
+    /// </summary>
+    public bool IsValidTarget(EntityPrototype proto, SlotFlags chameleonSlot = SlotFlags.NONE, string? requiredTag = null)
+    {
+        // check if entity is valid
+        if (proto.Abstract || proto.HideSpawnMenu)
+            return false;
+
+        // check if it is marked as valid chameleon target
+        proto.TryComp(out TagComponent? tag, Factory); // LuaM
+        if ((tag == null || !_tag.HasTag(tag, "WhitelistChameleon")) && !IsLuaMChameleonCandidate(proto)) // LuaM
+            return false;
+
+        if (requiredTag != null && (tag == null || !_tag.HasTag(tag, requiredTag))) // LuaM: tag == null
+            return false;
+
+        // check if it's valid clothing
+        if (!proto.TryComp(out ClothingComponent? clothing, Factory))
+            return false;
+        if (!clothing.Slots.HasFlag(chameleonSlot))
+            return false;
+
+        return true;
+    }
+}

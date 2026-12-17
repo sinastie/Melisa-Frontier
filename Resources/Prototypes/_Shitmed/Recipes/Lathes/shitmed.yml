@@ -1,0 +1,24 @@
+# Shitmed Lathe Recipes
+# Note: The 'category' field has been removed as it's no longer supported in LatheRecipePrototype
+
+- type: latheRecipe
+  id: ShitmedOmnimedTool
+  result: OmnimedTool
+  completetime: 8 # LuaM: 2 > 8
+  materials:
+    Steel: 1200
+    Glass: 300
+    Gold: 300
+    Silver: 300
+    Plasma: 300 
+
+# LuaM port original Shitmed content
+- type: latheRecipe
+  parent: BaseSurgicalRecipe
+  id: AdvancedBoneGel
+  result: AdvancedBoneGel
+  completetime: 2
+  materials:
+    Steel: 600
+    Glass: 150
+    Plasma: 150

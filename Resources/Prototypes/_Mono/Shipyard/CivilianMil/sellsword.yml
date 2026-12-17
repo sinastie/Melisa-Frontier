@@ -1,0 +1,37 @@
+- type: vessel
+  id: Sellsword
+  parent: BaseVessel
+  name: UW Sellsword
+  description: An escort picket comprising a claustrophobic, cast-plastitanium coffin enrobing a 203x940mm BOFORS and VESPERA missile pod. Combat life expectancy of 4 minutes. Has a military IFF designation.
+  locDescription: vessel-sellsword-desc # LuaM
+  price: 58000 # LuaM: 71650 > 58000, appraised at ~49767
+  category: Small
+  access: Mercenary
+  shuttlePath: /SharedMaps/_Mono/Shuttles/CivilianMil/sellsword.yml
+  guidebookPage: Null
+  class:
+  - Escort
+  - Mercenary
+  engine:
+  - Uranium
+
+- type: gameMap
+  id: Sellsword
+  mapName: 'UW Sellsword'
+  mapPath: /SharedMaps/_Mono/Shuttles/CivilianMil/sellsword.yml
+  minPlayers: 0
+  stations:
+    Sellsword:
+      stationProto: StandardFrontierExpeditionVessel
+      gridComponents:
+      - type: VesselInfo
+        description: "A warrior-poet's sarcophagus."
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Sellsword MIL{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          Contractor: [ 0, 0 ]

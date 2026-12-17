@@ -1,0 +1,60 @@
+# Mechs
+
+- type: listing
+  id: UplinkDarkGygax
+  name: uplink-mech-teleporter-assault-name
+  description: uplink-mech-teleporter-assault-desc
+  icon: { sprite: /Textures/Objects/Specific/Mech/mecha.rsi, state: darkgygax }
+  productEntity: CrateCybersunDarkGygaxBundle
+  cost:
+    Telecrystal: 425 # 400->200 - Mono, 200 > 425 - LuaM
+  categories:
+  - UplinkAllies
+  conditions:
+  - !type:BuyerWhitelistCondition
+    blacklist:
+      components:
+      - SurplusBundle
+
+- type: listing
+  id: UplinkMauler
+  name: uplink-mech-teleporter-heavy-name
+  description: uplink-mech-teleporter-heavy-desc
+  icon: { sprite: /Textures/Objects/Specific/Mech/mecha.rsi, state: mauler }
+  productEntity: CrateCybersunMaulerBundle
+  cost:
+    Telecrystal: 525 # 650->325 - Mono, 325 > 525 - LuaM
+  categories:
+  - UplinkAllies
+  conditions:
+  - !type:BuyerWhitelistCondition
+    blacklist:
+      components:
+      - SurplusBundle
+
+- type: listing
+  id: UplinkHardsuitCybersunStealth
+  name: uplink-hardsuit-cybersun-stealth-name
+  description: uplink-hardsuit-cybersun-stealth-desc
+  icon: { sprite: /Textures/_Goobstation/Clothing/OuterClothing/Hardsuits/cybersunstealth.rsi, state: icon }
+  productEntity: ClothingBackpackDuffelSyndicateStealthHardsuitBundle
+  cost:
+    Telecrystal: 75
+  categories:
+  - UplinkWearables
+
+# Commented by LuaM: holo cigar removed from uplinks
+#- type: listing
+#  id: UplinkHoloCigar
+#  name: uplink-holo-cigar-name
+#  description: uplink-holo-cigar-desc
+#  productEntity: HoloCigar
+#  cost:
+#    Telecrystal: 350 # LuaM 35 -> 350
+#  categories:
+#  - UplinkWearables
+#  restockTime: 12600
+##  conditions: # Commented by LuaM
+##  - !type:BuyerSpeciesCondition
+##    whitelist:
+##    - Human

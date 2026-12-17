@@ -1,0 +1,34 @@
+- type: vessel
+  id: Sakuratsu
+  parent: BaseVessel
+  name: SKR Sakuratsu
+  description: An updated production variant of the Sakuratsu research vessel. Comes with an artifact research area and an ore processor.
+  locDescription: vessel-sakuratsu-desc # LuaM
+  price: 63000 # LuaM: 99721 > 63000, appraised at ~53966
+  category: Medium
+  group: Shipyard
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/sakuratsu.yml
+  guidebookPage: Null
+  class:
+  - Science
+  - Salvage
+  engine:
+  - Uranium
+
+- type: gameMap
+  id: Sakuratsu
+  mapName: 'SKR Sakuratsu'
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/sakuratsu.yml
+  minPlayers: 0
+  stations:
+    Sakuratsu:
+      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Sakuratsu CIV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]

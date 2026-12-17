@@ -1,0 +1,353 @@
+- type: entity
+  name: shipyard console
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, BaseComputer]
+  id: ComputerShipyardBase
+  description: Used to purchase and sell shuttles
+  abstract: true
+  components:
+  # LuaM-start: contextual guidebook route.
+  - type: GuideHelp
+    guides:
+    - ColossusCatalogueShipyards
+  # LuaM-end
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard
+    - map: ["computerLayerKeys"]
+      state: telesci_key
+  - type: ShipyardConsole
+    targetIdSlot:
+      name: id-card-console-target-id
+      ejectSound: /Audio/Machines/id_swipe.ogg
+      insertSound: /Audio/Weapons/Guns/MagIn/batrifle_magin.ogg
+      ejectOnBreak: true
+      swap: true
+      whitelist:
+        components:
+        - IdCard
+        - ShipyardVoucher
+    newAccessLevels: [Captain]
+  - type: ActivatableUI
+    singleUser: true
+    key: enum.ShipyardConsoleUiKey.Shipyard
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Shipyard:
+        type: ShipyardConsoleBoundUserInterface
+  # LuaM-start: cash put into the console pays for a vessel before the bank account
+  - type: CreditReceiver
+    cashSlot:
+      name: bank-ATM-cashSlot
+      insertSound: /Audio/Machines/scanning.ogg
+      ejectSound: /Audio/Machines/tray_eject.ogg
+      ejectOnBreak: true
+      whitelist:
+        components:
+        - Cash
+  # LuaM-end
+  - type: ItemSlots
+  - type: ContainerContainer
+    containers:
+      board: !type:Container
+      ShipyardConsole-targetId: !type:ContainerSlot
+      cash_slot: !type:ContainerSlot # LuaM
+  - type: Computer
+    board: Null
+
+# Concrete consoles
+- type: entity
+  parent: ComputerShipyardBase
+  id: ComputerShipyard
+  components:
+  - type: ShipyardConsole
+#    newJobTitle: Captain # Commented by LuaM
+  # - type: CompanyAccessReader # Commented by LuaM
+  #   requiredCompanies:
+  #   - TSF
+  #   - PDV
+  #   inverted: true
+  - type: CompanyAccessReader
+    requiredCompanies:
+    - TSF
+    - TSFHighComm # LuaM
+    inverted: true
+
+- type: entity
+  id: ComputerShipyardSecurity
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerShipyardBase]
+  name: security shipyard console
+  description: Used to enlist into TSF Security Forces
+  components:
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_security
+    - map: ["computerLayerKeys"]
+      state: telesci_key
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Security
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Security:
+        type: ShipyardConsoleBoundUserInterface
+  - type: ShipyardConsole
+    shipyardChannel: Nfsd
+    newAccessLevels: [Captain, Security, Brig]
+
+- type: entity
+  id: ComputerShipyardNfsd
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerShipyardBase]
+  name: TSFMC shipyard console
+  description: Used to buy TSFMC vessels.
+  components:
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_nfsd
+    - map: ["computerLayerKeys"]
+      state: telesci_key
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Security
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Security:
+        type: ShipyardConsoleBoundUserInterface
+  - type: ShipyardConsole
+    shipyardChannel: Nfsd
+    newAccessLevels: [Captain, Security, Brig]
+  - type: CompanyAccessReader # LuaM add
+    requiredCompanies:
+    - TSF
+    - TSFHighComm # LuaM
+
+- type: entity
+  id: ComputerShipyardSyndicate
+  parent: [BaseStructureDisableToolUse, BaseStructureDestructible, ComputerShipyardBase]
+  name: syndicate shipyard console
+  description: Used to buy ships not available through other means.
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Syndicate
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Syndicate:
+        type: ShipyardConsoleBoundUserInterface
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_blackmarket
+    - map: ["computerLayerKeys"]
+      state: blackmarket_key
+  - type: ShipyardConsole
+    shipyardChannel: Syndicate
+    secretShipyardChannel: Nfsd
+    taxAccounts:
+      BlackMarket: 0.1 # 0.3->0.1, made BM Mono
+    ignoreBaseSaleRate: true # Fixed 70% sale rate.
+    canTransferDeed: false
+
+- type: entity
+  id: ComputerShipyardBlackMarket
+  parent: [BaseStructureDisableToolUse, BaseStructureDestructible, ComputerShipyardBase]
+  name: PDV shipyard console # Mono
+  description: Used to buy PDV vessels. # Mono
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.BlackMarket
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.BlackMarket:
+        type: ShipyardConsoleBoundUserInterface
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    # LuaM-start
+    - map: ["computerLayerScreen"]
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_shipyard
+    - map: ["computerLayerKeys"]
+      sprite: _LuaM/Structures/Machines/faction_consoles.rsi
+      state: nordfall_keys
+    # LuaM-end
+  - type: PointLight # LuaM
+    color: "#FA4647" # LuaM
+  - type: ShipyardConsole
+    shipyardChannel: Traffic # compromised comms shouldn't doxx PDV members. knowing Helios's locations and doing recon work near it is more fair.
+    secretShipyardChannel: Nfsd
+    taxAccounts:
+      BlackMarket: 0.30 # Made BM - Mono
+    ignoreBaseSaleRate: true # Fixed 70% sale rate.
+    canTransferDeed: false
+  - type: CompanyAccessReader # LuaM add
+    requiredCompanies:
+    - PDV
+    - PDVHighComm # LuaM
+
+- type: entity
+  id: ComputerShipyardExpedition
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerShipyard]
+  name: expedition shipyard console
+  description: Used to buy ships outfitted for planetary expeditions
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Expedition
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Expedition:
+       type: ShipyardConsoleBoundUserInterface
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_expedition # Mono
+    - map: ["computerLayerKeys"]
+      state: telesci_key # Mono
+  # - type: CompanyAccessReader # LuaM delete
+  #   requiredCompanies:
+  #   - TSF
+  #   - PDV
+  #   inverted: true
+  - type: CompanyAccessReader
+    requiredCompanies:
+    - TSF
+    - TSFHighComm # LuaM
+    inverted: true
+
+- type: entity
+  id: ComputerShipyardScrap
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerShipyard]
+  name: scrapyard console
+  description: Used to purchase and sell "shuttles"
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Scrap
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Scrap:
+        type: ShipyardConsoleBoundUserInterface
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_scrapyard # Mono
+    - map: ["computerLayerKeys"]
+      state: telesci_key # Mono
+  # - type: CompanyAccessReader # LuaM delete
+  #   requiredCompanies:
+  #   - TSF
+  #   - PDV
+  #   inverted: true
+  - type: CompanyAccessReader
+    requiredCompanies:
+    - TSF
+    - TSFHighComm # LuaM
+    inverted: true
+
+- type: entity
+  id: ComputerShipyardMedical
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerShipyard]
+  name: medical shipyard console
+  description: Used to purchase and sell medical shuttles
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Medical
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Medical:
+        type: ShipyardConsoleBoundUserInterface
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_medical
+    - map: ["computerLayerKeys"]
+      state: telesci_key
+  # - type: CompanyAccessReader # LuaM delete
+  #   requiredCompanies:
+  #   - TSF
+  #   - PDV
+  #   inverted: true
+  - type: CompanyAccessReader
+    requiredCompanies:
+    - TSF
+    - TSFHighComm # LuaM
+    inverted: true
+
+- type: entity
+  id: ComputerShipyardSr
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, ComputerShipyardBase]
+  name: C-Sec shipyard console
+  description: Used to buy vessels exclusive to Caelestinus Security personnel.
+  components:
+  - type: ActivatableUI
+    key: enum.ShipyardConsoleUiKey.Sr
+  - type: UserInterface
+    interfaces:
+      enum.ShipyardConsoleUiKey.Sr:
+        type: ShipyardConsoleBoundUserInterface
+  - type: Sprite
+    sprite: _NF/Structures/Machines/computers.rsi
+    layers:
+    - map: ["computerLayerBody"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: computer # LuaM
+    - map: ["computerLayerKeyboard"]
+      sprite: Structures/Machines/computers.rsi # LuaM
+      state: generic_keyboard # LuaM
+    - map: ["computerLayerScreen"]
+      state: shipyard_sr
+    - map: ["computerLayerKeys"]
+      state: telesci_key

@@ -1,0 +1,23 @@
+<Document>
+# Корабельное вооружение
+
+Орудия, установленные на доступных кораблях и объектах сектора.
+
+## Баллистика
+
+<GuideCatalog Kind="ballistic"/>
+
+## Энергетическое оружие
+
+<GuideCatalog Kind="energy"/>
+
+## Ракетные установки
+
+<GuideCatalog Kind="missile"/>
+
+## Сборка орудий
+
+Многие из этих орудий можно собрать из деталей со сборщика: [textlink="Сборка орудий" link="ColossusShipWeaponAssembly"].
+
+[textlink="Управление огнём" link="WeaponsSystems"].
+</Document>

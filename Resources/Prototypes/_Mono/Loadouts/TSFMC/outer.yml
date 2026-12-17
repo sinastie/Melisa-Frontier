@@ -1,0 +1,15 @@
+- type: loadout
+  id: TsfmcClothingOuterArmorBPVestLight
+  equipment:
+    outerClothing: ClothingOuterArmorBPVestLight
+
+- type: loadout
+  id: TsfmcClothingOuterArmorBPVestMedium
+  price: 2000 # LuaM
+  equipment:
+    outerClothing: ClothingOuterArmorBPVestMedium
+
+- type: loadout
+  id: TsfmcClothingOuterHardsuitColonel
+  equipment:
+    outerClothing: ClothingOuterHardsuitM86 # LuaM: ClothingOuterHardsuitNfsdSheriff > ClothingOuterHardsuitM86, the M-94 comes in the station uplink set

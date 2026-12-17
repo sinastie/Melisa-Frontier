@@ -1,0 +1,11 @@
+ent-N14WellBoarded = заколоченный колодец
+    .desc = Колодец, заколоченный досками. Может, лом раскроет его тайны.
+ent-N14WellWaterClean = колодец
+    .desc = Колодец. Надеюсь, на дне есть вода. И надеюсь, чистая.
+    .suffix = Clean
+ent-N14WellWaterDirty = { ent-N14WellWaterClean }
+    .desc = { ent-N14WellWaterClean.desc }
+    .suffix = Dirty
+ent-N14WellWaterIrradiated = { ent-N14WellWaterClean }
+    .desc = { ent-N14WellWaterClean.desc }
+    .suffix = Irradiated

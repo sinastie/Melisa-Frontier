@@ -1,0 +1,12 @@
+ent-BaseAutosurgeon = { ent-BaseStructure }
+    .desc = Одноразовый автохирург для замены или улучшения частей тела кибернетическими имплантами. Разберите эту станцию на части и сделайте её частью себя.
+ent-BaseAutosurgeonSyndicate = { ent-BaseAutosurgeon }
+    .desc = { ent-BaseAutosurgeon.desc }
+ent-AutosurgeonRightSpeedLeg = автохирург (правая нога S.P.E.E.D)
+    .desc = { ent-BaseAutosurgeon.desc }
+ent-AutosurgeonLeftSpeedLeg = автохирург (левая нога S.P.E.E.D)
+    .desc = { ent-BaseAutosurgeon.desc }
+ent-AutosurgeonMantisBlades = автохирург Синдиката (клинки богомола)
+    .desc = { ent-BaseAutosurgeonSyndicate.desc }
+ent-AutosurgeonSandevistan = автохирург Синдиката (Сандевистан)
+    .desc = { ent-BaseAutosurgeonSyndicate.desc }

@@ -1,0 +1,47 @@
+- type: loadout
+  id: TsfmcCombatWebbing
+# name: chest rig # Commented by LuaM
+  equipment:
+    belt: ClothingBeltWebbingsNormalTSFMC
+
+- type: loadout
+  id: TsfmcCombatWebbingLarge
+  price: 1250 # LuaM
+# name: large chest rig # Commented by LuaM
+  equipment:
+    belt: ClothingBeltWebbingsBigTSFMC
+
+# Brigmedic
+- type: loadout
+  id: TsfmcCombatWebbingMedical
+# name: chest rig (medical) # Commented by LuaM
+  equipment:
+    belt: ClothingBeltMilitaryWebbingMed
+
+# engi
+- type: loadout
+  id: TsfClothingBeltUtilityEngineering
+  price: 1250 # LuaM
+# name: utility belt (filled) # Commented by LuaM
+  equipment:
+    belt: ClothingBeltUtilityEngineering
+
+# engi (pro)
+- type: loadout
+  id: TsfClothingBeltUtilityEngineeringPro
+  price: 7500 # LuaM
+# name: utility belt (pro) (filled) # Commented by LuaM
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ProTsfEngineer
+  equipment:
+    belt: ClothingBeltChiefEngineerFilled
+
+- type: loadoutEffectGroup
+  id: ProTsfEngineer
+  effects:
+  - !type:JobRequirementLoadoutEffect
+    requirement:
+      !type:RoleTimeRequirement
+      role: JobTsfEngineer
+      time: 54000 # 15hrs

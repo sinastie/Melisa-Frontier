@@ -1,0 +1,41 @@
+#kasature90 (github)/_starch_ (discord)
+- type: vessel
+  id: Spekter
+  parent: BaseVessel # LuaM: BaseVesselIFFDisabled > BaseVessel, no IFF console aboard
+  name: TSF-SKR Spekter
+  description: Nuclear-powered guided-missile corvette for killing anything smaller than a full-on battlecruiser. Equipped with 6 ASM-220 Trident VLS racks and light point-defense.
+  locName: vessel-spekter-name # LuaM
+  locDescription: vessel-spekter-desc # LuaM
+  price: 213900 # LuaM: 500000 > 187000 > 187500 > 213900, blast doors, capital walls, appraised at ~185486
+  purchasable: false # voucher only - t2
+  category: Medium
+  group: Security
+  access: Security
+  shuttlePath: /SharedMaps/_Mono/Shuttles/TSF/spekter.yml
+  guidebookPage: ShipyardNFROperation
+  class:
+  - Patrol
+  - AntiShipMissileCarrier
+  - Corvette
+  engine:
+  - NFR
+
+- type: gameMap
+  id: Spekter
+  mapName: 'Spekter'
+  mapPath: /SharedMaps/_Mono/Shuttles/TSF/spekter.yml
+  minPlayers: 0
+  stations:
+    Spekter:
+      stationProto: StandardFrontierSecurityVessel
+      components:
+      - type: StationNameSetup
+        mapNameTemplate: 'Spekter TSF{1}'
+        nameGenerator:
+          !type:NanotrasenNameGenerator
+          prefixCreator: '14'
+      - type: StationJobs
+        availableJobs:
+          Deputy: [ 0, 0 ]
+          TsfBorg: [ 0, 0 ]
+

@@ -1,0 +1,80 @@
+- type: job
+  id: StationRepresentative
+  name: job-name-sr
+  description: job-description-sr
+  playTimeTracker: JobHeadOfPersonnel
+  requirements:
+    - !type:OverallPlaytimeRequirement
+      time: 360000 # 100 hrs
+    - !type:RoleTimeRequirement
+      role: JobSecurityGuard
+      time: 36000 # LuaM: 18000 > 36000, 10 hrs as security guard instead of the TSF and Vanguard hours
+    # LuaM-start: only the security guard hours are required now
+    # Factions are required here because Overseer needs to actually understand how both factions work.
+    # - !type:RoleTimeRequirement
+    #   role: JobPirate
+    #   time: 36000 # 10 hours
+    # - !type:DepartmentTimeRequirement
+    #   department: Security
+    #   time: 36000 # 10 hours
+    # LuaM-end
+    - !type:TraitsRequirement # LuaM: heretics can't take this job
+      inverted: true
+      traits:
+      - Heretic
+      - FederationWanted # LuaM
+  whitelisted: true # LuaM
+  startingGear: SrGear
+  alwaysUseSpawner: true
+  assignedCompany: Colonial
+  icon: "JobIconHeadOfSecurity" # Mono
+  requireAdminNotify: true
+  supervisors: job-supervisors-centcom
+  weight: 170
+  displayWeight: 60 # Top
+  canBeAntag: false
+  accessGroups:
+  - ColossusCommandAccess # LuaM: AllAccessMono > ColossusCommandAccess, no TSF access
+  guides:
+  - Caelestinus
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: ChatRank
+      rank: cc-overseer
+#   - !type:AddImplantSpecial
+#     implants: [ MindShieldImplant ] # Mono - remove TSFMC implants
+  - !type:AddComponentSpecial
+    components:
+      - type: CommandStaff
+      #- type: NpcFactionMember - Commented out to seperate them from TSFMC.
+      #  factions:
+      #  - TSFMC
+  - !type:GiveItemOnHolidaySpecial
+    holiday: FrontierBirthday
+    prototype: FrontierBirthdayGift
+  - !type:AddLanguageSpecial # LuaM
+    languagesSpoken:
+    - SolCommon
+    - Freespeak
+    languagesUnderstood:
+    - SolCommon
+    - Freespeak
+
+- type: startingGear
+  id: SrGear
+  equipment:
+    pocket1: WeaponEnergyGunLawbringer
+  storage:
+    back:
+    - Flash
+    - RubberStampSr
+    - DoorRemoteCommand
+    - ColossusUplinkRadio3 # LuaM
+    - EncryptionKeyCentCom
+    - EncryptionKeyStationMasterSR #Mono start
+    - EncryptionKeyDiplomacy
+  # - ShipVoucherFrontierGuard # Mono
+    - PhoneInstrumentHigh
+    - CCHandheldOverwatchConsole
+    - CQCManual # LuaM

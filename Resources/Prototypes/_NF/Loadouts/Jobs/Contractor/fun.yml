@@ -1,0 +1,188 @@
+#T1
+- type: loadout
+  id: ContractorBriefcaseBrownFilled
+# name: brown briefcase (empty) # Commented by LuaM
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 250 # Mono # LuaM: 0 > 250
+  inhand:
+    - BriefcaseBrownFilled
+
+- type: loadout
+  id: ContractorToolboxEmergency
+# name: emergency toolbox (empty) # Commented by LuaM
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 200 # Mono # LuaM: 0 > 200
+  inhand:
+    - ToolboxEmergency
+
+- type: loadout
+  id: ContractorToolboxMechanical
+# name: mechanical toolbox (empty) # Commented by LuaM
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 200 # Mono # LuaM: 0 > 200
+  inhand:
+    - ToolboxMechanical
+
+- type: loadout
+  id: ContractorPlushieSharkGrey
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 250 # Mono # LuaM: 0 > 250
+  inhand:
+    - PlushieSharkGrey
+
+- type: loadout
+  id: ContractorPlushieSharkBlue
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 250 # Mono # LuaM: 0 > 250
+  inhand:
+    - PlushieSharkBlue
+
+- type: loadout
+  id: ContractorPlushieSharkPink
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 250 # Mono # LuaM: 0 > 250
+  inhand:
+    - PlushieSharkPink
+
+- type: loadout
+  id: ContractorHarmonicaInstrument
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 500 # Mono # LuaM: 0 > 500
+  inhand:
+    - HarmonicaInstrument
+
+- type: loadout
+  id: ContractorSaxophoneInstrument
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 500 # Mono # LuaM: 0 > 500
+  inhand:
+    - SaxophoneInstrument
+
+- type: loadout
+  id: ContractorAcousticGuitarInstrument
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 500 # Mono # LuaM: 0 > 500
+  inhand:
+    - AcousticGuitarInstrument
+
+#T2
+- type: loadout
+  id: ContractorCane
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 500 # Mono # LuaM: 0 > 500
+  inhand:
+    - Cane
+
+- type: loadout
+  id: ContractorLGBTQHandyFlag
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 250 # Mono # LuaM: 0 > 250
+  inhand:
+    - LGBTQHandyFlag
+
+# Mono - remove NT flags
+
+- type: loadout
+  id: ContractorPonderingOrb
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 500 # Mono # LuaM: 0 > 500
+  inhand:
+    - PonderingOrb
+
+#T3 Ballin'
+- type: loadout
+  id: ContractorPlushieRGBee
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 3500 # Mono # LuaM: 0 > 3500
+  inhand:
+    - PlushieRGBee
+
+- type: loadout
+  id: ContractorMysterySpaceBladeBox
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 650 # Mono # LuaM: 0 > 650
+  inhand:
+    - MysterySpaceBladeBox
+
+- type: loadout
+  id: ContractorHoloGraffitiProjector
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 1000 # Mono
+  inhand:
+    - HoloGraffitiProjector
+
+- type: loadout
+  id: ContractorFlashlightUmbrella
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 1500 # Mono # LuaM: 0 > 1500
+  inhand:
+    - FlashlightUmbrella
+
+- type: loadout
+  id: ContractorDawInstrumentFlatpack
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 4000 # Mono # LuaM: 0 > 4000
+  inhand:
+    - DawInstrumentFlatpack
+
+- type: loadout
+  id: ContractorHoverbikeFlatpack
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 15000 # Mono # LuaM: 10000 > 15000
+  inhand:
+    - HoverbikeFlatpack
+
+- type: loadout
+  id: ContractorEmotionalPetCarrier
+# name: emotional support pet # Commented by LuaM
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 2500 # Mono # LuaM: 2000 > 2500
+  inhand:
+    - PetCarrierNPCEmotionalSupportSafe
+
+- type: loadout
+  id: ContractorCrayonMagic
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT3
+  price: 5000 # Mono # LuaM: 0 > 5000
+  inhand:
+    - CrayonMagic

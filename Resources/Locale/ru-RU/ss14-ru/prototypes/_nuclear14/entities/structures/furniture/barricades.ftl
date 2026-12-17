@@ -1,0 +1,14 @@
+ent-N14BarricadeSandbagSingle = мешки с песком
+    .desc = Укрепление из мешков с песком.
+ent-N14BarricadeTanktrap = противотанковый ёж
+    .desc = Металлическая конструкция из балок, преграждающая путь технике.
+ent-N14BarricadeTanktrapRusty = противотанковый ёж
+    .desc = Ржавая металлическая конструкция из балок, преграждающая путь технике.
+ent-N14BarricadeRazorwire = заграждение из колючей ленты
+    .desc = Укрепление из колючей ленты.
+ent-N14BarricadeMetal = металлическая баррикада
+    .desc = Металлическое укрепление.
+    .suffix = black
+ent-N14BarricadeMetalGreen = { ent-N14BarricadeMetal }
+    .desc = { ent-N14BarricadeMetal.desc }
+    .suffix = green

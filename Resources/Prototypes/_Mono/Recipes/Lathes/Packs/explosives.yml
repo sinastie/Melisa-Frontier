@@ -1,0 +1,18 @@
+- type: latheRecipePack
+  id: StaticGrenades
+  recipes:
+  - GrenadeFlashBang
+  - SmokeGrenade
+  - AirGrenade
+  - TearGasGrenade
+  - ExGrenade
+
+- type: latheRecipePack
+  id: ResearchedExplosives
+  recipes:
+  - PrintableC4
+  - PrintableEmpGrenade
+  - PrintableExplosiveGrenade
+  - PrintableStickyBomb
+  - PrintableBombCollar
+  - PrintableBombCollarSealer

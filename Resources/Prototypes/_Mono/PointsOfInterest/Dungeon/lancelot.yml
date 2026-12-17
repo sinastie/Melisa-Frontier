@@ -1,0 +1,41 @@
+# Author Info
+# GitHub: starch70
+# Discord: _starch_
+
+# Maintainer Info
+# GitHub: starch70
+# Discord: _starch_
+
+# Notes:
+- type: pointOfInterest
+  id: Lancelot
+  parent: BasePOI
+  name: 'Шахтёрский Аванпост «Ланцелот»' # LuaM: 'Lancelot Mining Outpost' > 'Шахтёрский Аванпост «Ланцелот»'
+  minimumDistance: 10000
+  maximumDistance: 20000
+  spawnGroup: Optional
+  gridPath: /Maps/_Mono/POI/Dungeons/lancelot.yml
+  addComponents:
+  - type: IFF
+    color: "#ccaa55"
+    flags: [HideLabel]
+    readOnly: true
+  - type: SolarPoweredGrid
+    trackOnInit: true
+    doNotCull: true
+
+- type: gameMap
+  id: Lancelot
+  mapName: 'Шахтёрский Аванпост «Ланцелот»' # LuaM: 'Lancelot Mining Outpost' > 'Шахтёрский Аванпост «Ланцелот»'
+  mapPath: /Maps/_Mono/POI/Dungeons/lancelot.yml
+  minPlayers: 0
+  stations:
+    Lancelot:
+      gridComponents: # LuaM
+      - type: VesselInfo
+        description: "Шахтёрский аванпост, брошенный своими хозяевами. Буры и склады остались на месте, а вот люди — нет."
+      stationProto: RecordsFrontierOutpostCargo
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Шахтёрский Аванпост «Ланцелот»' # LuaM: 'Lancelot Mining Outpost' > 'Шахтёрский Аванпост «Ланцелот»'
+        - type: StationDeadDropHintExempt

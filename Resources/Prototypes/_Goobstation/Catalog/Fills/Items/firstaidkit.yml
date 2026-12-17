@@ -1,0 +1,20 @@
+﻿- type: entity
+  id: MedkitCombatStasiziumFilled
+  name: futuristic medkit
+  description: Medkit filled with medicines of the future
+  suffix: Stazisium
+  parent: MedkitCombat
+  components:
+  # LuaM-start
+  - type: Tag
+    tags:
+    - Medkit
+    - SafetyDepositBlacklist
+  # LuaM-end
+  - type: StorageFill
+    contents:
+      - id: StasiziumAutoInjector
+        amount: 8
+  - type: Sprite
+    sprite: _NF/Objects/Specific/Medical/firstaidkits.rsi # Mono - change to _NF because its there for some reason
+    state: purplekit

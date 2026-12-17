@@ -1,0 +1,33 @@
+- type: vessel
+  id: Autumn
+  parent: BaseVessel
+  name: SKR Autumn
+  description: An updated production variant of the Autumn cargo freighter. Comes with a shield generator and a few 90mms.
+  locDescription: vessel-autumn-desc # LuaM
+  price: 134000 # LuaM: 224831 > 134000, appraised at ~116136
+  category: Large
+  group: Shipyard
+  shuttlePath: /SharedMaps/_Mono/Shuttles/Civilian/autumn.yml
+  guidebookPage: Null
+  class:
+  - Cargo
+  engine:
+  - AME
+
+- type: gameMap
+  id: Autumn
+  mapName: 'SKR Autumn'
+  mapPath: /SharedMaps/_Mono/Shuttles/Civilian/autumn.yml
+  minPlayers: 0
+  stations:
+    Autumn:
+      stationProto: StandardFrontierExpeditionVessel # LuaM: StandardFrontierVessel > StandardFrontierExpeditionVessel, expeditions with a bought console
+      components:
+        - type: StationNameSetup
+          mapNameTemplate: 'Autumn CIV{1}'
+          nameGenerator:
+            !type:NanotrasenNameGenerator
+            prefixCreator: '14'
+        - type: StationJobs
+          availableJobs:
+            Contractor: [ 0, 0 ]

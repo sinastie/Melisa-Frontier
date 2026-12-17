@@ -1,0 +1,18 @@
+# Original code REMOVED by LuaM. If you need to find the original code, look for a file with this (or similar) name in the original repository - https://github.com/Monolith-Station/Monolith
+- type: localizedDataset
+  id: NamesSyndicateNormal
+  values:
+    prefix: names-syndicate-normal-dataset-
+    count: 26
+
+- type: localizedDataset
+  id: NamesSyndicateElite
+  values:
+    prefix: names-syndicate-elite-dataset-
+    count: 23
+
+- type: localizedDataset
+  id: NamesSyndicatePrefix
+  values:
+    prefix: names-syndicate-prefix-dataset-
+    count: 2

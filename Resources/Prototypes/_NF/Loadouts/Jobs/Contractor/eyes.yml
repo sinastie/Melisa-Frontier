@@ -1,0 +1,110 @@
+#T0
+- type: loadout
+  id: ContractorClothingEyesGlasses
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    eyes: ClothingEyesGlasses
+
+- type: loadout
+  id: ContractorClothingEyesGlassesCheapSunglasses
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    eyes: ClothingEyesGlassesCheapSunglasses
+
+- type: loadout
+  id: ContractorClothingEyesBlindfold
+  price: 75 # Mono # LuaM: 0 > 75
+  equipment:
+    eyes: ClothingEyesBlindfold
+
+- type: loadout
+  id: ContractorClothingEyesEyepatch
+  price: 50 # Mono # LuaM: 0 > 50
+  equipment:
+    eyes: ClothingEyesEyepatch
+
+#T1
+- type: loadout
+  id: ContractorClothingEyesGlassesJamjar
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 125 # LuaM: 500 > 125
+  equipment:
+    eyes: ClothingEyesGlassesJamjar
+
+- type: loadout
+  id: ContractorClothingEyesGlassesChemical
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 350 # Mono # LuaM: 0 > 350
+  equipment:
+    eyes: ClothingEyesGlassesChemical
+
+- type: loadout
+  id: ContractorClothingEyesHudDiagnostic
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 350 # Mono # LuaM: 0 > 350
+  equipment:
+    eyes: ClothingEyesHudDiagnostic
+
+- type: loadout
+  id: ContractorClothingEyesGlassesMeson
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 350 # Mono # LuaM: 0 > 350
+  equipment:
+    eyes: ClothingEyesGlassesMeson
+
+- type: loadout
+  id: ContractorClothingEyesHudMedical
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 350 # Mono # LuaM: 0 > 350
+  equipment:
+    eyes: ClothingEyesHudMedical
+
+- type: loadout
+  id: ContractorClothingEyesPunkGoggles
+  #name: punk goggles (random) # Commented by LuaM
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 100 # Mono # LuaM: 0 > 100
+  equipment:
+    eyes: ClothingEyesPunkGoggles
+
+- type: loadout
+  id: ContractorClothingEyesPunkInfoShades
+  #name: punk infoshades (random) # Commented by LuaM
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT1
+  price: 350 # Mono # LuaM: 0 > 350
+  equipment:
+    eyes: ClothingEyesPunkInfoShades
+
+
+#T2
+- type: loadout
+  id: ContractorClothingEyesEyepatchHudDiag
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 350 # Mono # LuaM: 0 > 350
+  equipment:
+    eyes: ClothingEyesEyepatchHudDiag
+
+- type: loadout
+  id: ContractorClothingEyesEyepatchHudMedical
+  effects:
+  - !type:GroupLoadoutEffect
+    proto: ContractorT2
+  price: 350 # Mono # LuaM: 0 > 350
+  equipment:
+    eyes: ClothingEyesEyepatchHudMedical

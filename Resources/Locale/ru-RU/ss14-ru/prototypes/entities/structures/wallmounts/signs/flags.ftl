@@ -1,0 +1,12 @@
+ent-BaseFlag = { ent-BaseSign }
+    .desc = { ent-BaseSign.desc }
+ent-BlankFlag = пустой флаг
+    .desc = Кусок белой ткани. Определённо не флаг Франции.
+ent-NTFlag = флаг NanoTrasen
+    .desc = На флаге по-прежнему читается «Слава NanoTrasen!». Флаг пережил саму корпорацию.
+ent-SyndieFlag = флаг Синдиката
+    .desc = Пахнет кровью. На полотнище старый лозунг «Смерть NanoTrasen!».
+ent-LGBTQFlag = разноцветный флаг
+    .desc = Кусок разноцветной ткани.
+ent-UNSAFlag = флаг ВША
+    .desc = Флаг Всеобщих Штатов Америки. Йии-ха.

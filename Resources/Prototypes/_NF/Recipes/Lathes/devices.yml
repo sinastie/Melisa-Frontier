@@ -1,0 +1,71 @@
+- type: latheRecipe
+  id: JetpackVoid
+  result: JetpackVoid
+  completetime: 15
+  materials:
+    Steel: 3000
+    Glass: 1500
+    Plastic: 1000
+    Gold: 300
+    Silver: 800
+
+- type: latheRecipe
+  id: ClothingBackpackMessengerHolding
+  result: ClothingBackpackMessengerHolding
+  completetime: 5
+  materials:
+    Steel: 2000
+    Silver: 750
+    Plasma: 1250 #Higher Plasma due to it needing less bluespace
+    UraniumFissile: 200
+    Bluespace: 300 #DeltaV: Bluespace Exists
+
+- type: latheRecipe
+  id: ConstructionBagOfHolding
+  result: ConstructionBagOfHolding
+  completetime: 5
+  materials:
+    Steel: 2000
+    Silver: 750
+    Plasma: 1000 #DeltaV: Bluespace Exists so less plasma used, no uranium
+    Bluespace: 200 #DeltaV: Bluespace Exists
+
+- type: latheRecipe
+  id: SolarAssemblyFlatpack
+  result: SolarAssemblyFlatpack
+  completetime: 1.5 # Completes quickly - you need a lot of the things
+  materials:
+    Steel: 500
+    Silver: 100
+    Gold: 50
+
+- type: latheRecipe
+  id: GasDepositLocator
+  result: GasDepositLocatorEmpty
+  categories:
+  - Tools
+  completetime: 3
+  materials:
+    Steel: 400
+    Plastic: 250 # LuaM
+    Glass: 150 # LuaM: 100 > 150
+
+- type: latheRecipe
+  id: BluespaceAirTank
+  result: BluespaceAirTank
+  completetime: 5
+  materials:
+    Steel: 2000
+    Silver: 750
+    Plasma: 1000
+    Bluespace: 400 # LuaM: 200 > 400
+
+- type: latheRecipe
+  id: SmallBluespaceAirTank
+  result: SmallBluespaceAirTank
+  completetime: 5
+  materials:
+    Steel: 1000
+    Silver: 750
+    Plasma: 500
+    Bluespace: 200 # LuaM: 100 > 200
