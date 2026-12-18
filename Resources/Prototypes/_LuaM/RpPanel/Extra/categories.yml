@@ -1,0 +1,4 @@
+- type: rpInteractionCategory
+  id: Intimacy
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  order: 11

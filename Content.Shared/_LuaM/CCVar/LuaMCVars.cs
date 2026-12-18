@@ -42,6 +42,9 @@ public sealed class LuaMCVars
     public static readonly CVarDef<bool> RpPanelEnabled =
         CVarDef.Create("luam.rp_panel_enabled", true, CVar.CLIENT | CVar.ARCHIVE | CVar.REPLICATED);
 
+    public static readonly CVarDef<bool> RpErpEnabled =
+        CVarDef.Create("luam.rp_erp_enabled", false, CVar.CLIENT | CVar.ARCHIVE | CVar.REPLICATED);
+
     public static readonly CVarDef<bool> RpLungeEnabled =
         CVarDef.Create("luam.rp_lunge_enabled", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 

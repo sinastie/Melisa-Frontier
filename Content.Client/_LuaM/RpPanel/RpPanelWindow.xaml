@@ -101,6 +101,9 @@
                 <CheckBox Name="LungeToggle"
                           Text="{Loc rp-panel-lunge-label}"
                           ToolTip="{Loc rp-panel-lunge-tooltip}"/>
+                <CheckBox Name="ErpToggle"
+                          Text="{Loc rp-panel-erp-label}"
+                          ToolTip="{Loc rp-panel-erp-tooltip}"/>
                 <Control HorizontalExpand="True"/>
             </BoxContainer>
         </BoxContainer>

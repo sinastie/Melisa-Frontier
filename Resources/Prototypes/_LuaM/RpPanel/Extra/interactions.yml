@@ -1,0 +1,1288 @@
+- type: rpInteraction
+  id: KissCheek
+  category: Face
+  kind: Soft
+  sound:
+    collection: RpKiss
+  messages: RpKissCheekMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: KissForehead
+  category: Face
+  kind: Soft
+  sound:
+    collection: RpKiss
+  messages: RpKissForeheadMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: KissNose
+  category: Face
+  kind: Soft
+  sound:
+    collection: RpKiss
+  messages: RpKissNoseMessages
+  icon: _LuaM/Interface/RpPanel/friendly_nose_boop.png
+
+- type: rpInteraction
+  id: PinchCheek
+  category: Face
+  kind: Soft
+  sound:
+    collection: RpPat
+  messages: RpPinchCheekMessages
+  icon: _LuaM/Interface/RpPanel/cheeks_pat.png
+
+- type: rpInteraction
+  id: NoseRub
+  category: Face
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpNoseRubMessages
+  icon: _LuaM/Interface/RpPanel/friendly_nose_boop.png
+
+- type: rpInteraction
+  id: WipeFace
+  category: Face
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpWipeFaceMessages
+  icon: _LuaM/Interface/RpPanel/cheeks_pat.png
+
+- type: rpInteraction
+  id: BlowKiss
+  category: Face
+  kind: Soft
+  range: 4
+  sound:
+    collection: RpKiss
+  messages: RpBlowKissMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: SmileAt
+  category: Face
+  kind: Soft
+  range: 4
+  messages: RpSmileAtMessages
+  icon: _LuaM/Interface/RpPanel/friendly.png
+
+- type: rpInteraction
+  id: StickTongue
+  category: Face
+  kind: Soft
+  range: 4
+  messages: RpStickTongueMessages
+  icon: _LuaM/Interface/RpPanel/mewing.png
+
+- type: rpInteraction
+  id: Stare
+  category: Face
+  kind: Soft
+  range: 4
+  messages: RpStareMessages
+  icon: _LuaM/Interface/RpPanel/cool_pose.png
+
+- type: rpInteraction
+  id: Facepalm
+  category: Face
+  kind: Soft
+  sound:
+    collection: RpPat
+  selfMessages: RpFacepalmSelfMessages
+  icon: _LuaM/Interface/RpPanel/slap_back_of_head.png
+
+- type: rpInteraction
+  id: Blush
+  category: Face
+  kind: Soft
+  selfMessages: RpBlushSelfMessages
+  icon: _LuaM/Interface/RpPanel/cheeks_pat.png
+
+- type: rpInteraction
+  id: Pout
+  category: Face
+  kind: Soft
+  selfMessages: RpPoutSelfMessages
+  icon: _LuaM/Interface/RpPanel/cheeks_press.png
+
+- type: rpInteraction
+  id: Sigh
+  category: Face
+  kind: Soft
+  selfMessages: RpSighSelfMessages
+  icon: _LuaM/Interface/RpPanel/cry.png
+
+- type: rpInteraction
+  id: Purr
+  category: Face
+  kind: Soft
+  sound:
+    collection: LuaMPurr
+  selfMessages: RpPurrSelfMessages
+  icon: _LuaM/Interface/RpPanel/kitty.png
+
+- type: rpInteraction
+  id: PurrAt
+  category: Face
+  kind: Soft
+  sound:
+    collection: LuaMPurr
+  messages: RpPurrAtMessages
+  icon: _LuaM/Interface/RpPanel/kitty.png
+
+- type: rpInteraction
+  id: SquishFace
+  category: Face
+  kind: Soft
+  sound:
+    collection: RpPat
+  messages: RpSquishFaceMessages
+  icon: _LuaM/Interface/RpPanel/cheeks_press.png
+
+- type: rpInteraction
+  id: FlickForehead
+  category: Face
+  kind: Harmful
+  sound:
+    collection: RpClick
+  messages: RpFlickForeheadMessages
+  icon: _LuaM/Interface/RpPanel/friendly_nose_boop.png
+
+- type: rpInteraction
+  id: Spit
+  category: Face
+  kind: Harmful
+  range: 3
+  messages: RpSpitMessages
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+
+- type: rpInteraction
+  id: Headbutt
+  category: Head
+  kind: Harmful
+  sound:
+    collection: RpBang
+  messages: RpHeadbuttMessages
+  icon: _LuaM/Interface/RpPanel/slap_back_of_head.png
+
+- type: rpInteraction
+  id: BrushHair
+  category: Head
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpBrushHairMessages
+  icon: _LuaM/Interface/RpPanel/ruffle_head.png
+
+- type: rpInteraction
+  id: TuckHair
+  category: Head
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpTuckHairMessages
+  icon: _LuaM/Interface/RpPanel/pet_head.png
+
+- type: rpInteraction
+  id: PullHair
+  category: Head
+  kind: Harmful
+  sound:
+    collection: RpFriction
+  messages: RpPullHairMessages
+  icon: _LuaM/Interface/RpPanel/ruffle_head.png
+
+- type: rpInteraction
+  id: Noogie
+  category: Head
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpNoogieMessages
+  icon: _LuaM/Interface/RpPanel/ruffle_head.png
+
+- type: rpInteraction
+  id: TugEar
+  category: Ears
+  kind: Harmful
+  messages: RpTugEarMessages
+  icon: _LuaM/Interface/RpPanel/bite_ears.png
+
+- type: rpInteraction
+  id: BlowInEar
+  category: Ears
+  kind: Soft
+  messages: RpBlowInEarMessages
+  icon: _LuaM/Interface/RpPanel/pat_ears.png
+
+- type: rpInteraction
+  id: NuzzleNeck
+  category: Neck
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpNuzzleNeckMessages
+  icon: _LuaM/Interface/RpPanel/pat_neck.png
+
+- type: rpInteraction
+  id: Sniff
+  category: Neck
+  kind: Soft
+  messages: RpSniffMessages
+  icon: _LuaM/Interface/RpPanel/pat_neck.png
+
+- type: rpInteraction
+  id: HugNeck
+  category: Neck
+  kind: Soft
+  sound:
+    collection: LuaMHug
+  messages: RpHugNeckMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: Headlock
+  category: Neck
+  kind: Harmful
+  sound:
+    collection: RpFriction
+  messages: RpHeadlockMessages
+  icon: _LuaM/Interface/RpPanel/grab_neck.png
+
+- type: rpInteraction
+  id: ShoulderPoke
+  category: Shoulders
+  kind: Soft
+  sound:
+    collection: RpClick
+  messages: RpShoulderPokeMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulder.png
+
+- type: rpInteraction
+  id: PunchShoulder
+  category: Shoulders
+  kind: Soft
+  sound:
+    collection: RpPat
+  messages: RpPunchShoulderMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulder.png
+
+- type: rpInteraction
+  id: ShakeShoulders
+  category: Shoulders
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpShakeShouldersMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulders.png
+
+- type: rpInteraction
+  id: BearHug
+  category: Torso
+  kind: Soft
+  sound:
+    collection: LuaMHug
+  messages: RpBearHugMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: HugFromBehind
+  category: Torso
+  kind: Soft
+  sound:
+    collection: LuaMHug
+  messages: RpHugFromBehindMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: Tickle
+  category: Torso
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpTickleMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: PokeBelly
+  category: Torso
+  kind: Soft
+  sound:
+    collection: RpClick
+  messages: RpPokeBellyMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: PatBelly
+  category: Torso
+  kind: Soft
+  sound:
+    collection: RpPat
+  messages: RpPatBellyMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: LiftUp
+  category: Torso
+  kind: Soft
+  sound:
+    collection: LuaMHug
+  messages: RpLiftUpMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: SpinAround
+  category: Torso
+  kind: Soft
+  sound:
+    collection: LuaMHug
+  messages: RpSpinAroundMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: Cuddle
+  category: Torso
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpCuddleMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: Dance
+  category: Torso
+  kind: Soft
+  range: 1.5
+  messages: RpDanceMessages
+  icon: _LuaM/Interface/RpPanel/cool_pose.png
+
+- type: rpInteraction
+  id: FixClothes
+  category: Torso
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpFixClothesSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: PunchBelly
+  category: Torso
+  kind: Harmful
+  sound:
+    collection: RpBang
+  messages: RpPunchBellyMessages
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+
+- type: rpInteraction
+  id: PushAway
+  category: Torso
+  kind: Harmful
+  sound:
+    collection: RpBang
+  messages: RpPushAwayMessages
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+
+- type: rpInteraction
+  id: Piggyback
+  category: Back
+  kind: Soft
+  sound:
+    collection: LuaMHug
+  messages: RpPiggybackMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: ScratchBack
+  category: Back
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpScratchBackMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: DrawOnBack
+  category: Back
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpDrawOnBackMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: Kick
+  category: Back
+  kind: Harmful
+  sound:
+    collection: RpBang
+  messages: RpKickMessages
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+
+- type: rpInteraction
+  id: KissHand
+  category: Hands
+  kind: Soft
+  sound:
+    collection: RpKiss
+  messages: RpKissHandMessages
+  icon: _LuaM/Interface/RpPanel/kiss_hand.png
+
+- type: rpInteraction
+  id: InterlaceFingers
+  category: Hands
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpInterlaceFingersMessages
+  icon: _LuaM/Interface/RpPanel/kiss_hand.png
+
+- type: rpInteraction
+  id: ReadPalm
+  category: Hands
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpReadPalmMessages
+  icon: _LuaM/Interface/RpPanel/kiss_hand.png
+
+- type: rpInteraction
+  id: ThumbWar
+  category: Hands
+  kind: Soft
+  sound:
+    collection: RpClick
+  messages: RpThumbWarMessages
+  icon: _LuaM/Interface/RpPanel/high_five.png
+
+- type: rpInteraction
+  id: ArmWrestle
+  category: Hands
+  kind: Soft
+  sound:
+    collection: RpBang
+  messages: RpArmWrestleMessages
+  icon: _LuaM/Interface/RpPanel/high_five.png
+
+- type: rpInteraction
+  id: WarmHands
+  category: Hands
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpWarmHandsMessages
+  icon: _LuaM/Interface/RpPanel/kiss_hand.png
+
+- type: rpInteraction
+  id: PinkyPromise
+  category: Hands
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpPinkyPromiseMessages
+  icon: _LuaM/Interface/RpPanel/high_five.png
+
+- type: rpInteraction
+  id: Wave
+  category: Hands
+  kind: Soft
+  range: 6
+  messages: RpWaveMessages
+  icon: _LuaM/Interface/RpPanel/high_five.png
+
+- type: rpInteraction
+  id: SlapHand
+  category: Hands
+  kind: Harmful
+  sound:
+    collection: RpSlap
+  messages: RpSlapHandMessages
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+
+- type: rpInteraction
+  id: CrackKnuckles
+  category: Hands
+  kind: Soft
+  sound:
+    collection: RpStretchNeck
+  selfMessages: RpCrackKnucklesSelfMessages
+  icon: _LuaM/Interface/RpPanel/high_five.png
+
+- type: rpInteraction
+  id: TailWrap
+  category: Tail
+  kind: Soft
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: RpTailWrapMessages
+  icon: _LuaM/Interface/RpPanel/tail_hug.png
+  userRequirements:
+  - !type:MarkingCategoryRequirement
+    category: Tail
+
+- type: rpInteraction
+  id: TailBrush
+  category: Tail
+  kind: Soft
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: RpTailBrushMessages
+  icon: _LuaM/Interface/RpPanel/pat_tail.png
+  targetRequirements:
+  - !type:MarkingCategoryRequirement
+    category: Tail
+
+- type: rpInteraction
+  id: TailWhip
+  category: Tail
+  kind: Harmful
+  range: 1.5
+  sound:
+    collection: RpSlap
+  messages: RpTailWhipMessages
+  icon: _LuaM/Interface/RpPanel/friendly_tail_pull.png
+  userRequirements:
+  - !type:MarkingCategoryRequirement
+    category: Tail
+
+- type: rpInteraction
+  id: ChaseTail
+  category: Tail
+  kind: Soft
+  selfMessages: RpChaseTailSelfMessages
+  icon: _LuaM/Interface/RpPanel/wagging-tail.png
+  userRequirements:
+  - !type:MarkingCategoryRequirement
+    category: Tail
+
+- type: rpInteraction
+  id: WingShelter
+  category: Wings
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpWingShelterMessages
+  icon: _LuaM/Interface/RpPanel/pat-wings.png
+  userRequirements:
+  - !type:SpeciesRequirement
+    species:
+    - Harpy
+    - Moth
+
+- type: rpInteraction
+  id: PreenWings
+  category: Wings
+  kind: Soft
+  sound:
+    collection: RpFriction
+  messages: RpPreenWingsMessages
+  icon: _LuaM/Interface/RpPanel/pat-wings.png
+  targetRequirements:
+  - !type:SpeciesRequirement
+    species:
+    - Harpy
+    - Moth
+
+- type: rpInteraction
+  id: KissLips
+  category: Face
+  kind: Soft
+  erp: true
+  moanChance: 0.15
+  sound:
+    collection: RpKiss
+  messages: RpKissLipsMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: FrenchKiss
+  category: Face
+  kind: Soft
+  erp: true
+  moanChance: 0.35
+  sound:
+    collection: RpKiss
+  messages: RpFrenchKissMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: NibbleLip
+  category: Face
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  sound:
+    collection: RpKiss
+  messages: RpNibbleLipMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: TraceLips
+  category: Face
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpTraceLipsMessages
+  icon: _LuaM/Interface/RpPanel/cheeks_pat.png
+
+- type: rpInteraction
+  id: SultryLook
+  category: Face
+  kind: Soft
+  erp: true
+  range: 4
+  messages: RpSultryLookMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: CupFace
+  category: Face
+  kind: Soft
+  erp: true
+  moanChance: 0.1
+  sound:
+    collection: RpFriction
+  messages: RpCupFaceMessages
+  icon: _LuaM/Interface/RpPanel/cheeks_pat.png
+
+- type: rpInteraction
+  id: KissEyelids
+  category: Face
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpKiss
+  messages: RpKissEyelidsMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: LickCheek
+  category: Face
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpLickCheekMessages
+  icon: _LuaM/Interface/RpPanel/mewing.png
+
+- type: rpInteraction
+  id: LickLips
+  category: Face
+  kind: Soft
+  erp: true
+  selfMessages: RpLickLipsSelfMessages
+  icon: _LuaM/Interface/RpPanel/mewing.png
+
+- type: rpInteraction
+  id: BiteOwnLip
+  category: Face
+  kind: Soft
+  erp: true
+  selfMessages: RpBiteOwnLipSelfMessages
+  icon: _LuaM/Interface/RpPanel/mewing.png
+
+- type: rpInteraction
+  id: NibbleEar
+  category: Ears
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  sound:
+    collection: RpKiss
+  messages: RpNibbleEarMessages
+  icon: _LuaM/Interface/RpPanel/bite_ears.png
+
+- type: rpInteraction
+  id: DirtyWhisper
+  category: Ears
+  kind: Soft
+  erp: true
+  moanChance: 0.15
+  messages: RpDirtyWhisperMessages
+  icon: _LuaM/Interface/RpPanel/pat_ears.png
+
+- type: rpInteraction
+  id: KissBehindEar
+  category: Ears
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  sound:
+    collection: RpKiss
+  messages: RpKissBehindEarMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: BreatheInEar
+  category: Ears
+  kind: Soft
+  erp: true
+  moanChance: 0.2
+  messages: RpBreatheInEarMessages
+  icon: _LuaM/Interface/RpPanel/pat_ears.png
+
+- type: rpInteraction
+  id: CaressEars
+  category: Ears
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  sound:
+    collection: RpFriction
+  messages: RpCaressEarsMessages
+  icon: _LuaM/Interface/RpPanel/pat_ears.png
+
+- type: rpInteraction
+  id: KissNeck
+  category: Neck
+  kind: Soft
+  erp: true
+  moanChance: 0.45
+  sound:
+    collection: RpKiss
+  messages: RpKissNeckMessages
+  icon: _LuaM/Interface/RpPanel/bite_neck.png
+
+- type: rpInteraction
+  id: Hickey
+  category: Neck
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  sound:
+    collection: RpKiss
+  messages: RpHickeyMessages
+  icon: _LuaM/Interface/RpPanel/bite_neck.png
+
+- type: rpInteraction
+  id: LickNeck
+  category: Neck
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  sound:
+    collection: RpFriction
+  messages: RpLickNeckMessages
+  icon: _LuaM/Interface/RpPanel/bite_neck.png
+
+- type: rpInteraction
+  id: NibbleNeck
+  category: Neck
+  kind: Soft
+  erp: true
+  moanChance: 0.45
+  sound:
+    collection: RpKiss
+  messages: RpNibbleNeckMessages
+  icon: _LuaM/Interface/RpPanel/bite_neck.png
+
+- type: rpInteraction
+  id: PullByCollar
+  category: Neck
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpPullByCollarMessages
+  icon: _LuaM/Interface/RpPanel/grab_neck.png
+
+- type: rpInteraction
+  id: KissShoulder
+  category: Shoulders
+  kind: Soft
+  erp: true
+  moanChance: 0.2
+  sound:
+    collection: RpKiss
+  messages: RpKissShoulderMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: SlipStrap
+  category: Shoulders
+  kind: Soft
+  erp: true
+  moanChance: 0.2
+  sound:
+    collection: RpFriction
+  messages: RpSlipStrapMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulder.png
+
+- type: rpInteraction
+  id: SensualMassage
+  category: Shoulders
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  sound:
+    collection: RpFriction
+  messages: RpSensualMassageMessages
+  icon: _LuaM/Interface/RpPanel/shoulder_massage.png
+
+- type: rpInteraction
+  id: PullClose
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.2
+  sound:
+    collection: LuaMHug
+  messages: RpPullCloseMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: HoldWaist
+  category: Torso
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpHoldWaistMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: CaressChest
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  sound:
+    collection: RpFriction
+  messages: RpCaressChestMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: KissChest
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  sound:
+    collection: RpKiss
+  messages: RpKissChestMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: KissBelly
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.45
+  sound:
+    collection: RpKiss
+  messages: RpKissBellyMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: Undress
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.25
+  sound:
+    collection: RpFriction
+  messages: RpUndressMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: UndressSelf
+  category: Torso
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpUndressSelfSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: BodyRub
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  sound:
+    collection: RpFriction
+  messages: RpBodyRubMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: PinToWall
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  sound:
+    collection: RpBang
+  messages: RpPinToWallMessages
+  icon: _LuaM/Interface/RpPanel/push_ups.png
+
+- type: rpInteraction
+  id: SitOnLap
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.35
+  sound:
+    collection: RpFriction
+  messages: RpSitOnLapMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: LayDown
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  sound:
+    collection: LuaMHug
+  messages: RpLayDownMessages
+  icon: _LuaM/Interface/RpPanel/push_ups.png
+
+- type: rpInteraction
+  id: TraceBody
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  sound:
+    collection: RpFriction
+  messages: RpTraceBodyMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: LickBody
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.55
+  sound:
+    collection: RpFriction
+  messages: RpLickBodyMessages
+  icon: _LuaM/Interface/RpPanel/mewing.png
+
+- type: rpInteraction
+  id: Arch
+  category: Torso
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  selfMessages: RpArchSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: Tremble
+  category: Torso
+  kind: Soft
+  erp: true
+  selfMessages: RpTrembleSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: HeavyBreath
+  category: Torso
+  kind: Soft
+  erp: true
+  selfMessages: RpHeavyBreathSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: KissSpine
+  category: Back
+  kind: Soft
+  erp: true
+  moanChance: 0.45
+  sound:
+    collection: RpKiss
+  messages: RpKissSpineMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: ClawBack
+  category: Back
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  sound:
+    collection: RpFriction
+  messages: RpClawBackMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: StrokeSpine
+  category: Back
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  sound:
+    collection: RpFriction
+  messages: RpStrokeSpineMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: SpankPlayful
+  category: Back
+  kind: Soft
+  erp: true
+  moanChance: 0.35
+  sound:
+    collection: RpSlap
+  messages: RpSpankPlayfulMessages
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+
+- type: rpInteraction
+  id: SpankHard
+  category: Back
+  kind: Harmful
+  erp: true
+  moanChance: 0.5
+  sound:
+    collection: RpSlap
+  messages: RpSpankHardMessages
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+
+- type: rpInteraction
+  id: GrabButt
+  category: Back
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  sound:
+    collection: RpFriction
+  messages: RpGrabButtMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: StrokeThigh
+  category: Back
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  sound:
+    collection: RpFriction
+  messages: RpStrokeThighMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: KissThigh
+  category: Back
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  sound:
+    collection: RpKiss
+  messages: RpKissThighMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: KneelBefore
+  category: Back
+  kind: Soft
+  erp: true
+  messages: RpKneelBeforeMessages
+  icon: _LuaM/Interface/RpPanel/push_ups.png
+
+- type: rpInteraction
+  id: KissFingers
+  category: Hands
+  kind: Soft
+  erp: true
+  moanChance: 0.2
+  sound:
+    collection: RpKiss
+  messages: RpKissFingersMessages
+  icon: _LuaM/Interface/RpPanel/kiss_hand.png
+
+- type: rpInteraction
+  id: SuckFinger
+  category: Hands
+  kind: Soft
+  erp: true
+  moanChance: 0.35
+  sound:
+    collection: RpKiss
+  messages: RpSuckFingerMessages
+  icon: _LuaM/Interface/RpPanel/kiss_hand.png
+
+- type: rpInteraction
+  id: GuideHand
+  category: Hands
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  sound:
+    collection: RpFriction
+  messages: RpGuideHandMessages
+  icon: _LuaM/Interface/RpPanel/kiss_hand.png
+
+- type: rpInteraction
+  id: PinWrists
+  category: Hands
+  kind: Soft
+  erp: true
+  moanChance: 0.35
+  sound:
+    collection: RpFriction
+  messages: RpPinWristsMessages
+  icon: _LuaM/Interface/RpPanel/grab_neck.png
+
+- type: rpInteraction
+  id: StrokeTail
+  category: Tail
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: RpStrokeTailMessages
+  icon: _LuaM/Interface/RpPanel/pat_tail.png
+  targetRequirements:
+  - !type:MarkingCategoryRequirement
+    category: Tail
+
+- type: rpInteraction
+  id: TailTease
+  category: Tail
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: RpTailTeaseMessages
+  icon: _LuaM/Interface/RpPanel/tail_hug.png
+  userRequirements:
+  - !type:MarkingCategoryRequirement
+    category: Tail
+
+- type: rpInteraction
+  id: StrokeWingBase
+  category: Wings
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  sound:
+    collection: RpFriction
+  messages: RpStrokeWingBaseMessages
+  icon: _LuaM/Interface/RpPanel/pat-wings.png
+  targetRequirements:
+  - !type:SpeciesRequirement
+    species:
+    - Harpy
+    - Moth
+
+- type: rpInteraction
+  id: Tease
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.2
+  messages: RpTeaseMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: Seduce
+  category: Intimacy
+  kind: Soft
+  erp: true
+  range: 4
+  messages: RpSeduceMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: InviteToBed
+  category: Intimacy
+  kind: Soft
+  erp: true
+  range: 3
+  messages: RpInviteToBedMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: PrivateDance
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.1
+  range: 3
+  messages: RpPrivateDanceMessages
+  icon: _LuaM/Interface/RpPanel/cool_pose.png
+
+- type: rpInteraction
+  id: Foreplay
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.6
+  sound:
+    collection: RpFriction
+  messages: RpForeplayMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: GentleIntimacy
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.7
+  sound:
+    collection: RpFriction
+  messages: RpGentleIntimacyMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: MakeLove
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.8
+  sound:
+    collection: RpFriction
+  messages: RpMakeLoveMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: PassionateNight
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.9
+  sound:
+    collection: RpFriction
+  messages: RpPassionateNightMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: Climax
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 1.0
+  selfMessages: RpClimaxSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: Afterglow
+  category: Intimacy
+  kind: Soft
+  erp: true
+  sound:
+    collection: LuaMHug
+  messages: RpAfterglowMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: FallAsleepTogether
+  category: Intimacy
+  kind: Soft
+  sound:
+    collection: LuaMHug
+  messages: RpFallAsleepTogetherMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png

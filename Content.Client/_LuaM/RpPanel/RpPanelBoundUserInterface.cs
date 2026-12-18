@@ -25,6 +25,6 @@ public sealed class RpPanelBoundUserInterface(EntityUid owner, Enum uiKey) : Bou
             return;
 
         if (state is RpPanelBuiState newState)
-            _menu.SetTarget(newState.User, newState.Target);
+            _menu.SetTarget(newState.User, newState.Target, newState.Erp);
     }
 }

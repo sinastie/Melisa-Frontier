@@ -40,6 +40,12 @@ public sealed partial class RpInteractionPrototype : IPrototype
     public float Range = 1f;
 
     [DataField]
+    public bool Erp;
+
+    [DataField]
+    public float MoanChance;
+
+    [DataField]
     public List<RpRequirement>? UserRequirements;
 
     [DataField]

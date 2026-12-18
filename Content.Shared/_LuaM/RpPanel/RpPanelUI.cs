@@ -9,10 +9,11 @@ public enum RpPanelKey : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class RpPanelBuiState(NetEntity user, NetEntity target) : BoundUserInterfaceState
+public sealed class RpPanelBuiState(NetEntity user, NetEntity target, bool erp) : BoundUserInterfaceState
 {
     public NetEntity User { get; } = user;
     public NetEntity Target { get; } = target;
+    public bool Erp { get; } = erp;
 }
 
 [Serializable, NetSerializable]

@@ -1,0 +1,9 @@
+- files: ["moan_f1.ogg", "moan_f2.ogg", "moan_f3.ogg", "moan_f4.ogg", "moan_f5.ogg", "moan_f6.ogg", "moan_f7.ogg", "moan_m1.ogg", "moan_m2.ogg", "moan_m3.ogg", "moan_m4.ogg", "moan_m5.ogg", "moan_m6.ogg", "moan_m7.ogg", "moan_m8.ogg", "moan_m9.ogg", "moan_soft_f1.ogg", "moan_soft_f2.ogg", "moan_soft_f3.ogg", "moan_soft_f4.ogg", "hug.ogg", "purr1.ogg", "purr2.ogg", "purr3.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from S.P.L.U.R.T-Station-13 (modular_sand/sound/interactions), converted to mono and normalized, purr trimmed"
+  source: "https://github.com/SPLURT-Station/S.P.L.U.R.T-Station-13/tree/24c0a1314f8a102a63eb6843105a410c67fc63d3/modular_sand/sound/interactions"
+
+- files: ["gasp_f1.ogg", "gasp_f2.ogg", "gasp_f3.ogg", "gasp_f4.ogg", "gasp_f5.ogg", "gasp_f6.ogg", "gasp_m1.ogg", "gasp_m2.ogg", "gasp_m3.ogg", "gasp_m4.ogg", "gasp_m5.ogg", "gasp_m6.ogg", "giggle_f1.ogg", "giggle_f2.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Bubberstation (modular_skyrat/modules/emotes/sound/emotes), converted to mono and normalized"
+  source: "https://github.com/Bubberstation/Bubberstation/tree/add24689ae2c284cda6ffc8d6940c5d4ea6ab9bc/modular_skyrat/modules/emotes/sound/emotes"

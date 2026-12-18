@@ -56,6 +56,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         SubscribeLocalEvent<RpPanelOwnerComponent, RpPanelOpenEvent>(OnOpenPanel);
         SubscribeLocalEvent<RpPanelOwnerComponent, BoundUIClosedEvent>(OnBoundUIClosed);
         SubscribeLocalEvent<RpPanelOwnerComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
+        InitializeErp();
 
         Subs.BuiEvents<RpPanelOwnerComponent>(RpPanelKey.Key, subs =>
         {
@@ -94,7 +95,7 @@ public sealed partial class RpPanelSystem : EntitySystem
             return;
 
         entity.Comp.Target = args.Target;
-        _ui.SetUiState(user, RpPanelKey.Key, new RpPanelBuiState(GetNetEntity(user), GetNetEntity(args.Target)));
+        _ui.SetUiState(user, RpPanelKey.Key, new RpPanelBuiState(GetNetEntity(user), GetNetEntity(args.Target), TargetAllowsErp(user, args.Target)));
     }
 
     private void OnBoundUIClosed(Entity<RpPanelOwnerComponent> entity, ref BoundUIClosedEvent args)
@@ -164,6 +165,12 @@ public sealed partial class RpPanelSystem : EntitySystem
             !CheckRequirements(target, interaction.TargetRequirements))
             return;
 
+        if (interaction.Erp && !CanErp(user, target))
+        {
+            Popup(user, "rp-panel-erp-unavailable");
+            return;
+        }
+
         var messagesId = user == target ? interaction.SelfMessages : interaction.Messages;
         if (!_prototype.TryIndex(messagesId, out var messages))
             return;
@@ -175,6 +182,9 @@ public sealed partial class RpPanelSystem : EntitySystem
             ("target", Identity.Name(target, EntityManager, user)));
 
         RunInteraction(user, target, userPanel, interaction.Sound, message, privateMode);
+
+        if (interaction.MoanChance > 0f && _random.Prob(interaction.MoanChance))
+            Moan(target, privateMode ? Filter.Entities(user, target) : null);
     }
 
     public void ProcessCustomInteraction(EntityUid user, EntityUid target, RpCustomEmote emote, bool privateMode)

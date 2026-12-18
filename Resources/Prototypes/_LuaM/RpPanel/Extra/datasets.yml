@@ -1,0 +1,785 @@
+- type: localizedDataset
+  id: RpKissCheekMessages
+  values:
+    prefix: rp-interaction-kiss-cheek-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissForeheadMessages
+  values:
+    prefix: rp-interaction-kiss-forehead-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissNoseMessages
+  values:
+    prefix: rp-interaction-kiss-nose-
+    count: 3
+
+- type: localizedDataset
+  id: RpPinchCheekMessages
+  values:
+    prefix: rp-interaction-pinch-cheek-
+    count: 3
+
+- type: localizedDataset
+  id: RpNoseRubMessages
+  values:
+    prefix: rp-interaction-nose-rub-
+    count: 3
+
+- type: localizedDataset
+  id: RpWipeFaceMessages
+  values:
+    prefix: rp-interaction-wipe-face-
+    count: 3
+
+- type: localizedDataset
+  id: RpBlowKissMessages
+  values:
+    prefix: rp-interaction-blow-kiss-
+    count: 3
+
+- type: localizedDataset
+  id: RpSmileAtMessages
+  values:
+    prefix: rp-interaction-smile-at-
+    count: 3
+
+- type: localizedDataset
+  id: RpStickTongueMessages
+  values:
+    prefix: rp-interaction-stick-tongue-
+    count: 3
+
+- type: localizedDataset
+  id: RpStareMessages
+  values:
+    prefix: rp-interaction-stare-
+    count: 3
+
+- type: localizedDataset
+  id: RpFacepalmSelfMessages
+  values:
+    prefix: rp-interaction-facepalm-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpBlushSelfMessages
+  values:
+    prefix: rp-interaction-blush-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpPoutSelfMessages
+  values:
+    prefix: rp-interaction-pout-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpSighSelfMessages
+  values:
+    prefix: rp-interaction-sigh-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpPurrSelfMessages
+  values:
+    prefix: rp-interaction-purr-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpPurrAtMessages
+  values:
+    prefix: rp-interaction-purr-at-
+    count: 3
+
+- type: localizedDataset
+  id: RpSquishFaceMessages
+  values:
+    prefix: rp-interaction-squish-face-
+    count: 3
+
+- type: localizedDataset
+  id: RpFlickForeheadMessages
+  values:
+    prefix: rp-interaction-flick-forehead-
+    count: 3
+
+- type: localizedDataset
+  id: RpSpitMessages
+  values:
+    prefix: rp-interaction-spit-
+    count: 3
+
+- type: localizedDataset
+  id: RpHeadbuttMessages
+  values:
+    prefix: rp-interaction-headbutt-
+    count: 3
+
+- type: localizedDataset
+  id: RpBrushHairMessages
+  values:
+    prefix: rp-interaction-brush-hair-
+    count: 3
+
+- type: localizedDataset
+  id: RpTuckHairMessages
+  values:
+    prefix: rp-interaction-tuck-hair-
+    count: 3
+
+- type: localizedDataset
+  id: RpPullHairMessages
+  values:
+    prefix: rp-interaction-pull-hair-
+    count: 3
+
+- type: localizedDataset
+  id: RpNoogieMessages
+  values:
+    prefix: rp-interaction-noogie-
+    count: 3
+
+- type: localizedDataset
+  id: RpTugEarMessages
+  values:
+    prefix: rp-interaction-tug-ear-
+    count: 3
+
+- type: localizedDataset
+  id: RpBlowInEarMessages
+  values:
+    prefix: rp-interaction-blow-in-ear-
+    count: 3
+
+- type: localizedDataset
+  id: RpNuzzleNeckMessages
+  values:
+    prefix: rp-interaction-nuzzle-neck-
+    count: 3
+
+- type: localizedDataset
+  id: RpSniffMessages
+  values:
+    prefix: rp-interaction-sniff-
+    count: 3
+
+- type: localizedDataset
+  id: RpHugNeckMessages
+  values:
+    prefix: rp-interaction-hug-neck-
+    count: 3
+
+- type: localizedDataset
+  id: RpHeadlockMessages
+  values:
+    prefix: rp-interaction-headlock-
+    count: 3
+
+- type: localizedDataset
+  id: RpShoulderPokeMessages
+  values:
+    prefix: rp-interaction-shoulder-poke-
+    count: 3
+
+- type: localizedDataset
+  id: RpPunchShoulderMessages
+  values:
+    prefix: rp-interaction-punch-shoulder-
+    count: 3
+
+- type: localizedDataset
+  id: RpShakeShouldersMessages
+  values:
+    prefix: rp-interaction-shake-shoulders-
+    count: 3
+
+- type: localizedDataset
+  id: RpBearHugMessages
+  values:
+    prefix: rp-interaction-bear-hug-
+    count: 3
+
+- type: localizedDataset
+  id: RpHugFromBehindMessages
+  values:
+    prefix: rp-interaction-hug-from-behind-
+    count: 3
+
+- type: localizedDataset
+  id: RpTickleMessages
+  values:
+    prefix: rp-interaction-tickle-
+    count: 3
+
+- type: localizedDataset
+  id: RpPokeBellyMessages
+  values:
+    prefix: rp-interaction-poke-belly-
+    count: 3
+
+- type: localizedDataset
+  id: RpPatBellyMessages
+  values:
+    prefix: rp-interaction-pat-belly-
+    count: 3
+
+- type: localizedDataset
+  id: RpLiftUpMessages
+  values:
+    prefix: rp-interaction-lift-up-
+    count: 3
+
+- type: localizedDataset
+  id: RpSpinAroundMessages
+  values:
+    prefix: rp-interaction-spin-around-
+    count: 3
+
+- type: localizedDataset
+  id: RpCuddleMessages
+  values:
+    prefix: rp-interaction-cuddle-
+    count: 3
+
+- type: localizedDataset
+  id: RpDanceMessages
+  values:
+    prefix: rp-interaction-dance-
+    count: 3
+
+- type: localizedDataset
+  id: RpFixClothesSelfMessages
+  values:
+    prefix: rp-interaction-fix-clothes-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpPunchBellyMessages
+  values:
+    prefix: rp-interaction-punch-belly-
+    count: 3
+
+- type: localizedDataset
+  id: RpPushAwayMessages
+  values:
+    prefix: rp-interaction-push-away-
+    count: 3
+
+- type: localizedDataset
+  id: RpPiggybackMessages
+  values:
+    prefix: rp-interaction-piggyback-
+    count: 3
+
+- type: localizedDataset
+  id: RpScratchBackMessages
+  values:
+    prefix: rp-interaction-scratch-back-
+    count: 3
+
+- type: localizedDataset
+  id: RpDrawOnBackMessages
+  values:
+    prefix: rp-interaction-draw-on-back-
+    count: 3
+
+- type: localizedDataset
+  id: RpKickMessages
+  values:
+    prefix: rp-interaction-kick-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissHandMessages
+  values:
+    prefix: rp-interaction-kiss-hand-
+    count: 3
+
+- type: localizedDataset
+  id: RpInterlaceFingersMessages
+  values:
+    prefix: rp-interaction-interlace-fingers-
+    count: 3
+
+- type: localizedDataset
+  id: RpReadPalmMessages
+  values:
+    prefix: rp-interaction-read-palm-
+    count: 3
+
+- type: localizedDataset
+  id: RpThumbWarMessages
+  values:
+    prefix: rp-interaction-thumb-war-
+    count: 3
+
+- type: localizedDataset
+  id: RpArmWrestleMessages
+  values:
+    prefix: rp-interaction-arm-wrestle-
+    count: 3
+
+- type: localizedDataset
+  id: RpWarmHandsMessages
+  values:
+    prefix: rp-interaction-warm-hands-
+    count: 3
+
+- type: localizedDataset
+  id: RpPinkyPromiseMessages
+  values:
+    prefix: rp-interaction-pinky-promise-
+    count: 3
+
+- type: localizedDataset
+  id: RpWaveMessages
+  values:
+    prefix: rp-interaction-wave-
+    count: 3
+
+- type: localizedDataset
+  id: RpSlapHandMessages
+  values:
+    prefix: rp-interaction-slap-hand-
+    count: 3
+
+- type: localizedDataset
+  id: RpCrackKnucklesSelfMessages
+  values:
+    prefix: rp-interaction-crack-knuckles-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpTailWrapMessages
+  values:
+    prefix: rp-interaction-tail-wrap-
+    count: 3
+
+- type: localizedDataset
+  id: RpTailBrushMessages
+  values:
+    prefix: rp-interaction-tail-brush-
+    count: 3
+
+- type: localizedDataset
+  id: RpTailWhipMessages
+  values:
+    prefix: rp-interaction-tail-whip-
+    count: 3
+
+- type: localizedDataset
+  id: RpChaseTailSelfMessages
+  values:
+    prefix: rp-interaction-chase-tail-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpWingShelterMessages
+  values:
+    prefix: rp-interaction-wing-shelter-
+    count: 3
+
+- type: localizedDataset
+  id: RpPreenWingsMessages
+  values:
+    prefix: rp-interaction-preen-wings-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissLipsMessages
+  values:
+    prefix: rp-interaction-kiss-lips-
+    count: 3
+
+- type: localizedDataset
+  id: RpFrenchKissMessages
+  values:
+    prefix: rp-interaction-french-kiss-
+    count: 3
+
+- type: localizedDataset
+  id: RpNibbleLipMessages
+  values:
+    prefix: rp-interaction-nibble-lip-
+    count: 3
+
+- type: localizedDataset
+  id: RpTraceLipsMessages
+  values:
+    prefix: rp-interaction-trace-lips-
+    count: 3
+
+- type: localizedDataset
+  id: RpSultryLookMessages
+  values:
+    prefix: rp-interaction-sultry-look-
+    count: 3
+
+- type: localizedDataset
+  id: RpCupFaceMessages
+  values:
+    prefix: rp-interaction-cup-face-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissEyelidsMessages
+  values:
+    prefix: rp-interaction-kiss-eyelids-
+    count: 3
+
+- type: localizedDataset
+  id: RpLickCheekMessages
+  values:
+    prefix: rp-interaction-lick-cheek-
+    count: 3
+
+- type: localizedDataset
+  id: RpLickLipsSelfMessages
+  values:
+    prefix: rp-interaction-lick-lips-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpBiteOwnLipSelfMessages
+  values:
+    prefix: rp-interaction-bite-own-lip-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpNibbleEarMessages
+  values:
+    prefix: rp-interaction-nibble-ear-
+    count: 3
+
+- type: localizedDataset
+  id: RpDirtyWhisperMessages
+  values:
+    prefix: rp-interaction-dirty-whisper-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissBehindEarMessages
+  values:
+    prefix: rp-interaction-kiss-behind-ear-
+    count: 3
+
+- type: localizedDataset
+  id: RpBreatheInEarMessages
+  values:
+    prefix: rp-interaction-breathe-in-ear-
+    count: 3
+
+- type: localizedDataset
+  id: RpCaressEarsMessages
+  values:
+    prefix: rp-interaction-caress-ears-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissNeckMessages
+  values:
+    prefix: rp-interaction-kiss-neck-
+    count: 3
+
+- type: localizedDataset
+  id: RpHickeyMessages
+  values:
+    prefix: rp-interaction-hickey-
+    count: 3
+
+- type: localizedDataset
+  id: RpLickNeckMessages
+  values:
+    prefix: rp-interaction-lick-neck-
+    count: 3
+
+- type: localizedDataset
+  id: RpNibbleNeckMessages
+  values:
+    prefix: rp-interaction-nibble-neck-
+    count: 3
+
+- type: localizedDataset
+  id: RpPullByCollarMessages
+  values:
+    prefix: rp-interaction-pull-by-collar-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissShoulderMessages
+  values:
+    prefix: rp-interaction-kiss-shoulder-
+    count: 3
+
+- type: localizedDataset
+  id: RpSlipStrapMessages
+  values:
+    prefix: rp-interaction-slip-strap-
+    count: 3
+
+- type: localizedDataset
+  id: RpSensualMassageMessages
+  values:
+    prefix: rp-interaction-sensual-massage-
+    count: 3
+
+- type: localizedDataset
+  id: RpPullCloseMessages
+  values:
+    prefix: rp-interaction-pull-close-
+    count: 3
+
+- type: localizedDataset
+  id: RpHoldWaistMessages
+  values:
+    prefix: rp-interaction-hold-waist-
+    count: 3
+
+- type: localizedDataset
+  id: RpCaressChestMessages
+  values:
+    prefix: rp-interaction-caress-chest-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissChestMessages
+  values:
+    prefix: rp-interaction-kiss-chest-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissBellyMessages
+  values:
+    prefix: rp-interaction-kiss-belly-
+    count: 3
+
+- type: localizedDataset
+  id: RpUndressMessages
+  values:
+    prefix: rp-interaction-undress-
+    count: 3
+
+- type: localizedDataset
+  id: RpUndressSelfSelfMessages
+  values:
+    prefix: rp-interaction-undress-self-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpBodyRubMessages
+  values:
+    prefix: rp-interaction-body-rub-
+    count: 3
+
+- type: localizedDataset
+  id: RpPinToWallMessages
+  values:
+    prefix: rp-interaction-pin-to-wall-
+    count: 3
+
+- type: localizedDataset
+  id: RpSitOnLapMessages
+  values:
+    prefix: rp-interaction-sit-on-lap-
+    count: 3
+
+- type: localizedDataset
+  id: RpLayDownMessages
+  values:
+    prefix: rp-interaction-lay-down-
+    count: 3
+
+- type: localizedDataset
+  id: RpTraceBodyMessages
+  values:
+    prefix: rp-interaction-trace-body-
+    count: 3
+
+- type: localizedDataset
+  id: RpLickBodyMessages
+  values:
+    prefix: rp-interaction-lick-body-
+    count: 3
+
+- type: localizedDataset
+  id: RpArchSelfMessages
+  values:
+    prefix: rp-interaction-arch-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpTrembleSelfMessages
+  values:
+    prefix: rp-interaction-tremble-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpHeavyBreathSelfMessages
+  values:
+    prefix: rp-interaction-heavy-breath-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissSpineMessages
+  values:
+    prefix: rp-interaction-kiss-spine-
+    count: 3
+
+- type: localizedDataset
+  id: RpClawBackMessages
+  values:
+    prefix: rp-interaction-claw-back-
+    count: 3
+
+- type: localizedDataset
+  id: RpStrokeSpineMessages
+  values:
+    prefix: rp-interaction-stroke-spine-
+    count: 3
+
+- type: localizedDataset
+  id: RpSpankPlayfulMessages
+  values:
+    prefix: rp-interaction-spank-playful-
+    count: 3
+
+- type: localizedDataset
+  id: RpSpankHardMessages
+  values:
+    prefix: rp-interaction-spank-hard-
+    count: 3
+
+- type: localizedDataset
+  id: RpGrabButtMessages
+  values:
+    prefix: rp-interaction-grab-butt-
+    count: 3
+
+- type: localizedDataset
+  id: RpStrokeThighMessages
+  values:
+    prefix: rp-interaction-stroke-thigh-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissThighMessages
+  values:
+    prefix: rp-interaction-kiss-thigh-
+    count: 3
+
+- type: localizedDataset
+  id: RpKneelBeforeMessages
+  values:
+    prefix: rp-interaction-kneel-before-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissFingersMessages
+  values:
+    prefix: rp-interaction-kiss-fingers-
+    count: 3
+
+- type: localizedDataset
+  id: RpSuckFingerMessages
+  values:
+    prefix: rp-interaction-suck-finger-
+    count: 3
+
+- type: localizedDataset
+  id: RpGuideHandMessages
+  values:
+    prefix: rp-interaction-guide-hand-
+    count: 3
+
+- type: localizedDataset
+  id: RpPinWristsMessages
+  values:
+    prefix: rp-interaction-pin-wrists-
+    count: 3
+
+- type: localizedDataset
+  id: RpStrokeTailMessages
+  values:
+    prefix: rp-interaction-stroke-tail-
+    count: 3
+
+- type: localizedDataset
+  id: RpTailTeaseMessages
+  values:
+    prefix: rp-interaction-tail-tease-
+    count: 3
+
+- type: localizedDataset
+  id: RpStrokeWingBaseMessages
+  values:
+    prefix: rp-interaction-stroke-wing-base-
+    count: 3
+
+- type: localizedDataset
+  id: RpTeaseMessages
+  values:
+    prefix: rp-interaction-tease-
+    count: 3
+
+- type: localizedDataset
+  id: RpSeduceMessages
+  values:
+    prefix: rp-interaction-seduce-
+    count: 3
+
+- type: localizedDataset
+  id: RpInviteToBedMessages
+  values:
+    prefix: rp-interaction-invite-to-bed-
+    count: 3
+
+- type: localizedDataset
+  id: RpPrivateDanceMessages
+  values:
+    prefix: rp-interaction-private-dance-
+    count: 3
+
+- type: localizedDataset
+  id: RpForeplayMessages
+  values:
+    prefix: rp-interaction-foreplay-
+    count: 3
+
+- type: localizedDataset
+  id: RpGentleIntimacyMessages
+  values:
+    prefix: rp-interaction-gentle-intimacy-
+    count: 3
+
+- type: localizedDataset
+  id: RpMakeLoveMessages
+  values:
+    prefix: rp-interaction-make-love-
+    count: 3
+
+- type: localizedDataset
+  id: RpPassionateNightMessages
+  values:
+    prefix: rp-interaction-passionate-night-
+    count: 3
+
+- type: localizedDataset
+  id: RpClimaxSelfMessages
+  values:
+    prefix: rp-interaction-climax-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpAfterglowMessages
+  values:
+    prefix: rp-interaction-afterglow-
+    count: 3
+
+- type: localizedDataset
+  id: RpFallAsleepTogetherMessages
+  values:
+    prefix: rp-interaction-fall-asleep-together-
+    count: 3

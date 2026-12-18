@@ -14,6 +14,7 @@ public static class RpPanelStyles
     public const string IconFrame = "RpPanelIconFrame";
     public const string Accent = "RpPanelAccent";
     public const string AccentDanger = "RpPanelAccentDanger";
+    public const string AccentErp = "RpPanelAccentErp";
     public const string Category = "RpPanelCategory";
     public const string Option = "RpPanelOption";
     public const string Text = "RpPanelText";
@@ -37,6 +38,7 @@ public static class RpPanelStyles
     public static readonly Color TextPlaceholder = Color.FromHex("#7A8590");
     public static readonly Color AccentColor = Color.FromHex("#4EC6E8");
     public static readonly Color DangerColor = Color.FromHex("#F85149");
+    public static readonly Color ErpColor = Color.FromHex("#E255A8");
 
     public static StyleRule[] GetRules(IResourceCache resCache)
     {
@@ -74,6 +76,8 @@ public static class RpPanelStyles
                 .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat { BackgroundColor = AccentColor }),
             Element<PanelContainer>().Class(AccentDanger)
                 .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat { BackgroundColor = DangerColor }),
+            Element<PanelContainer>().Class(AccentErp)
+                .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat { BackgroundColor = ErpColor }),
 
             ContainerRule<ContainerButton>(Category, null, category),
             ContainerRule<ContainerButton>(Category, ContainerButton.StylePseudoClassHover,

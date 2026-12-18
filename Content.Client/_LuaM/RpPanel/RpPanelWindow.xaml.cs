@@ -65,6 +65,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
     private bool _hasInitializedCategories;
     private bool _reloadQueued;
     private bool _incapacitated;
+    private bool _targetErp;
     private RpCustomEmoteWindow? _editor;
 
     public event Action<string, bool>? OnSendEmote;
@@ -92,6 +93,14 @@ public sealed partial class RpPanelWindow : DefaultWindow
         ExpandAllButton.OnPressed += _ => SetAllCategoriesExpanded(true);
         CollapseAllButton.OnPressed += _ => SetAllCategoriesExpanded(false);
 
+        ErpToggle.Pressed = _cfg.GetCVar(LuaMCVars.RpErpEnabled);
+        ErpToggle.OnToggled += args =>
+        {
+            _cfg.SetCVar(LuaMCVars.RpErpEnabled, args.Pressed);
+            _cfg.SaveToFile();
+            ReloadInteractionsIfNeeded(true);
+        };
+
         LungeToggle.Pressed = _cfg.GetCVar(LuaMCVars.RpLungeEnabled);
         LungeToggle.OnToggled += args =>
         {
@@ -113,8 +122,9 @@ public sealed partial class RpPanelWindow : DefaultWindow
         _editor?.Close();
     }
 
-    public void SetTarget(NetEntity user, NetEntity target)
+    public void SetTarget(NetEntity user, NetEntity target, bool erp)
     {
+        _targetErp = erp;
         _currentInteractions.Clear();
         _openedCategories.Clear();
         _hasInitializedCategories = false;
@@ -255,6 +265,9 @@ public sealed partial class RpPanelWindow : DefaultWindow
         if ((user == target ? interaction.SelfMessages : interaction.Messages) == null)
             return false;
 
+        if (interaction.Erp && (!_targetErp || !ErpToggle.Pressed))
+            return false;
+
         return IsInRange(user, target, interaction.Range)
                && CheckRequirements(user, interaction.UserRequirements)
                && CheckRequirements(target, interaction.TargetRequirements);
@@ -373,7 +386,8 @@ public sealed partial class RpPanelWindow : DefaultWindow
             () => OnSendEmote?.Invoke(interaction.ID, PrivateModeToggle.Pressed),
             _favorites.Contains(interaction.ID),
             () => ToggleFavorite(interaction.ID),
-            null);
+            null,
+            interaction.Erp);
     }
 
     private Button PrepareCustomEmoteButton(RpCustomEmote emote, string section)
@@ -401,7 +415,8 @@ public sealed partial class RpPanelWindow : DefaultWindow
         Action send,
         bool favorite,
         Action toggleFavorite,
-        Action? edit)
+        Action? edit,
+        bool erp = false)
     {
         var harmful = kind == RpInteractionKind.Harmful;
 
@@ -424,7 +439,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
         {
             MinWidth = 3,
             VerticalExpand = true,
-            StyleClasses = { harmful ? RpPanelStyles.AccentDanger : RpPanelStyles.Accent },
+            StyleClasses = { erp ? RpPanelStyles.AccentErp : harmful ? RpPanelStyles.AccentDanger : RpPanelStyles.Accent },
             MouseFilter = MouseFilterMode.Ignore,
         });
 
