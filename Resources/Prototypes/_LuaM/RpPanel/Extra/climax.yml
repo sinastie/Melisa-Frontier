@@ -1,0 +1,11 @@
+- type: localizedDataset
+  id: RpClimaxFemaleMessages
+  values:
+    prefix: rp-climax-female-
+    count: 3
+
+- type: localizedDataset
+  id: RpClimaxMaleMessages
+  values:
+    prefix: rp-climax-male-
+    count: 3

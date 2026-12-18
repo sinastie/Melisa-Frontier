@@ -1,3 +1,4 @@
+using Content.Client._LuaM.UserInterface.Hud;
 using Content.Client.Stylesheets;
 using Robust.Client.Graphics;
 using Robust.Client.ResourceManagement;
@@ -21,6 +22,13 @@ public static class RpPanelStyles
     public const string Muted = "RpPanelMuted";
     public const string Heading = "RpPanelHeading";
     public const string Toggle = "RpPanelToggle";
+    public const string ShellErp = "RpPanelShellErp";
+    public const string HeaderErp = "RpPanelHeaderErp";
+    public const string TitleErp = "RpPanelTitleErp";
+    public const string SectionErp = "RpPanelSectionErp";
+    public const string ListErp = "RpPanelListErp";
+    public const string CategoryErp = "RpPanelCategoryErp";
+    public const string ButtonErp = "RpPanelButtonErp";
 
     public static readonly Color HeaderBg = Color.FromHex("#202631F5");
     public static readonly Color HeaderBorder = Color.FromHex("#5D6A7C");
@@ -39,6 +47,14 @@ public static class RpPanelStyles
     public static readonly Color AccentColor = Color.FromHex("#4EC6E8");
     public static readonly Color DangerColor = Color.FromHex("#F85149");
     public static readonly Color ErpColor = Color.FromHex("#E255A8");
+    public static readonly Color ErpPanelBg = Color.FromHex("#1E1220F0");
+    public static readonly Color ErpListBg = Color.FromHex("#130A13F6");
+    public static readonly Color ErpBorder = Color.FromHex("#5C2A4E");
+    public static readonly Color ErpHeaderBg = Color.FromHex("#2A1528F5");
+    public static readonly Color ErpHeaderBorder = Color.FromHex("#8A3F73");
+    public static readonly Color ErpHoverBg = Color.FromHex("#3A1838F4");
+    public static readonly Color ErpHoverBorder = Color.FromHex("#C2479A");
+    public static readonly Color ErpPressedBg = Color.FromHex("#4A1C45F5");
 
     public static StyleRule[] GetRules(IResourceCache resCache)
     {
@@ -64,7 +80,7 @@ public static class RpPanelStyles
             ContentMarginRightOverride = 9,
         };
 
-        return
+        StyleRule[] rules =
         [
             Element<PanelContainer>().Class(Section)
                 .Prop(PanelContainer.StylePropertyPanel, Box(ControlBg, ControlBorder)),
@@ -112,6 +128,53 @@ public static class RpPanelStyles
                 .Prop(Label.StylePropertyFont, resCache.NotoStack(variation: "Bold"))
                 .Prop(Label.StylePropertyFontColor, TextColor),
         ];
+
+        return [.. rules, .. GetErpRules(resCache, category)];
+    }
+
+    private static IEnumerable<StyleRule> GetErpRules(IResourceCache resCache, StyleBoxFlat category)
+    {
+        var shell = HudThemeStyles.WindowFrame(ErpColor);
+        shell.SetContentMarginOverride(StyleBox.Margin.All, 10);
+
+        var header = HudThemeStyles.Header(ErpColor, true);
+        header.SetContentMarginOverride(StyleBox.Margin.Vertical, 6);
+
+        yield return Element<PanelContainer>().Class(ShellErp).Prop(PanelContainer.StylePropertyPanel, shell);
+        yield return Element<PanelContainer>().Class(HeaderErp).Prop(PanelContainer.StylePropertyPanel, header);
+        yield return Element<Label>().Class(TitleErp)
+            .Prop(Label.StylePropertyFont, LobbyHudStyles.MonoMediumFont(resCache, 12))
+            .Prop(Label.StylePropertyFontColor, ErpColor);
+        yield return Element<PanelContainer>().Class(SectionErp).Prop(PanelContainer.StylePropertyPanel, Box(ErpPanelBg, ErpBorder));
+        yield return Element<PanelContainer>().Class(ListErp).Prop(PanelContainer.StylePropertyPanel, Box(ErpListBg, ErpBorder));
+
+        yield return ContainerRule<ContainerButton>(CategoryErp, null,
+            new StyleBoxFlat(category) { BackgroundColor = ErpHeaderBg, BorderColor = ErpHeaderBorder });
+        yield return ContainerRule<ContainerButton>(CategoryErp, ContainerButton.StylePseudoClassHover,
+            new StyleBoxFlat(category) { BackgroundColor = ErpHoverBg, BorderColor = ErpHoverBorder });
+        yield return ContainerRule<ContainerButton>(CategoryErp, ContainerButton.StylePseudoClassPressed,
+            new StyleBoxFlat(category) { BackgroundColor = ErpPressedBg, BorderColor = ErpColor });
+
+        var text = StyleBoxLamp.Mix(ErpColor, HudPalette.Text, 0.6f);
+        foreach (var (pseudo, box, label) in new (string, StyleBox, Color)[]
+                 {
+                     (ContainerButton.StylePseudoClassNormal,
+                         HudThemeStyles.Lamp(ErpColor, StyleBoxLamp.Lit.Off, StyleBoxLamp.Mix(ErpColor, HudPalette.Border, 0.4f)), text),
+                     (ContainerButton.StylePseudoClassHover, HudThemeStyles.Lamp(ErpColor, StyleBoxLamp.Lit.Off, ErpColor), ErpColor),
+                     (ContainerButton.StylePseudoClassPressed, HudThemeStyles.Lamp(ErpColor, StyleBoxLamp.Lit.Fill), HudPalette.Void),
+                     (ContainerButton.StylePseudoClassDisabled,
+                         HudThemeStyles.Lamp(HudPalette.Offline, StyleBoxLamp.Lit.Off, HudPalette.LineDim), HudPalette.Offline),
+                 })
+        {
+            yield return Element<ContainerButton>().Class(ContainerButton.StyleClassButton).Class(ButtonErp).Pseudo(pseudo)
+                .Prop(ContainerButton.StylePropertyStyleBox, box)
+                .Prop(Control.StylePropertyModulateSelf, Color.White);
+
+            yield return new StyleRule(new SelectorChild(
+                    new SelectorElement(typeof(ContainerButton), new[] { ButtonErp }, null, new[] { pseudo }),
+                    new SelectorElement(typeof(Label), null, null, null)),
+                new[] { new StyleProperty(Label.StylePropertyFontColor, label) });
+        }
     }
 
     private static StyleBoxFlat Box(Color background, Color border)

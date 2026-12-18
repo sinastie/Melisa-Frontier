@@ -154,29 +154,36 @@ public sealed partial class RpPanelSystem : EntitySystem
             Icon = VerbIcon,
             Priority = 2,
         });
+
+        AddIntimacyVerbs(user, ent.Owner, args);
     }
 
-    public void ProcessInteraction(EntityUid user, EntityUid target, string interactionId, bool privateMode = false)
+    public bool ProcessInteraction(EntityUid user, EntityUid target, string interactionId, bool privateMode = false)
     {
         if (!_prototype.TryIndex<RpInteractionPrototype>(interactionId, out var interaction))
-            return;
+            return false;
 
         if (!CheckRequirements(user, interaction.UserRequirements) ||
             !CheckRequirements(target, interaction.TargetRequirements))
-            return;
+            return false;
 
         if (interaction.Erp && !CanErp(user, target))
         {
             Popup(user, "rp-panel-erp-unavailable");
-            return;
+            return false;
         }
+
+        var privateFilter = privateMode ? Filter.Entities(user, target) : null;
+
+        if (interaction.Climax)
+            return TryClimax(user, target, privateFilter);
 
         var messagesId = user == target ? interaction.SelfMessages : interaction.Messages;
         if (!_prototype.TryIndex(messagesId, out var messages))
-            return;
+            return false;
 
         if (!CanRunInteraction(user, target, interaction.Range, out var userPanel))
-            return;
+            return false;
 
         var message = Loc.GetString(_random.Pick(messages.Values),
             ("target", Identity.Name(target, EntityManager, user)));
@@ -184,7 +191,12 @@ public sealed partial class RpPanelSystem : EntitySystem
         RunInteraction(user, target, userPanel, interaction.Sound, message, privateMode);
 
         if (interaction.MoanChance > 0f && _random.Prob(interaction.MoanChance))
-            Moan(target, privateMode ? Filter.Entities(user, target) : null);
+            Moan(target, privateFilter);
+
+        if (interaction.Erp)
+            AddArousal(user, target, privateFilter);
+
+        return true;
     }
 
     public void ProcessCustomInteraction(EntityUid user, EntityUid target, RpCustomEmote emote, bool privateMode)

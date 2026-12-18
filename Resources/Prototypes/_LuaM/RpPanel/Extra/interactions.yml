@@ -595,6 +595,7 @@
   kind: Soft
   erp: true
   moanChance: 0.15
+  quick: true
   sound:
     collection: RpKiss
   messages: RpKissLipsMessages
@@ -685,6 +686,7 @@
   category: Face
   kind: Soft
   erp: true
+  quick: true
   selfMessages: RpBiteOwnLipSelfMessages
   icon: _LuaM/Interface/RpPanel/mewing.png
 
@@ -745,6 +747,7 @@
   kind: Soft
   erp: true
   moanChance: 0.45
+  quick: true
   sound:
     collection: RpKiss
   messages: RpKissNeckMessages
@@ -788,6 +791,8 @@
   category: Neck
   kind: Soft
   erp: true
+  quick: true
+  quickSex: Male
   sound:
     collection: RpFriction
   messages: RpPullByCollarMessages
@@ -799,6 +804,8 @@
   kind: Soft
   erp: true
   moanChance: 0.2
+  quick: true
+  quickSex: Female
   sound:
     collection: RpKiss
   messages: RpKissShoulderMessages
@@ -832,6 +839,7 @@
   kind: Soft
   erp: true
   moanChance: 0.2
+  quick: true
   sound:
     collection: LuaMHug
   messages: RpPullCloseMessages
@@ -842,6 +850,8 @@
   category: Torso
   kind: Soft
   erp: true
+  quick: true
+  quickSex: Female
   sound:
     collection: RpFriction
   messages: RpHoldWaistMessages
@@ -1009,6 +1019,8 @@
   kind: Soft
   erp: true
   moanChance: 0.5
+  quick: true
+  quickSex: Male
   sound:
     collection: RpFriction
   messages: RpClawBackMessages
@@ -1027,24 +1039,73 @@
 
 - type: rpInteraction
   id: SpankPlayful
-  category: Back
+  category: Spanks
   kind: Soft
   erp: true
   moanChance: 0.35
+  quick: true
   sound:
-    collection: RpSlap
+    collection: LuaMSpankLight
   messages: RpSpankPlayfulMessages
+  selfMessages: RpSpankPlayfulSelfMessages
   icon: _LuaM/Interface/RpPanel/blow_slap.png
 
 - type: rpInteraction
   id: SpankHard
-  category: Back
+  category: Spanks
   kind: Harmful
   erp: true
   moanChance: 0.5
   sound:
-    collection: RpSlap
+    collection: LuaMSpankSeries
   messages: RpSpankHardMessages
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+
+- type: rpInteraction
+  id: SpankLoud
+  category: Spanks
+  kind: Harmful
+  erp: true
+  moanChance: 0.3
+  sound:
+    collection: LuaMSpankHard
+  messages: RpSpankLoudMessages
+  selfMessages: RpSpankLoudSelfMessages
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+
+- type: rpInteraction
+  id: SpankGrab
+  category: Spanks
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  sound:
+    collection: LuaMSpankLight
+  messages: RpSpankGrabMessages
+  selfMessages: RpSpankGrabSelfMessages
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+
+- type: rpInteraction
+  id: SpankTease
+  category: Spanks
+  kind: Soft
+  erp: true
+  moanChance: 0.15
+  sound:
+    collection: LuaMSpankLight
+  messages: RpSpankTeaseMessages
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+
+- type: rpInteraction
+  id: SpankThigh
+  category: Spanks
+  kind: Soft
+  erp: true
+  moanChance: 0.15
+  sound:
+    collection: LuaMSpankLight
+  messages: RpSpankThighMessages
+  selfMessages: RpSpankThighSelfMessages
   icon: _LuaM/Interface/RpPanel/blow_slap.png
 
 - type: rpInteraction
@@ -1264,7 +1325,8 @@
   category: Intimacy
   kind: Soft
   erp: true
-  moanChance: 1.0
+  quick: true
+  climax: true
   selfMessages: RpClimaxSelfMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
 

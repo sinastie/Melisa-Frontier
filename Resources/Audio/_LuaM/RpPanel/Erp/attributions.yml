@@ -7,3 +7,23 @@
   license: "CC-BY-SA-3.0"
   copyright: "Taken from Bubberstation (modular_skyrat/modules/emotes/sound/emotes), converted to mono and normalized"
   source: "https://github.com/Bubberstation/Bubberstation/tree/add24689ae2c284cda6ffc8d6940c5d4ea6ab9bc/modular_skyrat/modules/emotes/sound/emotes"
+
+- files: ["spank1.ogg", "spank_series.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from S.P.L.U.R.T-Station-13 (modular_sand/sound/interactions/slap.ogg, modular_sand/sound/lewd/slaps.ogg), converted to mono and normalized"
+  source: "https://github.com/SPLURT-Station/S.P.L.U.R.T-Station-13/tree/24c0a1314f8a102a63eb6843105a410c67fc63d3/modular_sand/sound"
+
+- files: ["spank2.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from S.P.L.U.R.T-Station-13 (modular_splurt/sound/effects/slap.ogg), converted to mono and normalized"
+  source: "https://github.com/SPLURT-Station/S.P.L.U.R.T-Station-13/tree/24c0a1314f8a102a63eb6843105a410c67fc63d3/modular_splurt/sound/effects"
+
+- files: ["spank_hard1.ogg", "spank_hard2.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from S.P.L.U.R.T-Station-13 (sound/effects/meatslap.ogg, sound/weapons/slap.ogg), converted to mono and normalized"
+  source: "https://github.com/SPLURT-Station/S.P.L.U.R.T-Station-13/tree/24c0a1314f8a102a63eb6843105a410c67fc63d3/sound"
+
+- files: ["spank3.ogg"]
+  license: "CC-BY-SA-3.0"
+  copyright: "Taken from Bubberstation (sound/effects/emotes/assslap.ogg), converted to mono and normalized"
+  source: "https://github.com/Bubberstation/Bubberstation/tree/add24689ae2c284cda6ffc8d6940c5d4ea6ab9bc/sound/effects/emotes"

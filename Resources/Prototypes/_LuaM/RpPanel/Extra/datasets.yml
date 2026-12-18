@@ -647,9 +647,57 @@
     count: 3
 
 - type: localizedDataset
+  id: RpSpankPlayfulSelfMessages
+  values:
+    prefix: rp-interaction-spank-playful-self-
+    count: 3
+
+- type: localizedDataset
   id: RpSpankHardMessages
   values:
     prefix: rp-interaction-spank-hard-
+    count: 3
+
+- type: localizedDataset
+  id: RpSpankLoudMessages
+  values:
+    prefix: rp-interaction-spank-loud-
+    count: 3
+
+- type: localizedDataset
+  id: RpSpankLoudSelfMessages
+  values:
+    prefix: rp-interaction-spank-loud-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpSpankGrabMessages
+  values:
+    prefix: rp-interaction-spank-grab-
+    count: 3
+
+- type: localizedDataset
+  id: RpSpankGrabSelfMessages
+  values:
+    prefix: rp-interaction-spank-grab-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpSpankTeaseMessages
+  values:
+    prefix: rp-interaction-spank-tease-
+    count: 3
+
+- type: localizedDataset
+  id: RpSpankThighMessages
+  values:
+    prefix: rp-interaction-spank-thigh-
+    count: 3
+
+- type: localizedDataset
+  id: RpSpankThighSelfMessages
+  values:
+    prefix: rp-interaction-spank-thigh-self-
     count: 3
 
 - type: localizedDataset

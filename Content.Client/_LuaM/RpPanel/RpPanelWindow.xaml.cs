@@ -66,6 +66,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
     private bool _reloadQueued;
     private bool _incapacitated;
     private bool _targetErp;
+    private bool _intimate;
     private RpCustomEmoteWindow? _editor;
 
     public event Action<string, bool>? OnSendEmote;
@@ -98,8 +99,24 @@ public sealed partial class RpPanelWindow : DefaultWindow
         {
             _cfg.SetCVar(LuaMCVars.RpErpEnabled, args.Pressed);
             _cfg.SaveToFile();
-            ReloadInteractionsIfNeeded(true);
+            SetMode(_intimate);
         };
+
+        NormalModeButton.OnPressed += _ => SetMode(false);
+        IntimateModeButton.OnPressed += _ => SetMode(true);
+
+        foreach (var bar in new[] { SelfArousalBar, TargetArousalBar })
+        {
+            bar.ForegroundStyleBoxOverride = new StyleBoxFlat { BackgroundColor = RpPanelStyles.ErpColor };
+            bar.BackgroundStyleBoxOverride = new StyleBoxFlat
+            {
+                BackgroundColor = RpPanelStyles.ErpListBg,
+                BorderColor = RpPanelStyles.ErpBorder,
+                BorderThickness = new Thickness(1),
+            };
+        }
+
+        SetMode(_cfg.GetCVar(LuaMCVars.RpErpMode));
 
         LungeToggle.Pressed = _cfg.GetCVar(LuaMCVars.RpLungeEnabled);
         LungeToggle.OnToggled += args =>
@@ -161,6 +178,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
             return;
 
         UpdateCooldowns();
+        UpdateArousal();
         ReloadInteractionsIfNeeded();
 
         if (_editor is { IsOpen: true } && _editor.Parent == Parent &&
@@ -169,6 +187,54 @@ public sealed partial class RpPanelWindow : DefaultWindow
             // --  нельзя менять порядок окон, пока движок обходит их в FrameUpdate, иначе краш
             _ui.DeferAction(() => _editor?.MoveToFront());
         }
+    }
+
+    private void SetMode(bool intimate)
+    {
+        _intimate = intimate && ErpToggle.Pressed;
+
+        if (_cfg.GetCVar(LuaMCVars.RpErpMode) != _intimate)
+        {
+            _cfg.SetCVar(LuaMCVars.RpErpMode, _intimate);
+            _cfg.SaveToFile();
+        }
+
+        NormalModeButton.Pressed = !_intimate;
+        IntimateModeButton.Pressed = _intimate;
+        IntimateModeButton.Disabled = !ErpToggle.Pressed;
+        ArousalPanel.Visible = _intimate;
+
+        SwapStyleClass(Shell, DeadSpaceAHelpStyles.Shell, RpPanelStyles.ShellErp);
+        SwapStyleClass(TargetSection, RpPanelStyles.Section, RpPanelStyles.SectionErp);
+        SwapStyleClass(ListPanel, RpPanelStyles.List, RpPanelStyles.ListErp);
+        SwapStyleClass(HeaderLabel, DeadSpaceAHelpStyles.Title, RpPanelStyles.TitleErp);
+        HeaderClass = _intimate ? RpPanelStyles.HeaderErp : DeadSpaceAHelpStyles.Header;
+        TitleClass = _intimate ? RpPanelStyles.TitleErp : DeadSpaceAHelpStyles.Title;
+
+        UpdateArousal();
+        ReloadInteractionsIfNeeded(true);
+    }
+
+    private void SwapStyleClass(Control control, string normal, string erp)
+    {
+        control.RemoveStyleClass(_intimate ? normal : erp);
+        control.AddStyleClass(_intimate ? erp : normal);
+    }
+
+    private void UpdateArousal()
+    {
+        if (!_intimate || _currentUser is not { } user || _currentTarget is not { } target)
+            return;
+
+        var now = _timing.CurTime;
+        SelfArousalBar.Value = GetArousal(user, now);
+        TargetArousalRow.Visible = user != target;
+        TargetArousalBar.Value = GetArousal(target, now);
+    }
+
+    private float GetArousal(EntityUid uid, TimeSpan now)
+    {
+        return _entManager.TryGetComponent<RpArousalComponent>(uid, out var arousal) ? arousal.GetValue(now) : 0f;
     }
 
     private void UpdateCooldowns(bool force = false)
@@ -265,7 +331,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
         if ((user == target ? interaction.SelfMessages : interaction.Messages) == null)
             return false;
 
-        if (interaction.Erp && (!_targetErp || !ErpToggle.Pressed))
+        if (interaction.Erp != _intimate || interaction.Erp && !_targetErp)
             return false;
 
         return IsInRange(user, target, interaction.Range)
@@ -333,7 +399,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
             ChevronMargin = new Thickness(6, 0),
             HorizontalExpand = true,
             MinHeight = 32,
-            StyleClasses = { RpPanelStyles.Category },
+            StyleClasses = { _intimate ? RpPanelStyles.CategoryErp : RpPanelStyles.Category },
         };
         heading.Label.StyleClasses.Add(RpPanelStyles.Heading);
         heading.Label.HorizontalExpand = true;
@@ -425,7 +491,12 @@ public sealed partial class RpPanelWindow : DefaultWindow
             HorizontalExpand = true,
             MinHeight = 52,
             ToolTip = interactionName,
-            StyleClasses = { harmful ? DeadSpaceAHelpStyles.ProfileControlDanger : DeadSpaceAHelpStyles.ProfileControl },
+            StyleClasses =
+            {
+                harmful ? DeadSpaceAHelpStyles.ProfileControlDanger
+                : _intimate ? RpPanelStyles.ButtonErp
+                : DeadSpaceAHelpStyles.ProfileControl,
+            },
         };
 
         var content = new BoxContainer
@@ -595,6 +666,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
         EmptyStateLabel.Text = Loc.GetString(
             !string.IsNullOrWhiteSpace(SearchInput.Text) ? "rp-panel-empty-search"
             : _incapacitated ? "rp-panel-empty-incapacitated"
+            : _intimate && !_targetErp ? "rp-panel-empty-erp-target"
             : "rp-panel-empty-available");
 
         ExpandAllButton.Disabled = _categoryControls.Count == 0;

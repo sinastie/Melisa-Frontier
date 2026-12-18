@@ -64,6 +64,24 @@
   - /Audio/_LuaM/RpPanel/Erp/purr2.ogg
   - /Audio/_LuaM/RpPanel/Erp/purr3.ogg
 
+- type: soundCollection
+  id: LuaMSpankLight
+  files:
+  - /Audio/_LuaM/RpPanel/Erp/spank1.ogg
+  - /Audio/_LuaM/RpPanel/Erp/spank2.ogg
+  - /Audio/_LuaM/RpPanel/Erp/spank3.ogg
+
+- type: soundCollection
+  id: LuaMSpankHard
+  files:
+  - /Audio/_LuaM/RpPanel/Erp/spank_hard1.ogg
+  - /Audio/_LuaM/RpPanel/Erp/spank_hard2.ogg
+
+- type: soundCollection
+  id: LuaMSpankSeries
+  files:
+  - /Audio/_LuaM/RpPanel/Erp/spank_series.ogg
+
 - type: rpCustomSound
   id: MoanFemale
   sound:
@@ -98,3 +116,13 @@
   id: Purr
   sound:
     collection: LuaMPurr
+
+- type: rpCustomSound
+  id: SpankLight
+  sound:
+    collection: LuaMSpankLight
+
+- type: rpCustomSound
+  id: SpankHard
+  sound:
+    collection: LuaMSpankHard

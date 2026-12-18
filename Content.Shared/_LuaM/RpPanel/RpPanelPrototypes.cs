@@ -1,5 +1,6 @@
 using Content.Shared._LuaM.RpPanel.Requirements;
 using Content.Shared.Dataset;
+using Content.Shared.Humanoid;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Utility;
@@ -44,6 +45,15 @@ public sealed partial class RpInteractionPrototype : IPrototype
 
     [DataField]
     public float MoanChance;
+
+    [DataField]
+    public bool Quick;
+
+    [DataField]
+    public Sex? QuickSex;
+
+    [DataField]
+    public bool Climax;
 
     [DataField]
     public List<RpRequirement>? UserRequirements;

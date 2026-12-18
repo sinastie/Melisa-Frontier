@@ -56,9 +56,12 @@ public sealed partial class RpPanelSystem
 
     private SoundSpecifier GetMoanSound(EntityUid uid)
     {
-        return TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) && humanoid.Sex == Sex.Female
-            ? FemaleMoan
-            : MaleMoan;
+        return IsFemale(uid) ? FemaleMoan : MaleMoan;
+    }
+
+    private bool IsFemale(EntityUid uid)
+    {
+        return TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) && humanoid.Sex == Sex.Female;
     }
 
     private bool TargetAllowsErp(EntityUid user, EntityUid target)

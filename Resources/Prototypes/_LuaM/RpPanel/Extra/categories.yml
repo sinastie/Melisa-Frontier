@@ -2,3 +2,8 @@
   id: Intimacy
   icon: _LuaM/Interface/RpPanel/heart_icon.png
   order: 11
+
+- type: rpInteractionCategory
+  id: Spanks
+  icon: _LuaM/Interface/RpPanel/blow_slap.png
+  order: 12

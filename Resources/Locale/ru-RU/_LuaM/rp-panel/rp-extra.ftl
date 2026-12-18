@@ -3,6 +3,8 @@ rp-panel-erp-tooltip = Разрешить откровенные действи�
 rp-panel-erp-unavailable = Цель не разрешила 18+ действия.
 rp-panel-category-intimacy-name = Близость
 
+rp-panel-category-spanks-name = Шлепки
+
 rp-panel-custom-sound-moan-female-name = Стон (ж)
 rp-panel-custom-sound-moan-male-name = Стон (м)
 rp-panel-custom-sound-gasp-female-name = Вздох (ж)
@@ -10,9 +12,29 @@ rp-panel-custom-sound-gasp-male-name = Вздох (м)
 rp-panel-custom-sound-giggle-name = Хихиканье
 rp-panel-custom-sound-hug-name = Объятие
 rp-panel-custom-sound-purr-name = Мурчание
+rp-panel-custom-sound-spank-light-name = Шлепок
+rp-panel-custom-sound-spank-hard-name = Звонкий шлепок
 
 chat-emote-name-moan = Стонать
 chat-emote-msg-moan = стонет.
+
+rp-panel-mode-normal = Обычное
+rp-panel-mode-intimate = Близость
+rp-panel-mode-intimate-tooltip = Только 18+ действия. Включается галочкой 18+ внизу окна.
+rp-panel-arousal-self = Вы
+rp-panel-arousal-target = Партнёр
+rp-panel-empty-erp-target = Цель не включила 18+ или кто-то из вас младше 18 лет.
+rp-panel-climax-not-ready = Ещё рано: шкала должна быть заполнена хотя бы на 60%.
+rp-panel-verb-category-intimacy = Близость
+rp-panel-verb-undress = Раздеть
+rp-panel-verb-undress-self = Раздеться
+
+rp-climax-female-1 = выгибается всем телом и срывается на протяжный стон.
+rp-climax-female-2 = дрожит, крепко зажмурившись, и бессильно обмякает.
+rp-climax-female-3 = замирает на высокой ноте и тяжело, сбивчиво дышит.
+rp-climax-male-1 = сдавленно стонет и замирает, тяжело дыша.
+rp-climax-male-2 = с глухим рыком напрягается всем телом и медленно расслабляется.
+rp-climax-male-3 = крепко стискивает зубы, вздрагивает и шумно выдыхает.
 
 rp-panel-interaction-kiss-cheek-name = Поцеловать в щёку
 rp-interaction-kiss-cheek-1 = целует { $target } в щёку.
@@ -553,11 +575,43 @@ rp-panel-interaction-spank-playful-name = Шлёпнуть по попе
 rp-interaction-spank-playful-1 = шлёпает { $target } по ягодицам.
 rp-interaction-spank-playful-2 = игриво хлопает { $target } пониже спины.
 rp-interaction-spank-playful-3 = отвешивает { $target } звонкий шлепок по попе.
+rp-interaction-spank-playful-self-1 = шлёпает себя по попе.
+rp-interaction-spank-playful-self-2 = игриво хлопает себя пониже спины.
+rp-interaction-spank-playful-self-3 = звонко шлёпает себя по ягодице.
 
 rp-panel-interaction-spank-hard-name = Отшлёпать
 rp-interaction-spank-hard-1 = крепко шлёпает { $target } по ягодицам.
 rp-interaction-spank-hard-2 = отвешивает { $target } несколько тяжёлых шлепков.
 rp-interaction-spank-hard-3 = раз за разом шлёпает { $target }.
+
+rp-panel-interaction-spank-loud-name = Звонко шлёпнуть
+rp-interaction-spank-loud-1 = звонко шлёпает { $target } с оттяжкой.
+rp-interaction-spank-loud-2 = отвешивает { $target } хлёсткий шлепок.
+rp-interaction-spank-loud-3 = с размаху шлёпает { $target }, звук разносится вокруг.
+rp-interaction-spank-loud-self-1 = звонко шлёпает себя с оттяжкой.
+rp-interaction-spank-loud-self-2 = отвешивает себе хлёсткий шлепок.
+rp-interaction-spank-loud-self-3 = с вызовом шлёпает себя пониже спины.
+
+rp-panel-interaction-spank-grab-name = Шлёпнуть и сжать
+rp-interaction-spank-grab-1 = шлёпает { $target } и тут же сжимает ладонью.
+rp-interaction-spank-grab-2 = звонко шлёпает { $target }, не убирая руки.
+rp-interaction-spank-grab-3 = хлопает { $target } пониже спины и задерживает ладонь.
+rp-interaction-spank-grab-self-1 = шлёпает себя по попе и задерживает ладонь.
+rp-interaction-spank-grab-self-2 = хлопает себя пониже спины и медленно сжимает пальцы.
+rp-interaction-spank-grab-self-3 = шлёпает себя, дразняще прикусив губу.
+
+rp-panel-interaction-spank-tease-name = Дразнящий шлепок
+rp-interaction-spank-tease-1 = едва касаясь, шлёпает { $target }, дразня.
+rp-interaction-spank-tease-2 = легонько похлопывает { $target } пониже спины.
+rp-interaction-spank-tease-3 = игриво шлёпает { $target } кончиками пальцев.
+
+rp-panel-interaction-spank-thigh-name = Шлёпнуть по бедру
+rp-interaction-spank-thigh-1 = шлёпает { $target } по бедру.
+rp-interaction-spank-thigh-2 = звонко хлопает { $target } ладонью по бедру.
+rp-interaction-spank-thigh-3 = игриво шлёпает { $target } по ноге.
+rp-interaction-spank-thigh-self-1 = шлёпает себя по бедру.
+rp-interaction-spank-thigh-self-2 = звонко хлопает себя ладонью по бедру.
+rp-interaction-spank-thigh-self-3 = нетерпеливо похлопывает себя по ноге.
 
 rp-panel-interaction-grab-butt-name = Сжать ягодицы
 rp-interaction-grab-butt-1 = сжимает ягодицы { $target }.
