@@ -36,7 +36,7 @@ public sealed partial class GuidebookCatalogSystem
     private static string FactionFor(string path, string source = "")
     {
         var device = source.ToLowerInvariant();
-        if (source is "StationRepresentative" or "SecurityGuard" || device.StartsWith("csec")) return "Колосс Централ";
+        if (source is "StationRepresentative" or "SecurityGuard" || device.StartsWith("csec")) return "Мелиса Централл";
         if (device.Contains("viper") || device.StartsWith("vg")) return "ЧВК Вайпер";
         if (device.Contains("ussp")) return "СССП";
         if (device.Contains("pdv") || device.StartsWith("pirate")) return "Авангард";
@@ -49,7 +49,7 @@ public sealed partial class GuidebookCatalogSystem
         if (value.Contains("/vg/")) return "ЧВК Вайпер";
         if (value.Contains("/mmc/") || value.Contains("hokkaido")) return "ММС";
         if (value.Contains("medical") || device.StartsWith("mdmedic") || device.Contains("directorofcare")) return "МЦ";
-        if (value.Contains("caelestinus") || value.Contains("/csec/")) return "Колосс Централ";
+        if (value.Contains("caelestinus") || value.Contains("/csec/")) return "Мелиса Централл";
         return "Наёмники";
     }
 

@@ -26,7 +26,7 @@
 - type: entity
   parent: BaseColossusUplinkRadio
   id: BaseColossusUplinkRadioDebug
-  suffix: Colossus, DEBUG
+  suffix: Melisa, DEBUG
   components:
   - type: Store
     balance:
@@ -35,7 +35,7 @@
 - type: entity
   parent: BaseColossusUplinkRadio
   id: ColossusUplinkRadio3
-  suffix: Colossus, 3 MC
+  suffix: Melisa, 3 MC
   components:
   - type: Store
     balance:

@@ -1,7 +1,7 @@
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsColossusSecurity
-  suffix: Colossus Security, Locked
+  suffix: Melisa Security, Locked
   components:
   - type: AccessReader
     access: [["ColossusSecurity"]]
@@ -9,7 +9,7 @@
 - type: entity
   parent: DoorElectronics
   id: DoorElectronicsColossusCommand
-  suffix: Colossus Command, Locked
+  suffix: Melisa Command, Locked
   components:
   - type: AccessReader
     access: [["ColossusCommand"]]

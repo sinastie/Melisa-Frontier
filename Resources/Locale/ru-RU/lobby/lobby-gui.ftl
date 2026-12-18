@@ -1,4 +1,4 @@
-ui-lobby-title = Мёртвый Космос: Сектор Мелиса
+ui-lobby-title = Мелиса Фронтир: Техновойд
 ui-lobby-ahelp-button = Админ-помощь
 ui-lobby-options-button = Настройки
 ui-lobby-leave-button = Выйти
