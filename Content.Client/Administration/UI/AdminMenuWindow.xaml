@@ -8,7 +8,8 @@
     xmlns:objectsTab="clr-namespace:Content.Client.Administration.UI.Tabs.ObjectsTab"
     xmlns:panic="clr-namespace:Content.Client.Administration.UI.Tabs.PanicBunkerTab"
     xmlns:luamBank="clr-namespace:Content.Client._LuaM.Bank.UI"
-    xmlns:luamJobs="clr-namespace:Content.Client._LuaM.Administration.UI">
+    xmlns:luamJobs="clr-namespace:Content.Client._LuaM.Administration.UI"
+    xmlns:luamRp="clr-namespace:Content.Client._LuaM.RpPanel">
     <TabContainer Name="MasterTabContainer">
         <adminTab:AdminTab />
         <adminbusTab:AdminbusTab />
@@ -22,5 +23,6 @@
         <luamBank:AdminSectorBankTab />
         <!-- LuaM: faction job slots -->
         <luamJobs:AdminStationJobsTab />
+        <luamRp:RpPhraseEditorTab />
     </TabContainer>
 </DefaultWindow>

@@ -1,0 +1,17 @@
+rp-phrase-editor-tab = ERP-фразы
+rp-phrase-editor-search = Поиск по названию и фразам
+rp-phrase-editor-all-categories = Все категории
+rp-phrase-editor-empty = Выбери действие слева
+rp-phrase-editor-edited = { $name } *
+rp-phrase-editor-other = На другом
+rp-phrase-editor-self = На себе
+rp-phrase-editor-hint = { "{target}" } подставит имя цели. Enter в последней строке добавит новую.
+rp-phrase-editor-add = Добавить вариант
+rp-phrase-editor-remove = Убрать фразу
+rp-phrase-editor-reset = Вернуть стандартные
+rp-phrase-editor-save = Сохранить
+rp-phrase-editor-status-default = Стандартные: { $count }
+rp-phrase-editor-status-custom = Свои: { $count }
+rp-phrase-editor-status-dirty = Не сохранено
+rp-phrase-editor-climax-female = Финал (ж)
+rp-phrase-editor-climax-male = Финал (м)

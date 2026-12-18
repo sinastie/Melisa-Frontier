@@ -57,6 +57,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         SubscribeLocalEvent<RpPanelOwnerComponent, BoundUIClosedEvent>(OnBoundUIClosed);
         SubscribeLocalEvent<RpPanelOwnerComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
         InitializeErp();
+        InitializePhrases();
 
         Subs.BuiEvents<RpPanelOwnerComponent>(RpPanelKey.Key, subs =>
         {
@@ -185,8 +186,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         if (!CanRunInteraction(user, target, interaction.Range, out var userPanel))
             return false;
 
-        var message = Loc.GetString(_random.Pick(messages.Values),
-            ("target", Identity.Name(target, EntityManager, user)));
+        var message = PickPhrase(messages, Identity.Name(target, EntityManager, user));
 
         RunInteraction(user, target, userPanel, interaction.Sound, message, privateMode);
 

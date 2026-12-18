@@ -1,0 +1,41 @@
+<Control xmlns="https://spacestation14.io" Margin="4">
+    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+        <BoxContainer Orientation="Vertical" SetWidth="250" SeparationOverride="4">
+            <LineEdit Name="SearchEdit" PlaceHolder="{Loc rp-phrase-editor-search}"/>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                <OptionButton Name="CategoryOption" HorizontalExpand="True"/>
+                <CheckBox Name="ErpOnlyCheck" Text="{Loc rp-panel-erp-label}"/>
+            </BoxContainer>
+            <ItemList Name="EntryList" VerticalExpand="True"/>
+        </BoxContainer>
+        <BoxContainer Orientation="Vertical" HorizontalExpand="True">
+            <Label Name="EmptyLabel"
+                   Text="{Loc rp-phrase-editor-empty}"
+                   StyleClasses="LabelSubText"
+                   HorizontalAlignment="Center"
+                   VerticalAlignment="Center"
+                   VerticalExpand="True"/>
+            <BoxContainer Name="EditorBox" Orientation="Vertical" VerticalExpand="True" SeparationOverride="4" Visible="False">
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                    <TextureRect Name="EntryIcon" SetSize="24 24" Stretch="KeepAspectCentered" VerticalAlignment="Center"/>
+                    <Label Name="EntryTitle" StyleClasses="LabelHeading" HorizontalExpand="True" ClipText="True"/>
+                    <Label Name="StatusLabel" StyleClasses="LabelSubText" VerticalAlignment="Center"/>
+                </BoxContainer>
+                <BoxContainer Orientation="Horizontal">
+                    <Button Name="OtherButton" Text="{Loc rp-phrase-editor-other}" ToggleMode="True" HorizontalExpand="True" StyleClasses="OpenRight"/>
+                    <Button Name="SelfButton" Text="{Loc rp-phrase-editor-self}" ToggleMode="True" HorizontalExpand="True" StyleClasses="OpenLeft"/>
+                </BoxContainer>
+                <Label Text="{Loc rp-phrase-editor-hint}" StyleClasses="LabelSubText"/>
+                <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+                    <BoxContainer Name="PhraseContainer" Orientation="Vertical" SeparationOverride="3"/>
+                </ScrollContainer>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                    <Button Name="AddButton" Text="{Loc rp-phrase-editor-add}"/>
+                    <Control HorizontalExpand="True"/>
+                    <Button Name="ResetButton" Text="{Loc rp-phrase-editor-reset}" StyleClasses="Caution"/>
+                    <Button Name="SaveButton" Text="{Loc rp-phrase-editor-save}"/>
+                </BoxContainer>
+            </BoxContainer>
+        </BoxContainer>
+    </BoxContainer>
+</Control>

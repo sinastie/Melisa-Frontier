@@ -1,7 +1,6 @@
 using System.Text.RegularExpressions;
 using Content.Server.Atmos.Components;
 using Content.Shared._LuaM.RpPanel;
-using Content.Shared.Dataset;
 using Content.Shared.Humanoid;
 using Content.Shared.Inventory;
 using Content.Shared.Verbs;
@@ -26,8 +25,6 @@ public sealed partial class RpPanelSystem
     private static readonly TimeSpan ClimaxRest = TimeSpan.FromSeconds(90);
     private static readonly string[] UndressSlots = { "outerClothing", "jumpsuit" };
     private static readonly Regex KebabRegex = new("(?<!^)([A-Z])", RegexOptions.Compiled);
-    private static readonly ProtoId<LocalizedDatasetPrototype> ClimaxFemaleMessages = "RpClimaxFemaleMessages";
-    private static readonly ProtoId<LocalizedDatasetPrototype> ClimaxMaleMessages = "RpClimaxMaleMessages";
 
     private void AddIntimacyVerbs(EntityUid user, EntityUid target, GetVerbsEvent<Verb> args)
     {
@@ -156,8 +153,8 @@ public sealed partial class RpPanelSystem
         ent.Comp.RestUntil = now + ClimaxRest;
         Dirty(ent);
 
-        if (_prototype.TryIndex(IsFemale(ent) ? ClimaxFemaleMessages : ClimaxMaleMessages, out var messages))
-            SendEmote(ent, Loc.GetString(_random.Pick(messages.Values)), privateFilter);
+        if (_prototype.TryIndex(IsFemale(ent) ? RpPhraseDatasets.ClimaxFemale : RpPhraseDatasets.ClimaxMale, out var messages))
+            SendEmote(ent, PickPhrase(messages, string.Empty), privateFilter);
 
         PlaySound(ent, GetMoanSound(ent), privateFilter);
     }
