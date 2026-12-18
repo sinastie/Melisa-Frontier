@@ -26,8 +26,13 @@ public sealed partial class AdminMenuWindow : DefaultWindow
         MasterTabContainer.SetTabTitle((int) TabIndex.SectorBank, Loc.GetString("luam-admin-menu-bank-tab")); // LuaM
         MasterTabContainer.SetTabTitle((int) TabIndex.StationJobs, Loc.GetString("luam-admin-menu-jobs-tab")); // LuaM
         MasterTabContainer.SetTabTitle((int) TabIndex.RpPhrases, Loc.GetString("rp-phrase-editor-tab"));
-        MasterTabContainer.SetTabVisible((int) TabIndex.RpPhrases, IoCManager.Resolve<IClientAdminManager>().HasFlag(AdminFlags.Host));
         MasterTabContainer.OnTabChanged += OnTabChanged;
+    }
+
+    protected override void Opened()
+    {
+        base.Opened();
+        MasterTabContainer.SetTabVisible((int) TabIndex.RpPhrases, IoCManager.Resolve<IClientAdminManager>().HasFlag(AdminFlags.Host));
     }
 
     private void OnTabChanged(int tabIndex)
