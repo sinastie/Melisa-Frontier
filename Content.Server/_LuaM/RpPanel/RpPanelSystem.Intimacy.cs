@@ -154,7 +154,7 @@ public sealed partial class RpPanelSystem
         Dirty(ent);
 
         if (_prototype.TryIndex(IsFemale(ent) ? RpPhraseDatasets.ClimaxFemale : RpPhraseDatasets.ClimaxMale, out var messages))
-            SendEmote(ent, PickPhrase(messages, string.Empty), privateFilter);
+            SendEmote(ent, PickPhrase(messages, ent, null), privateFilter);
 
         PlaySound(ent, GetMoanSound(ent), privateFilter);
     }

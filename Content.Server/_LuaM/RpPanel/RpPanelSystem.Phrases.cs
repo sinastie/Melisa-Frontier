@@ -1,11 +1,15 @@
+using System.IO;
 using System.Linq;
 using System.Text.Encodings.Web;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 using Content.Server.Administration.Managers;
 using Content.Shared._LuaM.RpPanel;
 using Content.Shared.Administration;
 using Content.Shared.Database;
 using Content.Shared.Dataset;
+using Content.Shared.Humanoid;
+using Content.Shared.IdentityManagement;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
@@ -19,14 +23,18 @@ public sealed partial class RpPanelSystem
 
     private static readonly ResPath PhrasesPath = new("/rp_phrases.json");
     private static readonly ResPath PhrasesBackupPath = new("/rp_phrases.json.bak");
+    private static readonly TimeSpan PhrasesCheckInterval = TimeSpan.FromSeconds(2);
 
     private static readonly JsonSerializerOptions PhrasesJson = new()
     {
         WriteIndented = true,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
+        Converters = { new PhraseConverter() },
     };
 
-    private Dictionary<string, List<string>> _phrases = new();
+    private Dictionary<string, List<RpPhrase>> _phrases = new();
+    private (DateTime Time, long Length)? _phrasesStamp;
+    private TimeSpan _nextPhrasesCheck;
 
     private void InitializePhrases()
     {
@@ -35,14 +43,54 @@ public sealed partial class RpPanelSystem
 
         if (!TryLoadPhrases(PhrasesPath))
             TryLoadPhrases(PhrasesBackupPath);
+
+        _phrasesStamp = GetPhrasesStamp();
     }
 
-    private string PickPhrase(LocalizedDatasetPrototype dataset, string target)
+    public override void Update(float frameTime)
     {
-        if (_phrases.TryGetValue(dataset.ID, out var phrases) && phrases.Count > 0)
-            return _random.Pick(phrases).Replace(RpCustomEmote.TargetPlaceholder, target);
+        base.Update(frameTime);
 
-        return Loc.GetString(_random.Pick(dataset.Values), ("target", target));
+        if (_timing.RealTime < _nextPhrasesCheck)
+            return;
+
+        _nextPhrasesCheck = _timing.RealTime + PhrasesCheckInterval;
+
+        var stamp = GetPhrasesStamp();
+        if (stamp == null || stamp == _phrasesStamp)
+            return;
+
+        _phrasesStamp = stamp;
+        if (!TryLoadPhrases(PhrasesPath))
+            return;
+
+        Log.Info($"ERP-фразы перечитаны из {PhrasesPath}: наборов {_phrases.Count}");
+        foreach (var admin in _admin.ActiveAdmins)
+        {
+            if (_admin.HasAdminFlag(admin, AdminFlags.Host))
+                RaiseNetworkEvent(new RpPhraseStateEvent(CopyPhrases()), admin);
+        }
+    }
+
+    private string PickPhrase(LocalizedDatasetPrototype dataset, EntityUid user, EntityUid? target)
+    {
+        var name = target == null ? string.Empty : Identity.Name(target.Value, EntityManager, user);
+
+        if (_phrases.TryGetValue(dataset.ID, out var phrases))
+        {
+            var userSex = GetSex(user);
+            var targetSex = target == null ? null : GetSex(target.Value);
+            var fitting = phrases.Where(p => p.Fits(userSex, targetSex)).ToList();
+            if (fitting.Count > 0)
+                return _random.Pick(fitting).Text.Replace(RpCustomEmote.TargetPlaceholder, name);
+        }
+
+        return Loc.GetString(_random.Pick(dataset.Values), ("target", name));
+    }
+
+    private Sex? GetSex(EntityUid uid)
+    {
+        return TryComp<HumanoidAppearanceComponent>(uid, out var humanoid) ? humanoid.Sex : null;
     }
 
     private void OnPhraseRequest(RpPhraseRequestEvent ev, EntitySessionEventArgs args)
@@ -57,12 +105,7 @@ public sealed partial class RpPanelSystem
         if (!_admin.HasAdminFlag(player, AdminFlags.Host) || !RpPhraseDatasets.IsEditable(_prototype, ev.Dataset))
             return;
 
-        var phrases = (ev.Phrases ?? [])
-            .Select(p => RpCustomEmote.Sanitize(p, RpPhraseDatasets.MaxLength))
-            .Where(p => p.Length > 0)
-            .Distinct()
-            .Take(RpPhraseDatasets.MaxPhrases)
-            .ToList();
+        var phrases = Normalize(ev.Phrases ?? []);
 
         if (phrases.Count > 0)
         {
@@ -78,9 +121,20 @@ public sealed partial class RpPanelSystem
         RaiseNetworkEvent(new RpPhraseStateEvent(CopyPhrases()), player);
     }
 
-    private Dictionary<string, List<string>> CopyPhrases()
+    private static List<RpPhrase> Normalize(IEnumerable<RpPhrase> phrases)
     {
-        return _phrases.ToDictionary(p => p.Key, p => new List<string>(p.Value));
+        return phrases
+            .Where(p => p.Text != null && Enum.IsDefined(p.User) && Enum.IsDefined(p.Target))
+            .Select(p => p with { Text = RpCustomEmote.Sanitize(p.Text, RpPhraseDatasets.MaxLength) })
+            .Where(p => p.Text.Length > 0)
+            .Distinct()
+            .Take(RpPhraseDatasets.MaxPhrases)
+            .ToList();
+    }
+
+    private Dictionary<string, List<RpPhrase>> CopyPhrases()
+    {
+        return _phrases.ToDictionary(p => p.Key, p => new List<RpPhrase>(p.Value));
     }
 
     private void PersistPhrases()
@@ -95,6 +149,16 @@ public sealed partial class RpPanelSystem
         }
 
         data.WriteAllText(PhrasesPath, JsonSerializer.Serialize(_phrases, PhrasesJson));
+        _phrasesStamp = GetPhrasesStamp();
+    }
+
+    private (DateTime Time, long Length)? GetPhrasesStamp()
+    {
+        if (_resources.UserData.RootDir is not { } root)
+            return null;
+
+        var file = new FileInfo(Path.Combine(root, PhrasesPath.ToRelativePath().ToString()));
+        return file.Exists ? (file.LastWriteTimeUtc, file.Length) : null;
     }
 
     private bool TryLoadPhrases(ResPath path)
@@ -104,17 +168,98 @@ public sealed partial class RpPanelSystem
 
         try
         {
-            var phrases = JsonSerializer.Deserialize<Dictionary<string, List<string>>>(json);
-            if (phrases == null)
+            var loaded = JsonSerializer.Deserialize<Dictionary<string, List<RpPhrase>>>(json, PhrasesJson);
+            if (loaded == null)
                 return false;
+
+            var phrases = new Dictionary<string, List<RpPhrase>>();
+            foreach (var (dataset, list) in loaded)
+            {
+                if (!RpPhraseDatasets.IsEditable(_prototype, dataset))
+                {
+                    Log.Warning($"{path}: набор {dataset} не найден среди ERP-действий, пропущен");
+                    continue;
+                }
+
+                var normalized = Normalize(list);
+                if (normalized.Count > 0)
+                    phrases[dataset] = normalized;
+            }
 
             _phrases = phrases;
             return true;
         }
-        catch (JsonException e)
+        catch (Exception e) when (e is JsonException or InvalidOperationException)
         {
             Log.Error($"Не удалось прочитать {path}: {e.Message}");
             return false;
+        }
+    }
+
+    private sealed class PhraseConverter : JsonConverter<RpPhrase>
+    {
+        public override RpPhrase Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        {
+            if (reader.TokenType == JsonTokenType.String)
+                return new RpPhrase(reader.GetString() ?? string.Empty);
+
+            if (reader.TokenType != JsonTokenType.StartObject)
+                throw new JsonException("фраза должна быть строкой или объектом с полем text");
+
+            var text = string.Empty;
+            var user = RpPhraseSex.Any;
+            var target = RpPhraseSex.Any;
+
+            while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
+            {
+                var property = reader.GetString()?.ToLowerInvariant();
+                reader.Read();
+
+                switch (property)
+                {
+                    case "text":
+                        text = reader.GetString() ?? string.Empty;
+                        break;
+                    case "user":
+                        user = ParseSex(reader.GetString());
+                        break;
+                    case "target":
+                        target = ParseSex(reader.GetString());
+                        break;
+                    default:
+                        reader.Skip();
+                        break;
+                }
+            }
+
+            return new RpPhrase(text, user, target);
+        }
+
+        public override void Write(Utf8JsonWriter writer, RpPhrase value, JsonSerializerOptions options)
+        {
+            if (value.User == RpPhraseSex.Any && value.Target == RpPhraseSex.Any)
+            {
+                writer.WriteStringValue(value.Text);
+                return;
+            }
+
+            writer.WriteStartObject();
+            writer.WriteString("text", value.Text);
+
+            if (value.User != RpPhraseSex.Any)
+                writer.WriteString("user", value.User.ToString().ToLowerInvariant());
+
+            if (value.Target != RpPhraseSex.Any)
+                writer.WriteString("target", value.Target.ToString().ToLowerInvariant());
+
+            writer.WriteEndObject();
+        }
+
+        private static RpPhraseSex ParseSex(string? value)
+        {
+            return !int.TryParse(value, out _) && Enum.TryParse<RpPhraseSex>(value, true, out var sex) && Enum.IsDefined(sex)
+                ? sex
+                : throw new JsonException($"неизвестный пол \"{value}\", нужно any, female или male");
         }
     }
 }

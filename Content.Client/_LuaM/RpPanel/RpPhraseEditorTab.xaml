@@ -25,7 +25,13 @@
                     <Button Name="OtherButton" Text="{Loc rp-phrase-editor-other}" ToggleMode="True" HorizontalExpand="True" StyleClasses="OpenRight"/>
                     <Button Name="SelfButton" Text="{Loc rp-phrase-editor-self}" ToggleMode="True" HorizontalExpand="True" StyleClasses="OpenLeft"/>
                 </BoxContainer>
-                <Label Text="{Loc rp-phrase-editor-hint}" StyleClasses="LabelSubText"/>
+                <Label Name="HintLabel" StyleClasses="LabelSubText"/>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="4">
+                    <Control MinWidth="24"/>
+                    <Label Text="{Loc rp-phrase-editor-user}" SetWidth="36" Align="Center" StyleClasses="LabelSubText"/>
+                    <Label Name="TargetHeader" Text="{Loc rp-phrase-editor-target}" SetWidth="36" Align="Center" StyleClasses="LabelSubText"/>
+                    <Label Text="{Loc rp-phrase-editor-phrase}" StyleClasses="LabelSubText"/>
+                </BoxContainer>
                 <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                     <BoxContainer Name="PhraseContainer" Orientation="Vertical" SeparationOverride="3"/>
                 </ScrollContainer>

@@ -4,7 +4,7 @@ namespace Content.Client._LuaM.RpPanel;
 
 public sealed class RpPhraseEditorSystem : EntitySystem
 {
-    public event Action<Dictionary<string, List<string>>>? StateReceived;
+    public event Action<Dictionary<string, List<RpPhrase>>>? StateReceived;
 
     public override void Initialize()
     {
@@ -18,7 +18,7 @@ public sealed class RpPhraseEditorSystem : EntitySystem
         RaiseNetworkEvent(new RpPhraseRequestEvent());
     }
 
-    public void Save(string dataset, List<string>? phrases)
+    public void Save(string dataset, List<RpPhrase>? phrases)
     {
         RaiseNetworkEvent(new RpPhraseSaveEvent(dataset, phrases));
     }

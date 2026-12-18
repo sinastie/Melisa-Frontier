@@ -23,14 +23,17 @@ public sealed partial class RpPhraseEditorTab : Control
 
     private const float IconScale = 0.75f;
 
+    private static readonly Color FemaleColor = Color.FromHex("#FF8FC8");
+    private static readonly Color MaleColor = Color.FromHex("#8FC3FF");
+
     private static readonly SpriteSpecifier ClimaxIcon =
         new SpriteSpecifier.Texture(new ResPath("/Textures/_LuaM/Interface/RpPanel/heart_icon.png"));
 
     private readonly List<Entry> _entries = new();
     private readonly List<PhraseRow> _rows = new();
-    private readonly Dictionary<string, List<string>> _defaults = new();
-    private Dictionary<string, List<string>> _phrases = new();
-    private List<string> _saved = new();
+    private readonly Dictionary<string, List<RpPhrase>> _defaults = new();
+    private Dictionary<string, List<RpPhrase>> _phrases = new();
+    private List<RpPhrase> _saved = new();
     private RpPhraseEditorSystem? _system;
     private Entry? _entry;
     private bool _self;
@@ -57,7 +60,7 @@ public sealed partial class RpPhraseEditorTab : Control
         };
         OtherButton.OnPressed += _ => SelectSide(false);
         SelfButton.OnPressed += _ => SelectSide(true);
-        AddButton.OnPressed += _ => AddRow(string.Empty, true);
+        AddButton.OnPressed += _ => AddRow(new RpPhrase(string.Empty), true);
         ResetButton.OnPressed += _ => Reset();
         SaveButton.OnPressed += _ => Save();
     }
@@ -92,7 +95,7 @@ public sealed partial class RpPhraseEditorTab : Control
         _system = null;
     }
 
-    private void OnState(Dictionary<string, List<string>> phrases)
+    private void OnState(Dictionary<string, List<RpPhrase>> phrases)
     {
         var dirty = IsDirty();
         _phrases = phrases;
@@ -172,7 +175,7 @@ public sealed partial class RpPhraseEditorTab : Control
     {
         return entry.Name.Contains(search, StringComparison.CurrentCultureIgnoreCase)
                || new[] { entry.Other, entry.Self }.Any(dataset => dataset != null
-                   && GetPhrases(dataset).Any(p => p.Contains(search, StringComparison.CurrentCultureIgnoreCase)));
+                   && GetPhrases(dataset).Any(p => p.Text.Contains(search, StringComparison.CurrentCultureIgnoreCase)));
     }
 
     private string GetItemText(Entry entry)
@@ -216,6 +219,8 @@ public sealed partial class RpPhraseEditorTab : Control
         SelfButton.Disabled = _entry.Self == null;
         OtherButton.Pressed = !_self;
         SelfButton.Pressed = _self;
+        TargetHeader.Visible = !_self;
+        HintLabel.Text = Loc.GetString(_self ? "rp-phrase-editor-hint-self" : "rp-phrase-editor-hint");
 
         _saved = GetPhrases(dataset);
         foreach (var phrase in _saved)
@@ -226,20 +231,36 @@ public sealed partial class RpPhraseEditorTab : Control
         UpdateState();
     }
 
-    private void AddRow(string text, bool focus)
+    private void AddRow(RpPhrase phrase, bool focus)
     {
         if (_rows.Count >= RpPhraseDatasets.MaxPhrases)
             return;
 
         var row = new PhraseRow();
-        row.Edit.Text = text;
+        row.Edit.Text = phrase.Text;
+        row.User = phrase.User;
+        row.Target = phrase.Target;
+        row.TargetSex.Visible = !_self;
+        UpdateSex(row);
+        row.UserSex.OnPressed += _ =>
+        {
+            row.User = NextSex(row.User);
+            UpdateSex(row);
+            UpdateState();
+        };
+        row.TargetSex.OnPressed += _ =>
+        {
+            row.Target = NextSex(row.Target);
+            UpdateSex(row);
+            UpdateState();
+        };
         row.Edit.IsValid = s => s.Length <= RpPhraseDatasets.MaxLength;
         row.Edit.OnTextChanged += _ => UpdateState();
         row.Edit.OnTextEntered += _ =>
         {
             var index = _rows.IndexOf(row);
             if (index == _rows.Count - 1)
-                AddRow(string.Empty, true);
+                AddRow(new RpPhrase(string.Empty), true);
             else
                 _rows[index + 1].Edit.GrabKeyboardFocus();
         };
@@ -257,6 +278,38 @@ public sealed partial class RpPhraseEditorTab : Control
             row.Edit.GrabKeyboardFocus();
 
         UpdateState();
+    }
+
+    private static RpPhraseSex NextSex(RpPhraseSex sex)
+    {
+        return sex switch
+        {
+            RpPhraseSex.Any => RpPhraseSex.Female,
+            RpPhraseSex.Female => RpPhraseSex.Male,
+            _ => RpPhraseSex.Any,
+        };
+    }
+
+    private static void UpdateSex(PhraseRow row)
+    {
+        SetSex(row.UserSex, row.User);
+        SetSex(row.TargetSex, row.Target);
+    }
+
+    private static void SetSex(Button button, RpPhraseSex sex)
+    {
+        button.Text = Loc.GetString(sex switch
+        {
+            RpPhraseSex.Female => "rp-phrase-editor-sex-female",
+            RpPhraseSex.Male => "rp-phrase-editor-sex-male",
+            _ => "rp-phrase-editor-sex-any",
+        });
+        button.Label.FontColorOverride = sex switch
+        {
+            RpPhraseSex.Female => FemaleColor,
+            RpPhraseSex.Male => MaleColor,
+            _ => null,
+        };
     }
 
     private void UpdateState()
@@ -284,9 +337,12 @@ public sealed partial class RpPhraseEditorTab : Control
             ("count", GetTexts().Count));
     }
 
-    private List<string> GetTexts()
+    private List<RpPhrase> GetTexts()
     {
-        return _rows.Select(r => r.Edit.Text.Trim()).Where(t => t.Length > 0).ToList();
+        return _rows
+            .Select(r => new RpPhrase(r.Edit.Text.Trim(), r.User, _self ? RpPhraseSex.Any : r.Target))
+            .Where(p => p.Text.Length > 0)
+            .ToList();
     }
 
     private bool IsDirty()
@@ -331,12 +387,12 @@ public sealed partial class RpPhraseEditorTab : Control
         Load();
     }
 
-    private List<string> GetPhrases(string dataset)
+    private List<RpPhrase> GetPhrases(string dataset)
     {
-        return _phrases.TryGetValue(dataset, out var phrases) ? new List<string>(phrases) : GetDefaults(dataset);
+        return _phrases.TryGetValue(dataset, out var phrases) ? new List<RpPhrase>(phrases) : GetDefaults(dataset);
     }
 
-    private List<string> GetDefaults(string dataset)
+    private List<RpPhrase> GetDefaults(string dataset)
     {
         if (!_defaults.TryGetValue(dataset, out var defaults))
         {
@@ -345,12 +401,13 @@ public sealed partial class RpPhraseEditorTab : Control
                     .Select(v => Loc.GetString(v, ("target", RpCustomEmote.TargetPlaceholder))
                         .Replace("\u2068", string.Empty)
                         .Replace("\u2069", string.Empty))
+                    .Select(t => new RpPhrase(t))
                     .ToList()
-                : new List<string>();
+                : new List<RpPhrase>();
             _defaults[dataset] = defaults;
         }
 
-        return new List<string>(defaults);
+        return new List<RpPhrase>(defaults);
     }
 
     private sealed record Entry(string Name, SpriteSpecifier Icon, int Category, bool Erp, string? Other, string? Self);
@@ -358,6 +415,8 @@ public sealed partial class RpPhraseEditorTab : Control
     private sealed class PhraseRow : BoxContainer
     {
         public readonly Label Number = new() { MinWidth = 24, StyleClasses = { StyleBase.StyleClassLabelSubText } };
+        public readonly Button UserSex = new() { SetWidth = 36, ToolTip = Loc.GetString("rp-phrase-editor-user-tooltip") };
+        public readonly Button TargetSex = new() { SetWidth = 36, ToolTip = Loc.GetString("rp-phrase-editor-target-tooltip") };
         public readonly LineEdit Edit = new() { HorizontalExpand = true };
         public readonly Button Remove = new()
         {
@@ -366,11 +425,16 @@ public sealed partial class RpPhraseEditorTab : Control
             StyleClasses = { StyleBase.ButtonCaution },
         };
 
+        public RpPhraseSex User;
+        public RpPhraseSex Target;
+
         public PhraseRow()
         {
             Orientation = LayoutOrientation.Horizontal;
             SeparationOverride = 4;
             AddChild(Number);
+            AddChild(UserSex);
+            AddChild(TargetSex);
             AddChild(Edit);
             AddChild(Remove);
         }
