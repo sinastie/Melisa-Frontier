@@ -17,7 +17,7 @@ public sealed class SetAdminCommand : IConsoleCommand
     [Dependency] private readonly ILogManager _log = default!;
 
     public string Command => "setadmin";
-    public string Description => "Выдаёт или снимает постоянную админку с рангом из базы.";
+    public string Description => "Постоянная админка с рангом из базы.";
     public string Help => "setadmin | setadmin <ник> <ранг|none> [титул]";
 
     public async void Execute(IConsoleShell shell, string argStr, string[] args)
