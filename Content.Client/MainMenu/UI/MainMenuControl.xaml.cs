@@ -5,6 +5,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Client.UserInterface.XAML;
 using Robust.Shared;
 using Robust.Shared.Configuration;
+using Robust.Shared.Utility;
 
 namespace Content.Client.MainMenu.UI;
 
@@ -22,8 +23,8 @@ public sealed partial class MainMenuControl : Control
         LayoutContainer.SetMarginTop(VBox, 30);
         LayoutContainer.SetGrowHorizontal(VBox, LayoutContainer.GrowDirection.Begin);
 
-        var logoTexture = resCache.GetResource<TextureResource>("/Textures/_LuaM/Logo/logo.png"); // Frontier: add _NF // LuaM: _Mono > _LuaM
-        Logo.Texture = logoTexture;
+        Logo.DisplayRect.Stretch = TextureRect.StretchMode.KeepCentered; // LuaM
+        Logo.SetFromSpriteSpecifier(new SpriteSpecifier.Rsi(new ResPath("/Textures/_LuaM/Logo/menu.rsi"), "logo")); // LuaM
 
         var currentUserName = configMan.GetCVar(CVars.PlayerName);
         UsernameBox.Text = currentUserName;
