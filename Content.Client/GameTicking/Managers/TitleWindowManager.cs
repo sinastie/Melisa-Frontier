@@ -3,6 +3,7 @@ using Robust.Client;
 using Robust.Client.Graphics;
 using Robust.Shared;
 using Robust.Shared.Configuration;
+using Robust.Shared.Localization;
 
 namespace Content.Client.GameTicking.Managers;
 
@@ -11,7 +12,6 @@ public sealed partial class TitleWindowManager
     [Dependency] private IBaseClient _client = default!;
     [Dependency] private IClyde _clyde = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
-    [Dependency] private IGameController _gameController = default!;
 
     public void Initialize()
     {
@@ -29,7 +29,7 @@ public sealed partial class TitleWindowManager
 
     private void OnHostnameChange(string hostname)
     {
-        var defaultWindowTitle = _gameController.GameTitle();
+        var defaultWindowTitle = Loc.GetString("luam-window-title"); // LuaM
 
         // Since the game assumes the server name is MyServer and that GameHostnameInTitlebar CCVar is true by default
         // Lets just... not show anything. This also is used to revert back to just the game title on disconnect.
@@ -41,7 +41,7 @@ public sealed partial class TitleWindowManager
 
         if (_cfg.GetCVar(CCVars.GameHostnameInTitlebar))
             // If you really dislike the dash I guess change it here
-            _clyde.SetWindowTitle(hostname + " - " + defaultWindowTitle);
+            _clyde.SetWindowTitle(hostname); // LuaM
         else
             _clyde.SetWindowTitle(defaultWindowTitle);
     }
