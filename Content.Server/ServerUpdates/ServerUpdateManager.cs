@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using Content.Server.Chat.Managers;
+using Content.Server.Chat.Systems;
 using Content.Shared.CCVar;
 using Robust.Server;
 using Robust.Server.Player;
@@ -27,6 +28,7 @@ public sealed partial class ServerUpdateManager : IPostInjectInit
     [Dependency] private IBaseServer _server = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
     [Dependency] private ILogManager _logManager = default!;
+    [Dependency] private IEntityManager _entManager = default!;
 
     private ISawmill _sawmill = default!;
 
@@ -113,7 +115,10 @@ public sealed partial class ServerUpdateManager : IPostInjectInit
 
     private void WatchdogOnUpdateReceived()
     {
-        _chatManager.DispatchServerAnnouncement(Loc.GetString("server-updates-received"));
+        _entManager.System<ChatSystem>().DispatchGlobalAnnouncement(
+            Loc.GetString("server-updates-lore-received"),
+            Loc.GetString("server-updates-lore-sender"),
+            colorOverride: Color.Gold);
         _updateOnRoundEnd = true;
         ServerEmptyUpdateRestartCheck("update notification");
     }
