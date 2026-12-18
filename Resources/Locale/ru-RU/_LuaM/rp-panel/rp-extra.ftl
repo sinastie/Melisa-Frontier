@@ -4,6 +4,7 @@ rp-panel-erp-unavailable = Цель не разрешила 18+ действия
 rp-panel-category-intimacy-name = Близость
 
 rp-panel-category-spanks-name = Шлепки
+rp-panel-category-solo-name = Наедине
 
 rp-panel-custom-sound-moan-female-name = Стон (ж)
 rp-panel-custom-sound-moan-male-name = Стон (м)
@@ -722,3 +723,153 @@ rp-panel-interaction-fall-asleep-together-name = Уснуть в обнимку
 rp-interaction-fall-asleep-together-1 = засыпает в объятиях { $target }.
 rp-interaction-fall-asleep-together-2 = сворачивается калачиком рядом с { $target }.
 rp-interaction-fall-asleep-together-3 = укрывает { $target } одеялом и обнимает.
+
+rp-panel-interaction-self-caress-name = Ласкать себя
+rp-interaction-self-caress-self-1 = медленно ласкает себя, прикрыв глаза.
+rp-interaction-self-caress-self-2 = томно гладит себя, забыв обо всём вокруг.
+rp-interaction-self-caress-self-3 = неторопливо ласкает себя, тихо вздыхая.
+
+rp-panel-interaction-stroke-own-body-name = Провести руками по телу
+rp-interaction-stroke-own-body-self-1 = медленно проводит ладонями по своему телу.
+rp-interaction-stroke-own-body-self-2 = скользит руками по изгибам своего тела.
+rp-interaction-stroke-own-body-self-3 = ведёт пальцами от шеи вниз, по своему телу.
+
+rp-panel-interaction-stroke-own-thighs-name = Погладить свои бёдра
+rp-interaction-stroke-own-thighs-self-1 = медленно гладит себя по бёдрам.
+rp-interaction-stroke-own-thighs-self-2 = проводит ладонями по своим бёдрам.
+rp-interaction-stroke-own-thighs-self-3 = задумчиво поглаживает свои бёдра.
+
+rp-panel-interaction-stroke-own-neck-name = Провести по шее
+rp-interaction-stroke-own-neck-self-1 = проводит кончиками пальцев по своей шее.
+rp-interaction-stroke-own-neck-self-2 = медленно гладит себя по шее.
+rp-interaction-stroke-own-neck-self-3 = касается шеи и ведёт пальцы к ключицам.
+
+rp-panel-interaction-touch-collarbone-name = Провести по ключицам
+rp-interaction-touch-collarbone-self-1 = ведёт пальцами по своим ключицам.
+rp-interaction-touch-collarbone-self-2 = медленно очерчивает линию ключиц.
+rp-interaction-touch-collarbone-self-3 = касается ключиц, задерживая пальцы.
+
+rp-panel-interaction-stroke-own-stomach-name = Погладить свой живот
+rp-interaction-stroke-own-stomach-self-1 = медленно гладит себя по животу.
+rp-interaction-stroke-own-stomach-self-2 = проводит ладонью по животу.
+rp-interaction-stroke-own-stomach-self-3 = кладёт ладонь на живот, прикрыв глаза.
+
+rp-panel-interaction-hug-self-name = Обнять себя
+rp-interaction-hug-self-self-1 = обхватывает себя руками.
+rp-interaction-hug-self-self-2 = обнимает себя за плечи, прикрыв глаза.
+rp-interaction-hug-self-self-3 = томно обнимает себя, склонив голову.
+
+rp-panel-interaction-let-hair-down-name = Распустить волосы
+rp-interaction-let-hair-down-self-1 = распускает волосы, встряхнув головой.
+rp-interaction-let-hair-down-self-2 = медленно распускает волосы по плечам.
+rp-interaction-let-hair-down-self-3 = вынимает заколку и позволяет волосам рассыпаться.
+
+rp-panel-interaction-play-with-hair-name = Играть с волосами
+rp-interaction-play-with-hair-self-1 = накручивает прядь волос на палец.
+rp-interaction-play-with-hair-self-2 = томно перебирает свои волосы.
+rp-interaction-play-with-hair-self-3 = убирает волосы с шеи, медленно проводя по ним рукой.
+
+rp-panel-interaction-sensual-stretch-name = Томно потянуться
+rp-interaction-sensual-stretch-self-1 = томно потягивается, выгибая спину.
+rp-interaction-sensual-stretch-self-2 = медленно тянется всем телом.
+rp-interaction-sensual-stretch-self-3 = сладко потягивается, не скрывая изгибов.
+
+rp-panel-interaction-touch-own-lips-name = Коснуться своих губ
+rp-interaction-touch-own-lips-self-1 = проводит пальцем по своим губам.
+rp-interaction-touch-own-lips-self-2 = задумчиво касается губ кончиками пальцев.
+rp-interaction-touch-own-lips-self-3 = медленно обводит пальцем контур своих губ.
+
+rp-panel-interaction-bite-finger-name = Прикусить палец
+rp-interaction-bite-finger-self-1 = игриво прикусывает палец.
+rp-interaction-bite-finger-self-2 = задумчиво покусывает кончик пальца.
+rp-interaction-bite-finger-self-3 = закусывает палец, смущённо улыбаясь.
+
+rp-panel-interaction-kiss-own-wrist-name = Поцеловать своё запястье
+rp-interaction-kiss-own-wrist-self-1 = медленно целует своё запястье.
+rp-interaction-kiss-own-wrist-self-2 = касается губами тыльной стороны ладони.
+rp-interaction-kiss-own-wrist-self-3 = проводит губами по своей руке.
+
+rp-panel-interaction-bare-shoulder-self-name = Оголить своё плечо
+rp-interaction-bare-shoulder-self-self-1 = медленно спускает одежду с плеча.
+rp-interaction-bare-shoulder-self-self-2 = оголяет плечо, бросив томный взгляд.
+rp-interaction-bare-shoulder-self-self-3 = небрежно спускает ворот с плеча.
+
+rp-panel-interaction-unbutton-self-name = Расстегнуть пуговицу
+rp-interaction-unbutton-self-self-1 = медленно расстёгивает верхнюю пуговицу.
+rp-interaction-unbutton-self-self-2 = не торопясь расстёгивает пару пуговиц.
+rp-interaction-unbutton-self-self-3 = дразняще играет с застёжкой одежды.
+
+rp-panel-interaction-loosen-collar-name = Ослабить ворот
+rp-interaction-loosen-collar-self-1 = ослабляет ворот, будто стало жарко.
+rp-interaction-loosen-collar-self-2 = оттягивает воротник и шумно выдыхает.
+rp-interaction-loosen-collar-self-3 = расстёгивает ворот и обмахивается ладонью.
+
+rp-panel-interaction-fan-self-name = Обмахиваться
+rp-interaction-fan-self-self-1 = обмахивается ладонью, раскрасневшись.
+rp-interaction-fan-self-self-2 = обмахивает лицо, тяжело дыша.
+rp-interaction-fan-self-self-3 = обмахивается, будто вокруг стало слишком жарко.
+
+rp-panel-interaction-squirm-name = Ёрзать
+rp-interaction-squirm-self-1 = нетерпеливо ёрзает на месте.
+rp-interaction-squirm-self-2 = беспокойно переминается, не находя себе места.
+rp-interaction-squirm-self-3 = ёрзает, сжимая колени.
+
+rp-panel-interaction-cross-legs-name = Закинуть ногу на ногу
+rp-interaction-cross-legs-self-1 = медленно закидывает ногу на ногу.
+rp-interaction-cross-legs-self-2 = неторопливо меняет ноги, закинув одну на другую.
+rp-interaction-cross-legs-self-3 = закидывает ногу на ногу и покачивает носком.
+
+rp-panel-interaction-seductive-pose-name = Соблазнительная поза
+rp-interaction-seductive-pose-self-1 = принимает соблазнительную позу.
+rp-interaction-seductive-pose-self-2 = выгибается, будто позируя.
+rp-interaction-seductive-pose-self-3 = замирает в томной позе.
+
+rp-panel-interaction-sway-hips-name = Покачивать бёдрами
+rp-interaction-sway-hips-self-1 = медленно покачивает бёдрами.
+rp-interaction-sway-hips-self-2 = плавно двигает бёдрами в такт неслышной музыке.
+rp-interaction-sway-hips-self-3 = покачивает бёдрами, едва заметно улыбаясь.
+
+rp-panel-interaction-solo-dance-name = Танцевать для себя
+rp-interaction-solo-dance-self-1 = медленно танцует, проводя руками по телу.
+rp-interaction-solo-dance-self-2 = плавно извивается в танце.
+rp-interaction-solo-dance-self-3 = танцует с закрытыми глазами, отдаваясь ритму.
+
+rp-panel-interaction-daydream-name = Мечтать с закрытыми глазами
+rp-interaction-daydream-self-1 = закрывает глаза, погружаясь в мечты.
+rp-interaction-daydream-self-2 = мечтательно улыбается, прикрыв веки.
+rp-interaction-daydream-self-3 = погружается в сладкие фантазии.
+
+rp-panel-interaction-sultry-smile-name = Томно улыбнуться
+rp-interaction-sultry-smile-self-1 = томно улыбается своим мыслям.
+rp-interaction-sultry-smile-self-2 = загадочно улыбается, опустив ресницы.
+rp-interaction-sultry-smile-self-3 = улыбается уголками губ, явно о чём-то думая.
+
+rp-panel-interaction-look-over-shoulder-name = Взгляд через плечо
+rp-interaction-look-over-shoulder-self-1 = бросает томный взгляд через плечо.
+rp-interaction-look-over-shoulder-self-2 = оборачивается, глядя через плечо из-под ресниц.
+rp-interaction-look-over-shoulder-self-3 = игриво оглядывается через плечо.
+
+rp-panel-interaction-stifle-moan-name = Сдержать стон
+rp-interaction-stifle-moan-self-1 = зажимает рот ладонью, сдерживая стон.
+rp-interaction-stifle-moan-self-2 = прикусывает губу, но стон всё равно вырывается.
+rp-interaction-stifle-moan-self-3 = изо всех сил пытается сдержать стон.
+
+rp-panel-interaction-shiver-name = Покрыться мурашками
+rp-interaction-shiver-self-1 = покрывается мурашками.
+rp-interaction-shiver-self-2 = вздрагивает, по коже бегут мурашки.
+rp-interaction-shiver-self-3 = ёжится от приятной дрожи.
+
+rp-panel-interaction-hold-breath-name = Затаить дыхание
+rp-interaction-hold-breath-self-1 = затаивает дыхание.
+rp-interaction-hold-breath-self-2 = замирает, задержав дыхание.
+rp-interaction-hold-breath-self-3 = на миг перестаёт дышать от волнения.
+
+rp-panel-interaction-throw-head-back-name = Запрокинуть голову
+rp-interaction-throw-head-back-self-1 = запрокидывает голову, подставляя шею.
+rp-interaction-throw-head-back-self-2 = откидывает голову назад, прикрыв глаза.
+rp-interaction-throw-head-back-self-3 = запрокидывает голову и тихо выдыхает.
+
+rp-panel-interaction-lie-invitingly-name = Прилечь соблазнительно
+rp-interaction-lie-invitingly-self-1 = ложится, приняв соблазнительную позу.
+rp-interaction-lie-invitingly-self-2 = устраивается полулёжа, опираясь на локоть.
+rp-interaction-lie-invitingly-self-3 = растягивается во весь рост и томно вздыхает.

@@ -1348,3 +1348,284 @@
     collection: LuaMHug
   messages: RpFallAsleepTogetherMessages
   icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: SelfCaress
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  quick: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpSelfCaressSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: StrokeOwnBody
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.15
+  quick: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpStrokeOwnBodySelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: StrokeOwnThighs
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.2
+  sound:
+    collection: RpFriction
+  selfMessages: RpStrokeOwnThighsSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: StrokeOwnNeck
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.1
+  sound:
+    collection: RpFriction
+  selfMessages: RpStrokeOwnNeckSelfMessages
+  icon: _LuaM/Interface/RpPanel/pat_neck.png
+
+- type: rpInteraction
+  id: TouchCollarbone
+  category: Solo
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpTouchCollarboneSelfMessages
+  icon: _LuaM/Interface/RpPanel/pat_neck.png
+
+- type: rpInteraction
+  id: StrokeOwnStomach
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.1
+  sound:
+    collection: RpFriction
+  selfMessages: RpStrokeOwnStomachSelfMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: HugSelf
+  category: Solo
+  kind: Soft
+  erp: true
+  sound:
+    collection: LuaMHug
+  selfMessages: RpHugSelfSelfMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: LetHairDown
+  category: Solo
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpLetHairDownSelfMessages
+  icon: _LuaM/Interface/RpPanel/ruffle_head.png
+
+- type: rpInteraction
+  id: PlayWithHair
+  category: Solo
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpPlayWithHairSelfMessages
+  icon: _LuaM/Interface/RpPanel/ruffle_head.png
+
+- type: rpInteraction
+  id: SensualStretch
+  category: Solo
+  kind: Soft
+  erp: true
+  quick: true
+  selfMessages: RpSensualStretchSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: TouchOwnLips
+  category: Solo
+  kind: Soft
+  erp: true
+  selfMessages: RpTouchOwnLipsSelfMessages
+  icon: _LuaM/Interface/RpPanel/cheeks_pat.png
+
+- type: rpInteraction
+  id: BiteFinger
+  category: Solo
+  kind: Soft
+  erp: true
+  selfMessages: RpBiteFingerSelfMessages
+  icon: _LuaM/Interface/RpPanel/mewing.png
+
+- type: rpInteraction
+  id: KissOwnWrist
+  category: Solo
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpKiss
+  selfMessages: RpKissOwnWristSelfMessages
+  icon: _LuaM/Interface/RpPanel/kiss_hand.png
+
+- type: rpInteraction
+  id: BareShoulderSelf
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.1
+  sound:
+    collection: RpFriction
+  selfMessages: RpBareShoulderSelfSelfMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulder.png
+
+- type: rpInteraction
+  id: UnbuttonSelf
+  category: Solo
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpUnbuttonSelfSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: LoosenCollar
+  category: Solo
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpLoosenCollarSelfMessages
+  icon: _LuaM/Interface/RpPanel/grab_neck.png
+
+- type: rpInteraction
+  id: FanSelf
+  category: Solo
+  kind: Soft
+  erp: true
+  selfMessages: RpFanSelfSelfMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: Squirm
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.1
+  selfMessages: RpSquirmSelfMessages
+  icon: _LuaM/Interface/RpPanel/tail-down.png
+
+- type: rpInteraction
+  id: CrossLegs
+  category: Solo
+  kind: Soft
+  erp: true
+  selfMessages: RpCrossLegsSelfMessages
+  icon: _LuaM/Interface/RpPanel/cool_pose.png
+
+- type: rpInteraction
+  id: SeductivePose
+  category: Solo
+  kind: Soft
+  erp: true
+  selfMessages: RpSeductivePoseSelfMessages
+  icon: _LuaM/Interface/RpPanel/cool_pose.png
+
+- type: rpInteraction
+  id: SwayHips
+  category: Solo
+  kind: Soft
+  erp: true
+  selfMessages: RpSwayHipsSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: SoloDance
+  category: Solo
+  kind: Soft
+  erp: true
+  selfMessages: RpSoloDanceSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: Daydream
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.1
+  selfMessages: RpDaydreamSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: SultrySmile
+  category: Solo
+  kind: Soft
+  erp: true
+  selfMessages: RpSultrySmileSelfMessages
+  icon: _LuaM/Interface/RpPanel/friendly.png
+
+- type: rpInteraction
+  id: LookOverShoulder
+  category: Solo
+  kind: Soft
+  erp: true
+  selfMessages: RpLookOverShoulderSelfMessages
+  icon: _LuaM/Interface/RpPanel/cool_pose.png
+
+- type: rpInteraction
+  id: StifleMoan
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.7
+  quick: true
+  selfMessages: RpStifleMoanSelfMessages
+  icon: _LuaM/Interface/RpPanel/mewing.png
+
+- type: rpInteraction
+  id: Shiver
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.2
+  selfMessages: RpShiverSelfMessages
+  icon: _LuaM/Interface/RpPanel/mewing.png
+
+- type: rpInteraction
+  id: HoldBreath
+  category: Solo
+  kind: Soft
+  erp: true
+  selfMessages: RpHoldBreathSelfMessages
+  icon: _LuaM/Interface/RpPanel/cry.png
+
+- type: rpInteraction
+  id: ThrowHeadBack
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  selfMessages: RpThrowHeadBackSelfMessages
+  icon: _LuaM/Interface/RpPanel/bite_neck.png
+
+- type: rpInteraction
+  id: LieInvitingly
+  category: Solo
+  kind: Soft
+  erp: true
+  selfMessages: RpLieInvitinglySelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png

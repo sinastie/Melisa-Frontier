@@ -831,3 +831,183 @@
   values:
     prefix: rp-interaction-fall-asleep-together-
     count: 3
+
+- type: localizedDataset
+  id: RpSelfCaressSelfMessages
+  values:
+    prefix: rp-interaction-self-caress-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpStrokeOwnBodySelfMessages
+  values:
+    prefix: rp-interaction-stroke-own-body-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpStrokeOwnThighsSelfMessages
+  values:
+    prefix: rp-interaction-stroke-own-thighs-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpStrokeOwnNeckSelfMessages
+  values:
+    prefix: rp-interaction-stroke-own-neck-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpTouchCollarboneSelfMessages
+  values:
+    prefix: rp-interaction-touch-collarbone-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpStrokeOwnStomachSelfMessages
+  values:
+    prefix: rp-interaction-stroke-own-stomach-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpHugSelfSelfMessages
+  values:
+    prefix: rp-interaction-hug-self-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpLetHairDownSelfMessages
+  values:
+    prefix: rp-interaction-let-hair-down-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpPlayWithHairSelfMessages
+  values:
+    prefix: rp-interaction-play-with-hair-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpSensualStretchSelfMessages
+  values:
+    prefix: rp-interaction-sensual-stretch-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpTouchOwnLipsSelfMessages
+  values:
+    prefix: rp-interaction-touch-own-lips-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpBiteFingerSelfMessages
+  values:
+    prefix: rp-interaction-bite-finger-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpKissOwnWristSelfMessages
+  values:
+    prefix: rp-interaction-kiss-own-wrist-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpBareShoulderSelfSelfMessages
+  values:
+    prefix: rp-interaction-bare-shoulder-self-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpUnbuttonSelfSelfMessages
+  values:
+    prefix: rp-interaction-unbutton-self-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpLoosenCollarSelfMessages
+  values:
+    prefix: rp-interaction-loosen-collar-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpFanSelfSelfMessages
+  values:
+    prefix: rp-interaction-fan-self-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpSquirmSelfMessages
+  values:
+    prefix: rp-interaction-squirm-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpCrossLegsSelfMessages
+  values:
+    prefix: rp-interaction-cross-legs-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpSeductivePoseSelfMessages
+  values:
+    prefix: rp-interaction-seductive-pose-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpSwayHipsSelfMessages
+  values:
+    prefix: rp-interaction-sway-hips-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpSoloDanceSelfMessages
+  values:
+    prefix: rp-interaction-solo-dance-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpDaydreamSelfMessages
+  values:
+    prefix: rp-interaction-daydream-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpSultrySmileSelfMessages
+  values:
+    prefix: rp-interaction-sultry-smile-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpLookOverShoulderSelfMessages
+  values:
+    prefix: rp-interaction-look-over-shoulder-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpStifleMoanSelfMessages
+  values:
+    prefix: rp-interaction-stifle-moan-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpShiverSelfMessages
+  values:
+    prefix: rp-interaction-shiver-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpHoldBreathSelfMessages
+  values:
+    prefix: rp-interaction-hold-breath-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpThrowHeadBackSelfMessages
+  values:
+    prefix: rp-interaction-throw-head-back-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpLieInvitinglySelfMessages
+  values:
+    prefix: rp-interaction-lie-invitingly-self-
+    count: 3

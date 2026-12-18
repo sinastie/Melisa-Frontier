@@ -7,3 +7,8 @@
   id: Spanks
   icon: _LuaM/Interface/RpPanel/blow_slap.png
   order: 12
+
+- type: rpInteractionCategory
+  id: Solo
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  order: 13
