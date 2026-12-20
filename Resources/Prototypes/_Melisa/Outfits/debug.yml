@@ -1,0 +1,12 @@
+- type: startingGear
+  id: sinastie1
+  equipment:
+    bra: ClothingBraHeadOfSecurity
+    pants: ClothingPantsWomanHeadOfSecurity
+    socks: ClothingPantyhose
+    shoes: LuaMClothingShoesHighHeels
+    gloves: GoldRingGem
+    neck: ClothingNeckCloakBlack
+    ears: ClothingHeadsetChameleon
+    balaclava: ClothingBalaclavaClassicMouthBlack
+    back: ClothingBackpackSatchelHolding
