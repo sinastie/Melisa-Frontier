@@ -1341,6 +1341,136 @@
   icon: _LuaM/Interface/RpPanel/hug-wings.png
 
 - type: rpInteraction
+  id: KissThighs
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  quick: true
+  quickSex: Female
+  sound:
+    collection: RpKiss
+  messages: RpKissThighsMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: KissBelowNavel
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  quick: true
+  quickSex: Female
+  sound:
+    collection: RpKiss
+  messages: RpKissBelowNavelMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: TeaseWithTongue
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.6
+  quick: true
+  quickSex: Female
+  sound:
+    collection: RpKiss
+  messages: RpTeaseWithTongueMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: KissTip
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.6
+  quick: true
+  quickSex: Female
+  sound:
+    collection: RpKiss
+  messages: RpKissTipMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: LickShaft
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.7
+  quick: true
+  quickSex: Female
+  sound:
+    collection: RpKiss
+  messages: RpLickShaftMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: CaressBalls
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.7
+  quick: true
+  quickSex: Female
+  sound:
+    collection: RpKiss
+  messages: RpCaressBallsMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: TakeInMouth
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.8
+  quick: true
+  quickSex: Female
+  sound:
+    collection: RpKiss
+  messages: RpTakeInMouthMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: SlowBlowjob
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.8
+  quick: true
+  quickSex: Female
+  sound:
+    collection: RpFriction
+  messages: RpSlowBlowjobMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: DeepThroat
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.9
+  quick: true
+  quickSex: Female
+  sound:
+    collection: RpFriction
+  messages: RpDeepThroatMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: LookUpWhileSucking
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.7
+  quick: true
+  quickSex: Female
+  sound:
+    collection: RpKiss
+  messages: RpLookUpWhileSuckingMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
   id: FallAsleepTogether
   category: Intimacy
   kind: Soft

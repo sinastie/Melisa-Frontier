@@ -719,6 +719,56 @@ rp-interaction-afterglow-1 = устало прижимается к { $target }.
 rp-interaction-afterglow-2 = лежит в объятиях { $target }, переводя дыхание.
 rp-interaction-afterglow-3 = нежно целует { $target } в плечо, обнимая.
 
+rp-panel-interaction-kiss-thighs-name = Целовать бёдра
+rp-interaction-kiss-thighs-1 = опускается на колени и покрывает поцелуями бёдра { $target }.
+rp-interaction-kiss-thighs-2 = медленно ведёт губами по внутренней стороне бедра { $target }.
+rp-interaction-kiss-thighs-3 = дразняще целует бёдра { $target }, поднимаясь всё выше.
+
+rp-panel-interaction-kiss-below-navel-name = Поцелуи ниже живота
+rp-interaction-kiss-below-navel-1 = спускается поцелуями по животу { $target } всё ниже.
+rp-interaction-kiss-below-navel-2 = касается губами кожи прямо под пупком { $target }.
+rp-interaction-kiss-below-navel-3 = горячо дышит { $target } в низ живота, не спеша опускаться.
+
+rp-panel-interaction-tease-with-tongue-name = Дразнить языком
+rp-interaction-tease-with-tongue-1 = едва касается кончиком языка члена { $target }.
+rp-interaction-tease-with-tongue-2 = рисует языком медленные круги на головке { $target }.
+rp-interaction-tease-with-tongue-3 = дразнит { $target } языком и отстраняется в последний момент.
+
+rp-panel-interaction-kiss-tip-name = Поцеловать головку
+rp-interaction-kiss-tip-1 = нежно целует головку члена { $target }.
+rp-interaction-kiss-tip-2 = обхватывает губами головку { $target } и мягко посасывает.
+rp-interaction-kiss-tip-3 = оставляет на члене { $target } влажный поцелуй.
+
+rp-panel-interaction-lick-shaft-name = Лизать по всей длине
+rp-interaction-lick-shaft-1 = медленно проводит языком по члену { $target } от основания до самого кончика.
+rp-interaction-lick-shaft-2 = облизывает член { $target } по всей длине.
+rp-interaction-lick-shaft-3 = скользит влажным языком вдоль члена { $target }, не сводя с него глаз.
+
+rp-panel-interaction-caress-balls-name = Ласкать яички
+rp-interaction-caress-balls-1 = бережно берёт яички { $target } в рот и ласкает языком.
+rp-interaction-caress-balls-2 = целует и посасывает яички { $target }, поглаживая член рукой.
+rp-interaction-caress-balls-3 = нежно перекатывает яички { $target } на языке.
+
+rp-panel-interaction-take-in-mouth-name = Взять в рот
+rp-interaction-take-in-mouth-1 = медленно берёт член { $target } в рот.
+rp-interaction-take-in-mouth-2 = обхватывает член { $target } губами и опускается ниже.
+rp-interaction-take-in-mouth-3 = погружает член { $target } в тёплый влажный рот.
+
+rp-panel-interaction-slow-blowjob-name = Медленный минет
+rp-interaction-slow-blowjob-1 = неторопливо двигает головой, лаская член { $target } губами.
+rp-interaction-slow-blowjob-2 = сосёт член { $target } медленно и глубоко, помогая себе рукой.
+rp-interaction-slow-blowjob-3 = растягивает удовольствие { $target }, то ускоряясь, то замирая.
+
+rp-panel-interaction-deep-throat-name = Взять глубоко
+rp-interaction-deep-throat-1 = берёт член { $target } до самого основания.
+rp-interaction-deep-throat-2 = упирается носом в живот { $target }, принимая член целиком.
+rp-interaction-deep-throat-3 = глубоко заглатывает член { $target } и задерживается так на миг.
+
+rp-panel-interaction-look-up-while-sucking-name = Взгляд снизу
+rp-interaction-look-up-while-sucking-1 = смотрит на { $target } снизу вверх, не выпуская член изо рта.
+rp-interaction-look-up-while-sucking-2 = ловит взгляд { $target }, медленно скользя губами по члену.
+rp-interaction-look-up-while-sucking-3 = поднимает на { $target } влажные глаза, продолжая ласкать его ртом.
+
 rp-panel-interaction-fall-asleep-together-name = Уснуть в обнимку
 rp-interaction-fall-asleep-together-1 = засыпает в объятиях { $target }.
 rp-interaction-fall-asleep-together-2 = сворачивается калачиком рядом с { $target }.
