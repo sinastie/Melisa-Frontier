@@ -1,0 +1,10 @@
+- type: entity
+  parent: ClothingHandsGlovesSyntheticBase
+  id: LuaMClothingHandsGlovesEvening
+  name: evening gloves
+  description: Gloves that reach past the elbow. Serving elegance and serving looks!
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Hands/Gloves/evening_gloves.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Hands/Gloves/evening_gloves.rsi

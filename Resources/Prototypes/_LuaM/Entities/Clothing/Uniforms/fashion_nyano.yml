@@ -1,0 +1,85 @@
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformMNKGymBra
+  name: MNK gym bra
+  description: Maximum performance with MNK sweat blockers.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Nyanotrasen/Misc/gym_bra.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Nyanotrasen/Misc/gym_bra.rsi
+    #femaleMask: NoMask
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: LuaMClothingUniformMNKOfficeSkirt
+  name: MNK office skirt
+  description: An MNK outfit within office dress code.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Nyanotrasen/Misc/office_skirt.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Nyanotrasen/Misc/office_skirt.rsi
+    #femaleMask: NoMask
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformMNKDressBlack
+  name: MNK black dress
+  description: A sleek black dress sporting a MNK window.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Nyanotrasen/Misc/black_dress.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Nyanotrasen/Misc/black_dress.rsi
+    #femaleMask: UniformTop
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingCostumeBunnySuit
+  name: bunny suit
+  description: Ready to go with stockings and a bow tie.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Nyanotrasen/Uniforms/Costume/bunny.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Nyanotrasen/Uniforms/Costume/bunny.rsi
+    # TODO: Remove the line below when the sprite accounts for FemaleMask.
+    #femaleMask: NoMask
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformSwimsuitBlue
+  name: blue swimsuit
+  description: A form-fitting, hydrodynamic blue swimsuit.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Nyanotrasen/Uniforms/Costume/swimsuit.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Nyanotrasen/Uniforms/Costume/swimsuit.rsi
+    #femaleMask: UniformTop
+
+## old schoolgirl uniforms
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformDressRed
+  name: red dress
+  description: A voluminous, fancy red dress.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Nyanotrasen/Uniforms/Costume/red_dress.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Nyanotrasen/Uniforms/Costume/red_dress.rsi
+    #femaleMask: NoMask
+
+- type: entity
+  parent: ClothingUniformSkirtBase
+  id: LuaMClothingUniformSkirtTurtle
+  name: decorated turtle skirt
+  description: A turtle skirt with yellow straps and soft fabric.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Nyanotrasen/Uniforms/Jumpskirt/Decorskirt.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Nyanotrasen/Uniforms/Jumpskirt/Decorskirt.rsi

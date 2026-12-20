@@ -1,0 +1,60 @@
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: LuaMClothingShoesBootsThigh
+  name: thigh-high boots
+  description: A pair of casual boots that reach up to the thighs.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Shoes/Boots/thighboots.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Shoes/Boots/thighboots.rsi
+# Night Vision Goggles
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: LuaMClothingShoesBootsMudThigh
+  name: thigh-high mudboots
+  description: A nice pair of weatherproof mudboots to keep your legs dry.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Shoes/Boots/thighmudboots.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Shoes/Boots/thighmudboots.rsi
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: LuaMClothingShoesHighHeels
+  name: high heels
+  description: These heels help you sashay into the station like it's a catwalk.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Shoes/Misc/high_heels.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Shoes/Misc/high_heels.rsi
+  - type: HideLayerClothing
+    force: true
+    slots:
+    - LFoot
+    - RFoot
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepHighHeels
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: LuaMClothingShoesHighHeelsLong
+  name: long high heels
+  description: Slay the house down boots!
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Shoes/Misc/long_high_heels.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Shoes/Misc/long_high_heels.rsi
+  - type: HideLayerClothing
+    force: true
+    slots:
+    - LFoot
+    - RFoot
+  - type: FootstepModifier
+    footstepSoundCollection:
+      collection: FootstepHighHeels

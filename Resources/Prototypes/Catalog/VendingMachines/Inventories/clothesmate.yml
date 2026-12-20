@@ -115,5 +115,62 @@
     #LuaM Start:
     ADTClothingUniformJumpsuitTurtleneckTactick: 1
     ClothingUniformJumpskirtElegantMaid: 1
+    LuaMClothingHandsGlovesEvening: 2
+    LuaMClothingHeadHatBow: 2
+    LuaMClothingHeadHatBowSmall: 2
+    LuaMClothingHeadHatRibbon: 2
+    LuaMClothingNeckBellCollar: 2
+    LuaMClothingShoesBootsThigh: 2
+    LuaMClothingShoesBootsMudThigh: 2
+    LuaMClothingShoesHighHeels: 2
+    LuaMClothingShoesHighHeelsLong: 2
+    LuaMClothingUniformJumpskirtQipao: 2
+    LuaMClothingUniformJumpskirtQipaoSlim: 2
+    LuaMClothingUniformJumpskirtDressCheongsamBlue: 2
+    LuaMClothingUniformJumpskirtDressCheongsamGreen: 2
+    LuaMClothingUniformJumpskirtDressCheongsamPurple: 2
+    LuaMClothingUniformJumpskirtDressCheongsamRed: 2
+    LuaMClothingUniformJumpskirtDressCheongsamWhite: 2
+    LuaMClothingUniformJumpsuitKimono: 2
+    LuaMClothingUniformJumpskirtKimonoColor: 2
+    LuaMClothingUniformJumpskirtDressSariRed: 2
+    LuaMClothingUniformJumpskirtDressSariGreen: 2
+    LuaMClothingUniformJumpskirtDressFlamenco: 2
+    LuaMClothingUniformJumpskirtDressAsymmetric: 2
+    LuaMClothingUniformJumpskirtDressBlueSundress: 2
+    LuaMClothingUniformJumpskirtDressClub: 2
+    LuaMClothingUniformJumpskirtDressFire: 2
+    LuaMClothingUniformJumpskirtDressOrange: 2
+    LuaMClothingUniformJumpskirtDressYellow: 2
+    LuaMClothingUniformJumpskirtDressEvening: 2
+    LuaMClothingUniformJumpskirtDressFluffy: 2
+    LuaMClothingUniformJumpskirtDressGothic: 2
+    LuaMClothingUniformJumpskirtDressLacyGown: 2
+    LuaMClothingUniformJumpskirtDressLong: 2
+    LuaMClothingUniformJumpskirtDressLongFlared: 2
+    LuaMClothingUniformJumpskirtDressLongSleeve: 2
+    LuaMClothingUniformJumpskirtDressMidi: 2
+    LuaMClothingUniformJumpskirtDressOpenShoulder: 2
+    LuaMClothingUniformJumpskirtDressPuffy: 2
+    LuaMClothingUniformJumpskirtDressRedSwept: 2
+    LuaMClothingUniformJumpskirtSailor: 2
+    LuaMClothingUniformJumpskirtDressShort: 2
+    LuaMClothingUniformJumpskirtPencilSkirtGymBra: 2
+    LuaMClothingUniformJumpskirtDressSleeveless: 2
+    LuaMClothingUniformJumpskirtDressStriped: 2
+    LuaMClothingUniformJumpskirtDressSundress: 2
+    LuaMClothingUniformJumpskirtDressSundressWhite: 2
+    LuaMClothingUniformJumpskirtDressTea: 2
+    LuaMClothingUniformJumpskirtDressVictorianBlack: 2
+    LuaMClothingUniformJumpskirtDressVictorianRed: 2
+    LuaMClothingUniformJumpsuitYogaGymBra: 2
+    LuaMClothingUniformJumpsuitSailor: 2
+    LuaMClothingUniformMNKGymBra: 2
+    LuaMClothingUniformMNKOfficeSkirt: 2
+    LuaMClothingUniformMNKDressBlack: 2
+    LuaMClothingCostumeBunnySuit: 2
+    LuaMClothingUniformSwimsuitBlue: 2
+    LuaMClothingUniformDressRed: 2
+    LuaMClothingUniformSkirtTurtle: 2
     #LuaM Stop
   # DO NOT ADD MORE, USE UNIFORM DYING

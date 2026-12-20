@@ -1,0 +1,38 @@
+- type: entity
+  parent: ClothingHeadBase
+  id: LuaMClothingHeadHatBow
+  name: hair bow
+  description: A hair bow with a small removable clip on the back.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Head/Accessories/bow.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Head/Accessories/bow.rsi
+    equipDelay: 0.2
+    unequipDelay: 0.2
+
+- type: entity
+  parent: ClothingHeadBase
+  id: LuaMClothingHeadHatBowSmall
+  name: small hair bow
+  description: A ribbon tied into a small bow with a clip on the back to attach to hair.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Head/Accessories/bow_small.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Head/Accessories/bow_small.rsi
+    equipDelay: 0.2
+    unequipDelay: 0.2
+
+- type: entity
+  parent: ClothingHeadBase
+  id: LuaMClothingHeadHatRibbon
+  name: hair ribbon
+  description: A length of ribbon acting as a headband.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Head/Accessories/ribbon.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Head/Accessories/ribbon.rsi
+    equipDelay: 0.2
+    unequipDelay: 0.2
