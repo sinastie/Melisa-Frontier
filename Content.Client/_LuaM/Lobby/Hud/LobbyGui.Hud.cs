@@ -23,6 +23,9 @@ public sealed partial class LobbyGui
     {
         if (StationTime.Text != text)
             StationTime.Text = text;
+
+        if (TopStationTime.Text != text)
+            TopStationTime.Text = text;
     }
 
     private string? _caption;

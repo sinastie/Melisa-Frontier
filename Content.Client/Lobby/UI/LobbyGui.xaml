@@ -14,13 +14,35 @@
     <luamLobby:LobbyBackgroundControl Access="Public" VerticalExpand="True" HorizontalExpand="True" Name="Background"
                                       Stretch="KeepAspectCovered" />
     <hud:HudVignette Name="Vignette" />
-    <BoxContainer Name="MainContainer" VerticalExpand="True" HorizontalExpand="True" Orientation="Horizontal"
-                  Margin="16 16 16 16">
+    <BoxContainer Name="MainContainer" VerticalExpand="True" HorizontalExpand="True" Orientation="Vertical"
+                  Margin="16 12 16 12" SeparationOverride="10">
         <hud:HudStyleScope />
+        <PanelContainer Name="TopBar" HorizontalExpand="True">
+            <PanelContainer.PanelOverride>
+                <hud:StyleBoxHud BackgroundColor="#0B0F14D4" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="6"
+                                 ContentMarginLeftOverride="14" ContentMarginRightOverride="14"
+                                 ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Horizontal" SeparationOverride="12" VerticalAlignment="Center">
+                <hud:HudShape Status="Advisory" SetSize="10 10" />
+                <Label Text="{Loc 'lobby-hud-brand'}" StyleClasses="LuaMHudTitle" VAlign="Center" />
+                <Label Text="///" StyleClasses="LuaMHudMark" FontColorOverride="#3F6E8A" VAlign="Center" />
+                <Control HorizontalExpand="True" />
+                <hud:HudShape Status="Nominal" SetSize="8 8" />
+                <Label Text="{Loc 'lobby-hud-net-online'}" StyleClasses="LuaMHudMark" FontColorOverride="#6FBF73" VAlign="Center" />
+                <Label Name="TopStationTime" Access="Public" StyleClasses="LuaMHudMark" VAlign="Center" />
+                <Label Text="///" StyleClasses="LuaMHudMark" FontColorOverride="#3F6E8A" VAlign="Center" />
+            </BoxContainer>
+        </PanelContainer>
         <BoxContainer Name="LeftSide" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
             <Control Name="DefaultState" VerticalExpand="True" HorizontalExpand="True">
                 <BoxContainer Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" SetWidth="372" SeparationOverride="12">
                     <PanelContainer StyleClasses="LuaMHudWindow">
+                        <PanelContainer.PanelOverride>
+                            <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="8" Double="True"
+                                             ContentMarginLeftOverride="13" ContentMarginRightOverride="13"
+                                             ContentMarginTopOverride="10" ContentMarginBottomOverride="13" />
+                        </PanelContainer.PanelOverride>
                         <BoxContainer Orientation="Vertical" SeparationOverride="10">
                             <hud:HudHeader Id="SYS-00" Title="{Loc 'lobby-hud-system'}" />
                             <BoxContainer Orientation="Horizontal" SeparationOverride="8">
@@ -58,7 +80,7 @@
                             <hud:HudHeader Name="DeployHeader" Id="DPL-01" Title="{Loc 'lobby-hud-deploy-short'}" />
                             <PanelContainer Name="TimerBox" SetHeight="150">
                                 <PanelContainer.PanelOverride>
-                                    <hud:StyleBoxGrid Step="0" BackgroundColor="#1A1F22" BorderColor="#3F6E8A" ScanlineColor="#5FA8D30F"
+                                    <hud:StyleBoxGrid Step="0" BackgroundColor="#10171DD0" BorderColor="#3F6E8A" ScanlineColor="#5FA8D30F"
                                                       ContentMarginLeftOverride="12" ContentMarginRightOverride="12"
                                                       ContentMarginTopOverride="8" ContentMarginBottomOverride="8" />
                                 </PanelContainer.PanelOverride>
@@ -83,9 +105,29 @@
                     <BoxContainer Orientation="Vertical" SeparationOverride="4" Name="VoteContainer" Access="Public" />
                 </BoxContainer>
 
-                <BoxContainer Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Bottom" SeparationOverride="8">
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalAlignment="Bottom" SeparationOverride="10">
+                    <PanelContainer>
+                        <PanelContainer.PanelOverride>
+                            <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="6"
+                                             ContentMarginLeftOverride="12" ContentMarginRightOverride="12"
+                                             ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8" VerticalAlignment="Center">
+                            <Label Text="{Loc 'lobby-hud-sections'}" StyleClasses="LuaMHudMark" FontColorOverride="#5FA8D3" VAlign="Center" />
+                            <Button Name="WorldButton" Text="{Loc 'lobby-hud-nav-world'}" StyleClasses="LuaMHudButton" MinHeight="32" />
+                            <Button Name="FactionsButton" Text="{Loc 'lobby-hud-nav-factions'}" StyleClasses="LuaMHudButton" MinHeight="32" />
+                            <!-- LuaM -->
+                            <Button Name="RoadmapButton" Text="{Loc 'lobby-roadmap-button'}" StyleClasses="LuaMHudButton" MinHeight="32" />
+                            <Button Name="BottomOptionsButton" Text="{Loc 'lobby-hud-options'}" StyleClasses="LuaMHudButton" MinHeight="32" />
+                        </BoxContainer>
+                    </PanelContainer>
                     <info:DevInfoBanner Name="DevInfoBanner" VerticalExpand="False" />
                     <PanelContainer StyleClasses="LuaMHudPanel">
+                        <PanelContainer.PanelOverride>
+                            <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="6"
+                                             ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                             ContentMarginTopOverride="4" ContentMarginBottomOverride="4" />
+                        </PanelContainer.PanelOverride>
                         <BoxContainer Orientation="Horizontal" SeparationOverride="4">
                             <Button Name="PreviousSongButton" Access="Public" StyleClasses="LuaMHudButton" Text="&lt;" MinSize="28 28"
                                     ToolTip="{Loc 'ui-lobby-song-previous'}" />
@@ -102,18 +144,39 @@
                         </BoxContainer>
                     </PanelContainer>
                     <PanelContainer StyleClasses="LuaMHudPanel" Name="BackgroundSwitcher" Access="Public">
+                        <PanelContainer.PanelOverride>
+                            <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="6"
+                                             ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                             ContentMarginTopOverride="4" ContentMarginBottomOverride="4" />
+                        </PanelContainer.PanelOverride>
                         <BoxContainer Orientation="Horizontal" SeparationOverride="4">
                             <Button Name="PreviousBackgroundButton" Access="Public" StyleClasses="LuaMHudButton" Text="&lt;" MinSize="28 28" />
                             <Label Text="{Loc 'ui-lobby-background-label'}" VAlign="Center" StyleClasses="LuaMHudLabel" Margin="4 0" />
                             <Button Name="NextBackgroundButton" Access="Public" StyleClasses="LuaMHudButton" Text="&gt;" MinSize="28 28" />
                         </BoxContainer>
                     </PanelContainer>
-                    <!-- LuaM -->
-                    <Button Name="RoadmapButton" Text="{Loc 'lobby-roadmap-button'}" />
+                    <Control HorizontalExpand="True" />
+                    <PanelContainer>
+                        <PanelContainer.PanelOverride>
+                            <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="6"
+                                             ContentMarginLeftOverride="12" ContentMarginRightOverride="12"
+                                             ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="8" VerticalAlignment="Center">
+                            <hud:HudShape Status="Nominal" SetSize="8 8" />
+                            <Label Text="{Loc 'lobby-hud-nav-ready'}" StyleClasses="LuaMHudMark" VAlign="Center" />
+                            <Label Text="///" StyleClasses="LuaMHudMark" FontColorOverride="#3F6E8A" VAlign="Center" />
+                        </BoxContainer>
+                    </PanelContainer>
                 </BoxContainer>
 
                 <PanelContainer Name="RightSide" Access="Public" StyleClasses="LuaMHudWindow" HorizontalAlignment="Right"
-                                VerticalExpand="True" SetWidth="620">
+                                VerticalExpand="True" SetWidth="620" Margin="0 0 0 54">
+                    <PanelContainer.PanelOverride>
+                        <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="8" Double="True"
+                                         ContentMarginLeftOverride="13" ContentMarginRightOverride="13"
+                                         ContentMarginTopOverride="10" ContentMarginBottomOverride="13" />
+                    </PanelContainer.PanelOverride>
                     <BoxContainer Orientation="Vertical" SeparationOverride="10">
                         <hud:HudHeader Id="TRM-01" Title="{Loc 'lobby-hud-terminal-window'}" />
                         <BoxContainer Name="HeaderContainer" Access="Public" Orientation="Vertical" SeparationOverride="6">

@@ -1,3 +1,4 @@
+using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
@@ -13,6 +14,7 @@ public sealed partial class LoreSystem : EntitySystem
 
     private static readonly ResPath FilePath = new("/lore.json");
     private static readonly ResPath BackupPath = new("/lore.json.bak");
+    private static readonly ResPath SeedPath = new("/ServerInfo/_LuaM/Lore/seed.json");
 
     private static readonly JsonSerializerOptions JsonOptions = new()
     {
@@ -30,8 +32,8 @@ public sealed partial class LoreSystem : EntitySystem
     {
         base.Initialize();
 
-        if (!TryLoad(FilePath))
-            TryLoad(BackupPath);
+        if (!TryLoad(FilePath) && !TryLoad(BackupPath))
+            TryLoadSeed();
     }
 
     public void AddEditor(LoreEditorEui editor)
@@ -106,6 +108,20 @@ public sealed partial class LoreSystem : EntitySystem
         if (!_resources.UserData.TryReadAllText(path, out var json))
             return false;
 
+        return TryLoadJson(json, path.ToString());
+    }
+
+    private void TryLoadSeed()
+    {
+        if (!_resources.TryContentFileRead(SeedPath, out var stream))
+            return;
+
+        using var reader = new StreamReader(stream);
+        TryLoadJson(reader.ReadToEnd(), SeedPath.ToString());
+    }
+
+    private bool TryLoadJson(string json, string source)
+    {
         try
         {
             var blocks = JsonSerializer.Deserialize<List<LoreBlock>>(json, JsonOptions);
@@ -118,7 +134,7 @@ public sealed partial class LoreSystem : EntitySystem
         }
         catch (JsonException e)
         {
-            Log.Error($"Не удалось прочитать {path}: {e.Message}");
+            Log.Error($"Не удалось прочитать {source}: {e.Message}");
             return false;
         }
     }
