@@ -61,7 +61,7 @@
       stationProto: SecurityFrontierOutpost
       gridComponents:
       - type: VesselInfo
-        description: "Бывший флагман Транс-Солнечной Федерации, давно списанный с действительной службы. Был отправлен в сектор Мелиса и развёрнут как мобильная база Корпуса морской пехоты ТСФ для 113-й бригады." # LuaM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
+        description: "Бывший флагман Транс-Солнечной Федерации, давно списанный с действительной службы. Был отправлен в Техновойд и развёрнут как мобильная база Корпуса морской пехоты ТСФ для 113-й бригады." # LuaM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
       components:
         - type: StationNameSetup
           mapNameTemplate: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
@@ -128,7 +128,7 @@
       stationProto: SecurityFrontierOutpost
       gridComponents:
       - type: VesselInfo
-        description: "Бывший флагман Транс-Солнечной Федерации, давно списанный с действительной службы. Был отправлен в сектор Мелиса и развёрнут как мобильная база Корпуса морской пехоты ТСФ для 113-й бригады." # LuaM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
+        description: "Бывший флагман Транс-Солнечной Федерации, давно списанный с действительной службы. Был отправлен в Техновойд и развёрнут как мобильная база Корпуса морской пехоты ТСФ для 113-й бригады." # LuaM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
       - type: Tag
         tags:
         - TsfStation

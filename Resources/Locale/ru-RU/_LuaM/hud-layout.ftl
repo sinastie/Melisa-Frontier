@@ -4,7 +4,7 @@ hud-layout-instructions = Перетаскивание — положение. �
 hud-layout-save = Сохранить
 hud-layout-cancel = Отмена
 hud-layout-reset = Сбросить всё
-hud-layout-example-title = Мелиса Централл
+hud-layout-example-title = Централ
 hud-layout-example-description = Название и описание станции или шаттла
 
 hud-layout-location-alignment = Выравнивание названия места

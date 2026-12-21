@@ -1,3 +1,3 @@
-ent-ResearchAndDevelopmentServerColossus = сервер РнД Мелисы
-    .desc = Хранит технологии Мелисы в секторе.
+ent-ResearchAndDevelopmentServerColossus = сервер РнД Централа
+    .desc = Хранит технологии Централа в секторе.
 

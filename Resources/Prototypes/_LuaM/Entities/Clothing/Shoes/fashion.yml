@@ -32,7 +32,6 @@
   - type: Clothing
     sprite: _LuaM/Clothing/Shoes/Misc/high_heels.rsi
   - type: HideLayerClothing
-    force: true
     slots:
     - LFoot
     - RFoot
@@ -51,7 +50,6 @@
   - type: Clothing
     sprite: _LuaM/Clothing/Shoes/Misc/long_high_heels.rsi
   - type: HideLayerClothing
-    force: true
     slots:
     - LFoot
     - RFoot

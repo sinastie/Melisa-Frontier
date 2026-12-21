@@ -3,7 +3,7 @@ ghost-category-header = { $name }: { $count }
 ghost-warp-player-tooltip = { $name } ({ $job })
 
 ghost-category-mercenaries = Наёмники
-ghost-category-colossus = Мелиса Централл
+ghost-category-colossus = Централ
 ghost-category-tsf = Корпус Морпехов ТСФ
 ghost-category-vanguard = Авангард Нордфолла
 ghost-category-ussp = СССП
@@ -17,7 +17,7 @@ ghost-category-silicons = Синтетики
 ghost-category-creatures = Существа
 ghost-category-other = Другие
 ghost-category-ghosts = Призраки
-ghost-category-ships-colossus = Корабли Мелиса Централл
+ghost-category-ships-colossus = Корабли Централа
 ghost-category-ships-tsf = Корабли ТСФ
 ghost-category-ships-vanguard = Корабли Авангарда
 ghost-category-ships-ussp = Корабли СССП

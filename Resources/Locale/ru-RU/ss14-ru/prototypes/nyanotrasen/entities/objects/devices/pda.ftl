@@ -10,5 +10,5 @@ ent-MartialArtistPDA = КПК мастера боевых искусств
     .desc = { ent-BoxerPDA.desc }
 ent-MailCarrierPDA = КПК почтальона
 ent-GuardPDA = КПК охранника
-ent-CCServiceWorkerPDA = КПК работника сервиса сектора Мелиса
-    .desc = Персональный цифровой помощник работника сервиса в секторе Мелиса.
+ent-CCServiceWorkerPDA = КПК работника сервиса Техновойда
+    .desc = Персональный цифровой помощник работника сервиса в Техновойде.

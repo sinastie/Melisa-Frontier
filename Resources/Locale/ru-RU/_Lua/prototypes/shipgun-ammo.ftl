@@ -101,7 +101,7 @@ ent-MagazineCerber = заряжатель Cerber
     .ammo-loader-weight = 95 кг
 
 ent-MissileTND = ядерная ракета «Инферно»
-    .desc = Ядерная ракета класса «Инферно» для артиллерийской установки «Звёздный Мелиса».
+    .desc = Ядерная ракета класса «Инферно» для артиллерийской установки «Звёздный Титан».
     .ammo-loader-type = Ракета
     .ammo-loader-caliber = Инферно (ядерная)
     .ammo-loader-weight = 250 кг

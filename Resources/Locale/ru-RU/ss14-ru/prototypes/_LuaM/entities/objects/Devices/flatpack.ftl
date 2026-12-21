@@ -5,5 +5,5 @@ ent-ChemDispenserFlatpack = упакованный раздатчик химик
 ent-ComputerSalvageExpeditionFlatpack = упакованная консоль утилизаторских экспедиций
     .desc = Упаковка, при помощи которой можно создать консоль утилизаторских экспедиций.
 
-ent-RDServerColossusFlatpack = упакованный РнД-сервер Мелисы
-    .desc = Набор для сборки РнД-сервера Мелисы.
+ent-RDServerColossusFlatpack = упакованный РнД-сервер Централа
+    .desc = Набор для сборки РнД-сервера Централа.

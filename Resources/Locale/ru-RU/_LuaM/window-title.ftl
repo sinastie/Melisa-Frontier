@@ -1,1 +1,1 @@
-luam-window-title = Мелиса Фронтир [18+]
+luam-window-title = Техновойд: Фронтир [18+]

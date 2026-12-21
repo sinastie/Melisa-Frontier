@@ -4,7 +4,7 @@ kitchen-bounty-console-history-empty-label = История заказов пу�
 kitchen-bounty-console-manifest-label = Блюда: [color=orange]{ $item }[/color]
 kitchen-bounty-console-label-button-text = Распечатать бланк
 kitchen-bounty-console-skip-button-text = Отказаться
-kitchen-bounty-console-flavor-left = Заказы гостей и экипажа Мелисы.
-kitchen-bounty-console-flavor-right = Кухня Мелисы
+kitchen-bounty-console-flavor-left = Заказы гостей и экипажа Централа.
+kitchen-bounty-console-flavor-right = Кухня Централа
 kitchen-bounty-manifest-header = [font size=14][bold]Кухонный заказ[/bold] (ID#{ $id })[/font]
 kitchen-bounty-manifest-list-start = Приготовить:

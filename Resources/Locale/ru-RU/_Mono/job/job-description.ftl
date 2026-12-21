@@ -15,7 +15,7 @@ job-description-tsf-borg = Наполовину человек, наполови
 # MARK: Авангард
 job-description-pdv-borg = Наполовину человек, наполовину машина. Следуйте своим законам, служите Авангарду и выпрашивайте у бойцов улучшения.
 job-description-tsf-civilian = Survive in the Colossus sector, do what your government tells you and watch out for the opposition.
-job-description-pdv-civilian = Выживайте в секторе Мелиса, подчиняйтесь командованию Нордфолла и приносите Авангарду успех своим трудом.
+job-description-pdv-civilian = Выживайте в Техновойде, подчиняйтесь командованию Нордфолла и приносите Авангарду успех своим трудом.
 job-description-pdv-ambassador = Высокопоставленный представитель Авангарда Нордфолла.
 job-description-pdv-prince = Один из членов руководства Нордфолла. Обладает большой властью.
 

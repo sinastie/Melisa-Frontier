@@ -8,7 +8,7 @@ screen-announcement-style-mmc = ММС
 screen-announcement-style-ussp = СССП
 screen-announcement-style-viper = Viper Group
 screen-announcement-style-medical = Медицинский Персонал
-screen-announcement-style-colossus = Персонал Мелисы
+screen-announcement-style-colossus = Персонал Централа
 
 screen-announcement-style-systemred = Системное — красное
 screen-announcement-style-systempurple = Системное — фиолетовое

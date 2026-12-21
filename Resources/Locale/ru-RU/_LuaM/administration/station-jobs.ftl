@@ -9,5 +9,5 @@ luam-admin-jobs-faction-PDV = Авангард
 luam-admin-jobs-faction-TheViperGroup = Viper Group
 luam-admin-jobs-faction-USSP = СССП
 luam-admin-jobs-faction-MD = Медицинский персонал
-luam-admin-jobs-faction-Colonial = Мелиса Централл
+luam-admin-jobs-faction-Colonial = Централ
 luam-admin-jobs-faction-MMC = ММС

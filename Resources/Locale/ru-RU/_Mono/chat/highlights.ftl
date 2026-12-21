@@ -5,13 +5,13 @@
 # highlights-pilot =
 # highlights-mercenary =
 
-highlights-overseer = "Надзиратель", "КЦ", "Мелиса"
-highlights-station-traffic-controller = "Дисп", "Трафик", "Диспатч", "КЦ", "Мелиса", Диспетчер
-highlights-judge = "Judge", "Contraband", "КЦ", "Мелиса"
-highlights-service-worker = "Service", "Worker", "КЦ", "Мелиса"
-highlights-janitor = "Jani", "Janitor", "КЦ", "Мелиса"
-highlights-mail-carrier = "Посылка", "Почтальон", "Почта", "Письмо", "КЦ", "Мелиса"
-highlights-cyborg = "борг", "киборг", "робот", "КЦ", "Мелиса"
+highlights-overseer = "Надзиратель", "КЦ", "Централ"
+highlights-station-traffic-controller = "Дисп", "Трафик", "Диспатч", "КЦ", "Централ", Диспетчер
+highlights-judge = "Judge", "Contraband", "КЦ", "Централ"
+highlights-service-worker = "Service", "Worker", "КЦ", "Централ"
+highlights-janitor = "Jani", "Janitor", "КЦ", "Централ"
+highlights-mail-carrier = "Посылка", "Почтальон", "Почта", "Письмо", "КЦ", "Централ"
+highlights-cyborg = "борг", "киборг", "робот", "КЦ", "Централ"
 
 highlights-pdv-grand-vizier = "Командор", "Визарь", "СВ", Юпитер, Авангард
 highlights-pdv-asvaran = "Командир", "Полевой", "Полевой Командир", Юпитер, Авангард

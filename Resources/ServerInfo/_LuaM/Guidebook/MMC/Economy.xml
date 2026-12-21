@@ -1,5 +1,5 @@
 <Document>
-# Производство в секторе Мелиса
+# Производство в Техновойде
 <GuideEntityCards>
 <GuideTexture Entity="IndustrialPressEconomyPlates" Caption="auto"/>
   <GuideTexture Entity="IndustrialFurnaceEconomy" Caption="auto"/>

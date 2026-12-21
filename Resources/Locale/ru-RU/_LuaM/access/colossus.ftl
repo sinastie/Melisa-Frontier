@@ -1,2 +1,2 @@
-﻿id-card-access-level-colossus-security = СБ Мелисы
-id-card-access-level-colossus-command = Командование Мелисы
+﻿id-card-access-level-colossus-security = Портовая стража Централа
+id-card-access-level-colossus-command = Администрация Централа

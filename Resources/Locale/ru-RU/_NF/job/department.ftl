@@ -1,4 +1,4 @@
 # Forge
-department-Frontier = Мелиса Централл
+department-Frontier = Централ
 # Forge end
 department-Antag = Авангард Нордфолла

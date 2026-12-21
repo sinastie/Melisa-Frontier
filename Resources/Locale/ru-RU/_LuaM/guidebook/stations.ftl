@@ -1,5 +1,5 @@
 guide-entry-luam-stations = Станции и события сектора
-guide-entry-luam-colossus-central = Мелиса Централл
+guide-entry-luam-colossus-central = Централ
 guide-entry-luam-medical = Медицинский Центр
 guide-entry-luam-camelot = Камелот
 guide-entry-luam-halicon = Халикон

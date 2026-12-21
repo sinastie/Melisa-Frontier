@@ -52,5 +52,5 @@ ent-NFJanitorIDCard = ID-карта уборщика
     .desc = { ent-IDCardStandard.desc }
 ent-DocIDCard = ID-карта врача
     .desc = { ent-IDCardStandard.desc }
-ent-CCServiceWorkerNFIDCard = ID карта работника сервиса сектора Мелиса
-    .desc = Идентификационная карта работника сервиса в секторе Мелиса.
+ent-CCServiceWorkerNFIDCard = ID карта работника сервиса Техновойда
+    .desc = Идентификационная карта работника сервиса в Техновойде.

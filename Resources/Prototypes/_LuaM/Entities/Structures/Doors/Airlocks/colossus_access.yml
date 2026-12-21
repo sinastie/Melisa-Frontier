@@ -4,7 +4,7 @@
 - type: entity
   parent: AirlockSecurityLocked
   id: AirlockColossusSecurityLocked
-  suffix: Melisa Security, Locked
+  suffix: Central Security, Locked
   components:
   - type: ContainerFill
     containers:
@@ -13,7 +13,7 @@
 - type: entity
   parent: AirlockSecurityGlassLocked
   id: AirlockColossusSecurityGlassLocked
-  suffix: Melisa Security, Locked
+  suffix: Central Security, Locked
   components:
   - type: ContainerFill
     containers:
@@ -22,7 +22,7 @@
 - type: entity
   parent: AirlockBrigGlassLocked
   id: AirlockColossusBrigGlassLocked
-  suffix: Melisa Security, Locked
+  suffix: Central Security, Locked
   components:
   - type: ContainerFill
     containers:
@@ -31,7 +31,7 @@
 - type: entity
   parent: WindoorSecureSecurityLocked
   id: WindoorSecureColossusSecurityLocked
-  suffix: Melisa Security, Locked
+  suffix: Central Security, Locked
   components:
   - type: ContainerFill
     containers:
@@ -40,7 +40,7 @@
 - type: entity
   parent: PlasmaWindoorSecureSecurityLocked
   id: PlasmaWindoorSecureColossusSecurityLocked
-  suffix: Melisa Security, Locked, Plasma
+  suffix: Central Security, Locked, Plasma
   components:
   - type: ContainerFill
     containers:
@@ -49,7 +49,7 @@
 - type: entity
   parent: AirlockCommandLocked
   id: AirlockColossusCommandLocked
-  suffix: Melisa Command, Locked
+  suffix: Central Command, Locked
   components:
   - type: ContainerFill
     containers:
@@ -58,7 +58,7 @@
 - type: entity
   parent: WindoorSecureCommandLocked
   id: WindoorSecureColossusCommandLocked
-  suffix: Melisa Command, Locked
+  suffix: Central Command, Locked
   components:
   - type: ContainerFill
     containers:
@@ -67,7 +67,7 @@
 - type: entity
   parent: AirlockFrontierBridgeLocked
   id: AirlockColossusBridgeLocked
-  suffix: Melisa Command, Locked
+  suffix: Central Command, Locked
   components:
   - type: ContainerFill
     containers:
@@ -76,7 +76,7 @@
 - type: entity
   parent: AirlockFrontierBridgeGlassLocked
   id: AirlockColossusBridgeGlassLocked
-  suffix: Melisa Command, Locked
+  suffix: Central Command, Locked
   components:
   - type: ContainerFill
     containers:
@@ -85,7 +85,7 @@
 - type: entity
   parent: AirlockFrontierCommandLocked
   id: AirlockColossusFrontierCommandLocked
-  suffix: Melisa Command, Locked
+  suffix: Central Command, Locked
   components:
   - type: ContainerFill
     containers:
@@ -94,7 +94,7 @@
 - type: entity
   parent: AirlockFrontierCommandEngineeringLocked
   id: AirlockColossusCommandEngineeringLocked
-  suffix: Melisa Command, Locked
+  suffix: Central Command, Locked
   components:
   - type: ContainerFill
     containers:
@@ -103,7 +103,7 @@
 - type: entity
   parent: AirlockHeavyCommandFrontierCommandLocked
   id: AirlockHeavyCommandColossusCommandLocked
-  suffix: Melisa Command, Locked
+  suffix: Central Command, Locked
   components:
   - type: ContainerFill
     containers:
@@ -112,7 +112,7 @@
 - type: entity
   parent: AirlockHeavySecurityFrontierCommandLocked
   id: AirlockHeavySecurityColossusCommandLocked
-  suffix: Melisa Command, Locked
+  suffix: Central Command, Locked
   components:
   - type: ContainerFill
     containers:
@@ -121,7 +121,7 @@
 - type: entity
   parent: WindoorSecureFrontierCommandLocked
   id: WindoorSecureColossusFrontierCommandLocked
-  suffix: Melisa Command, Locked
+  suffix: Central Command, Locked
   components:
   - type: ContainerFill
     containers:

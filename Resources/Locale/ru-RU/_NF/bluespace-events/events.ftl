@@ -4,7 +4,7 @@ station-event-bluespace-scrap-end-announcement = Обнаружена крити
 
 station-event-bluespace-vault-start-announcement = В сектор направляется бронированное хранилище снабжения ТСФ. По прибытии вокруг него автоматически появится бесполётная зона. За его безопасное возвращение счета станций получат вознаграждение.
 station-event-bluespace-vault-warning-announcement = Запущены удалённые FTL-процедуры, до извлечения хранилища пять минут.
-station-event-bluespace-vault-end-announcement = Хранилище извлечено из этой части пространства Мелисы. Счета Корпуса Морской Пехоты ТСФ получили субсидию.
+station-event-bluespace-vault-end-announcement = Хранилище извлечено из этой части пространства Техновойда. Счета Корпуса Морской Пехоты ТСФ получили субсидию.
 station-event-bluespace-cache-start-announcement = В сектор направляется оружейный тайник Синдиката. Корпус Морской Пехоты ТСФ может объявить вокруг него бесполётную зону. За охрану тайника счета станций получат вознаграждение.
 station-event-bluespace-cache-warning-announcement = Запущены удалённые FTL-процедуры, до извлечения оружейного тайника пять минут.
 station-event-bluespace-cache-end-announcement = Оружейный тайник Синдиката извлечён из вашего сектора. Счета станций пополнены.
@@ -29,7 +29,7 @@ station-event-bluespace-bloodmoon-start-announcement = Вни̴м̴а̴н̴и̴�
 station-event-bluespace-bloodmoon-warning-announcement = Запущены удалённые FTL-процедуры, до рассеивания судна Кровавой Луны пять минут.
 station-event-bluespace-bloodmoon-end-announcement = Ради безопасности FTL-движения судно Кровавой Луны рассеяно во избежание столкновений.
 
-station-event-bluespace-generic-ftl-start-announcement = Внимание всему персоналу сектора Мелиса! Служба наблюдения сектора Мелиса обнаружила неопознанное судно, входящее в сектор. Приближайтесь с осторожностью: вы рискуете получить повреждения или погибнуть.
+station-event-bluespace-generic-ftl-start-announcement = Внимание всему персоналу Техновойда! Служба наблюдения Техновойда обнаружила неопознанное судно, входящее в сектор. Приближайтесь с осторожностью: вы рискуете получить повреждения или погибнуть.
 station-event-bluespace-generic-ftl-warning-announcement = Запущены удалённые FTL-процедуры, до рассеивания неопознанного судна пять минут.
 station-event-bluespace-generic-ftl-end-announcement = Ради безопасности FTL-движения неопознанное судно рассеяно во избежание столкновений.
 

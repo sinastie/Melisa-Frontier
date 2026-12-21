@@ -4,5 +4,5 @@ store-category-colossus-weapons = Оружие
 store-category-colossus-ammo = Боеприпасы
 store-category-colossus-equipment = Снаряжение
 store-category-colossus-vouchers = Корабельные ваучеры
-store-preset-name-colossus-uplink = Снабжение Мелисы
+store-preset-name-colossus-uplink = Снабжение Централа
 uplink-colossus-lawbringer-desc = Универсальное энергетическое оружие с множеством режимов стрельбы.

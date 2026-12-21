@@ -17,7 +17,7 @@ comms-console-war-declaration-tsf = Внимание! Корпус морско�
 comms-console-war-declaration-pdv = Внимание! Авангард Нордфолла объявляет о начале боевых действий и намерении вступить в войну.
 
 comms-console-war-declaration-auto-warning = Если другая сторона не ответит в течение {$minutes} мин., война будет объявлена автоматически.
-comms-console-war-declaration-auto-sender = Сектор Мелиса
+comms-console-war-declaration-auto-sender = Техновойд
 comms-console-war-declaration-auto = Внимание! {$faction} не ответил на объявление войны. Война объявлена автоматически.
 
 comp-pda-ui-station-war-level-pending = УРОВЕНЬ ВОЙНЫ: [color=yellow]ТЁПЛЫЙ[/color]

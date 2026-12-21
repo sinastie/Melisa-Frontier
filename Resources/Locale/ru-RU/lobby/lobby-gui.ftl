@@ -1,4 +1,4 @@
-ui-lobby-title = Мелиса Фронтир: Техновойд
+ui-lobby-title = Техновойд: Фронтир [18+]
 ui-lobby-ahelp-button = Админ-помощь
 ui-lobby-options-button = Настройки
 ui-lobby-leave-button = Выйти

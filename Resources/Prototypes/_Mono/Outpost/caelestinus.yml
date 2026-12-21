@@ -1,6 +1,6 @@
 - type: gameMap
   id: Frontier
-  mapName: '«Мелиса Централл»' # LuaM: 'Caelestinus Central' > '«Мелиса Централл»'
+  mapName: '«Централ»' # LuaM: 'Caelestinus Central' > '«Централ»'
   mapPath: /Maps/_LuaM/Outpost/colossus_central.yml # LuaM /Maps/_Mono/Outpost/caelestinus_central.yml > /Maps/_LuaM/Outpost/colossus_central.yml
   minPlayers: 0
   maxPlayers: 100
@@ -27,7 +27,7 @@
         description: "Это одно из самых цивилизованных мест в секторе. Здесь безопасно. Почти." # LuaM: "The closest thing to civilization in this sector. You almost feel safe." > "Это одно из самых цивилизованных мест в секторе. Здесь безопасно. Почти."
       components:
         - type: StationNameSetup
-          mapNameTemplate: '«Мелиса Централл»' # LuaM: 'Caelestinus Central' > '«Мелиса Централл»'
+          mapNameTemplate: '«Централ»' # LuaM: 'Caelestinus Central' > '«Централ»'
         - type: StationDeadDrop
           maxDeadDrops: 2
         - type: ExtraStationInformation

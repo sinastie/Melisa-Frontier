@@ -30,7 +30,7 @@
       stationProto: RecordsFrontierOutpost
       gridComponents:
       - type: VesselInfo
-        description: "Медицинский центр Мелисы и база поисково-спасательных бригад. Здесь лечат всех, кто сумел долететь."
+        description: "Независимый медицинский центр и база поисково-спасательных бригад. Здесь лечат всех, кто сумел долететь."
       - type: CyberpsychosisBlocker # no cyberpsychosis on the station
       components:
         - type: StationNameSetup
