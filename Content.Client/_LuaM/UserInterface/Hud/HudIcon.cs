@@ -27,6 +27,13 @@ public enum HudIconKind : byte
     Flag,
     Palette,
     Book,
+    Globe,
+    Group,
+    Eye,
+    ChevronRight,
+    Monitor,
+    ShieldLogo,
+    Signal,
 }
 
 public sealed class HudIcon : Control
@@ -202,6 +209,51 @@ public sealed class HudIcon : Control
                 Line(new Vector2(19, 12), new Vector2(21, 7.5f));
                 Line(new Vector2(21, 7.5f), new Vector2(16, 4));
                 Line(new Vector2(16, 4), new Vector2(8, 4));
+                break;
+            case HudIconKind.Globe:
+                Arc(new Vector2(12, 12), 8.5f, 0, 360, 1.8f);
+                Arc(new Vector2(16.2f, 12), 9.4f, 148, 212, 1.5f);
+                Arc(new Vector2(7.8f, 12), 9.4f, -32, 32, 1.5f);
+                Line(new Vector2(12, 3.8f), new Vector2(12, 20.2f), 1.5f);
+                Line(new Vector2(3.8f, 12), new Vector2(20.2f, 12), 1.5f);
+                break;
+            case HudIconKind.Group:
+                Arc(new Vector2(12, 8.2f), 3.1f, 0, 360, 1.8f);
+                Arc(new Vector2(12, 19.8f), 5.8f, 200, 340, 1.8f);
+                Arc(new Vector2(5.6f, 10f), 2.2f, 0, 360, 1.6f);
+                Arc(new Vector2(5.4f, 19.8f), 4.2f, 200, 318, 1.6f);
+                Arc(new Vector2(18.4f, 10f), 2.2f, 0, 360, 1.6f);
+                Arc(new Vector2(18.6f, 19.8f), 4.2f, 222, 340, 1.6f);
+                break;
+            case HudIconKind.Eye:
+                Arc(new Vector2(12, 17.8f), 9.6f, 216, 324, 1.8f);
+                Arc(new Vector2(12, 6.2f), 9.6f, 36, 144, 1.8f);
+                Arc(new Vector2(12, 12), 2.5f, 0, 360, 1.8f);
+                break;
+            case HudIconKind.ChevronRight:
+                Line(new Vector2(9, 6), new Vector2(15.5f, 12), 2.2f);
+                Line(new Vector2(15.5f, 12), new Vector2(9, 18), 2.2f);
+                break;
+            case HudIconKind.Monitor:
+                Box(new Vector2(3.5f, 4.5f), new Vector2(20.5f, 15.8f));
+                Line(new Vector2(12, 16f), new Vector2(12, 19.6f), 2f);
+                Line(new Vector2(7.8f, 19.6f), new Vector2(16.2f, 19.6f), 2f);
+                break;
+            case HudIconKind.ShieldLogo:
+                Line(new Vector2(4.5f, 3.8f), new Vector2(19.5f, 3.8f), 1.9f);
+                Line(new Vector2(19.5f, 3.8f), new Vector2(19.5f, 14.5f), 1.9f);
+                Line(new Vector2(19.5f, 14.5f), new Vector2(12, 20.6f), 1.9f);
+                Line(new Vector2(12, 20.6f), new Vector2(4.5f, 14.5f), 1.9f);
+                Line(new Vector2(4.5f, 14.5f), new Vector2(4.5f, 3.8f), 1.9f);
+                Line(new Vector2(8.2f, 14.4f), new Vector2(8.2f, 7.8f), 1.7f);
+                Line(new Vector2(8.2f, 7.8f), new Vector2(12, 12.2f), 1.7f);
+                Line(new Vector2(12, 12.2f), new Vector2(15.8f, 7.8f), 1.7f);
+                Line(new Vector2(15.8f, 7.8f), new Vector2(15.8f, 14.4f), 1.7f);
+                break;
+            case HudIconKind.Signal:
+                AddRect(new Vector2(4.2f, 14f), new Vector2(7.4f, 19.8f));
+                AddRect(new Vector2(10.4f, 9.8f), new Vector2(13.6f, 19.8f));
+                AddRect(new Vector2(16.6f, 5.2f), new Vector2(19.8f, 19.8f));
                 break;
         }
     }

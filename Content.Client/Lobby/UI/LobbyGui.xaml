@@ -10,94 +10,124 @@
     xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
     xmlns:luamLobby="clr-namespace:Content.Client._LuaM.Lobby"
     xmlns:hud="clr-namespace:Content.Client._LuaM.UserInterface.Hud">
-    <!-- Background -->
     <luamLobby:LobbyBackgroundControl Access="Public" VerticalExpand="True" HorizontalExpand="True" Name="Background"
                                       Stretch="KeepAspectCovered" />
     <hud:HudVignette Name="Vignette" />
     <BoxContainer Name="MainContainer" VerticalExpand="True" HorizontalExpand="True" Orientation="Vertical"
-                  Margin="16 12 16 12" SeparationOverride="10">
+                  Margin="16 12 16 12" SeparationOverride="12">
         <hud:HudStyleScope />
-        <PanelContainer Name="TopBar" HorizontalExpand="True">
-            <PanelContainer.PanelOverride>
-                <hud:StyleBoxHud BackgroundColor="#0B0F14D4" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="6"
-                                 ContentMarginLeftOverride="14" ContentMarginRightOverride="14"
-                                 ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
-            </PanelContainer.PanelOverride>
-            <BoxContainer Orientation="Horizontal" SeparationOverride="12" VerticalAlignment="Center">
-                <hud:HudShape Status="Advisory" SetSize="10 10" />
-                <Label Text="{Loc 'lobby-hud-brand'}" StyleClasses="LuaMHudTitle" VAlign="Center" />
-                <Label Text="///" StyleClasses="LuaMHudMark" FontColorOverride="#3F6E8A" VAlign="Center" />
-                <Control HorizontalExpand="True" />
-                <hud:HudShape Status="Nominal" SetSize="8 8" />
-                <Label Text="{Loc 'lobby-hud-net-online'}" StyleClasses="LuaMHudMark" FontColorOverride="#6FBF73" VAlign="Center" />
-                <Label Name="TopStationTime" Access="Public" StyleClasses="LuaMHudMark" VAlign="Center" />
-                <Label Text="///" StyleClasses="LuaMHudMark" FontColorOverride="#3F6E8A" VAlign="Center" />
-            </BoxContainer>
-        </PanelContainer>
+        <BoxContainer Name="TopBar" Orientation="Horizontal" HorizontalExpand="True" VerticalAlignment="Top">
+            <PanelContainer MinWidth="420">
+                <PanelContainer.PanelOverride>
+                    <hud:StyleBoxTrapezoid BackgroundColor="#10161CE6" BorderColor="#3A4C59E6" InnerColor="#202C3688"
+                                           TopHighlightColor="#5E798CE0" CutBottomRight="18" CutTopLeft="5" Double="True"
+                                           ContentMarginLeftOverride="14" ContentMarginRightOverride="24"
+                                           ContentMarginTopOverride="7" ContentMarginBottomOverride="7" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="12" VerticalAlignment="Center">
+                    <hud:HudIcon Kind="ShieldLogo" SetSize="22 22" IconColor="#B9CAD6" />
+                    <Label Text="{Loc 'lobby-hud-brand'}" StyleClasses="LuaMHudBodyBold" FontColorOverride="#DCE6ED" VAlign="Center" />
+                    <hud:HudSlantedBars SetSize="44 15" BarColor="#394B58" MiddleColor="#7890A1" />
+                    <Label Text="{Loc 'lobby-hud-version'}" StyleClasses="LuaMHudMono" FontColorOverride="#8EA0AD" VAlign="Center" />
+                </BoxContainer>
+            </PanelContainer>
+            <PanelContainer HorizontalExpand="True" MinHeight="2" VerticalAlignment="Top" Margin="0 1 0 0">
+                <PanelContainer.PanelOverride>
+                    <graphics:StyleBoxFlat BackgroundColor="#2A3A46C8" />
+                </PanelContainer.PanelOverride>
+            </PanelContainer>
+            <PanelContainer MinWidth="430">
+                <PanelContainer.PanelOverride>
+                    <hud:StyleBoxTrapezoid BackgroundColor="#10161CE6" BorderColor="#3A4C59E6" InnerColor="#202C3688"
+                                           TopHighlightColor="#5E798CE0" CutBottomLeft="18" CutTopRight="5" Double="True"
+                                           ContentMarginLeftOverride="24" ContentMarginRightOverride="14"
+                                           ContentMarginTopOverride="7" ContentMarginBottomOverride="7" />
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="12" VerticalAlignment="Center">
+                    <hud:HudShape Status="Nominal" SetSize="8 8" />
+                    <Label Text="{Loc 'lobby-hud-net-online'}" StyleClasses="LuaMHudMono" FontColorOverride="#9FB2BF" VAlign="Center" HorizontalExpand="True" />
+                    <PanelContainer MinWidth="1" MinHeight="14" VerticalAlignment="Center">
+                        <PanelContainer.PanelOverride><graphics:StyleBoxFlat BackgroundColor="#2E3E4B" /></PanelContainer.PanelOverride>
+                    </PanelContainer>
+                    <Label Name="TopStationTime" Access="Public" StyleClasses="LuaMHudMono" FontColorOverride="#C6D4DE" VAlign="Center" />
+                    <hud:HudSlantedBars SetSize="34 14" BarColor="#4E6373" MiddleColor="#7E97A8" />
+                </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+
         <BoxContainer Name="LeftSide" Orientation="Vertical" HorizontalExpand="True" VerticalExpand="True">
             <Control Name="DefaultState" VerticalExpand="True" HorizontalExpand="True">
-                <BoxContainer Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" SetWidth="372" SeparationOverride="12">
-                    <PanelContainer StyleClasses="LuaMHudWindow">
+                <BoxContainer Orientation="Vertical" HorizontalAlignment="Left" VerticalAlignment="Top" SetWidth="392" SeparationOverride="12">
+                    <PanelContainer>
                         <PanelContainer.PanelOverride>
-                            <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="8" Double="True"
-                                             ContentMarginLeftOverride="13" ContentMarginRightOverride="13"
-                                             ContentMarginTopOverride="10" ContentMarginBottomOverride="13" />
+                            <hud:StyleBoxHud BackgroundColor="#11171DE3" BorderColor="#394B58E6" InnerColor="#1F2B3494"
+                                             HeaderColor="#19222AE8" HeaderHeight="32" Chamfer="10" Double="True"
+                                             TopAccentColor="#5A7587C0"
+                                             ContentMarginLeftOverride="14" ContentMarginRightOverride="14"
+                                             ContentMarginTopOverride="0" ContentMarginBottomOverride="12" />
                         </PanelContainer.PanelOverride>
                         <BoxContainer Orientation="Vertical" SeparationOverride="10">
-                            <hud:HudHeader Id="SYS-00" Title="{Loc 'lobby-hud-system'}" />
-                            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
-                                <Button Name="LeaveButton" Access="Public" StyleClasses="LuaMHudPower" SetSize="42 42"
+                            <hud:HudHeader Title="{Loc 'lobby-hud-system'}" />
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="10">
+                                <Button Name="LeaveButton" Access="Public" StyleClasses="LuaMTechnovoidSysActive" SetSize="50 44"
                                         ToolTip="{Loc 'lobby-hud-leave'}">
                                     <hud:HudIcon Name="LeaveIcon" Kind="Power" SetSize="22 22" />
                                 </Button>
                                 <Control HorizontalExpand="True" />
-                                <vote:VoteCallMenuButton Name="CallVoteButton" StyleClasses="LuaMHudIcon" SetSize="42 42"
+                                <vote:VoteCallMenuButton Name="CallVoteButton" StyleClasses="LuaMTechnovoidNav" SetSize="50 44"
                                                          ToolTip="{Loc 'lobby-hud-vote'}">
-                                    <hud:HudIcon Kind="Vote" SetSize="22 22" />
+                                    <hud:HudIcon Kind="Vote" SetSize="20 20" IconColor="#B5C5D1" />
                                 </vote:VoteCallMenuButton>
-                                <Button Name="GuideButton" StyleClasses="LuaMHudIcon" SetSize="42 42"
+                                <Button Name="GuideButton" StyleClasses="LuaMTechnovoidNav" SetSize="50 44"
                                         ToolTip="{Loc 'server-info-guidebook-button'}">
-                                    <hud:HudIcon Kind="Book" SetSize="22 22" />
+                                    <hud:HudIcon Kind="Monitor" SetSize="20 20" IconColor="#B5C5D1" />
                                 </Button>
-                                <Button Name="RulesButton" StyleClasses="LuaMHudIcon" SetSize="42 42"
+                                <Button Name="RulesButton" StyleClasses="LuaMTechnovoidNav" SetSize="50 44"
                                         ToolTip="{Loc 'server-info-rules-button'}">
-                                    <hud:HudIcon Kind="Rules" SetSize="22 22" />
+                                    <hud:HudIcon Kind="Rules" SetSize="20 20" IconColor="#B5C5D1" />
                                 </Button>
-                                <Button Name="AHelpButton" Access="Public" StyleClasses="LuaMHudIcon" SetSize="42 42"
+                                <Button Name="AHelpButton" Access="Public" StyleClasses="LuaMTechnovoidNav" SetSize="50 44"
                                         ToolTip="{Loc 'lobby-hud-help'}">
-                                    <hud:HudIcon Kind="Help" SetSize="22 22" />
+                                    <hud:HudIcon Kind="Person" SetSize="20 20" IconColor="#B5C5D1" />
                                 </Button>
-                                <Button Name="OptionsButton" Access="Public" StyleClasses="LuaMHudIcon" SetSize="42 42"
+                                <Button Name="OptionsButton" Access="Public" StyleClasses="LuaMTechnovoidNav" SetSize="50 44"
                                         ToolTip="{Loc 'lobby-hud-options'}">
-                                    <hud:HudIcon Kind="Gear" SetSize="22 22" />
+                                    <hud:HudIcon Kind="Gear" SetSize="20 20" IconColor="#B5C5D1" />
                                 </Button>
                             </BoxContainer>
                         </BoxContainer>
                     </PanelContainer>
 
                     <PanelContainer Name="DeployWindow" StyleClasses="LuaMHudWindow">
-                        <BoxContainer Orientation="Vertical" SeparationOverride="8">
-                            <hud:HudHeader Name="DeployHeader" Id="DPL-01" Title="{Loc 'lobby-hud-deploy-short'}" />
-                            <PanelContainer Name="TimerBox" SetHeight="150">
+                        <PanelContainer.PanelOverride>
+                            <hud:StyleBoxHud BackgroundColor="#11171DE3" BorderColor="#394B58E6" InnerColor="#1F2B3494"
+                                             HeaderColor="#19222AE8" HeaderHeight="32" Chamfer="10" Double="True"
+                                             TopAccentColor="#5A7587C0"
+                                             ContentMarginLeftOverride="14" ContentMarginRightOverride="14"
+                                             ContentMarginTopOverride="0" ContentMarginBottomOverride="14" />
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Vertical" SeparationOverride="10">
+                            <hud:HudHeader Name="DeployHeader" Id="DPL-01" Title="{Loc 'lobby-hud-enter-system'}" />
+                            <PanelContainer Name="TimerBox" SetHeight="146">
                                 <PanelContainer.PanelOverride>
-                                    <hud:StyleBoxGrid Step="0" BackgroundColor="#10171DD0" BorderColor="#3F6E8A" ScanlineColor="#5FA8D30F"
-                                                      ContentMarginLeftOverride="12" ContentMarginRightOverride="12"
-                                                      ContentMarginTopOverride="8" ContentMarginBottomOverride="8" />
+                                    <hud:StyleBoxGrid Step="28" BackgroundColor="#0B1015EA" BorderColor="#2C3C47" ScanlineColor="#68899E0D"
+                                                      ContentMarginLeftOverride="14" ContentMarginRightOverride="14"
+                                                      ContentMarginTopOverride="10" ContentMarginBottomOverride="10" />
                                 </PanelContainer.PanelOverride>
                                 <BoxContainer Orientation="Vertical">
                                     <BoxContainer Orientation="Horizontal">
-                                        <Label Name="StartTime" Access="Public" StyleClasses="LuaMHudLabel" FontColorOverride="#5FA8D3" HorizontalExpand="True" ClipText="True" />
+                                        <Label Name="StartTime" Access="Public" StyleClasses="LuaMHudMono" FontColorOverride="#8EA2B0" HorizontalExpand="True" ClipText="True" />
                                     </BoxContainer>
-                                    <Label Name="RoundTimer" Access="Public" StyleClasses="LuaMHudBigBold" FontColorOverride="#5FA8D3" Align="Left" VerticalExpand="True" VAlign="Center" />
-                                    <Label Name="StationTime" Access="Public" StyleClasses="LuaMHudMark" ClipText="True" />
+                                    <Label Name="RoundTimer" Access="Public" StyleClasses="LuaMHudBigBold" FontColorOverride="#DCE6EE" Align="Left" VerticalExpand="True" VAlign="Center" />
+                                    <Label Name="StationTime" Access="Public" StyleClasses="LuaMHudMark" FontColorOverride="#748896" ClipText="True" />
                                 </BoxContainer>
                             </PanelContainer>
                             <Button Name="ReadyButton" Access="Public" ToggleMode="True"
                                     Text="{Loc 'ui-lobby-ready-up-button'}"
-                                    StyleClasses="LuaMHudReady" MinHeight="64" />
+                                    StyleClasses="LuaMHudReady" MinHeight="54" />
                             <cc:UICommandButton Command="observe" Name="ObserveButton" Access="Public"
                                                 Text="{Loc 'ui-lobby-observe-button'}"
-                                                StyleClasses="LuaMHudButton" MinHeight="34"
+                                                StyleClasses="LuaMTechnovoidNav" MinHeight="36"
                                                 WindowType="{x:Type lobbyUi:ObserveWarningWindow}" />
                         </BoxContainer>
                     </PanelContainer>
@@ -105,132 +135,178 @@
                     <BoxContainer Orientation="Vertical" SeparationOverride="4" Name="VoteContainer" Access="Public" />
                 </BoxContainer>
 
-                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalAlignment="Bottom" SeparationOverride="10">
+                <BoxContainer Name="RightSide" Access="Public" Orientation="Vertical" HorizontalAlignment="Right"
+                              VerticalExpand="True" SetWidth="520" SeparationOverride="10" Margin="0 0 0 74">
                     <PanelContainer>
                         <PanelContainer.PanelOverride>
-                            <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="6"
-                                             ContentMarginLeftOverride="12" ContentMarginRightOverride="12"
-                                             ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+                            <hud:StyleBoxHud BackgroundColor="#11171DE3" BorderColor="#394B58E6" InnerColor="#1F2B3494"
+                                             HeaderColor="#19222AE8" HeaderHeight="32" Chamfer="10" Double="True"
+                                             TopAccentColor="#5A7587C0"
+                                             ContentMarginLeftOverride="14" ContentMarginRightOverride="14"
+                                             ContentMarginTopOverride="0" ContentMarginBottomOverride="14" />
                         </PanelContainer.PanelOverride>
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="8" VerticalAlignment="Center">
-                            <Label Text="{Loc 'lobby-hud-sections'}" StyleClasses="LuaMHudMark" FontColorOverride="#5FA8D3" VAlign="Center" />
-                            <Button Name="WorldButton" Text="{Loc 'lobby-hud-nav-world'}" StyleClasses="LuaMHudButton" MinHeight="32" />
-                            <Button Name="FactionsButton" Text="{Loc 'lobby-hud-nav-factions'}" StyleClasses="LuaMHudButton" MinHeight="32" />
-                            <!-- LuaM -->
-                            <Button Name="RoadmapButton" Text="{Loc 'lobby-roadmap-button'}" StyleClasses="LuaMHudButton" MinHeight="32" />
-                            <Button Name="BottomOptionsButton" Text="{Loc 'lobby-hud-options'}" StyleClasses="LuaMHudButton" MinHeight="32" />
-                        </BoxContainer>
-                    </PanelContainer>
-                    <info:DevInfoBanner Name="DevInfoBanner" VerticalExpand="False" />
-                    <PanelContainer StyleClasses="LuaMHudPanel">
-                        <PanelContainer.PanelOverride>
-                            <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="6"
-                                             ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
-                                             ContentMarginTopOverride="4" ContentMarginBottomOverride="4" />
-                        </PanelContainer.PanelOverride>
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-                            <Button Name="PreviousSongButton" Access="Public" StyleClasses="LuaMHudButton" Text="&lt;" MinSize="28 28"
-                                    ToolTip="{Loc 'ui-lobby-song-previous'}" />
-                            <Button Name="PauseSongButton" Access="Public" StyleClasses="LuaMHudButton" MinSize="28 28"
-                                    ToolTip="{Loc 'ui-lobby-song-pause'}">
-                                <TextureRect Name="PauseSongIcon" Access="Public" SetSize="16 16"
-                                             TexturePath="/Textures/Interface/AdminActions/pause.png"
-                                             Stretch="KeepAspectCentered"
-                                             HorizontalAlignment="Center" VerticalAlignment="Center" />
-                            </Button>
-                            <RichTextLabel Name="LobbySong" Access="Public" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="6 0" />
-                            <Button Name="NextSongButton" Access="Public" StyleClasses="LuaMHudButton" Text="&gt;" MinSize="28 28"
-                                    ToolTip="{Loc 'ui-lobby-song-next'}" />
-                        </BoxContainer>
-                    </PanelContainer>
-                    <PanelContainer StyleClasses="LuaMHudPanel" Name="BackgroundSwitcher" Access="Public">
-                        <PanelContainer.PanelOverride>
-                            <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="6"
-                                             ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
-                                             ContentMarginTopOverride="4" ContentMarginBottomOverride="4" />
-                        </PanelContainer.PanelOverride>
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="4">
-                            <Button Name="PreviousBackgroundButton" Access="Public" StyleClasses="LuaMHudButton" Text="&lt;" MinSize="28 28" />
-                            <Label Text="{Loc 'ui-lobby-background-label'}" VAlign="Center" StyleClasses="LuaMHudLabel" Margin="4 0" />
-                            <Button Name="NextBackgroundButton" Access="Public" StyleClasses="LuaMHudButton" Text="&gt;" MinSize="28 28" />
-                        </BoxContainer>
-                    </PanelContainer>
-                    <Control HorizontalExpand="True" />
-                    <PanelContainer>
-                        <PanelContainer.PanelOverride>
-                            <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="6"
-                                             ContentMarginLeftOverride="12" ContentMarginRightOverride="12"
-                                             ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
-                        </PanelContainer.PanelOverride>
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="8" VerticalAlignment="Center">
-                            <hud:HudShape Status="Nominal" SetSize="8 8" />
-                            <Label Text="{Loc 'lobby-hud-nav-ready'}" StyleClasses="LuaMHudMark" VAlign="Center" />
-                            <Label Text="///" StyleClasses="LuaMHudMark" FontColorOverride="#3F6E8A" VAlign="Center" />
-                        </BoxContainer>
-                    </PanelContainer>
-                </BoxContainer>
-
-                <PanelContainer Name="RightSide" Access="Public" StyleClasses="LuaMHudWindow" HorizontalAlignment="Right"
-                                VerticalExpand="True" SetWidth="620" Margin="0 0 0 54">
-                    <PanelContainer.PanelOverride>
-                        <hud:StyleBoxHud BackgroundColor="#0C1116D2" BorderColor="#3F5563B8" InnerColor="#202C3488" Chamfer="8" Double="True"
-                                         ContentMarginLeftOverride="13" ContentMarginRightOverride="13"
-                                         ContentMarginTopOverride="10" ContentMarginBottomOverride="13" />
-                    </PanelContainer.PanelOverride>
-                    <BoxContainer Orientation="Vertical" SeparationOverride="10">
-                        <hud:HudHeader Id="TRM-01" Title="{Loc 'lobby-hud-terminal-window'}" />
-                        <BoxContainer Name="HeaderContainer" Access="Public" Orientation="Vertical" SeparationOverride="6">
-                            <Label Name="ServerName" Access="Public" StyleClasses="LuaMHudTitle" ClipText="True" />
-                            <info:LinkBanner Name="LinkBanner" VerticalExpand="False" HorizontalAlignment="Left" />
-                        </BoxContainer>
-
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
-                            <hud:HudShape Status="Advisory" SetSize="9 9" />
-                            <Label Text="{Loc 'lobby-hud-character'}" StyleClasses="LuaMHudHeading" VAlign="Center" />
-                            <PanelContainer HorizontalExpand="True" MinHeight="1" VerticalAlignment="Center">
-                                <PanelContainer.PanelOverride><graphics:StyleBoxFlat BackgroundColor="#1A1F22" /></PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Vertical" SeparationOverride="8">
+                            <BoxContainer Orientation="Horizontal" SetHeight="32" VerticalAlignment="Center" SeparationOverride="8">
+                                <hud:HudShape Status="Advisory" SetSize="8 8" />
+                                <Label Text="{Loc 'lobby-hud-terminal-window'}" StyleClasses="LuaMHudHeading" FontColorOverride="#AEBEC9" HorizontalExpand="True" VAlign="Center" />
+                                <hud:HudSlantedBars SetSize="44 13" BarColor="#394B58" MiddleColor="#6E8596" />
+                            </BoxContainer>
+                            <BoxContainer Name="HeaderContainer" Access="Public" Orientation="Vertical" SeparationOverride="4">
+                                <Label Name="ServerName" Access="Public" StyleClasses="LuaMHudTitle" FontColorOverride="#DCE6EE" ClipText="True" />
+                                <info:LinkBanner Name="LinkBanner" VerticalExpand="False" HorizontalAlignment="Left" />
+                            </BoxContainer>
+                            <PanelContainer MinHeight="1">
+                                <PanelContainer.PanelOverride><graphics:StyleBoxFlat BackgroundColor="#273540" /></PanelContainer.PanelOverride>
                             </PanelContainer>
+                            <lobbyUi:LobbyCharacterPreviewPanel Name="CharacterPreview" Access="Public" />
                         </BoxContainer>
-                        <lobbyUi:LobbyCharacterPreviewPanel Name="CharacterPreview" Access="Public" />
+                    </PanelContainer>
 
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
-                            <hud:HudShape Status="Advisory" SetSize="9 9" />
-                            <Label Text="{Loc 'lobby-hud-round'}" StyleClasses="LuaMHudHeading" VAlign="Center" />
-                            <PanelContainer HorizontalExpand="True" MinHeight="1" VerticalAlignment="Center">
-                                <PanelContainer.PanelOverride><graphics:StyleBoxFlat BackgroundColor="#1A1F22" /></PanelContainer.PanelOverride>
-                            </PanelContainer>
-                        </BoxContainer>
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="12">
-                            <PanelContainer Name="NewsBox" HorizontalExpand="True" SetHeight="124">
+                    <PanelContainer VerticalExpand="True">
+                        <PanelContainer.PanelOverride>
+                            <hud:StyleBoxHud BackgroundColor="#11171DE3" BorderColor="#394B58E6" InnerColor="#1F2B3494"
+                                             HeaderColor="#19222AE8" HeaderHeight="32" Chamfer="10" Double="True"
+                                             TopAccentColor="#5A7587C0"
+                                             ContentMarginLeftOverride="14" ContentMarginRightOverride="14"
+                                             ContentMarginTopOverride="0" ContentMarginBottomOverride="12" />
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Vertical" SeparationOverride="8" VerticalExpand="True">
+                            <BoxContainer Orientation="Horizontal" SetHeight="32" VerticalAlignment="Center" SeparationOverride="8">
+                                <hud:HudShape Status="Advisory" SetSize="8 8" />
+                                <Label Text="{Loc 'lobby-hud-round'}" StyleClasses="LuaMHudHeading" FontColorOverride="#AEBEC9" HorizontalExpand="True" VAlign="Center" />
+                                <hud:HudSlantedBars SetSize="36 12" BarColor="#394B58" />
+                            </BoxContainer>
+                            <PanelContainer Name="NewsBox" HorizontalExpand="True" SetHeight="96">
                                 <PanelContainer.PanelOverride>
-                                    <hud:StyleBoxGrid Step="0" ContentMarginLeftOverride="10" ContentMarginRightOverride="4"
+                                    <hud:StyleBoxGrid Step="0" BackgroundColor="#0B1015DC" BorderColor="#2A3945"
+                                                      ContentMarginLeftOverride="10" ContentMarginRightOverride="6"
                                                       ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
                                 </PanelContainer.PanelOverride>
                                 <ScrollContainer HScrollEnabled="False">
                                     <info:ServerInfo Name="ServerInfo" Access="Public" VerticalExpand="False" Margin="0 0 6 0" />
                                 </ScrollContainer>
                             </PanelContainer>
-                        </BoxContainer>
-
-                        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
-                            <hud:HudShape Status="Advisory" SetSize="9 9" />
-                            <Label Text="{Loc 'lobby-hud-terminal'}" StyleClasses="LuaMHudHeading" VAlign="Center" />
-                            <PanelContainer HorizontalExpand="True" MinHeight="1" VerticalAlignment="Center">
-                                <PanelContainer.PanelOverride><graphics:StyleBoxFlat BackgroundColor="#1A1F22" /></PanelContainer.PanelOverride>
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                                <hud:HudShape Status="Advisory" SetSize="8 8" />
+                                <Label Text="{Loc 'lobby-hud-chat-lobby'}" StyleClasses="LuaMHudHeading" FontColorOverride="#AEBEC9" VAlign="Center" />
+                                <PanelContainer HorizontalExpand="True" MinHeight="1" VerticalAlignment="Center">
+                                    <PanelContainer.PanelOverride><graphics:StyleBoxFlat BackgroundColor="#25323C" /></PanelContainer.PanelOverride>
+                                </PanelContainer>
+                                <Label Text="OOC" StyleClasses="LuaMHudMark" FontColorOverride="#748896" VAlign="Center" />
+                            </BoxContainer>
+                            <PanelContainer VerticalExpand="True">
+                                <PanelContainer.PanelOverride>
+                                    <hud:StyleBoxGrid Step="0" BackgroundColor="#0A0E13EA" BorderColor="#2A3945"
+                                                      ContentMarginLeftOverride="4" ContentMarginRightOverride="4"
+                                                      ContentMarginTopOverride="4" ContentMarginBottomOverride="4" />
+                                </PanelContainer.PanelOverride>
+                                <widgets:ChatBox Name="Chat" Access="Public" VerticalExpand="True" MinHeight="165" />
                             </PanelContainer>
                         </BoxContainer>
-                        <PanelContainer VerticalExpand="True">
+                    </PanelContainer>
+                </BoxContainer>
+
+                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalAlignment="Bottom" SeparationOverride="12">
+                    <BoxContainer Orientation="Vertical" SeparationOverride="0">
+                        <PanelContainer HorizontalAlignment="Left">
                             <PanelContainer.PanelOverride>
-                                <hud:StyleBoxGrid Step="0" ContentMarginLeftOverride="4" ContentMarginRightOverride="4"
-                                                  ContentMarginTopOverride="4" ContentMarginBottomOverride="4" />
+                                <hud:StyleBoxTrapezoid BackgroundColor="#8D9CA7" BorderColor="#BCCAD4" CutTopRight="12" CutTopLeft="4"
+                                                       ContentMarginLeftOverride="14" ContentMarginRightOverride="20"
+                                                       ContentMarginTopOverride="2" ContentMarginBottomOverride="2" />
                             </PanelContainer.PanelOverride>
-                            <widgets:ChatBox Name="Chat" Access="Public" VerticalExpand="True" MinHeight="225" />
+                            <Label Text="{Loc 'lobby-hud-sections'}" StyleClasses="LuaMHudNoteLead" FontColorOverride="#0E1419" />
+                        </PanelContainer>
+                        <PanelContainer>
+                            <PanelContainer.PanelOverride>
+                                <hud:StyleBoxTrapezoid BackgroundColor="#11171DE6" BorderColor="#394B58E6" InnerColor="#1F2B3494"
+                                                       TopHighlightColor="#5A7587B0" CutTopRight="12" CutBottomLeft="10" Double="True"
+                                                       ContentMarginLeftOverride="10" ContentMarginRightOverride="12"
+                                                       ContentMarginTopOverride="8" ContentMarginBottomOverride="8" />
+                            </PanelContainer.PanelOverride>
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="8" VerticalAlignment="Center">
+                                <Button Name="WorldButton" StyleClasses="LuaMTechnovoidNav" MinSize="128 42">
+                                    <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <hud:HudIcon Kind="Globe" SetSize="20 20" IconColor="#C5D3DE" />
+                                        <Label Text="{Loc 'lobby-hud-nav-world'}" StyleClasses="LuaMHudTab" FontColorOverride="#D5E1EA" VAlign="Center" />
+                                    </BoxContainer>
+                                </Button>
+                                <Button Name="FactionsButton" StyleClasses="LuaMTechnovoidNav" MinSize="148 42">
+                                    <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <hud:HudIcon Kind="Group" SetSize="20 20" IconColor="#C5D3DE" />
+                                        <Label Text="{Loc 'lobby-hud-nav-factions'}" StyleClasses="LuaMHudTab" FontColorOverride="#D5E1EA" VAlign="Center" />
+                                    </BoxContainer>
+                                </Button>
+                                <Button Name="RoadmapButton" StyleClasses="LuaMTechnovoidNav" MinSize="132 42">
+                                    <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <hud:HudIcon Kind="Rules" SetSize="20 20" IconColor="#C5D3DE" />
+                                        <Label Text="{Loc 'lobby-hud-nav-archive'}" StyleClasses="LuaMHudTab" FontColorOverride="#D5E1EA" VAlign="Center" />
+                                    </BoxContainer>
+                                </Button>
+                                <Button Name="BottomOptionsButton" StyleClasses="LuaMTechnovoidNav" MinSize="152 42">
+                                    <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <hud:HudIcon Kind="Gear" SetSize="20 20" IconColor="#C5D3DE" />
+                                        <Label Text="{Loc 'lobby-hud-options'}" StyleClasses="LuaMHudTab" FontColorOverride="#D5E1EA" VAlign="Center" />
+                                    </BoxContainer>
+                                </Button>
+                            </BoxContainer>
                         </PanelContainer>
                     </BoxContainer>
-                </PanelContainer>
+
+                    <BoxContainer Orientation="Horizontal" VerticalAlignment="Bottom" SeparationOverride="8">
+                        <info:DevInfoBanner Name="DevInfoBanner" VerticalExpand="False" />
+                        <PanelContainer>
+                            <PanelContainer.PanelOverride>
+                                <hud:StyleBoxTrapezoid BackgroundColor="#11171DE0" BorderColor="#394B58D8" CutTopLeft="6" CutBottomRight="6"
+                                                       ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                                       ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+                            </PanelContainer.PanelOverride>
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="4" VerticalAlignment="Center">
+                                <Button Name="PreviousSongButton" Access="Public" StyleClasses="LuaMTechnovoidNav" Text="&lt;" MinSize="26 26"
+                                        ToolTip="{Loc 'ui-lobby-song-previous'}" />
+                                <Button Name="PauseSongButton" Access="Public" StyleClasses="LuaMTechnovoidNav" MinSize="26 26"
+                                        ToolTip="{Loc 'ui-lobby-song-pause'}">
+                                    <TextureRect Name="PauseSongIcon" Access="Public" SetSize="14 14"
+                                                 TexturePath="/Textures/Interface/AdminActions/pause.png"
+                                                 Stretch="KeepAspectCentered"
+                                                 HorizontalAlignment="Center" VerticalAlignment="Center" />
+                                </Button>
+                                <RichTextLabel Name="LobbySong" Access="Public" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4 0" />
+                                <Button Name="NextSongButton" Access="Public" StyleClasses="LuaMTechnovoidNav" Text="&gt;" MinSize="26 26"
+                                        ToolTip="{Loc 'ui-lobby-song-next'}" />
+                            </BoxContainer>
+                        </PanelContainer>
+                        <PanelContainer Name="BackgroundSwitcher" Access="Public">
+                            <PanelContainer.PanelOverride>
+                                <hud:StyleBoxTrapezoid BackgroundColor="#11171DE0" BorderColor="#394B58D8" CutTopLeft="6" CutBottomRight="6"
+                                                       ContentMarginLeftOverride="8" ContentMarginRightOverride="8"
+                                                       ContentMarginTopOverride="6" ContentMarginBottomOverride="6" />
+                            </PanelContainer.PanelOverride>
+                            <BoxContainer Orientation="Horizontal" SeparationOverride="4" VerticalAlignment="Center">
+                                <Button Name="PreviousBackgroundButton" Access="Public" StyleClasses="LuaMTechnovoidNav" Text="&lt;" MinSize="26 26" />
+                                <Label Text="{Loc 'ui-lobby-background-label'}" VAlign="Center" StyleClasses="LuaMHudMark" Margin="4 0" />
+                                <Button Name="NextBackgroundButton" Access="Public" StyleClasses="LuaMTechnovoidNav" Text="&gt;" MinSize="26 26" />
+                            </BoxContainer>
+                        </PanelContainer>
+                    </BoxContainer>
+
+                    <Control HorizontalExpand="True" />
+
+                    <PanelContainer VerticalAlignment="Bottom" MinWidth="390">
+                        <PanelContainer.PanelOverride>
+                            <hud:StyleBoxTrapezoid BackgroundColor="#11171DE6" BorderColor="#394B58E6" InnerColor="#1F2B3494"
+                                                   TopHighlightColor="#5A7587B0" CutTopLeft="16" CutBottomRight="8" Double="True"
+                                                   ContentMarginLeftOverride="18" ContentMarginRightOverride="14"
+                                                   ContentMarginTopOverride="12" ContentMarginBottomOverride="12" />
+                        </PanelContainer.PanelOverride>
+                        <BoxContainer Orientation="Horizontal" SeparationOverride="12" VerticalAlignment="Center">
+                            <hud:HudIcon Kind="Signal" SetSize="18 18" IconColor="#9BB0BF" />
+                            <Label Text="{Loc 'lobby-hud-nav-ready'}" StyleClasses="LuaMHudMono" FontColorOverride="#C6D4DE" VAlign="Center" HorizontalExpand="True" />
+                            <hud:HudSlantedBars SetSize="46 16" BarColor="#394B58" MiddleColor="#6E8596" />
+                            <hud:HudLedTriplet SetSize="28 8" />
+                        </BoxContainer>
+                    </PanelContainer>
+                </BoxContainer>
             </Control>
-            <!-- Character setup state -->
-            <!-- This is injected on startup. Funky! -->
             <Control Access="Public" Visible="False" Name="CharacterSetupState" VerticalExpand="True" />
         </BoxContainer>
     </BoxContainer>

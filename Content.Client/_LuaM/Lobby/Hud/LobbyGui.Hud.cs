@@ -33,11 +33,11 @@ public sealed partial class LobbyGui
     private float _fitTimer;
     private float _fitWidth;
 
-    private const float TerminalMinWidth = 660;
-    private const float TerminalChrome = 70;
-    private const float TerminalMaxShare = 0.42f;
-    private const float RoundRowMin = 124;
-    private const float RoundRowMax = 380;
+    private const float TerminalMinWidth = 510;
+    private const float TerminalChrome = 56;
+    private const float TerminalMaxShare = 0.34f;
+    private const float RoundRowMin = 84;
+    private const float RoundRowMax = 156;
 
     private void HideBannerDuplicates()
     {

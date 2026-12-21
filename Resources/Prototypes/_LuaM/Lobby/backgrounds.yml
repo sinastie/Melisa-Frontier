@@ -1,9 +1,15 @@
 - type: animatedLobbyBackground
+  id: LuaMTechnovoidStation
+  path: /Textures/_LuaM/LobbyScreens/LuaMTechnovoidStation/
+  frames: 1
+  frameTime: 1.0
+  default: true
+
+- type: animatedLobbyBackground
   id: LuaMGalaxy1
   path: /Textures/_LuaM/LobbyScreens/LuaMGalaxy1/
   frames: 14
   frameTime: 0.15
-  default: true
 
 - type: animatedLobbyBackground
   id: LuaMPlanets2

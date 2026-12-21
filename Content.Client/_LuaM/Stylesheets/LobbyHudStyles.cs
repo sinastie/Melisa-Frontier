@@ -24,6 +24,8 @@ public static class LobbyHudStyles
     public const string Input = "LuaMHudInput";
     public const string Icon = "LuaMHudIcon";
     public const string Power = "LuaMHudPower";
+    public const string TechnovoidNav = "LuaMTechnovoidNav";
+    public const string TechnovoidSysActive = "LuaMTechnovoidSysActive";
 
     public const string Title = "LuaMHudTitle";
     public const string Heading = "LuaMHudHeading";
@@ -95,8 +97,52 @@ public static class LobbyHudStyles
         var notReady = Lamp(HudPalette.Bad, StyleBoxLamp.Lit.Fill);
         var notReadyHover = Lamp(HudPalette.Bad, StyleBoxLamp.Lit.Fill, ring: true);
         var good = Lamp(HudPalette.Good, StyleBoxLamp.Lit.Fill);
-        var join = Lamp(HudPalette.Good, StyleBoxLamp.Lit.Fill, ring: true);
-        var joinHover = Lamp(Color.FromHex("#8FE093"), StyleBoxLamp.Lit.Fill, ring: true);
+        var join = new StyleBoxSteelPlate();
+        var joinHover = new StyleBoxSteelPlate { FaceColor = Color.FromHex("#BAC8D1"), RimColor = Color.FromHex("#E8F2F8") };
+
+        var navNormal = new StyleBoxTrapezoid
+        {
+            BackgroundColor = Color.FromHex("#141C23DC"),
+            BorderColor = Color.FromHex("#334452E0"),
+            InnerColor = Color.FromHex("#1F2C3688"),
+            TopHighlightColor = Color.FromHex("#4E6678C0"),
+            CutTopLeft = 5,
+            CutBottomRight = 5,
+        };
+        var navHover = new StyleBoxTrapezoid
+        {
+            BackgroundColor = Color.FromHex("#1D2933EE"),
+            BorderColor = Color.FromHex("#6B8CA3F0"),
+            InnerColor = Color.FromHex("#2E4252AA"),
+            TopHighlightColor = Color.FromHex("#8BB0C9E0"),
+            CutTopLeft = 5,
+            CutBottomRight = 5,
+        };
+        var navPressed = new StyleBoxTrapezoid
+        {
+            BackgroundColor = Color.FromHex("#253542F5"),
+            BorderColor = Color.FromHex("#8BB0C9FF"),
+            CutTopLeft = 5,
+            CutBottomRight = 5,
+        };
+        var sysActive = new StyleBoxTrapezoid
+        {
+            BackgroundColor = Color.FromHex("#292926E6"),
+            BorderColor = Color.FromHex("#9B8E78F0"),
+            TopHighlightColor = Color.FromHex("#C7B99FF0"),
+            CutTopLeft = 4,
+            CutBottomRight = 4,
+        };
+        sysActive.SetContentMarginOverride(StyleBox.Margin.All, 4);
+        var sysActiveHover = new StyleBoxTrapezoid
+        {
+            BackgroundColor = Color.FromHex("#383630F0"),
+            BorderColor = Color.FromHex("#C7B99FFF"),
+            TopHighlightColor = Color.FromHex("#E3D5BAFF"),
+            CutTopLeft = 4,
+            CutBottomRight = 4,
+        };
+        sysActiveHover.SetContentMarginOverride(StyleBox.Margin.All, 4);
 
         var icon = Lamp(HudPalette.Fg, StyleBoxLamp.Lit.Off, margin: 4);
         var iconHover = Lamp(HudPalette.Fg, StyleBoxLamp.Lit.Off, HudPalette.BorderBright, margin: 4);
@@ -256,6 +302,8 @@ public static class LobbyHudStyles
             ..States(Danger, warn, warnHover, warnHover, disabled),
             ..States(Positive, Lamp(HudPalette.Good, StyleBoxLamp.Lit.On), Lamp(HudPalette.Good, StyleBoxLamp.Lit.On, HudPalette.Good), Lamp(HudPalette.Good, StyleBoxLamp.Lit.Fill), disabled),
             ..States(Power, power, powerHover, powerHover, iconDisabled),
+            ..States(TechnovoidSysActive, sysActive, sysActiveHover, sysActiveHover, iconDisabled),
+            ..States(TechnovoidNav, navNormal, navHover, navPressed, disabled),
             ..States(Ready, notReady, notReadyHover, good, disabled),
             ..States(Join, join, joinHover, joinHover, disabled),
 
@@ -279,7 +327,10 @@ public static class LobbyHudStyles
             ButtonLabel(Positive, ContainerButton.StylePseudoClassPressed, null, HudPalette.Void),
             ButtonLabel(Positive, ContainerButton.StylePseudoClassDisabled, null, HudPalette.Offline),
             ..ButtonLabels(Ready, UiFont(resCache, 20), HudPalette.Void),
-            ..ButtonLabels(Join, UiFont(resCache, 20), HudPalette.Void),
+            ..ButtonLabels(Join, UiFont(resCache, 18), Color.FromHex("#0E1318")),
+            ..ButtonLabels(TechnovoidNav, UiFont(resCache, 13), Color.FromHex("#D0DCE3")),
+            ButtonLabel(TechnovoidNav, ContainerButton.StylePseudoClassHover, null, Color.FromHex("#EFF6FA")),
+            ButtonLabel(TechnovoidNav, ContainerButton.StylePseudoClassPressed, null, Color.FromHex("#FFFFFF")),
             ButtonLabel(Join, ContainerButton.StylePseudoClassDisabled, null, HudPalette.Offline),
             ButtonLabel(Ready, ContainerButton.StylePseudoClassPressed, null, HudPalette.Void),
             ButtonLabel(Ready, ContainerButton.StylePseudoClassDisabled, null, HudPalette.Offline),

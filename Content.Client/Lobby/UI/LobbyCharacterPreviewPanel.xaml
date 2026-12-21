@@ -8,10 +8,10 @@
     <BoxContainer Name="VBox" Orientation="Vertical" SeparationOverride="10">
         <controls:NanoHeading Name="Header" Text="{Loc 'lobby-character-preview-panel-header'}" Visible="False" />
         <BoxContainer Name="Loaded" Orientation="Vertical" SeparationOverride="8" Visible="False">
-            <BoxContainer Orientation="Horizontal" SeparationOverride="16">
-                <PanelContainer SetSize="168 204" Margin="3">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="14">
+                <PanelContainer SetSize="140 166" Margin="2">
                     <PanelContainer.PanelOverride>
-                        <hud:StyleBoxGrid Step="24" />
+                        <hud:StyleBoxGrid Step="24" BackgroundColor="#0B1015EB" BorderColor="#31424F" />
                     </PanelContainer.PanelOverride>
                     <BoxContainer Name="ViewBox" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center" />
                 </PanelContainer>
@@ -36,8 +36,8 @@
                     </BoxContainer>
                     <!-- LuaM-end -->
                     <!-- LuaM-start -->
-                    <Button Name="CharacterSetup" Text="{Loc 'lobby-hud-setup-button'}" StyleClasses="LuaMHudAccent"
-                            HorizontalExpand="True" MinHeight="32" />
+                    <Button Name="CharacterSetup" Text="{Loc 'lobby-hud-setup-button'}" StyleClasses="LuaMTechnovoidNav"
+                            HorizontalExpand="True" MinHeight="36" />
                     <!-- LuaM-end -->
                 </BoxContainer>
             </BoxContainer>
