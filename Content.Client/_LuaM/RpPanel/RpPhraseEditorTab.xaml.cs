@@ -34,10 +34,12 @@ public sealed partial class RpPhraseEditorTab : Control
     private readonly Dictionary<string, List<RpPhrase>> _defaults = new();
     private Dictionary<string, List<RpPhrase>> _phrases = new();
     private List<RpPhrase> _saved = new();
+    private RpPanelCatalogSystem? _catalog;
     private RpPhraseEditorSystem? _system;
     private Entry? _entry;
     private bool _self;
     private bool _filling;
+    private int _catalogVersion;
 
     private string? Dataset => _self ? _entry?.Self : _entry?.Other;
 
@@ -72,11 +74,7 @@ public sealed partial class RpPhraseEditorTab : Control
         if (!_admin.HasFlag(AdminFlags.Host))
             return;
 
-        if (_entries.Count == 0)
-        {
-            BuildEntries();
-            Filter();
-        }
+        UpdateEntries();
 
         _system = _entMan.System<RpPhraseEditorSystem>();
         _system.StateReceived += OnState;
@@ -99,6 +97,7 @@ public sealed partial class RpPhraseEditorTab : Control
     {
         var dirty = IsDirty();
         _phrases = phrases;
+        UpdateEntries();
 
         foreach (var item in EntryList)
         {
@@ -110,36 +109,48 @@ public sealed partial class RpPhraseEditorTab : Control
             Load();
     }
 
-    private void BuildEntries()
+    private void UpdateEntries()
     {
-        var categories = _prototype.EnumeratePrototypes<RpInteractionCategoryPrototype>()
-            .OrderBy(c => c.Order)
-            .ToList();
+        _catalog ??= _entMan.System<RpPanelCatalogSystem>();
+        if (_entries.Count > 0 && _catalogVersion == _catalog.Version)
+            return;
 
+        _catalogVersion = _catalog.Version;
+        BuildEntries(_catalog);
+        _entry = _entries.Find(e => e.Id == _entry?.Id);
+        Filter();
+    }
+
+    private void BuildEntries(RpPanelCatalogSystem catalog)
+    {
+        var categories = catalog.Categories.OrderBy(c => c.Order).ToList();
+
+        _entries.Clear();
         CategoryOption.Clear();
         CategoryOption.AddItem(Loc.GetString("rp-phrase-editor-all-categories"), 0);
         for (var i = 0; i < categories.Count; i++)
         {
-            CategoryOption.AddItem(RpPanelWindow.GetCategoryLocName(categories[i]), i + 1);
+            CategoryOption.AddItem(categories[i].Name, i + 1);
         }
 
-        foreach (var interaction in _prototype.EnumeratePrototypes<RpInteractionPrototype>())
+        foreach (var interaction in catalog.Interactions)
         {
-            if (interaction.Climax || interaction.Messages == null && interaction.SelfMessages == null)
+            if (interaction.Climax)
                 continue;
 
             _entries.Add(new Entry(
-                Loc.GetString($"rp-panel-interaction-{RpPanelWindow.ToKebabCase(interaction.ID)}-name"),
+                interaction.ID,
+                interaction.Name,
                 interaction.Icon,
-                categories.FindIndex(c => c.ID == interaction.Category.Id) + 1,
+                categories.IndexOf(interaction.Category) + 1,
                 interaction.Erp,
-                interaction.Messages?.Id,
-                interaction.SelfMessages?.Id));
+                interaction.Custom || interaction.ForTarget ? interaction.TargetSet : null,
+                interaction.Custom || interaction.ForSelf ? interaction.SelfSet : null));
         }
 
         var intimacy = categories.FindIndex(c => c.ID == "Intimacy") + 1;
-        _entries.Add(new Entry(Loc.GetString("rp-phrase-editor-climax-female"), ClimaxIcon, intimacy, true, null, RpPhraseDatasets.ClimaxFemale.Id));
-        _entries.Add(new Entry(Loc.GetString("rp-phrase-editor-climax-male"), ClimaxIcon, intimacy, true, null, RpPhraseDatasets.ClimaxMale.Id));
+        _entries.Add(new Entry(RpPhraseDatasets.ClimaxFemale.Id, Loc.GetString("rp-phrase-editor-climax-female"), ClimaxIcon, intimacy, true, null, RpPhraseDatasets.ClimaxFemale.Id));
+        _entries.Add(new Entry(RpPhraseDatasets.ClimaxMale.Id, Loc.GetString("rp-phrase-editor-climax-male"), ClimaxIcon, intimacy, true, null, RpPhraseDatasets.ClimaxMale.Id));
 
         _entries.Sort((a, b) => a.Category != b.Category
             ? a.Category.CompareTo(b.Category)
@@ -410,7 +421,7 @@ public sealed partial class RpPhraseEditorTab : Control
         return new List<RpPhrase>(defaults);
     }
 
-    private sealed record Entry(string Name, SpriteSpecifier Icon, int Category, bool Erp, string? Other, string? Self);
+    private sealed record Entry(string Id, string Name, SpriteSpecifier Icon, int Category, bool Erp, string? Other, string? Self);
 
     private sealed class PhraseRow : BoxContainer
     {

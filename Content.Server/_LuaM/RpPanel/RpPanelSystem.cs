@@ -44,6 +44,7 @@ public sealed partial class RpPanelSystem : EntitySystem
     [Dependency] private ActionBlockerSystem _actionBlocker = default!;
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
+    [Dependency] private RpPanelCatalogSystem _catalog = default!;
 
     private static readonly SpriteSpecifier VerbIcon =
         new SpriteSpecifier.Texture(new ResPath("/Textures/_LuaM/Interface/RpPanel/friendly.png"));
@@ -113,6 +114,9 @@ public sealed partial class RpPanelSystem : EntitySystem
         if (!TryGetTarget(entity, args.Actor, out var target))
             return;
 
+        if (_catalog.TryGetInteraction(args.Interaction, out var interaction) && interaction.Hidden)
+            return;
+
         var mood = Enum.IsDefined(args.Mood) ? args.Mood : RpErpMood.Passionate;
         ProcessInteraction(args.Actor, target.Value, args.Interaction, args.PrivateMode, args.Dominance, mood);
     }
@@ -180,7 +184,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         int? dominanceOverride = null,
         RpErpMood? moodOverride = null)
     {
-        if (!_prototype.TryIndex<RpInteractionPrototype>(interactionId, out var interaction))
+        if (!_catalog.TryGetInteraction(interactionId, out var interaction))
             return false;
 
         if (!CheckRequirements(user, interaction.UserRequirements) ||
@@ -200,15 +204,20 @@ public sealed partial class RpPanelSystem : EntitySystem
         if (interaction.Climax)
             return TryClimax(user, target, privateFilter, dominance, mood);
 
-        var messagesId = user == target ? interaction.SelfMessages : interaction.Messages;
-        if (!_prototype.TryIndex(messagesId, out var messages))
+        var self = user == target;
+        if (!interaction.IsFor(self))
             return false;
 
         if (!CanRunInteraction(user, target, interaction.Range, out var userPanel))
             return false;
 
         var userArousal = GetCurrentArousal(user);
-        var message = PickPhrase(messages, user, target, interaction.Erp, dominance, mood, userArousal);
+        var message = PickPhrase(interaction.GetSet(self), user, target, interaction.Erp, dominance, mood, userArousal);
+        if (message == null)
+        {
+            Popup(user, "rp-panel-target-unavailable");
+            return false;
+        }
 
         RunInteraction(user, target, userPanel, interaction.Sound, message, privateMode);
 

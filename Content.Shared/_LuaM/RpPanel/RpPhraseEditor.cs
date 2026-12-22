@@ -12,20 +12,6 @@ public static class RpPhraseDatasets
 
     public static readonly ProtoId<LocalizedDatasetPrototype> ClimaxFemale = "RpClimaxFemaleMessages";
     public static readonly ProtoId<LocalizedDatasetPrototype> ClimaxMale = "RpClimaxMaleMessages";
-
-    public static bool IsEditable(IPrototypeManager prototype, string dataset)
-    {
-        if (dataset == ClimaxFemale.Id || dataset == ClimaxMale.Id)
-            return true;
-
-        foreach (var interaction in prototype.EnumeratePrototypes<RpInteractionPrototype>())
-        {
-            if (!interaction.Climax && (interaction.Messages?.Id == dataset || interaction.SelfMessages?.Id == dataset))
-                return true;
-        }
-
-        return false;
-    }
 }
 
 [Serializable, NetSerializable]

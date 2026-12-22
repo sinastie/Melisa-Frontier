@@ -10,7 +10,11 @@ using Content.Shared.Database;
 using Content.Shared.Dataset;
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
+using Robust.Server.Player;
 using Robust.Shared.ContentPack;
+using Robust.Shared.Enums;
+using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Utility;
 
@@ -19,7 +23,16 @@ namespace Content.Server._LuaM.RpPanel;
 public sealed partial class RpPanelSystem
 {
     [Dependency] private IAdminManager _admin = default!;
+    [Dependency] private IPlayerManager _players = default!;
     [Dependency] private IResourceManager _resources = default!;
+
+    private const string CategoriesKey = "$categories";
+    private const string InteractionsKey = "$buttons";
+    private const int MaxIdLength = 64;
+    private const int MaxNameLength = 64;
+    private const int MaxPathLength = 160;
+    private const float MinRange = 0.5f;
+    private const float MaxRange = 6f;
 
     private static readonly ResPath PhrasesPath = new("/rp_phrases.json");
     private static readonly ResPath PhrasesBackupPath = new("/rp_phrases.json.bak");
@@ -29,7 +42,10 @@ public sealed partial class RpPanelSystem
     {
         WriteIndented = true,
         Encoder = JavaScriptEncoder.UnsafeRelaxedJsonEscaping,
-        Converters = { new PhraseConverter() },
+        PropertyNamingPolicy = JsonNamingPolicy.CamelCase,
+        PropertyNameCaseInsensitive = true,
+        DefaultIgnoreCondition = JsonIgnoreCondition.WhenWritingDefault,
+        Converters = { new PhraseConverter(), new JsonStringEnumConverter(JsonNamingPolicy.CamelCase, false) },
     };
 
     private Dictionary<string, List<RpPhrase>> _phrases = new();
@@ -40,11 +56,25 @@ public sealed partial class RpPanelSystem
     {
         SubscribeNetworkEvent<RpPhraseRequestEvent>(OnPhraseRequest);
         SubscribeNetworkEvent<RpPhraseSaveEvent>(OnPhraseSave);
+        _players.PlayerStatusChanged += OnPlayerStatusChanged;
 
         if (!TryLoadPhrases(PhrasesPath))
             TryLoadPhrases(PhrasesBackupPath);
 
         _phrasesStamp = GetPhrasesStamp();
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+
+        _players.PlayerStatusChanged -= OnPlayerStatusChanged;
+    }
+
+    private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs args)
+    {
+        if (args.NewStatus == SessionStatus.InGame)
+            RaiseNetworkEvent(new RpCatalogEvent(_catalog.Patch), args.Session);
     }
 
     public override void Update(float frameTime)
@@ -61,10 +91,17 @@ public sealed partial class RpPanelSystem
             return;
 
         _phrasesStamp = stamp;
+        ReloadPhrases();
+    }
+
+    public void ReloadPhrases()
+    {
         if (!TryLoadPhrases(PhrasesPath))
             return;
 
-        Log.Info($"ERP-фразы перечитаны из {PhrasesPath}: наборов {_phrases.Count}");
+        var patch = _catalog.Patch;
+        Log.Info($"ERP-фразы перечитаны из {PhrasesPath}: наборов {_phrases.Count}, правок кнопок {patch.Interactions.Count}, правок категорий {patch.Categories.Count}");
+        RaiseNetworkEvent(new RpCatalogEvent(patch));
         foreach (var admin in _admin.ActiveAdmins)
         {
             if (_admin.HasAdminFlag(admin, AdminFlags.Host))
@@ -72,8 +109,8 @@ public sealed partial class RpPanelSystem
         }
     }
 
-    private string PickPhrase(
-        LocalizedDatasetPrototype dataset,
+    private string? PickPhrase(
+        string set,
         EntityUid user,
         EntityUid? target,
         bool erp = false,
@@ -83,7 +120,7 @@ public sealed partial class RpPanelSystem
     {
         var name = target == null ? string.Empty : Identity.Name(target.Value, EntityManager, user);
 
-        if (_phrases.TryGetValue(dataset.ID, out var phrases))
+        if (_phrases.TryGetValue(set, out var phrases))
         {
             var userSex = GetSex(user);
             var targetSex = target == null ? null : GetSex(target.Value);
@@ -91,6 +128,9 @@ public sealed partial class RpPanelSystem
             if (fitting.Count > 0)
                 return _random.Pick(fitting).Text.Replace(RpCustomEmote.TargetPlaceholder, name);
         }
+
+        if (!_prototype.TryIndex<LocalizedDatasetPrototype>(set, out var dataset))
+            return null;
 
         if (!erp || dataset.Values.Count == 0)
             return Loc.GetString(_random.Pick(dataset.Values), ("target", name));
@@ -203,7 +243,7 @@ public sealed partial class RpPanelSystem
     private void OnPhraseSave(RpPhraseSaveEvent ev, EntitySessionEventArgs args)
     {
         var player = args.SenderSession;
-        if (!_admin.HasAdminFlag(player, AdminFlags.Host) || !RpPhraseDatasets.IsEditable(_prototype, ev.Dataset))
+        if (!_admin.HasAdminFlag(player, AdminFlags.Host) || !_catalog.IsEditable(ev.Dataset))
             return;
 
         var phrases = Normalize(ev.Phrases ?? []);
@@ -219,6 +259,13 @@ public sealed partial class RpPanelSystem
         }
 
         PersistPhrases();
+
+        if (ev.Dataset.Contains(RpPanelCatalogSystem.SetSeparator))
+        {
+            ApplyCustomSets();
+            RaiseNetworkEvent(new RpCatalogEvent(_catalog.Patch));
+        }
+
         RaiseNetworkEvent(new RpPhraseStateEvent(CopyPhrases()), player);
     }
 
@@ -249,7 +296,19 @@ public sealed partial class RpPanelSystem
             data.Rename(PhrasesPath, PhrasesBackupPath);
         }
 
-        data.WriteAllText(PhrasesPath, JsonSerializer.Serialize(_phrases, PhrasesJson));
+        var file = new Dictionary<string, object>();
+        if (_catalog.Patch.Categories.Count > 0)
+            file[CategoriesKey] = _catalog.Patch.Categories;
+
+        if (_catalog.Patch.Interactions.Count > 0)
+            file[InteractionsKey] = _catalog.Patch.Interactions;
+
+        foreach (var (set, phrases) in _phrases)
+        {
+            file[set] = phrases;
+        }
+
+        data.WriteAllText(PhrasesPath, JsonSerializer.Serialize(file, PhrasesJson));
         _phrasesStamp = GetPhrasesStamp();
     }
 
@@ -269,14 +328,30 @@ public sealed partial class RpPanelSystem
 
         try
         {
-            var loaded = JsonSerializer.Deserialize<Dictionary<string, List<RpPhrase>>>(json, PhrasesJson);
-            if (loaded == null)
+            var file = JsonSerializer.Deserialize<Dictionary<string, JsonElement>>(json, PhrasesJson);
+            if (file == null)
                 return false;
+
+            var patch = new RpCatalogPatch
+            {
+                Categories = ReadPatches<RpCategoryPatch>(file, CategoriesKey, NormalizeCategory),
+                Interactions = ReadPatches<RpInteractionPatch>(file, InteractionsKey, NormalizeInteraction),
+            };
+            var loaded = file
+                .Where(p => p.Key is not (CategoriesKey or InteractionsKey))
+                .ToDictionary(p => p.Key, p => p.Value.Deserialize<List<RpPhrase>>(PhrasesJson) ?? []);
+
+            _catalog.Apply(patch);
+            foreach (var id in patch.Interactions.Keys.Where(id => !_catalog.TryGetInteraction(id, out _))
+                         .Concat(patch.Categories.Keys.Where(id => !_catalog.TryGetCategory(id, out _))))
+            {
+                Log.Warning($"{path}: {id} пропущено, у новой кнопки нужны name и существующая category, у новой категории name");
+            }
 
             var phrases = new Dictionary<string, List<RpPhrase>>();
             foreach (var (dataset, list) in loaded)
             {
-                if (!RpPhraseDatasets.IsEditable(_prototype, dataset))
+                if (!_catalog.IsEditable(dataset))
                 {
                     Log.Warning($"{path}: набор {dataset} не найден среди ERP-действий, пропущен");
                     continue;
@@ -288,6 +363,7 @@ public sealed partial class RpPanelSystem
             }
 
             _phrases = phrases;
+            ApplyCustomSets();
             return true;
         }
         catch (Exception e) when (e is JsonException or InvalidOperationException)
@@ -295,6 +371,63 @@ public sealed partial class RpPanelSystem
             Log.Error($"Не удалось прочитать {path}: {e.Message}");
             return false;
         }
+    }
+
+    private void ApplyCustomSets()
+    {
+        _catalog.Apply(_catalog.Patch with
+        {
+            Sets = _phrases.Keys.Where(set => set.Contains(RpPanelCatalogSystem.SetSeparator)).ToHashSet(),
+        });
+    }
+
+    private static Dictionary<string, T> ReadPatches<T>(
+        Dictionary<string, JsonElement> file,
+        string key,
+        Func<T, T> normalize) where T : class
+    {
+        if (!file.TryGetValue(key, out var element))
+            return new Dictionary<string, T>();
+
+        return (element.Deserialize<Dictionary<string, T?>>(PhrasesJson) ?? [])
+            .Where(p => p.Value != null && p.Key.Length is > 0 and <= MaxIdLength && p.Key.All(IsIdChar))
+            .ToDictionary(p => p.Key, p => normalize(p.Value!));
+    }
+
+    private static bool IsIdChar(char c)
+    {
+        return char.IsAsciiLetterOrDigit(c) || c == '_';
+    }
+
+    private static RpCategoryPatch NormalizeCategory(RpCategoryPatch patch)
+    {
+        return patch with { Name = NormalizeName(patch.Name), Icon = NormalizeIcon(patch.Icon) };
+    }
+
+    private static RpInteractionPatch NormalizeInteraction(RpInteractionPatch patch)
+    {
+        return patch with
+        {
+            Name = NormalizeName(patch.Name),
+            Icon = NormalizeIcon(patch.Icon),
+            Range = patch.Range is { } range ? Math.Clamp(range, MinRange, MaxRange) : null,
+            Moan = patch.Moan is { } moan ? Math.Clamp(moan, 0f, 1f) : null,
+        };
+    }
+
+    private static string? NormalizeName(string? name)
+    {
+        var clean = RpCustomEmote.Sanitize(name ?? string.Empty, MaxNameLength);
+        return clean.Length > 0 ? clean : null;
+    }
+
+    private static string? NormalizeIcon(string? icon)
+    {
+        return icon is { Length: > 0 and <= MaxPathLength }
+               && !icon.Contains("..")
+               && icon.All(c => IsIdChar(c) || c is '-' or '/' or '.' or ':' or ' ')
+            ? icon
+            : null;
     }
 
     private sealed class PhraseConverter : JsonConverter<RpPhrase>

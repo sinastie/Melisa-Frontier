@@ -1,4 +1,3 @@
-using System.Text.RegularExpressions;
 using Content.Server.Atmos.Components;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
@@ -25,7 +24,6 @@ public sealed partial class RpPanelSystem
 
     private static readonly TimeSpan ClimaxRest = TimeSpan.FromSeconds(90);
     private static readonly string[] UndressSlots = { "outerClothing", "jumpsuit" };
-    private static readonly Regex KebabRegex = new("(?<!^)([A-Z])", RegexOptions.Compiled);
 
     private void AddIntimacyVerbs(EntityUid user, EntityUid target, GetVerbsEvent<Verb> args)
     {
@@ -47,9 +45,9 @@ public sealed partial class RpPanelSystem
         }
 
         var sex = CompOrNull<HumanoidAppearanceComponent>(target)?.Sex;
-        foreach (var interaction in _prototype.EnumeratePrototypes<RpInteractionPrototype>())
+        foreach (var interaction in _catalog.Interactions)
         {
-            if (!interaction.Quick || (self ? interaction.SelfMessages : interaction.Messages) == null)
+            if (!interaction.Quick || interaction.Hidden || !interaction.IsFor(self))
                 continue;
 
             if (interaction.QuickSex != null && interaction.QuickSex != sex)
@@ -65,7 +63,7 @@ public sealed partial class RpPanelSystem
             var id = interaction.ID;
             args.Verbs.Add(new Verb
             {
-                Text = Loc.GetString($"rp-panel-interaction-{KebabRegex.Replace(id, "-$1").ToLowerInvariant()}-name"),
+                Text = interaction.Name,
                 Icon = interaction.Icon,
                 Category = category,
                 Priority = interaction.Climax ? 20 : 0,
@@ -190,8 +188,9 @@ public sealed partial class RpPanelSystem
         ent.Comp.RestUntil = now + ClimaxRest;
         Dirty(ent);
 
-        if (_prototype.TryIndex(IsFemale(ent) ? RpPhraseDatasets.ClimaxFemale : RpPhraseDatasets.ClimaxMale, out var messages))
-            SendEmote(ent, PickPhrase(messages, ent, null, true, dominance, mood, RpArousalComponent.Max), privateFilter);
+        var set = IsFemale(ent) ? RpPhraseDatasets.ClimaxFemale : RpPhraseDatasets.ClimaxMale;
+        if (PickPhrase(set, ent, null, true, dominance, mood, RpArousalComponent.Max) is { } message)
+            SendEmote(ent, message, privateFilter);
 
         PlaySound(ent, GetMoanSound(ent), privateFilter);
     }

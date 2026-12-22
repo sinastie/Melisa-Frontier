@@ -1,6 +1,5 @@
 using System.Linq;
 using System.Numerics;
-using System.Text;
 using Content.Client.Stylesheets;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
@@ -45,13 +44,12 @@ public sealed partial class RpPanelWindow : DefaultWindow
     private readonly SpriteSystem _sprite;
     private readonly SharedInteractionSystem _interaction;
     private readonly MobStateSystem _mobState;
+    private readonly RpPanelCatalogSystem _catalog;
 
     private readonly Dictionary<float, bool> _rangeCache = new();
     private readonly HashSet<string> _openedCategories = new();
     private readonly Dictionary<string, Collapsible> _categoryControls = new();
     private readonly Dictionary<string, (Button Button, string Tooltip)> _interactionButtons = new();
-    private readonly Dictionary<string, string> _interactionNames = new();
-    private readonly Dictionary<string, string> _categoryNames = new();
     private readonly HashSet<string> _favorites = new();
     private readonly List<RpCustomEmote> _customEmotes;
     private readonly List<RpCustomEmote> _availableCustomEmotes = new();
@@ -64,6 +62,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
     private EntityUid? _currentUser;
     private EntityUid? _currentTarget;
     private List<string> _currentInteractions = new();
+    private int _catalogVersion;
     private bool _hasInitializedCategories;
     private bool _reloadQueued;
     private bool _incapacitated;
@@ -84,6 +83,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
         _sprite = _entManager.System<SpriteSystem>();
         _interaction = _entManager.System<SharedInteractionSystem>();
         _mobState = _entManager.System<MobStateSystem>();
+        _catalog = _entManager.System<RpPanelCatalogSystem>();
 
         TargetView.OverrideDirection = Direction.South;
 
@@ -189,7 +189,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
             HeaderLabel.ToolTip = null;
             _incapacitated = false;
             _availableCustomEmotes.Clear();
-            ReloadInteractions(new List<RpInteractionPrototype>());
+            ReloadInteractions(new List<RpInteraction>());
             return;
         }
 
@@ -383,8 +383,9 @@ public sealed partial class RpPanelWindow : DefaultWindow
         if (!_currentUser.HasValue || !_currentTarget.HasValue)
             return;
 
-        force |= _reloadQueued;
+        force |= _reloadQueued || _catalogVersion != _catalog.Version;
         _reloadQueued = false;
+        _catalogVersion = _catalog.Version;
 
         var now = _timing.CurTime;
         if (!force && now < _lastInteractionUpdate + ReloadCooldown)
@@ -407,10 +408,10 @@ public sealed partial class RpPanelWindow : DefaultWindow
         ReloadInteractions(interactions);
     }
 
-    private List<RpInteractionPrototype> GetAvailableInteractions(EntityUid user, EntityUid target)
+    private List<RpInteraction> GetAvailableInteractions(EntityUid user, EntityUid target)
     {
         var searchText = SearchInput.Text.Trim();
-        var interactions = new List<RpInteractionPrototype>();
+        var interactions = new List<RpInteraction>();
 
         _rangeCache.Clear();
         _availableCustomEmotes.Clear();
@@ -418,7 +419,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
         if (_incapacitated)
             return interactions;
 
-        foreach (var interaction in _prototypeManager.EnumeratePrototypes<RpInteractionPrototype>())
+        foreach (var interaction in _catalog.Interactions)
         {
             if (!IsInteractionAvailable(user, target, interaction))
                 continue;
@@ -446,9 +447,9 @@ public sealed partial class RpPanelWindow : DefaultWindow
         return interactions;
     }
 
-    private bool IsInteractionAvailable(EntityUid user, EntityUid target, RpInteractionPrototype interaction)
+    private bool IsInteractionAvailable(EntityUid user, EntityUid target, RpInteraction interaction)
     {
-        if ((user == target ? interaction.SelfMessages : interaction.Messages) == null)
+        if (interaction.Hidden || !interaction.IsFor(user == target))
             return false;
 
         if (interaction.Erp != _intimate || interaction.Erp && !_targetErp)
@@ -459,21 +460,21 @@ public sealed partial class RpPanelWindow : DefaultWindow
                && CheckRequirements(target, interaction.TargetRequirements);
     }
 
-    private void ReloadInteractions(List<RpInteractionPrototype> interactions)
+    private void ReloadInteractions(List<RpInteraction> interactions)
     {
         ButtonsContainer.RemoveAllChildren();
         _categoryControls.Clear();
         _interactionButtons.Clear();
 
         var interactionsByCategory = interactions
-            .GroupBy(interaction => interaction.Category.Id)
+            .GroupBy(interaction => interaction.Category.ID)
             .ToDictionary(
                 group => group.Key,
-                group => group.OrderBy(GetInteractionName).ToList());
+                group => group.OrderBy(interaction => interaction.Order).ThenBy(interaction => interaction.Name).ToList());
 
         var openFirstCategory = !_hasInitializedCategories && string.IsNullOrWhiteSpace(SearchInput.Text);
 
-        var favorites = interactions.Where(interaction => _favorites.Contains(interaction.ID)).OrderBy(GetInteractionName).ToList();
+        var favorites = interactions.Where(interaction => _favorites.Contains(interaction.ID)).OrderBy(interaction => interaction.Name).ToList();
         var customFavorites = _availableCustomEmotes.Where(emote => emote.Favorite).ToList();
         if (favorites.Count + customFavorites.Count > 0)
         {
@@ -496,12 +497,12 @@ public sealed partial class RpPanelWindow : DefaultWindow
                 grid.AddChild(PrepareCustomEmoteButton(emote, CustomCategoryId));
         }
 
-        foreach (var category in _prototypeManager.EnumeratePrototypes<RpInteractionCategoryPrototype>().OrderBy(category => category.Order))
+        foreach (var category in _catalog.Categories.OrderBy(category => category.Order))
         {
             if (!interactionsByCategory.TryGetValue(category.ID, out var categoryInteractions))
                 continue;
 
-            var grid = AddCategory(category.ID, GetCategoryName(category), categoryInteractions.Count, ref openFirstCategory);
+            var grid = AddCategory(category.ID, category.Name, categoryInteractions.Count, ref openFirstCategory);
 
             foreach (var interaction in categoryInteractions)
                 grid.AddChild(PrepareInteractionButton(interaction, category.ID));
@@ -562,11 +563,11 @@ public sealed partial class RpPanelWindow : DefaultWindow
         return grid;
     }
 
-    private Button PrepareInteractionButton(RpInteractionPrototype interaction, string section)
+    private Button PrepareInteractionButton(RpInteraction interaction, string section)
     {
         return CreateInteractionButton(
             $"{section}/{interaction.ID}",
-            GetInteractionName(interaction),
+            interaction.Name,
             interaction.Kind,
             _sprite.Frame0(interaction.Icon),
             () => OnSendEmote?.Invoke(interaction.ID, PrivateModeToggle.Pressed, (int) MathF.Round(DominanceSlider.Value), _mood),
@@ -578,7 +579,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
 
     private Button PrepareCustomEmoteButton(RpCustomEmote emote, string section)
     {
-        var icon = _prototypeManager.TryIndex(emote.Category, out var category)
+        var icon = _catalog.TryGetCategory(emote.Category, out var category)
             ? _sprite.Frame0(category.Icon)
             : null;
 
@@ -806,64 +807,10 @@ public sealed partial class RpPanelWindow : DefaultWindow
         }
     }
 
-    private bool InteractionMatchesSearch(RpInteractionPrototype interaction, string searchText)
+    private static bool InteractionMatchesSearch(RpInteraction interaction, string searchText)
     {
-        if (string.IsNullOrEmpty(searchText))
-            return true;
-
-        if (GetInteractionName(interaction).Contains(searchText, StringComparison.CurrentCultureIgnoreCase))
-            return true;
-
-        return _prototypeManager.TryIndex(interaction.Category, out var category)
-               && GetCategoryName(category).Contains(searchText, StringComparison.CurrentCultureIgnoreCase);
-    }
-
-    private string GetInteractionName(RpInteractionPrototype interaction)
-    {
-        if (_interactionNames.TryGetValue(interaction.ID, out var name))
-            return name;
-
-        name = Loc.GetString($"rp-panel-interaction-{ToKebabCase(interaction.ID)}-name");
-        _interactionNames[interaction.ID] = name;
-        return name;
-    }
-
-    private string GetCategoryName(RpInteractionCategoryPrototype category)
-    {
-        if (_categoryNames.TryGetValue(category.ID, out var name))
-            return name;
-
-        name = GetCategoryLocName(category);
-        _categoryNames[category.ID] = name;
-        return name;
-    }
-
-    internal static string GetCategoryLocName(RpInteractionCategoryPrototype category)
-    {
-        return Loc.GetString($"rp-panel-category-{ToKebabCase(category.ID)}-name");
-    }
-
-    internal static string ToKebabCase(string value)
-    {
-        var builder = new StringBuilder(value.Length * 2);
-
-        for (var i = 0; i < value.Length; i++)
-        {
-            var character = value[i];
-
-            if (char.IsUpper(character))
-            {
-                if (i > 0)
-                    builder.Append('-');
-
-                builder.Append(char.ToLowerInvariant(character));
-                continue;
-            }
-
-            builder.Append(character);
-        }
-
-        return builder.ToString();
+        return interaction.Name.Contains(searchText, StringComparison.CurrentCultureIgnoreCase)
+               || interaction.Category.Name.Contains(searchText, StringComparison.CurrentCultureIgnoreCase);
     }
 
     private bool CheckRequirements(EntityUid uid, List<RpRequirement>? requirements)

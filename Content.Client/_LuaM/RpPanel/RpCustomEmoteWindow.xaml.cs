@@ -23,7 +23,7 @@ public sealed partial class RpCustomEmoteWindow : DefaultWindow
 
     private readonly SpriteSystem _sprite;
     private readonly SharedAudioSystem _audio;
-    private readonly List<RpInteractionCategoryPrototype> _categories;
+    private readonly List<RpCategory> _categories;
     private readonly List<RpCustomSoundPrototype> _sounds;
     private EntityUid? _preview;
 
@@ -49,14 +49,15 @@ public sealed partial class RpCustomEmoteWindow : DefaultWindow
         TargetModeButton.OnPressed += _ => UpdateMode();
         SelfModeButton.OnPressed += _ => UpdateMode();
 
-        _categories = _prototypeManager.EnumeratePrototypes<RpInteractionCategoryPrototype>()
-            .OrderBy(RpPanelWindow.GetCategoryLocName)
+        _categories = _entManager.System<RpPanelCatalogSystem>().Categories
+            .Where(category => _prototypeManager.HasIndex<RpInteractionCategoryPrototype>(category.ID))
+            .OrderBy(category => category.Name)
             .ToList();
         for (var i = 0; i < _categories.Count; i++)
-            CategorySelector.AddItem(RpPanelWindow.GetCategoryLocName(_categories[i]), i);
+            CategorySelector.AddItem(_categories[i].Name, i);
 
         for (var i = 0; i < Kinds.Length; i++)
-            KindSelector.AddItem(Loc.GetString($"rp-panel-kind-{RpPanelWindow.ToKebabCase(Kinds[i].ToString())}"), i);
+            KindSelector.AddItem(Loc.GetString($"rp-panel-kind-{RpPanelCatalogSystem.ToKebabCase(Kinds[i].ToString())}"), i);
 
         _sounds = _prototypeManager.EnumeratePrototypes<RpCustomSoundPrototype>()
             .OrderBy(GetSoundName)
@@ -189,6 +190,6 @@ public sealed partial class RpCustomEmoteWindow : DefaultWindow
 
     private static string GetSoundName(RpCustomSoundPrototype sound)
     {
-        return Loc.GetString($"rp-panel-custom-sound-{RpPanelWindow.ToKebabCase(sound.ID)}-name");
+        return Loc.GetString($"rp-panel-custom-sound-{RpPanelCatalogSystem.ToKebabCase(sound.ID)}-name");
     }
 }
