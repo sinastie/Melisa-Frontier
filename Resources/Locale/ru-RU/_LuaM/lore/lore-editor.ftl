@@ -18,6 +18,8 @@ lore-editor-info = Последняя правка: { $author }, { $time }
 lore-editor-count = Показано { $shown } из { $total }
 lore-editor-error-invalid = Нужно название до 120 символов, а текст не длиннее 40 000 символов.
 lore-editor-error-full = Хранилище лора заполнено, удали лишние блоки.
+lore-viewer-empty = Выбери раздел и запись слева.
+ui-escape-lore = Лор мира
 
 lore-kind-world = Мир
 lore-kind-faction = Фракция

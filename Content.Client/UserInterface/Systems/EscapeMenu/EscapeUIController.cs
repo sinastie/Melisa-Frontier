@@ -70,6 +70,11 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
         };
 
 // LuaM-start
+        _escapeWindow.LoreButton.OnPressed += _ =>
+        {
+            CloseEscapeWindow();
+            _console.ExecuteCommand("lore");
+        };
         _escapeWindow.RoadmapButton.OnPressed += _ =>
         {
             CloseEscapeWindow();

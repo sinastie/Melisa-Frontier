@@ -9,9 +9,9 @@
             <OptionButton Name="KindFilter" />
             <ItemList Name="BlockList" VerticalExpand="True" />
             <Label Name="CountLabel" StyleClasses="LabelSubText" />
-            <Button Name="NewButton" Text="{Loc 'lore-editor-new'}" StyleClasses="ButtonColorGreen" />
+            <Button Name="NewButton" Text="{Loc 'lore-editor-new'}" StyleClasses="ButtonColorGreen" Visible="False" />
         </BoxContainer>
-        <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4">
+        <BoxContainer Name="EditPanel" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="4" Visible="False">
             <BoxContainer Orientation="Horizontal" SeparationOverride="6">
                 <OptionButton Name="KindSelector" MinWidth="160" />
                 <LineEdit Name="TitleEdit" HorizontalExpand="True" PlaceHolder="{Loc 'lore-editor-title-placeholder'}" />
@@ -25,6 +25,18 @@
                 <controls:ConfirmButton Name="DeleteButton" Text="{Loc 'lore-editor-delete'}" StyleClasses="ButtonColorRed" />
                 <Button Name="SaveButton" Text="{Loc 'lore-editor-save'}" MinWidth="140" />
             </BoxContainer>
+        </BoxContainer>
+        <BoxContainer Name="ReadPanel" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6">
+            <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                <Label Name="ReadKindLabel" StyleClasses="LabelSubText" VAlign="Center" />
+                <Label Name="ReadTitleLabel" StyleClasses="LabelHeading" HorizontalExpand="True" ClipText="True" />
+            </BoxContainer>
+            <PanelContainer StyleClasses="BackgroundDark" VerticalExpand="True">
+                <ScrollContainer VerticalExpand="True" HorizontalExpand="True" HScrollEnabled="False" Margin="10 8">
+                    <RichTextLabel Name="ReadBody" VerticalExpand="True" HorizontalExpand="True" />
+                </ScrollContainer>
+            </PanelContainer>
+            <Label Name="ReadInfoLabel" StyleClasses="LabelSubText" />
         </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

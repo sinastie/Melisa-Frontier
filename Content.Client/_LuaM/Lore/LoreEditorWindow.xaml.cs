@@ -15,6 +15,7 @@ public sealed partial class LoreEditorWindow : FancyWindow
     private readonly List<LoreBlock> _blocks = new();
     private int _currentId;
     private bool _awaitingId;
+    private bool _canEdit;
     private bool _dirty;
     private bool _updating;
 
@@ -39,6 +40,8 @@ public sealed partial class LoreEditorWindow : FancyWindow
         {
             KindFilter.SelectId(args.Id);
             RebuildList();
+            if (!_canEdit && !IsVisibleInFilter(_currentId))
+                SelectFirstVisible();
         };
         KindSelector.OnItemSelected += args =>
         {
@@ -60,10 +63,11 @@ public sealed partial class LoreEditorWindow : FancyWindow
         SaveButton.OnPressed += _ => Save();
         DeleteButton.OnPressed += _ =>
         {
-            if (_currentId != 0)
+            if (_canEdit && _currentId != 0)
                 OnDelete?.Invoke(_currentId);
         };
 
+        ApplyMode();
         Load(null);
         RebuildList();
     }
@@ -72,6 +76,19 @@ public sealed partial class LoreEditorWindow : FancyWindow
     {
         _blocks.Clear();
         _blocks.AddRange(state.Blocks);
+
+        if (_canEdit != state.CanEdit)
+        {
+            _canEdit = state.CanEdit;
+            ApplyMode();
+        }
+
+        if (state.InitialFilter is { } initial)
+        {
+            KindFilter.SelectId((int) initial);
+            _currentId = 0;
+            _dirty = false;
+        }
 
         if (_awaitingId && state.Saved != 0)
         {
@@ -86,6 +103,16 @@ public sealed partial class LoreEditorWindow : FancyWindow
             _dirty = false;
         }
 
+        if (_currentId == 0 && !_dirty)
+        {
+            var first = FirstVisibleBlock();
+            if (first != null)
+            {
+                _currentId = first.Id;
+                current = first;
+            }
+        }
+
         if (!_dirty)
             Load(current);
         else
@@ -93,20 +120,32 @@ public sealed partial class LoreEditorWindow : FancyWindow
 
         RebuildList();
 
-        if (state.Error.Length > 0)
+        if (_canEdit && state.Error.Length > 0)
             StatusLabel.Text = Loc.GetString(state.Error);
+    }
+
+    private void ApplyMode()
+    {
+        NewButton.Visible = _canEdit;
+        EditPanel.Visible = _canEdit;
+        ReadPanel.Visible = !_canEdit;
+        if (!_canEdit)
+            _dirty = false;
     }
 
     private void Edit(LoreBlock? block)
     {
-        if (_dirty)
+        if (!_canEdit && block == null)
+            return;
+
+        if (_canEdit && _dirty)
             Save();
 
         _awaitingId = false;
         _currentId = block?.Id ?? 0;
         Load(block);
 
-        if (block == null)
+        if (_canEdit && block == null)
         {
             _updating = true;
             BlockList.ClearSelected();
@@ -131,6 +170,19 @@ public sealed partial class LoreEditorWindow : FancyWindow
         if (Rope.Collapse(TextInput.TextRope) != text)
             TextInput.TextRope = new Rope.Leaf(text);
 
+        if (block == null)
+        {
+            ReadKindLabel.Text = string.Empty;
+            ReadTitleLabel.Text = Loc.GetString("lore-viewer-empty");
+            ReadBody.SetMessage(FormattedMessage.FromUnformatted(string.Empty));
+        }
+        else
+        {
+            ReadKindLabel.Text = $"[{KindName(block.Kind).ToUpperInvariant()}]";
+            ReadTitleLabel.Text = block.Title;
+            ReadBody.SetMessage(FormattedMessage.FromUnformatted(block.Text));
+        }
+
         _dirty = false;
         _updating = false;
         UpdateInfo(block);
@@ -139,23 +191,20 @@ public sealed partial class LoreEditorWindow : FancyWindow
 
     private void UpdateInfo(LoreBlock? block)
     {
-        InfoLabel.Text = block == null
-            ? Loc.GetString("lore-editor-info-new")
+        var info = block == null
+            ? (_canEdit ? Loc.GetString("lore-editor-info-new") : string.Empty)
             : Loc.GetString("lore-editor-info",
                 ("author", block.Author),
                 ("time", block.Updated.ToLocalTime().ToString("dd.MM.yyyy HH:mm")));
+        InfoLabel.Text = info;
+        ReadInfoLabel.Text = info;
         DeleteButton.Disabled = block == null;
     }
 
-    private void RebuildList()
+    private IEnumerable<LoreBlock> FilteredBlocks()
     {
-        _updating = true;
-        BlockList.Clear();
-
         var search = SearchInput.Text.Trim();
         var filter = KindFilter.SelectedId;
-        var shown = 0;
-        LoreBlockKind? group = null;
 
         foreach (var block in _blocks
                      .OrderBy(b => b.Kind)
@@ -169,6 +218,50 @@ public sealed partial class LoreEditorWindow : FancyWindow
                 !block.Text.Contains(search, StringComparison.CurrentCultureIgnoreCase))
                 continue;
 
+            yield return block;
+        }
+    }
+
+    private LoreBlock? FirstVisibleBlock()
+    {
+        foreach (var block in FilteredBlocks())
+            return block;
+
+        return null;
+    }
+
+    private bool IsVisibleInFilter(int id)
+    {
+        if (id == 0)
+            return false;
+
+        foreach (var block in FilteredBlocks())
+        {
+            if (block.Id == id)
+                return true;
+        }
+
+        return false;
+    }
+
+    private void SelectFirstVisible()
+    {
+        var first = FirstVisibleBlock();
+        _currentId = first?.Id ?? 0;
+        Load(first);
+        RebuildList();
+    }
+
+    private void RebuildList()
+    {
+        _updating = true;
+        BlockList.Clear();
+
+        var shown = 0;
+        LoreBlockKind? group = null;
+
+        foreach (var block in FilteredBlocks())
+        {
             if (group != block.Kind)
             {
                 group = block.Kind;
@@ -186,7 +279,7 @@ public sealed partial class LoreEditorWindow : FancyWindow
 
     private void MarkDirty()
     {
-        if (_updating)
+        if (_updating || !_canEdit)
             return;
 
         _dirty = true;
@@ -195,12 +288,15 @@ public sealed partial class LoreEditorWindow : FancyWindow
 
     private void UpdateStatus()
     {
-        SaveButton.Disabled = !_dirty;
-        StatusLabel.Text = _dirty ? Loc.GetString("lore-editor-unsaved") : string.Empty;
+        SaveButton.Disabled = !_canEdit || !_dirty;
+        StatusLabel.Text = _canEdit && _dirty ? Loc.GetString("lore-editor-unsaved") : string.Empty;
     }
 
     private void Save()
     {
+        if (!_canEdit)
+            return;
+
         var text = Rope.Collapse(TextInput.TextRope);
         var title = TitleEdit.Text.Trim();
         if (title.Length == 0)

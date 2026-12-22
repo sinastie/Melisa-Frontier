@@ -13,13 +13,15 @@ public sealed partial class LoreEditorEui : BaseEui
     [Dependency] private IEntityManager _entities = default!;
 
     private readonly LoreSystem _lore;
+    private LoreBlockKind? _initialFilter;
     private int _saved;
     private string _error = string.Empty;
 
-    public LoreEditorEui()
+    public LoreEditorEui(LoreBlockKind? initialFilter = null)
     {
         IoCManager.InjectDependencies(this);
         _lore = _entities.System<LoreSystem>();
+        _initialFilter = initialFilter;
     }
 
     public override void Opened()
@@ -40,10 +42,13 @@ public sealed partial class LoreEditorEui : BaseEui
         var state = new LoreEditorEuiState
         {
             Blocks = _lore.Blocks.ToList(),
+            CanEdit = CanEdit(),
+            InitialFilter = _initialFilter,
             Saved = _saved,
             Error = _error,
         };
 
+        _initialFilter = null;
         _saved = 0;
         _error = string.Empty;
         return state;
@@ -53,14 +58,8 @@ public sealed partial class LoreEditorEui : BaseEui
     {
         base.HandleMessage(msg);
 
-        if (IsShutDown)
+        if (IsShutDown || !CanEdit())
             return;
-
-        if (!_admin.HasAdminFlag(Player, AdminFlags.Host))
-        {
-            Close();
-            return;
-        }
 
         switch (msg)
         {
@@ -71,6 +70,11 @@ public sealed partial class LoreEditorEui : BaseEui
                 _lore.Delete(delete.Id);
                 break;
         }
+    }
+
+    private bool CanEdit()
+    {
+        return _admin.HasAdminFlag(Player, AdminFlags.Admin);
     }
 
     private void Save(LoreEditorSaveMessage save)

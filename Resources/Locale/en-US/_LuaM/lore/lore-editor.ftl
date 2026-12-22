@@ -18,6 +18,8 @@ lore-editor-info = Last edit: { $author }, { $time }
 lore-editor-count = Showing { $shown } of { $total }
 lore-editor-error-invalid = The title must be up to 120 characters and the text up to 40,000 characters.
 lore-editor-error-full = Lore storage is full, delete some blocks.
+lore-viewer-empty = Select a section and entry on the left.
+ui-escape-lore = World lore
 
 lore-kind-world = World
 lore-kind-faction = Faction

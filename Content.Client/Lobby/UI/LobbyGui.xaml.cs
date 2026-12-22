@@ -24,8 +24,8 @@ namespace Content.Client.Lobby.UI
             LeaveIcon.IconColor = Color.FromHex("#DCE4EA");
             RulesButton.OnPressed += _ => new Content.Client.Info.RulesAndInfoWindow().Open();
             GuideButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client.UserInterface.Systems.Guidebook.GuidebookUIController>().ToggleGuidebook();
-            WorldButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client.UserInterface.Systems.Guidebook.GuidebookUIController>().ToggleGuidebook();
-            FactionsButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client.UserInterface.Systems.Guidebook.GuidebookUIController>().ToggleGuidebook();
+            WorldButton.OnPressed += _ => _consoleHost.ExecuteCommand("lore world");
+            FactionsButton.OnPressed += _ => _consoleHost.ExecuteCommand("lore faction");
             BottomOptionsButton.OnPressed += _ => UserInterfaceManager.GetUIController<OptionsUIController>().ToggleWindow();
             RoadmapButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client._LuaM.Roadmap.RoadmapUIController>().ToggleWindow();
             HideBannerDuplicates();

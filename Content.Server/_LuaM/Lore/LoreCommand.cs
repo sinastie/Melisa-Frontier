@@ -1,11 +1,11 @@
-using Content.Server.Administration;
 using Content.Server.EUI;
+using Content.Shared._LuaM.Lore;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
 
 namespace Content.Server._LuaM.Lore;
 
-[AdminCommand(AdminFlags.Host)]
+[AnyCommand]
 public sealed partial class LoreCommand : LocalizedCommands
 {
     [Dependency] private EuiManager _eui = default!;
@@ -20,6 +20,10 @@ public sealed partial class LoreCommand : LocalizedCommands
             return;
         }
 
-        _eui.OpenEui(new LoreEditorEui(), player);
+        LoreBlockKind? filter = null;
+        if (args.Length > 0 && Enum.TryParse<LoreBlockKind>(args[0], true, out var parsed))
+            filter = parsed;
+
+        _eui.OpenEui(new LoreEditorEui(filter), player);
     }
 }

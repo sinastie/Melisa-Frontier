@@ -34,6 +34,8 @@ public sealed class LoreBlock
 public sealed class LoreEditorEuiState : EuiStateBase
 {
     public List<LoreBlock> Blocks = new();
+    public bool CanEdit;
+    public LoreBlockKind? InitialFilter;
     public int Saved;
     public string Error = string.Empty;
 }

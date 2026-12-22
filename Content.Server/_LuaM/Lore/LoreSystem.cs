@@ -125,7 +125,7 @@ public sealed partial class LoreSystem : EntitySystem
         try
         {
             var blocks = JsonSerializer.Deserialize<List<LoreBlock>>(json, JsonOptions);
-            if (blocks == null)
+            if (blocks == null || blocks.Count == 0)
                 return false;
 
             _blocks.Clear();

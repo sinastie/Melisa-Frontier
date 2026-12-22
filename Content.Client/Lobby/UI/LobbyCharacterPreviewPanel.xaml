@@ -18,26 +18,26 @@
                 <BoxContainer Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" VerticalAlignment="Center">
                     <BoxContainer Orientation="Horizontal">
                         <Label Text="{Loc 'lobby-hud-field-name'}" StyleClasses="LuaMHudLabel" MinWidth="84" VAlign="Center" />
-                        <Label Name="NameLabel" StyleClasses="LuaMHudBodyBold" ClipText="True" HorizontalExpand="True" />
+                        <Label Name="NameLabel" StyleClasses="LuaMHudBodyBold" VAlign="Center" ClipText="True" HorizontalExpand="True" />
                     </BoxContainer>
                     <PanelContainer MinHeight="1"><PanelContainer.PanelOverride><graphics:StyleBoxFlat BackgroundColor="#1A1F22" /></PanelContainer.PanelOverride></PanelContainer>
                     <BoxContainer Orientation="Horizontal">
                         <Label Text="{Loc 'lobby-hud-field-role-short'}" StyleClasses="LuaMHudLabel" MinWidth="84" VAlign="Center" />
-                        <Label Name="RoleLabel" StyleClasses="LuaMHudBodyBold" FontColorOverride="#7FD1C7" ClipText="True" HorizontalExpand="True" />
+                        <Label Name="RoleLabel" StyleClasses="LuaMHudBodyBold" FontColorOverride="#7FD1C7" VAlign="Center" ClipText="True" HorizontalExpand="True" />
                     </BoxContainer>
                     <PanelContainer MinHeight="1"><PanelContainer.PanelOverride><graphics:StyleBoxFlat BackgroundColor="#1A1F22" /></PanelContainer.PanelOverride></PanelContainer>
                     <RichTextLabel Name="Company" />
                     <Label Name="MonoCoins" StyleClasses="LuaMHudMark" />
                     <!-- LuaM-start -->
-                    <BoxContainer Name="BalanceRow" Orientation="Horizontal" HorizontalExpand="True" SeparationOverride="10">
-                        <Label Text="{Loc 'lobby-hud-field-balance'}" StyleClasses="LuaMHudLabel" VAlign="Center" FontColorOverride="#6FBF73" />
+                    <BoxContainer Name="BalanceRow" Orientation="Horizontal" HorizontalExpand="True">
+                        <Label Text="{Loc 'lobby-hud-field-balance'}" StyleClasses="LuaMHudLabel" MinWidth="84" VAlign="Center" FontColorOverride="#6FBF73" />
                         <Label Name="BankBalance" StyleClasses="LuaMHudData" FontColorOverride="#6FBF73" VAlign="Center"
                                HorizontalExpand="True" ClipText="True" />
                     </BoxContainer>
                     <!-- LuaM-end -->
                     <!-- LuaM-start -->
                     <Button Name="CharacterSetup" Text="{Loc 'lobby-hud-setup-button'}" StyleClasses="LuaMTechnovoidNav"
-                            HorizontalExpand="True" MinHeight="36" />
+                            TextAlign="Center" ClipText="True" HorizontalExpand="True" MinHeight="36" />
                     <!-- LuaM-end -->
                 </BoxContainer>
             </BoxContainer>

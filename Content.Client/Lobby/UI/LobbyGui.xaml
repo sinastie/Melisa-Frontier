@@ -123,10 +123,10 @@
                                 </BoxContainer>
                             </PanelContainer>
                             <Button Name="ReadyButton" Access="Public" ToggleMode="True"
-                                    Text="{Loc 'ui-lobby-ready-up-button'}"
+                                    Text="{Loc 'ui-lobby-ready-up-button'}" TextAlign="Center"
                                     StyleClasses="LuaMHudReady" MinHeight="54" />
                             <cc:UICommandButton Command="observe" Name="ObserveButton" Access="Public"
-                                                Text="{Loc 'ui-lobby-observe-button'}"
+                                                Text="{Loc 'ui-lobby-observe-button'}" TextAlign="Center"
                                                 StyleClasses="LuaMTechnovoidNav" MinHeight="36"
                                                 WindowType="{x:Type lobbyUi:ObserveWarningWindow}" />
                         </BoxContainer>
