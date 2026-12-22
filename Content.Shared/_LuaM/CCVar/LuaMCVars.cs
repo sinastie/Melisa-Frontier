@@ -48,6 +48,12 @@ public sealed class LuaMCVars
     public static readonly CVarDef<bool> RpErpMode =
         CVarDef.Create("luam.rp_erp_mode", false, CVar.ARCHIVE | CVar.CLIENTONLY);
 
+    public static readonly CVarDef<int> RpErpDominance =
+        CVarDef.Create("luam.rp_erp_dominance", 0, CVar.CLIENT | CVar.ARCHIVE | CVar.REPLICATED);
+
+    public static readonly CVarDef<int> RpErpMood =
+        CVarDef.Create("luam.rp_erp_mood", 2, CVar.CLIENT | CVar.ARCHIVE | CVar.REPLICATED);
+
     public static readonly CVarDef<bool> RpLungeEnabled =
         CVarDef.Create("luam.rp_lunge_enabled", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 

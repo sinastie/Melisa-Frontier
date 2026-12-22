@@ -29,6 +29,7 @@ public static class RpPanelStyles
     public const string ListErp = "RpPanelListErp";
     public const string CategoryErp = "RpPanelCategoryErp";
     public const string ButtonErp = "RpPanelButtonErp";
+    public const string SliderErp = "RpPanelSliderErp";
 
     public static readonly Color HeaderBg = Color.FromHex("#202631F5");
     public static readonly Color HeaderBorder = Color.FromHex("#5D6A7C");
@@ -154,6 +155,27 @@ public static class RpPanelStyles
             new StyleBoxFlat(category) { BackgroundColor = ErpHoverBg, BorderColor = ErpHoverBorder });
         yield return ContainerRule<ContainerButton>(CategoryErp, ContainerButton.StylePseudoClassPressed,
             new StyleBoxFlat(category) { BackgroundColor = ErpPressedBg, BorderColor = ErpColor });
+
+        var sliderGrabber = new StyleBoxFlat
+        {
+            BackgroundColor = ErpColor,
+            BorderColor = TextColor,
+            BorderThickness = new Thickness(1),
+            ContentMarginLeftOverride = 4,
+            ContentMarginRightOverride = 4,
+            ContentMarginTopOverride = 8,
+            ContentMarginBottomOverride = 8,
+        };
+        yield return Element<Slider>().Class(SliderErp)
+            .Prop(Slider.StylePropertyBackground, Box(ErpListBg, ErpBorder))
+            .Prop(Slider.StylePropertyForeground, new StyleBoxFlat
+            {
+                BackgroundColor = Color.Transparent,
+                BorderColor = ErpHeaderBorder,
+                BorderThickness = new Thickness(1),
+            })
+            .Prop(Slider.StylePropertyFill, new StyleBoxFlat { BackgroundColor = ErpColor.WithAlpha(0.75f) })
+            .Prop(Slider.StylePropertyGrabber, sliderGrabber);
 
         var text = StyleBoxLamp.Mix(ErpColor, HudPalette.Text, 0.6f);
         foreach (var (pseudo, box, label) in new (string, StyleBox, Color)[]

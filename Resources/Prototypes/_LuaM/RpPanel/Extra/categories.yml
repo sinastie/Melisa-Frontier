@@ -1,14 +1,29 @@
 - type: rpInteractionCategory
+  id: Foreplay
+  icon: _LuaM/Interface/RpPanel/kiss.png
+  order: 11
+
+- type: rpInteractionCategory
+  id: Dominance
+  icon: _LuaM/Interface/RpPanel/grab_neck.png
+  order: 12
+
+- type: rpInteractionCategory
+  id: Caresses
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+  order: 13
+
+- type: rpInteractionCategory
   id: Intimacy
   icon: _LuaM/Interface/RpPanel/heart_icon.png
-  order: 11
+  order: 14
 
 - type: rpInteractionCategory
   id: Spanks
   icon: _LuaM/Interface/RpPanel/blow_slap.png
-  order: 12
+  order: 15
 
 - type: rpInteractionCategory
   id: Solo
-  icon: _LuaM/Interface/RpPanel/heart_icon.png
-  order: 13
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  order: 16

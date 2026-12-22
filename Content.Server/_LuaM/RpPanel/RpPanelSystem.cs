@@ -63,6 +63,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         {
             subs.Event<RpPanelSendMessage>(OnSendMessage);
             subs.Event<RpPanelCustomEmoteMessage>(OnCustomEmote);
+            subs.Event<RpPanelSetArousalMessage>(OnSetArousal);
         });
     }
 
@@ -112,7 +113,19 @@ public sealed partial class RpPanelSystem : EntitySystem
         if (!TryGetTarget(entity, args.Actor, out var target))
             return;
 
-        ProcessInteraction(args.Actor, target.Value, args.Interaction, args.PrivateMode);
+        var mood = Enum.IsDefined(args.Mood) ? args.Mood : RpErpMood.Passionate;
+        ProcessInteraction(args.Actor, target.Value, args.Interaction, args.PrivateMode, args.Dominance, mood);
+    }
+
+    private void OnSetArousal(Entity<RpPanelOwnerComponent> entity, ref RpPanelSetArousalMessage args)
+    {
+        if (args.Actor != entity.Owner || float.IsNaN(args.Value) || float.IsInfinity(args.Value))
+            return;
+
+        if (!IsAdult(args.Actor) || !IsErpEnabled(args.Actor))
+            return;
+
+        SetArousalLevel(args.Actor, args.Value);
     }
 
     private void OnCustomEmote(Entity<RpPanelOwnerComponent> entity, ref RpPanelCustomEmoteMessage args)
@@ -159,7 +172,13 @@ public sealed partial class RpPanelSystem : EntitySystem
         AddIntimacyVerbs(user, ent.Owner, args);
     }
 
-    public bool ProcessInteraction(EntityUid user, EntityUid target, string interactionId, bool privateMode = false)
+    public bool ProcessInteraction(
+        EntityUid user,
+        EntityUid target,
+        string interactionId,
+        bool privateMode = false,
+        int? dominanceOverride = null,
+        RpErpMood? moodOverride = null)
     {
         if (!_prototype.TryIndex<RpInteractionPrototype>(interactionId, out var interaction))
             return false;
@@ -175,9 +194,11 @@ public sealed partial class RpPanelSystem : EntitySystem
         }
 
         var privateFilter = privateMode ? Filter.Entities(user, target) : null;
+        var dominance = Math.Clamp(dominanceOverride ?? GetErpDominance(user), -100, 100);
+        var mood = moodOverride ?? GetErpMood(user);
 
         if (interaction.Climax)
-            return TryClimax(user, target, privateFilter);
+            return TryClimax(user, target, privateFilter, dominance, mood);
 
         var messagesId = user == target ? interaction.SelfMessages : interaction.Messages;
         if (!_prototype.TryIndex(messagesId, out var messages))
@@ -186,15 +207,25 @@ public sealed partial class RpPanelSystem : EntitySystem
         if (!CanRunInteraction(user, target, interaction.Range, out var userPanel))
             return false;
 
-        var message = PickPhrase(messages, user, target);
+        var userArousal = GetCurrentArousal(user);
+        var message = PickPhrase(messages, user, target, interaction.Erp, dominance, mood, userArousal);
 
         RunInteraction(user, target, userPanel, interaction.Sound, message, privateMode);
 
-        if (interaction.MoanChance > 0f && _random.Prob(interaction.MoanChance))
+        var moanChance = interaction.MoanChance;
+        if (interaction.Erp && moanChance > 0f)
+        {
+            var targetArousal = GetCurrentArousal(target);
+            var arousalFactor = 0.6f + 0.85f * (targetArousal / RpArousalComponent.Max);
+            var moodFactor = mood is RpErpMood.Passionate or RpErpMood.Rough ? 1.15f : 0.9f;
+            moanChance = Math.Clamp(moanChance * arousalFactor * moodFactor, 0f, 0.95f);
+        }
+
+        if (moanChance > 0f && _random.Prob(moanChance))
             Moan(target, privateFilter);
 
         if (interaction.Erp)
-            AddArousal(user, target, privateFilter);
+            AddArousal(user, target, privateFilter, dominance, mood);
 
         return true;
     }

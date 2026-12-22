@@ -788,7 +788,7 @@
 
 - type: rpInteraction
   id: PullByCollar
-  category: Neck
+  category: Dominance
   kind: Soft
   erp: true
   quick: true
@@ -813,7 +813,7 @@
 
 - type: rpInteraction
   id: SlipStrap
-  category: Shoulders
+  category: Foreplay
   kind: Soft
   erp: true
   moanChance: 0.2
@@ -824,7 +824,7 @@
 
 - type: rpInteraction
   id: SensualMassage
-  category: Shoulders
+  category: Foreplay
   kind: Soft
   erp: true
   moanChance: 0.4
@@ -859,7 +859,7 @@
 
 - type: rpInteraction
   id: CaressChest
-  category: Torso
+  category: Caresses
   kind: Soft
   erp: true
   moanChance: 0.5
@@ -870,7 +870,7 @@
 
 - type: rpInteraction
   id: KissChest
-  category: Torso
+  category: Caresses
   kind: Soft
   erp: true
   moanChance: 0.5
@@ -881,7 +881,7 @@
 
 - type: rpInteraction
   id: KissBelly
-  category: Torso
+  category: Caresses
   kind: Soft
   erp: true
   moanChance: 0.45
@@ -892,7 +892,7 @@
 
 - type: rpInteraction
   id: Undress
-  category: Torso
+  category: Foreplay
   kind: Soft
   erp: true
   moanChance: 0.25
@@ -913,7 +913,7 @@
 
 - type: rpInteraction
   id: BodyRub
-  category: Torso
+  category: Caresses
   kind: Soft
   erp: true
   moanChance: 0.5
@@ -924,7 +924,7 @@
 
 - type: rpInteraction
   id: PinToWall
-  category: Torso
+  category: Dominance
   kind: Soft
   erp: true
   moanChance: 0.3
@@ -935,7 +935,7 @@
 
 - type: rpInteraction
   id: SitOnLap
-  category: Torso
+  category: Foreplay
   kind: Soft
   erp: true
   moanChance: 0.35
@@ -946,7 +946,7 @@
 
 - type: rpInteraction
   id: LayDown
-  category: Torso
+  category: Foreplay
   kind: Soft
   erp: true
   moanChance: 0.3
@@ -957,7 +957,7 @@
 
 - type: rpInteraction
   id: TraceBody
-  category: Torso
+  category: Caresses
   kind: Soft
   erp: true
   moanChance: 0.4
@@ -968,7 +968,7 @@
 
 - type: rpInteraction
   id: LickBody
-  category: Torso
+  category: Caresses
   kind: Soft
   erp: true
   moanChance: 0.55
@@ -1004,7 +1004,7 @@
 
 - type: rpInteraction
   id: KissSpine
-  category: Back
+  category: Caresses
   kind: Soft
   erp: true
   moanChance: 0.45
@@ -1015,7 +1015,7 @@
 
 - type: rpInteraction
   id: ClawBack
-  category: Back
+  category: Dominance
   kind: Soft
   erp: true
   moanChance: 0.5
@@ -1028,7 +1028,7 @@
 
 - type: rpInteraction
   id: StrokeSpine
-  category: Back
+  category: Caresses
   kind: Soft
   erp: true
   moanChance: 0.3
@@ -1110,7 +1110,7 @@
 
 - type: rpInteraction
   id: GrabButt
-  category: Back
+  category: Caresses
   kind: Soft
   erp: true
   moanChance: 0.4
@@ -1121,7 +1121,7 @@
 
 - type: rpInteraction
   id: StrokeThigh
-  category: Back
+  category: Caresses
   kind: Soft
   erp: true
   moanChance: 0.4
@@ -1132,7 +1132,7 @@
 
 - type: rpInteraction
   id: KissThigh
-  category: Back
+  category: Caresses
   kind: Soft
   erp: true
   moanChance: 0.5
@@ -1143,7 +1143,7 @@
 
 - type: rpInteraction
   id: KneelBefore
-  category: Back
+  category: Dominance
   kind: Soft
   erp: true
   messages: RpKneelBeforeMessages
@@ -1173,7 +1173,7 @@
 
 - type: rpInteraction
   id: GuideHand
-  category: Hands
+  category: Dominance
   kind: Soft
   erp: true
   moanChance: 0.3
@@ -1184,7 +1184,7 @@
 
 - type: rpInteraction
   id: PinWrists
-  category: Hands
+  category: Dominance
   kind: Soft
   erp: true
   moanChance: 0.35
@@ -1241,7 +1241,7 @@
 
 - type: rpInteraction
   id: Tease
-  category: Intimacy
+  category: Foreplay
   kind: Soft
   erp: true
   moanChance: 0.2
@@ -1250,7 +1250,7 @@
 
 - type: rpInteraction
   id: Seduce
-  category: Intimacy
+  category: Foreplay
   kind: Soft
   erp: true
   range: 4
@@ -1259,7 +1259,7 @@
 
 - type: rpInteraction
   id: InviteToBed
-  category: Intimacy
+  category: Foreplay
   kind: Soft
   erp: true
   range: 3
@@ -1268,7 +1268,7 @@
 
 - type: rpInteraction
   id: PrivateDance
-  category: Intimacy
+  category: Foreplay
   kind: Soft
   erp: true
   moanChance: 0.1
@@ -1278,7 +1278,7 @@
 
 - type: rpInteraction
   id: Foreplay
-  category: Intimacy
+  category: Foreplay
   kind: Soft
   erp: true
   moanChance: 0.6
@@ -1347,7 +1347,13 @@
   erp: true
   moanChance: 0.4
   quick: true
-  quickSex: Female
+  quickSex: Male
+  userRequirements:
+  - !type:SexRequirement
+    sex: Female
+  targetRequirements:
+  - !type:SexRequirement
+    sex: Male
   sound:
     collection: RpKiss
   messages: RpKissThighsMessages
@@ -1360,7 +1366,13 @@
   erp: true
   moanChance: 0.4
   quick: true
-  quickSex: Female
+  quickSex: Male
+  userRequirements:
+  - !type:SexRequirement
+    sex: Female
+  targetRequirements:
+  - !type:SexRequirement
+    sex: Male
   sound:
     collection: RpKiss
   messages: RpKissBelowNavelMessages
@@ -1373,7 +1385,13 @@
   erp: true
   moanChance: 0.6
   quick: true
-  quickSex: Female
+  quickSex: Male
+  userRequirements:
+  - !type:SexRequirement
+    sex: Female
+  targetRequirements:
+  - !type:SexRequirement
+    sex: Male
   sound:
     collection: RpKiss
   messages: RpTeaseWithTongueMessages
@@ -1386,7 +1404,13 @@
   erp: true
   moanChance: 0.6
   quick: true
-  quickSex: Female
+  quickSex: Male
+  userRequirements:
+  - !type:SexRequirement
+    sex: Female
+  targetRequirements:
+  - !type:SexRequirement
+    sex: Male
   sound:
     collection: RpKiss
   messages: RpKissTipMessages
@@ -1399,7 +1423,13 @@
   erp: true
   moanChance: 0.7
   quick: true
-  quickSex: Female
+  quickSex: Male
+  userRequirements:
+  - !type:SexRequirement
+    sex: Female
+  targetRequirements:
+  - !type:SexRequirement
+    sex: Male
   sound:
     collection: RpKiss
   messages: RpLickShaftMessages
@@ -1412,7 +1442,13 @@
   erp: true
   moanChance: 0.7
   quick: true
-  quickSex: Female
+  quickSex: Male
+  userRequirements:
+  - !type:SexRequirement
+    sex: Female
+  targetRequirements:
+  - !type:SexRequirement
+    sex: Male
   sound:
     collection: RpKiss
   messages: RpCaressBallsMessages
@@ -1425,7 +1461,13 @@
   erp: true
   moanChance: 0.8
   quick: true
-  quickSex: Female
+  quickSex: Male
+  userRequirements:
+  - !type:SexRequirement
+    sex: Female
+  targetRequirements:
+  - !type:SexRequirement
+    sex: Male
   sound:
     collection: RpKiss
   messages: RpTakeInMouthMessages
@@ -1438,7 +1480,13 @@
   erp: true
   moanChance: 0.8
   quick: true
-  quickSex: Female
+  quickSex: Male
+  userRequirements:
+  - !type:SexRequirement
+    sex: Female
+  targetRequirements:
+  - !type:SexRequirement
+    sex: Male
   sound:
     collection: RpFriction
   messages: RpSlowBlowjobMessages
@@ -1451,7 +1499,13 @@
   erp: true
   moanChance: 0.9
   quick: true
-  quickSex: Female
+  quickSex: Male
+  userRequirements:
+  - !type:SexRequirement
+    sex: Female
+  targetRequirements:
+  - !type:SexRequirement
+    sex: Male
   sound:
     collection: RpFriction
   messages: RpDeepThroatMessages
@@ -1464,7 +1518,13 @@
   erp: true
   moanChance: 0.7
   quick: true
-  quickSex: Female
+  quickSex: Male
+  userRequirements:
+  - !type:SexRequirement
+    sex: Female
+  targetRequirements:
+  - !type:SexRequirement
+    sex: Male
   sound:
     collection: RpKiss
   messages: RpLookUpWhileSuckingMessages
@@ -1758,4 +1818,264 @@
   kind: Soft
   erp: true
   selfMessages: RpLieInvitinglySelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: UnbuttonSlowly
+  category: Foreplay
+  kind: Soft
+  erp: true
+  moanChance: 0.35
+  sound:
+    collection: RpFriction
+  messages: RpUnbuttonSlowlyMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulder.png
+
+- type: rpInteraction
+  id: KissCollarbone
+  category: Foreplay
+  kind: Soft
+  erp: true
+  moanChance: 0.45
+  sound:
+    collection: RpKiss
+  messages: RpKissCollarboneMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: WhisperDesire
+  category: Foreplay
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  messages: RpWhisperDesireMessages
+  icon: _LuaM/Interface/RpPanel/bite_ears.png
+
+- type: rpInteraction
+  id: SlideUnderClothes
+  category: Foreplay
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  sound:
+    collection: RpFriction
+  messages: RpSlideUnderClothesMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: PullOntoBed
+  category: Foreplay
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  sound:
+    collection: LuaMHug
+  messages: RpPullOntoBedMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+
+- type: rpInteraction
+  id: HoldChin
+  category: Dominance
+  kind: Soft
+  erp: true
+  moanChance: 0.35
+  sound:
+    collection: RpPat
+  messages: RpHoldChinMessages
+  icon: _LuaM/Interface/RpPanel/cheeks_press.png
+
+- type: rpInteraction
+  id: GrabHair
+  category: Dominance
+  kind: Harmful
+  erp: true
+  moanChance: 0.55
+  sound:
+    collection: RpFriction
+  messages: RpGrabHairMessages
+  icon: _LuaM/Interface/RpPanel/ruffle_head.png
+
+- type: rpInteraction
+  id: PinToBed
+  category: Dominance
+  kind: Harmful
+  erp: true
+  moanChance: 0.6
+  sound:
+    collection: RpFriction
+  messages: RpPinToBedMessages
+  icon: _LuaM/Interface/RpPanel/grab_neck.png
+
+- type: rpInteraction
+  id: PressAgainstSurface
+  category: Dominance
+  kind: Harmful
+  erp: true
+  moanChance: 0.55
+  sound:
+    collection: RpFriction
+  messages: RpPressAgainstSurfaceMessages
+  icon: _LuaM/Interface/RpPanel/grab_neck.png
+
+- type: rpInteraction
+  id: CommandKneel
+  category: Dominance
+  kind: Soft
+  erp: true
+  moanChance: 0.45
+  messages: RpCommandKneelMessages
+  icon: _LuaM/Interface/RpPanel/step_on_neck.png
+
+- type: rpInteraction
+  id: ChokeLight
+  category: Dominance
+  kind: Harmful
+  erp: true
+  moanChance: 0.65
+  sound:
+    collection: RpFriction
+  messages: RpChokeLightMessages
+  icon: _LuaM/Interface/RpPanel/grab_neck.png
+
+- type: rpInteraction
+  id: KissDownBody
+  category: Caresses
+  kind: Soft
+  erp: true
+  moanChance: 0.6
+  sound:
+    collection: RpKiss
+  messages: RpKissDownBodyMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+
+- type: rpInteraction
+  id: CaressInnerThigh
+  category: Caresses
+  kind: Soft
+  erp: true
+  moanChance: 0.65
+  sound:
+    collection: RpFriction
+  messages: RpCaressInnerThighMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+
+- type: rpInteraction
+  id: BiteShoulder
+  category: Caresses
+  kind: Harmful
+  erp: true
+  moanChance: 0.6
+  sound:
+    collection: RpKiss
+  messages: RpBiteShoulderMessages
+  icon: _LuaM/Interface/RpPanel/bite_neck.png
+
+- type: rpInteraction
+  id: SqueezeHips
+  category: Caresses
+  kind: Soft
+  erp: true
+  moanChance: 0.6
+  sound:
+    collection: RpPat
+  messages: RpSqueezeHipsMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulder.png
+
+- type: rpInteraction
+  id: TraceBackNails
+  category: Caresses
+  kind: Harmful
+  erp: true
+  moanChance: 0.65
+  sound:
+    collection: RpFriction
+  messages: RpTraceBackNailsMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulders.png
+
+- type: rpInteraction
+  id: IntimacyOnTop
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.85
+  sound:
+    collection: RpFriction
+  messages: RpIntimacyOnTopMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: IntimacyFromBehind
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.85
+  sound:
+    collection: RpFriction
+  messages: RpIntimacyFromBehindMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: IntimacySlowDeep
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.8
+  sound:
+    collection: RpFriction
+  messages: RpIntimacySlowDeepMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: IntimacyFastTempo
+  category: Intimacy
+  kind: Harmful
+  erp: true
+  moanChance: 0.95
+  sound:
+    collection: RpFriction
+  messages: RpIntimacyFastTempoMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: IntimacyGrind
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.75
+  sound:
+    collection: RpFriction
+  messages: RpIntimacyGrindMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: IntimacyBreathlessHold
+  category: Intimacy
+  kind: Soft
+  erp: true
+  moanChance: 0.9
+  sound:
+    collection: LuaMHug
+  messages: RpIntimacyBreathlessHoldMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: SoloTeaseEdge
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.65
+  sound:
+    collection: RpFriction
+  selfMessages: RpSoloTeaseEdgeSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: SoloArchMoan
+  category: Solo
+  kind: Soft
+  erp: true
+  moanChance: 0.85
+  sound:
+    collection: RpFriction
+  selfMessages: RpSoloArchMoanSelfMessages
   icon: _LuaM/Interface/RpPanel/stretch_full_body.png

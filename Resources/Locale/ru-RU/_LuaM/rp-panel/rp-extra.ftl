@@ -33,9 +33,13 @@ rp-panel-verb-undress-self = Раздеться
 rp-climax-female-1 = выгибается всем телом и срывается на протяжный стон.
 rp-climax-female-2 = дрожит, крепко зажмурившись, и бессильно обмякает.
 rp-climax-female-3 = замирает на высокой ноте и тяжело, сбивчиво дышит.
+rp-climax-female-4 = судорожно вдыхает, цепляясь пальцами, и тонет в горячей волне.
+rp-climax-female-5 = срывается на тихий хриплый стон и медленно оседает без сил.
 rp-climax-male-1 = сдавленно стонет и замирает, тяжело дыша.
 rp-climax-male-2 = с глухим рыком напрягается всем телом и медленно расслабляется.
 rp-climax-male-3 = крепко стискивает зубы, вздрагивает и шумно выдыхает.
+rp-climax-male-4 = прикрывает глаза, глухо выдыхает и замирает на пике напряжения.
+rp-climax-male-5 = срывается на низкий хриплый выдох и постепенно переводит дыхание.
 
 rp-panel-interaction-kiss-cheek-name = Поцеловать в щёку
 rp-interaction-kiss-cheek-1 = целует { $target } в щёку.
@@ -923,3 +927,171 @@ rp-panel-interaction-lie-invitingly-name = Прилечь соблазнител
 rp-interaction-lie-invitingly-self-1 = ложится, приняв соблазнительную позу.
 rp-interaction-lie-invitingly-self-2 = устраивается полулёжа, опираясь на локоть.
 rp-interaction-lie-invitingly-self-3 = растягивается во весь рост и томно вздыхает.
+
+rp-panel-interaction-unbutton-slowly-name = Медленно раздеть
+rp-interaction-unbutton-slowly-1 = бережно расстёгивает одежду { $target }, скользя тёплыми пальцами по открывающейся коже.
+rp-interaction-unbutton-slowly-2 = дразняще медленно снимает одежду с { $target }, нарочно задерживаясь на каждой застёжке.
+rp-interaction-unbutton-slowly-3 = нетерпеливо сдвигает одежду с плеч { $target }, жадно касаясь горячей кожи.
+rp-interaction-unbutton-slowly-4 = резким, уверенным движением стаскивает одежду с { $target }, не оставляя времени на раздумья.
+rp-interaction-unbutton-slowly-5 = робко и послушно помогает { $target } освободиться от одежды, едва касаясь дрожащими пальцами.
+
+rp-panel-interaction-kiss-collarbone-name = Поцеловать ключицу
+rp-interaction-kiss-collarbone-1 = оставляет мягкую дорожку тёплых поцелуев вдоль ключицы { $target }, согревая дыханием.
+rp-interaction-kiss-collarbone-2 = щекочет губами ключицу { $target }, игриво прикусывая нежную кожу и следя за реакцией.
+rp-interaction-kiss-collarbone-3 = жадно целует шею и ключицу { $target }, притягивая ближе за плечи.
+rp-interaction-kiss-collarbone-4 = впивается горячим поцелуем в изгиб ключицы { $target }, крепко удерживая на месте.
+rp-interaction-kiss-collarbone-5 = доверчиво прижимается губами к ключице { $target }, тихо выдыхая в горячую кожу.
+
+rp-panel-interaction-whisper-desire-name = Прошептать желание
+rp-interaction-whisper-desire-1 = склоняется к самому уху { $target } и мягким шёпотом признаётся, как сильно хочет близости.
+rp-interaction-whisper-desire-2 = обжигает ухо { $target } игривым, откровенным шёпотом, нарочно дразня каждое слово.
+rp-interaction-whisper-desire-3 = горячо и сбивчиво шепчет { $target } на ухо откровенные желания, касаясь губами мочки.
+rp-interaction-whisper-desire-4 = низким, властным шёпотом говорит { $target } прямо в ухо, что именно сейчас сделает.
+rp-interaction-whisper-desire-5 = сбивчиво и покорно шепчет { $target } на ухо, как сильно хочет отдаться целиком.
+
+rp-panel-interaction-slide-under-clothes-name = Скользнуть под одежду
+rp-interaction-slide-under-clothes-1 = нежно проскальзывает ладонями под одежду { $target }, мягко оглаживая тёплую спину и талию.
+rp-interaction-slide-under-clothes-2 = лукаво пробирается пальцами под одежду { $target }, дразняще ведя по коже всё выше.
+rp-interaction-slide-under-clothes-3 = жадно запускает руки под одежду { $target }, сжимая горячую кожу и притягивая вплотную.
+rp-interaction-slide-under-clothes-4 = бесцеремонно скользит руками под одежду { $target }, властно прижимая к себе за голую талию.
+rp-interaction-slide-under-clothes-5 = осторожно, со сбивчивым дыханием скользит ладонями под одежду { $target }, ища тепло.
+
+rp-panel-interaction-pull-onto-bed-name = Увлечь в постель
+rp-interaction-pull-onto-bed-1 = мягко увлекает { $target } за собой, бережно устраивая рядом и накрывая тёплым объятием.
+rp-interaction-pull-onto-bed-2 = игриво тянет { $target } за собой, с хитрой улыбкой нависая сверху.
+rp-interaction-pull-onto-bed-3 = порывисто опрокидывает { $target } рядом с собой, сразу прижимаясь всем телом.
+rp-interaction-pull-onto-bed-4 = властно бросает { $target } на спину и нависает сверху, не давая ускользнуть.
+rp-interaction-pull-onto-bed-5 = покорно увлекает { $target } за собой, раскрываясь в объятиях и ловя горячий взгляд.
+
+rp-panel-interaction-hold-chin-name = Взять за подбородок
+rp-interaction-hold-chin-1 = бережно приподнимает { $target } за подбородок, заглядывая прямо в глаза.
+rp-interaction-hold-chin-2 = игриво цепляет { $target } за подбородок и разворачивает к себе с хитрой усмешкой.
+rp-interaction-hold-chin-3 = горячо перехватывает { $target } за подбородок, притягивая к себе для глубокого взгляда.
+rp-interaction-hold-chin-4 = жёстко сжимает подбородок { $target }, властно заставляя смотреть прямо в глаза.
+rp-interaction-hold-chin-5 = осторожно касается подбородка { $target }, замирая в ожидании позволения приблизиться.
+
+rp-panel-interaction-grab-hair-name = Схватить за волосы
+rp-interaction-grab-hair-1 = мягко запускает пальцы в волосы { $target }, слегка отводя голову назад и открывая шею.
+rp-interaction-grab-hair-2 = игриво наматывает прядь волос { $target } на пальцы и дразняще тянет ближе.
+rp-interaction-grab-hair-3 = жадно вплетает пальцы в волосы { $target }, притягивая к себе со сбивчивым дыханием.
+rp-interaction-grab-hair-4 = властно сжимает волосы на затылке { $target }, резко запрокидывая голову и диктуя контроль.
+rp-interaction-grab-hair-5 = цепляется дрожащими пальцами за волосы { $target }, прижимаясь всё теснее.
+
+rp-panel-interaction-pin-to-bed-name = Прижать к постели
+rp-interaction-pin-to-bed-1 = мягко, но уверенно прижимает { $target } к поверхности, удерживая за запястья и глядя в глаза.
+rp-interaction-pin-to-bed-2 = с азартной улыбкой фиксирует руки { $target } над головой, не давая перехватить инициативу.
+rp-interaction-pin-to-bed-3 = горячо прижимает { $target } всем весом, переплетая пальцы и срывая дыхание.
+rp-interaction-pin-to-bed-4 = жёстко вдавливает { $target } в поверхность, намертво фиксируя запястья одной рукой.
+rp-interaction-pin-to-bed-5 = прижимается к { $target } сверху, но с готовностью оставляет шанс перевернуть себя.
+
+rp-panel-interaction-press-against-surface-name = Вжать в стену вплотную
+rp-interaction-press-against-surface-1 = мягко прижимает { $target } к стене, убирая дистанцию и согревая горячим дыханием.
+rp-interaction-press-against-surface-2 = игриво загоняет { $target } к стене, опираясь ладонью рядом с головой и дразняще улыбаясь.
+rp-interaction-press-against-surface-3 = порывисто прижимает { $target } к стене всем телом, вжимаясь бёдрами вплотную.
+rp-interaction-press-against-surface-4 = резко вжимает { $target } в стену, полностью лишая пространства и ловя сбивчивый вздох.
+rp-interaction-press-against-surface-5 = прижимает { $target } к стене, дрожа от собственного порыва и тесного контакта.
+
+rp-panel-interaction-command-kneel-name = Поставить на колени
+rp-interaction-command-kneel-1 = мягким нажатием на плечи опускает { $target } перед собой на колени, поглаживая по щеке.
+rp-interaction-command-kneel-2 = с лукавой усмешкой указывает { $target } опуститься на колени, наслаждаясь моментом.
+rp-interaction-command-kneel-3 = горячо и нетерпеливо тянет { $target } вниз на колени, не отрывая жадного взгляда.
+rp-interaction-command-kneel-4 = властным нажатием на плечи ставит { $target } на колени перед собой, не принимая отказа.
+rp-interaction-command-kneel-5 = тихо и сбивчиво просит { $target } опуститься ниже, едва сдерживая дрожь.
+
+rp-panel-interaction-choke-light-name = Сжать горло
+rp-interaction-choke-light-1 = бережно обхватывает шею { $target } ладонью, чувствуя частый пульс под пальцами.
+rp-interaction-choke-light-2 = дразняще смыкает пальцы на горле { $target }, слегка сжимая и ловя взволнованный взгляд.
+rp-interaction-choke-light-3 = горячо и уверенно сжимает шею { $target }, притягивая лицо вплотную к себе.
+rp-interaction-choke-light-4 = властно обхватывает горло { $target } сильной хваткой, полностью подчиняя дыхание и ритм.
+rp-interaction-choke-light-5 = осторожно кладёт ладонь на шею { $target }, чувствуя горячую дрожь под кожей.
+
+rp-panel-interaction-kiss-down-body-name = Дорожка поцелуев вниз
+rp-interaction-kiss-down-body-1 = ведёт нежную, неспешную дорожку поцелуев от шеи { $target } вниз по груди и животу.
+rp-interaction-kiss-down-body-2 = дразняще спускается поцелуями по телу { $target }, нарочно замирая в самых чувствительных точках.
+rp-interaction-kiss-down-body-3 = жадно и горячо целует тело { $target } всё ниже и ниже, оставляя влажные следы на коже.
+rp-interaction-kiss-down-body-4 = властно удерживает { $target } за бёдра, прокладывая резкую, обжигающую дорожку поцелуев вниз.
+rp-interaction-kiss-down-body-5 = покорно опускается всё ниже, покрывая кожу { $target } трепетными, горячими поцелуями.
+
+rp-panel-interaction-caress-inner-thigh-name = Ласкать внутреннюю сторону бедра
+rp-interaction-caress-inner-thigh-1 = нежно скользит ладонями по внутренней стороне бёдер { $target }, постепенно поднимаясь выше.
+rp-interaction-caress-inner-thigh-2 = дразняще ведёт кончиками пальцев по внутренней стороне бёдер { $target }, останавливаясь в шаге от цели.
+rp-interaction-caress-inner-thigh-3 = горячо и настойчиво разводит бёдра { $target }, жадно оглаживая чувствительную кожу.
+rp-interaction-caress-inner-thigh-4 = властно раздвигает бёдра { $target } сильными руками, сжимая кожу до лёгкого румянца.
+rp-interaction-caress-inner-thigh-5 = робко и трепетно гладит внутреннюю сторону бёдер { $target }, чутко ловя каждый вздох.
+
+rp-panel-interaction-bite-shoulder-name = Прикусить плечо
+rp-interaction-bite-shoulder-1 = мягко прикусывает плечо { $target } и тут же нежно успокаивает кожу губами.
+rp-interaction-bite-shoulder-2 = игриво прикусывает плечо { $target }, хитро улыбаясь в ответ на резкий вздох.
+rp-interaction-bite-shoulder-3 = жадно впивается зубами в плечо { $target }, сжимая талию и срывая горячий стон.
+rp-interaction-bite-shoulder-4 = резко и властно кусает плечо { $target }, оставляя заметный след и прижимая сильнее.
+rp-interaction-bite-shoulder-5 = сбивчиво выдыхает и цепляется губами за плечо { $target }, прикусывая кожу от избытка чувств.
+
+rp-panel-interaction-squeeze-hips-name = Сжать бёдра
+rp-interaction-squeeze-hips-1 = мягко обхватывает бёдра { $target }, плавно притягивая к себе в такт дыханию.
+rp-interaction-squeeze-hips-2 = игриво сжимает бёдра { $target } и дразняще покачивает в своих руках.
+rp-interaction-squeeze-hips-3 = жадно вцепляется пальцами в бёдра { $target }, плотно притягивая навстречу каждому движению.
+rp-interaction-squeeze-hips-4 = жёстко фиксирует бёдра { $target } сильной хваткой, полностью задавая глубину и ритм.
+rp-interaction-squeeze-hips-5 = цепляется за бёдра { $target }, доверчиво подстраиваясь под заданный темп.
+
+rp-panel-interaction-trace-back-nails-name = Провести ногтями по спине
+rp-interaction-trace-back-nails-1 = нежно скользит кончиками ногтей вдоль спины { $target }, вызывая волну мурашек.
+rp-interaction-trace-back-nails-2 = дразняще проводит ногтями от лопаток до поясницы { $target }, ловя резкую дрожь.
+rp-interaction-trace-back-nails-3 = горячо ведёт ногтями по всей спине { $target }, впиваясь сильнее на каждом выдохе.
+rp-interaction-trace-back-nails-4 = резко полосует ногтями по спине { $target }, крепко прижимая к себе на пике напряжения.
+rp-interaction-trace-back-nails-5 = судорожно проводит ногтями по спине { $target }, цепляясь от накрывающего жара.
+
+rp-panel-interaction-intimacy-on-top-name = Оказаться сверху
+rp-interaction-intimacy-on-top-1 = плавно устраивается сверху на { $target }, двигаясь мягко и ловя каждый ответный вздох.
+rp-interaction-intimacy-on-top-2 = игриво забирает инициативу сверху на { $target }, то ускоряя, то дразняще замедляя ритм.
+rp-interaction-intimacy-on-top-3 = горячо двигается сверху на { $target }, опираясь ладонями о грудь и теряя счёт времени.
+rp-interaction-intimacy-on-top-4 = властно задаёт сверху на { $target } глубокий, бескомпромиссный темп, не давая передышки.
+rp-interaction-intimacy-on-top-5 = устраивается сверху на { $target }, доверчиво ловя руки на своих бёдрах и отдаваясь ритму.
+
+rp-panel-interaction-intimacy-from-behind-name = Близость сзади
+rp-interaction-intimacy-from-behind-1 = прижимается к { $target } сзади, бережно обнимая за талию и задавая мягкий, глубокий ритм.
+rp-interaction-intimacy-from-behind-2 = игриво притягивает { $target } к себе сзади, дразняще меняя темп и шепча на ухо.
+rp-interaction-intimacy-from-behind-3 = горячо овладевает { $target } сзади, крепко удерживая за бёдра и срывая сбивчивые стоны.
+rp-interaction-intimacy-from-behind-4 = жёстко фиксирует { $target } сзади за бёдра и плечи, задавая резкий, неумолимый темп.
+rp-interaction-intimacy-from-behind-5 = прижимается к { $target } сзади, сбивчиво дыша в шею и растворяясь в каждом движении.
+
+rp-panel-interaction-intimacy-slow-deep-name = Медленный глубокий ритм
+rp-interaction-intimacy-slow-deep-1 = замедляет движения с { $target } до тягучего, глубокого ритма, смакуя каждую секунду близости.
+rp-interaction-intimacy-slow-deep-2 = нарочно замедляет темп с { $target }, дразняще растягивая каждое глубокое движение.
+rp-interaction-intimacy-slow-deep-3 = двигается с { $target } медленно и до предела глубоко, срывая долгие горячие выдохи.
+rp-interaction-intimacy-slow-deep-4 = властно удерживает { $target } в тягучем, тяжелом и глубоком ритме, не давая ускориться.
+rp-interaction-intimacy-slow-deep-5 = покорно растворяется в медленном, глубоком ритме с { $target }, едва сдерживая дрожь.
+
+rp-panel-interaction-intimacy-fast-tempo-name = Ускорить темп
+rp-interaction-intimacy-fast-tempo-1 = плавно, но настойчиво ускоряет ритм с { $target }, прижимаясь ближе с каждым выдохом.
+rp-interaction-intimacy-fast-tempo-2 = с азартной искрой резко ускоряет темп с { $target }, выбивая сбивчивый смешок и стон.
+rp-interaction-intimacy-fast-tempo-3 = срывается с { $target } в быстрый, жадный и безостановочный ритм на самой грани.
+rp-interaction-intimacy-fast-tempo-4 = жёстко взвинчивает темп с { $target } до предела, крепко держа и не давая перевести дух.
+rp-interaction-intimacy-fast-tempo-5 = отчаянно ускоряет движения навстречу { $target }, задыхаясь и теряя остатки сдержанности.
+
+rp-panel-interaction-intimacy-grind-name = Прижаться бёдрами вплотную
+rp-interaction-intimacy-grind-1 = нежно и плотно прижимается бёдрами к { $target }, медленно двигаясь в тесном контакте.
+rp-interaction-intimacy-grind-2 = игриво и дразняще трётся бёдрами о { $target }, с лукавым взглядом ловя нарастающий жар.
+rp-interaction-intimacy-grind-3 = жадно вжимается бёдрами в { $target }, двигаясь всё быстрее и срывая горячее дыхание.
+rp-interaction-intimacy-grind-4 = властно прижимает { $target } к себе вплотную, не оставляя зазора и диктуя ритм бёдрами.
+rp-interaction-intimacy-grind-5 = покорно прижимается к { $target } вплотную, двигаясь навстречу в сладкой дрожи.
+
+rp-panel-interaction-intimacy-breathless-hold-name = Удержать на грани
+rp-interaction-intimacy-breathless-hold-1 = крепко прижимает { $target } к себе на самом пике, замирая и ловя каждый дрожащий выдох.
+rp-interaction-intimacy-breathless-hold-2 = дразняще удерживает { $target } прямо на самой грани, не позволяя сделать последний шаг.
+rp-interaction-intimacy-breathless-hold-3 = вжимается в { $target } до предела, задыхаясь в унисон на самом гребне волны.
+rp-interaction-intimacy-breathless-hold-4 = властно фиксирует { $target } на самой грани срыва, наслаждаясь полной потерей контроля.
+rp-interaction-intimacy-breathless-hold-5 = судорожно цепляется за { $target } на самой грани, сбиваясь с дыхания и дрожа всем телом.
+
+rp-panel-interaction-solo-tease-edge-name = Дразнить себя на грани
+rp-interaction-solo-tease-edge-self-1 = нежно доводит себя почти до самой грани и мягко замедляется, смакуя тёплую дрожь.
+rp-interaction-solo-tease-edge-self-2 = игриво дразнит себя на самом пределе, нарочно делая паузу со сбивчивым смешком.
+rp-interaction-solo-tease-edge-self-3 = горячо и нетерпеливо подводит себя к самому пику, замирая в шаге от разрядки.
+rp-interaction-solo-tease-edge-self-4 = жёстко проверяет собственную выдержку, удерживая себя на самой грани срыва.
+rp-interaction-solo-tease-edge-self-5 = робко и сбивчиво подбирается к самому краю, едва сдерживая сорванный вздох.
+
+rp-panel-interaction-solo-arch-moan-name = Выгнуться со стоном
+rp-interaction-solo-arch-moan-self-1 = плавно выгибается и срывается на тихий, сладкий стон, прикрыв глаза.
+rp-interaction-solo-arch-moan-self-2 = игриво прогибается в спине и отпускает томный, дразнящий стон в тишину.
+rp-interaction-solo-arch-moan-self-3 = резко выгибается от накрывающей волны и громко, горячо стонет.
+rp-interaction-solo-arch-moan-self-4 = напрягается всем телом, запрокидывает голову и срывается на низкий, хриплый стон.
+rp-interaction-solo-arch-moan-self-5 = дрожит всем телом, беспомощно выгибаясь и издавая тонкий, сбивчивый стон.

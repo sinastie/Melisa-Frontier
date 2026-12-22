@@ -72,7 +72,14 @@ public sealed partial class RpPanelSystem
         }
     }
 
-    private string PickPhrase(LocalizedDatasetPrototype dataset, EntityUid user, EntityUid? target)
+    private string PickPhrase(
+        LocalizedDatasetPrototype dataset,
+        EntityUid user,
+        EntityUid? target,
+        bool erp = false,
+        int dominance = 0,
+        RpErpMood mood = RpErpMood.Passionate,
+        float arousal = 0f)
     {
         var name = target == null ? string.Empty : Identity.Name(target.Value, EntityManager, user);
 
@@ -85,7 +92,101 @@ public sealed partial class RpPanelSystem
                 return _random.Pick(fitting).Text.Replace(RpCustomEmote.TargetPlaceholder, name);
         }
 
-        return Loc.GetString(_random.Pick(dataset.Values), ("target", name));
+        if (!erp || dataset.Values.Count == 0)
+            return Loc.GetString(_random.Pick(dataset.Values), ("target", name));
+
+        var coreKey = PickErpCoreKey(dataset.Values, dominance, mood);
+        var core = Loc.GetString(coreKey, ("target", name));
+        if (target == null)
+            return core;
+
+        var tailKey = PickErpTailKey(user == target.Value, dominance, mood, arousal);
+        if (!Loc.TryGetString(tailKey, out var tail) || string.IsNullOrWhiteSpace(tail))
+            return core;
+
+        return string.Concat(core.TrimEnd().TrimEnd('.', '!'), ", ", tail);
+    }
+
+    private string PickErpCoreKey(IReadOnlyList<string> values, int dominance, RpErpMood mood)
+    {
+        if (values.Count < 5)
+            return _random.Pick(values);
+
+        var moodIndex = mood switch
+        {
+            RpErpMood.Tender => 0,
+            RpErpMood.Playful => 1,
+            RpErpMood.Passionate => 2,
+            RpErpMood.Rough => 3,
+            _ => 2,
+        };
+
+        int index;
+        if (dominance <= -70)
+        {
+            index = _random.Prob(0.75f) ? 4 : mood == RpErpMood.Rough ? 2 : moodIndex;
+        }
+        else if (dominance <= -35)
+        {
+            index = _random.Prob(0.55f) ? 4 : mood == RpErpMood.Rough ? 2 : moodIndex;
+        }
+        else if (dominance >= 70)
+        {
+            index = _random.Prob(0.8f) ? 3 : mood == RpErpMood.Rough ? 2 : moodIndex;
+        }
+        else if (dominance >= 35)
+        {
+            index = mood == RpErpMood.Rough
+                ? _random.Prob(0.85f) ? 3 : 2
+                : _random.Prob(0.5f) ? 3 : moodIndex;
+        }
+        else
+        {
+            if (_random.Prob(0.78f))
+            {
+                index = moodIndex;
+            }
+            else
+            {
+                index = mood switch
+                {
+                    RpErpMood.Tender => 2,
+                    RpErpMood.Playful => _random.Prob(0.5f) ? 0 : 2,
+                    RpErpMood.Passionate => _random.Prob(0.5f) ? 0 : 3,
+                    RpErpMood.Rough => 2,
+                    _ => 2,
+                };
+            }
+        }
+
+        return values[Math.Clamp(index, 0, values.Count - 1)];
+    }
+
+    private string PickErpTailKey(bool self, int dominance, RpErpMood mood, float arousal)
+    {
+        var prefix = self ? "rp-erp-self-tail" : "rp-erp-tail";
+        var stance = dominance switch
+        {
+            <= -35 => "sub",
+            >= 35 => "dom",
+            _ => "eq",
+        };
+        var moodSlug = mood switch
+        {
+            RpErpMood.Tender => "tender",
+            RpErpMood.Playful => "playful",
+            RpErpMood.Passionate => "passionate",
+            RpErpMood.Rough => "rough",
+            _ => "passionate",
+        };
+        var tier = arousal switch
+        {
+            >= 65f => "high",
+            >= 30f => "mid",
+            _ => "low",
+        };
+        var variant = _random.Next(1, 4);
+        return $"{prefix}-{stance}-{moodSlug}-{tier}-{variant}";
     }
 
     private Sex? GetSex(EntityUid uid)

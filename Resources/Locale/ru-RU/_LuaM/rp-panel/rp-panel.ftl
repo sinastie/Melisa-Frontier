@@ -86,3 +86,32 @@ rp-panel-category-hands-name = Руки
 rp-panel-category-tail-name = Хвост
 rp-panel-category-wings-name = Крылья
 rp-panel-category-chassis-name = Корпус
+rp-panel-category-foreplay-name = Прелюдия
+rp-panel-category-dominance-name = Доминирование
+rp-panel-category-caresses-name = Ласки
+
+rp-panel-dominance-label = Поведение
+rp-panel-dominance-tooltip = Влияет на подачу 18+ фраз: от подчинения до уверенного доминирования.
+rp-panel-dominance-submissive = Покорно
+rp-panel-dominance-yielding = Уступчиво
+rp-panel-dominance-equal = На равных
+rp-panel-dominance-leading = Ведуще
+rp-panel-dominance-dominant = Доминантно
+
+rp-panel-mood-label = Настроение
+rp-panel-mood-tender = Нежно
+rp-panel-mood-tender-tooltip = Мягкая, бережная и тёплая подача действий.
+rp-panel-mood-playful = Игриво
+rp-panel-mood-playful-tooltip = Дразнящая, озорная и флиртующая подача.
+rp-panel-mood-passionate = Страстно
+rp-panel-mood-passionate-tooltip = Горячая, жадная и интенсивная подача.
+rp-panel-mood-rough = Жёстко
+rp-panel-mood-rough-tooltip = Резкая, властная и напористая подача.
+
+rp-panel-arousal-self = Вы
+rp-panel-arousal-self-tooltip = Ваш текущий уровень возбуждения. Можно подстроить ползунком.
+rp-panel-arousal-target = Цель
+rp-panel-arousal-rest = Передышка ({ $seconds } с)
+rp-panel-arousal-stage-low = Спокойно
+rp-panel-arousal-stage-mid = Разогрето
+rp-panel-arousal-stage-high = На пределе

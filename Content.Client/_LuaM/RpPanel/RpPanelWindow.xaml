@@ -4,8 +4,8 @@
                HeaderClass="DS14MenuHeader"
                TitleClass="DS14MenuTitle"
                Title="{Loc rp-panel-title}"
-               MinSize="520 560"
-               SetSize="560 700">
+               MinSize="520 600"
+               SetSize="560 760">
     <PanelContainer Name="Shell" StyleClasses="DS14MenuShell" HorizontalExpand="True" VerticalExpand="True">
         <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8">
             <BoxContainer Orientation="Horizontal" SeparationOverride="6">
@@ -41,22 +41,81 @@
             </PanelContainer>
 
             <PanelContainer Name="ArousalPanel" StyleClasses="RpPanelSectionErp" HorizontalExpand="True" Visible="False">
-                <BoxContainer Orientation="Vertical" Margin="10 6" SeparationOverride="4">
+                <BoxContainer Orientation="Vertical" Margin="10 8" SeparationOverride="6">
                     <BoxContainer Orientation="Horizontal" SeparationOverride="8">
-                        <Label Text="{Loc rp-panel-arousal-self}" StyleClasses="RpPanelMuted" MinWidth="80"/>
-                        <ProgressBar Name="SelfArousalBar"
-                                     MaxValue="100"
-                                     MinHeight="10"
-                                     HorizontalExpand="True"
-                                     VerticalAlignment="Center"/>
+                        <Label Text="{Loc rp-panel-dominance-label}" StyleClasses="RpPanelMuted" MinWidth="90" VerticalAlignment="Center"/>
+                        <Slider Name="DominanceSlider"
+                                StyleClasses="RpPanelSliderErp"
+                                MinValue="-100"
+                                MaxValue="100"
+                                Rounded="True"
+                                MinHeight="18"
+                                HorizontalExpand="True"
+                                VerticalAlignment="Center"
+                                ToolTip="{Loc rp-panel-dominance-tooltip}"/>
+                        <Label Name="DominanceValueLabel"
+                               StyleClasses="RpPanelText"
+                               MinWidth="132"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"/>
                     </BoxContainer>
+
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Label Text="{Loc rp-panel-mood-label}" StyleClasses="RpPanelMuted" MinWidth="90" VerticalAlignment="Center"/>
+                        <WrapContainer LayoutAxis="Horizontal" SeparationOverride="4" CrossSeparationOverride="4" HorizontalExpand="True">
+                            <Button Name="MoodTenderButton"
+                                    StyleClasses="RpPanelButtonErp"
+                                    ToggleMode="True"
+                                    Text="{Loc rp-panel-mood-tender}"
+                                    ToolTip="{Loc rp-panel-mood-tender-tooltip}"/>
+                            <Button Name="MoodPlayfulButton"
+                                    StyleClasses="RpPanelButtonErp"
+                                    ToggleMode="True"
+                                    Text="{Loc rp-panel-mood-playful}"
+                                    ToolTip="{Loc rp-panel-mood-playful-tooltip}"/>
+                            <Button Name="MoodPassionateButton"
+                                    StyleClasses="RpPanelButtonErp"
+                                    ToggleMode="True"
+                                    Text="{Loc rp-panel-mood-passionate}"
+                                    ToolTip="{Loc rp-panel-mood-passionate-tooltip}"/>
+                            <Button Name="MoodRoughButton"
+                                    StyleClasses="RpPanelButtonErp"
+                                    ToggleMode="True"
+                                    Text="{Loc rp-panel-mood-rough}"
+                                    ToolTip="{Loc rp-panel-mood-rough-tooltip}"/>
+                        </WrapContainer>
+                    </BoxContainer>
+
+                    <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+                        <Label Text="{Loc rp-panel-arousal-self}" StyleClasses="RpPanelMuted" MinWidth="90" VerticalAlignment="Center"/>
+                        <Slider Name="SelfArousalSlider"
+                                StyleClasses="RpPanelSliderErp"
+                                MinValue="0"
+                                MaxValue="99"
+                                Rounded="True"
+                                MinHeight="18"
+                                HorizontalExpand="True"
+                                VerticalAlignment="Center"
+                                ToolTip="{Loc rp-panel-arousal-self-tooltip}"/>
+                        <Label Name="SelfArousalValueLabel"
+                               StyleClasses="RpPanelText"
+                               MinWidth="132"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"/>
+                    </BoxContainer>
+
                     <BoxContainer Name="TargetArousalRow" Orientation="Horizontal" SeparationOverride="8">
-                        <Label Text="{Loc rp-panel-arousal-target}" StyleClasses="RpPanelMuted" MinWidth="80"/>
+                        <Label Text="{Loc rp-panel-arousal-target}" StyleClasses="RpPanelMuted" MinWidth="90" VerticalAlignment="Center"/>
                         <ProgressBar Name="TargetArousalBar"
                                      MaxValue="100"
-                                     MinHeight="10"
+                                     MinHeight="12"
                                      HorizontalExpand="True"
                                      VerticalAlignment="Center"/>
+                        <Label Name="TargetArousalValueLabel"
+                               StyleClasses="RpPanelMuted"
+                               MinWidth="132"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"/>
                     </BoxContainer>
                 </BoxContainer>
             </PanelContainer>

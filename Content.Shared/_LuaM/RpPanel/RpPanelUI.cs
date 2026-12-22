@@ -9,6 +9,15 @@ public enum RpPanelKey : byte
 }
 
 [Serializable, NetSerializable]
+public enum RpErpMood : byte
+{
+    Tender = 0,
+    Playful = 1,
+    Passionate = 2,
+    Rough = 3,
+}
+
+[Serializable, NetSerializable]
 public sealed class RpPanelBuiState(NetEntity user, NetEntity target, bool erp) : BoundUserInterfaceState
 {
     public NetEntity User { get; } = user;
@@ -17,10 +26,22 @@ public sealed class RpPanelBuiState(NetEntity user, NetEntity target, bool erp) 
 }
 
 [Serializable, NetSerializable]
-public sealed class RpPanelSendMessage(string interaction, bool privateMode) : BoundUserInterfaceMessage
+public sealed class RpPanelSendMessage(
+    string interaction,
+    bool privateMode,
+    int dominance = 0,
+    RpErpMood mood = RpErpMood.Passionate) : BoundUserInterfaceMessage
 {
     public readonly string Interaction = interaction;
     public readonly bool PrivateMode = privateMode;
+    public readonly int Dominance = Math.Clamp(dominance, -100, 100);
+    public readonly RpErpMood Mood = mood;
+}
+
+[Serializable, NetSerializable]
+public sealed class RpPanelSetArousalMessage(float value) : BoundUserInterfaceMessage
+{
+    public readonly float Value = value;
 }
 
 [Serializable, NetSerializable]

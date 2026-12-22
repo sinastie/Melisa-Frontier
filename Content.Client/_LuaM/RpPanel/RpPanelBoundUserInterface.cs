@@ -13,8 +13,12 @@ public sealed class RpPanelBoundUserInterface(EntityUid owner, Enum uiKey) : Bou
         base.Open();
 
         _menu = this.CreateWindow<RpPanelWindow>();
-        _menu.OnSendEmote += (interaction, privateMode) => SendMessage(new RpPanelSendMessage(interaction, privateMode));
-        _menu.OnSendCustomEmote += (emote, privateMode) => SendMessage(new RpPanelCustomEmoteMessage(emote, privateMode));
+        _menu.OnSendEmote += (interaction, privateMode, dominance, mood) =>
+            SendMessage(new RpPanelSendMessage(interaction, privateMode, dominance, mood));
+        _menu.OnSendCustomEmote += (emote, privateMode) =>
+            SendMessage(new RpPanelCustomEmoteMessage(emote, privateMode));
+        _menu.OnSetArousal += value =>
+            SendMessage(new RpPanelSetArousalMessage(value));
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

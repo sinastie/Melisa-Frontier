@@ -85,3 +85,35 @@ rp-panel-category-hands-name = Hands
 rp-panel-category-tail-name = Tail
 rp-panel-category-wings-name = Wings
 rp-panel-category-chassis-name = Chassis
+rp-panel-category-foreplay-name = Foreplay
+rp-panel-category-dominance-name = Dominance
+rp-panel-category-caresses-name = Caresses
+rp-panel-category-intimacy-name = Intimacy
+rp-panel-category-spanks-name = Spanks
+rp-panel-category-solo-name = Solo
+
+rp-panel-dominance-label = Stance
+rp-panel-dominance-tooltip = Shapes 18+ phrasing from submissive to dominant.
+rp-panel-dominance-submissive = Submissive
+rp-panel-dominance-yielding = Yielding
+rp-panel-dominance-equal = Equal
+rp-panel-dominance-leading = Leading
+rp-panel-dominance-dominant = Dominant
+
+rp-panel-mood-label = Mood
+rp-panel-mood-tender = Tender
+rp-panel-mood-tender-tooltip = Soft, gentle and warm phrasing.
+rp-panel-mood-playful = Playful
+rp-panel-mood-playful-tooltip = Teasing, cheeky and flirtatious phrasing.
+rp-panel-mood-passionate = Passionate
+rp-panel-mood-passionate-tooltip = Intense, breathless and eager phrasing.
+rp-panel-mood-rough = Rough
+rp-panel-mood-rough-tooltip = Bold, forceful and commanding phrasing.
+
+rp-panel-arousal-self = You
+rp-panel-arousal-self-tooltip = Your current arousal level. Can be adjusted with the slider.
+rp-panel-arousal-target = Target
+rp-panel-arousal-rest = Resting ({ $seconds } s)
+rp-panel-arousal-stage-low = Calm
+rp-panel-arousal-stage-mid = Warmed up
+rp-panel-arousal-stage-high = On the edge
