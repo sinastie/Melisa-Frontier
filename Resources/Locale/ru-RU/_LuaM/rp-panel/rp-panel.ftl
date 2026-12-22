@@ -108,9 +108,7 @@ rp-panel-mood-passionate-tooltip = Горячая, жадная и интенс�
 rp-panel-mood-rough = Жёстко
 rp-panel-mood-rough-tooltip = Резкая, властная и напористая подача.
 
-rp-panel-arousal-self = Вы
 rp-panel-arousal-self-tooltip = Ваш текущий уровень возбуждения. Можно подстроить ползунком.
-rp-panel-arousal-target = Цель
 rp-panel-arousal-rest = Передышка ({ $seconds } с)
 rp-panel-arousal-stage-low = Спокойно
 rp-panel-arousal-stage-mid = Разогрето
