@@ -33,6 +33,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
 
     private const string FavoritesCategoryId = "Favorites";
     private const string CustomCategoryId = "Custom";
+    private const int UnfitLines = 14;
     private const string StarIcon = "/Textures/Interface/NavMap/beveled_star.png";
     private const string EditIcon = "/Textures/Interface/VerbIcons/settings.svg.192dpi.png";
 
@@ -44,6 +45,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
     private readonly SharedInteractionSystem _interaction;
     private readonly MobStateSystem _mobState;
     private readonly RpPanelCatalogSystem _catalog;
+    private readonly RpStateSystem _states;
 
     private readonly Dictionary<float, bool> _rangeCache = new();
     private readonly HashSet<string> _openedCategories = new();
@@ -52,6 +54,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
     private readonly HashSet<string> _favorites = new();
     private readonly List<RpCustomEmote> _customEmotes;
     private readonly List<RpCustomEmote> _availableCustomEmotes = new();
+    private readonly List<string> _unfit = new();
 
     private TimeSpan _lastInteractionUpdate = TimeSpan.Zero;
     private TimeSpan _lastCooldownUpdate = TimeSpan.Zero;
@@ -86,6 +89,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
         _interaction = _entManager.System<SharedInteractionSystem>();
         _mobState = _entManager.System<MobStateSystem>();
         _catalog = _entManager.System<RpPanelCatalogSystem>();
+        _states = _entManager.System<RpStateSystem>();
 
         TargetView.OverrideDirection = Direction.South;
 
@@ -191,6 +195,9 @@ public sealed partial class RpPanelWindow : DefaultWindow
             TargetView.SetEntity(null);
             HeaderLabel.Text = string.Empty;
             HeaderLabel.ToolTip = null;
+            StateLabel.Text = string.Empty;
+            StateLabel.ToolTip = null;
+            _unfit.Clear();
             _incapacitated = false;
             _availableCustomEmotes.Clear();
             ReloadInteractions(new List<RpInteraction>());
@@ -441,6 +448,8 @@ public sealed partial class RpPanelWindow : DefaultWindow
             .Select(interaction => interaction.ID)
             .ToList();
 
+        UpdateResults(interactions.Count + _availableCustomEmotes.Count);
+
         interactionIds.Sort();
         interactionIds.AddRange(_availableCustomEmotes.Select(GetCustomEmoteKey));
 
@@ -458,9 +467,13 @@ public sealed partial class RpPanelWindow : DefaultWindow
 
         _rangeCache.Clear();
         _availableCustomEmotes.Clear();
+        _unfit.Clear();
         _incapacitated = _mobState.IsIncapacitated(user) || _mobState.IsIncapacitated(target);
-        if (_incapacitated)
+        if (_incapacitated || _entManager.Deleted(user) || _entManager.Deleted(target))
             return interactions;
+
+        var scene = _states.GetScene(user, target);
+        UpdateScene(scene, user == target);
 
         foreach (var interaction in _catalog.Interactions)
         {
@@ -469,6 +482,12 @@ public sealed partial class RpPanelWindow : DefaultWindow
 
             if (!InteractionMatchesSearch(interaction, searchText))
                 continue;
+
+            if (!interaction.FitsScene(scene))
+            {
+                _unfit.Add(Loc.GetString("rp-panel-unfit-line", ("name", interaction.Name), ("reason", interaction.DescribeUnmet(scene))));
+                continue;
+            }
 
             interactions.Add(interaction);
         }
@@ -814,9 +833,35 @@ public sealed partial class RpPanelWindow : DefaultWindow
             ("max", RpCustomEmote.MaxCount));
     }
 
+    private void UpdateScene(RpScene scene, bool self)
+    {
+        var target = Loc.GetString("rp-panel-state-target", ("states", RpStateRule.Summarize(scene.Target)));
+        var user = Loc.GetString("rp-panel-state-user", ("states", RpStateRule.Summarize(scene.User)));
+        StateLabel.Text = self ? user : $"{target}. {user}";
+        StateLabel.ToolTip = self ? user : $"{target}\n{user}";
+    }
+
+    private void UpdateResults(int interactionCount)
+    {
+        var count = Loc.GetString("rp-panel-results", ("count", interactionCount));
+        if (_unfit.Count == 0)
+        {
+            ResultsLabel.Text = count;
+            ResultsLabel.ToolTip = null;
+            return;
+        }
+
+        ResultsLabel.Text = $"{count}. {Loc.GetString("rp-panel-unfit", ("count", _unfit.Count))}";
+        var lines = _unfit.Take(UnfitLines).ToList();
+        if (_unfit.Count > UnfitLines)
+            lines.Add(Loc.GetString("rp-panel-unfit-more", ("count", _unfit.Count - UnfitLines)));
+
+        ResultsLabel.ToolTip = string.Join("\n", lines);
+    }
+
     private void UpdateCatalogSummary(int interactionCount)
     {
-        ResultsLabel.Text = Loc.GetString("rp-panel-results", ("count", interactionCount));
+        UpdateResults(interactionCount);
 
         var hasInteractions = interactionCount > 0;
         InteractionScroll.Visible = hasInteractions;

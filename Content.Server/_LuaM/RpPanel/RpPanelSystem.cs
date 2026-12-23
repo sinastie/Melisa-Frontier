@@ -45,6 +45,7 @@ public sealed partial class RpPanelSystem : EntitySystem
     [Dependency] private MobStateSystem _mobState = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private RpPanelCatalogSystem _catalog = default!;
+    [Dependency] private RpStateSystem _states = default!;
 
     private static readonly SpriteSpecifier VerbIcon =
         new SpriteSpecifier.Texture(new ResPath("/Textures/_LuaM/Interface/RpPanel/friendly.png"));
@@ -211,6 +212,13 @@ public sealed partial class RpPanelSystem : EntitySystem
         var self = user == target;
         if (!interaction.Climax && !interaction.IsFor(self))
             return false;
+
+        var scene = _states.GetScene(user, target);
+        if (!interaction.FitsScene(scene))
+        {
+            _popup.PopupEntity(Loc.GetString("rp-panel-state-unfit", ("reason", interaction.DescribeUnmet(scene))), user, user, PopupType.SmallCaution);
+            return false;
+        }
 
         var privateFilter = privateMode ? Filter.Entities(user, target) : null;
         var dominance = Math.Clamp(dominanceOverride ?? GetErpDominance(user), -100, 100);

@@ -16,6 +16,7 @@
     inverted: true
     species:
     - IPC
+  userState: freeMouth
 
 - type: rpInteraction
   id: StretchNeck
@@ -59,3 +60,4 @@
     collection: RpFriction
   messages: RpAdjustCollarMessages
   icon: _LuaM/Interface/RpPanel/pat_neck.png
+  targetState: dressed

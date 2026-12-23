@@ -36,6 +36,11 @@
                                StyleClasses="DS14MenuTitle"
                                ClipText="True"
                                HorizontalExpand="True"/>
+                        <Label Name="StateLabel"
+                               StyleClasses="RpPanelMuted"
+                               ClipText="True"
+                               MouseFilter="Pass"
+                               HorizontalExpand="True"/>
                     </BoxContainer>
                 </BoxContainer>
             </PanelContainer>
@@ -154,6 +159,7 @@
             </BoxContainer>
 
             <Label Name="ResultsLabel"
+                   MouseFilter="Pass"
                    StyleClasses="RpPanelMuted"
                    HorizontalAlignment="Center"/>
 

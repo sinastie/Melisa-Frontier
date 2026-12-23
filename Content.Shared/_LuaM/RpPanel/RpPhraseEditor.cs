@@ -23,11 +23,26 @@ public enum RpPhraseSex : byte
 }
 
 [Serializable, NetSerializable]
-public sealed record RpPhrase(string Text, RpPhraseSex User = RpPhraseSex.Any, RpPhraseSex Target = RpPhraseSex.Any)
+public sealed record RpPhrase(
+    string Text,
+    RpPhraseSex User = RpPhraseSex.Any,
+    RpPhraseSex Target = RpPhraseSex.Any,
+    string? UserState = null,
+    string? TargetState = null)
 {
-    public bool Fits(Sex? user, Sex? target)
+    public bool HasState => UserState != null || TargetState != null;
+
+    public bool Fits(Sex? user, Sex? target, RpScene scene)
     {
-        return Matches(User, user) && Matches(Target, target);
+        return Matches(User, user)
+               && Matches(Target, target)
+               && Matches(UserState, scene.User)
+               && Matches(TargetState, scene.Target);
+    }
+
+    private static bool Matches(string? need, RpState state)
+    {
+        return RpStateRule.TryParse(need, out var rule) && (rule == null || rule.Fits(state));
     }
 
     private static bool Matches(RpPhraseSex need, Sex? sex)

@@ -39,6 +39,8 @@ public sealed class RpInteraction
     public int Order { get; init; }
     public List<RpRequirement>? UserRequirements { get; init; }
     public List<RpRequirement>? TargetRequirements { get; init; }
+    public RpStateRule? UserRule { get; init; }
+    public RpStateRule? TargetRule { get; init; }
 
     public bool IsFor(bool self)
     {
@@ -48,6 +50,24 @@ public sealed class RpInteraction
     public string GetSet(bool self)
     {
         return self ? SelfSet : TargetSet;
+    }
+
+    public bool FitsScene(RpScene scene)
+    {
+        return (UserRule == null || UserRule.Fits(scene.User))
+               && (TargetRule == null || TargetRule.Fits(scene.Target));
+    }
+
+    public string DescribeUnmet(RpScene scene)
+    {
+        var parts = new List<string>();
+        if (UserRule != null && !UserRule.Fits(scene.User))
+            parts.Add(Loc.GetString("rp-state-need-user", ("states", UserRule.Describe(scene.User))));
+
+        if (TargetRule != null && !TargetRule.Fits(scene.Target))
+            parts.Add(Loc.GetString("rp-state-need-target", ("states", TargetRule.Describe(scene.Target))));
+
+        return string.Join("; ", parts);
     }
 }
 
@@ -76,6 +96,8 @@ public sealed record RpInteractionPatch
     public RpPhraseSex? QuickSex { get; init; }
     public RpPhraseSex? UserSex { get; init; }
     public RpPhraseSex? TargetSex { get; init; }
+    public string? UserState { get; init; }
+    public string? TargetState { get; init; }
     public int? Order { get; init; }
     public bool Hidden { get; init; }
 }

@@ -46,6 +46,7 @@ public sealed partial class RpPanelSystem
         }
 
         var sex = CompOrNull<HumanoidAppearanceComponent>(target)?.Sex;
+        var scene = _states.GetScene(user, target);
         foreach (var interaction in _catalog.Interactions)
         {
             if (!interaction.Quick || interaction.Hidden || !interaction.IsFor(self))
@@ -58,7 +59,8 @@ public sealed partial class RpPanelSystem
                 continue;
 
             if (!_catalog.MeetsRequirements(user, interaction.UserRequirements) ||
-                !_catalog.MeetsRequirements(target, interaction.TargetRequirements))
+                !_catalog.MeetsRequirements(target, interaction.TargetRequirements) ||
+                !interaction.FitsScene(scene))
                 continue;
 
             var id = interaction.ID;

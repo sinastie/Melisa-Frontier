@@ -28,9 +28,9 @@ public sealed class RpPanelCatalogTest
             "Nameless": { "order": 1 }
           },
           "$buttons": {
-            "OilMassage": { "name": "Массаж с маслом", "category": "Massage", "sound": "Pat", "moan": 0.4, "quick": true, "targetSex": "female" },
+            "OilMassage": { "name": "Массаж с маслом", "category": "Massage", "sound": "Pat", "moan": 0.4, "quick": true, "targetSex": "female", "userState": "!sitting", "targetState": "undressed, onBed|onTable" },
             "TailStroke": { "copy": "TailPat", "name": "Гладить хвост", "category": "Massage", "icon": "Objects/Fun/toys.rsi:plushie_h" },
-            "Afterglow": { "name": "Нежиться", "erp": false },
+            "Afterglow": { "name": "Нежиться", "erp": false, "targetState": "flying" },
             "WarmHug": { "name": "Обнять себя", "category": "Torso", "erp": false },
             "TailPat": { "hidden": true },
             "Lost": { "name": "Нет категории", "category": "Nameless" }
@@ -38,7 +38,7 @@ public sealed class RpPanelCatalogTest
           "OilMassage:target": ["разминает {target} спину."],
           "TailStroke:target": ["гладит хвост {target}."],
           "Afterglow:self": ["нежится в одиночестве."],
-          "WarmHug:self": ["обнимает себя за плечи."],
+          "WarmHug:self": ["обнимает себя за плечи.", { "text": "зябко обнимает себя.", "userState": "naked" }],
           "Lost:target": ["теряется."],
           "RpAfterglowMessages": ["обнимает {target}."]
         }
@@ -99,7 +99,13 @@ public sealed class RpPanelCatalogTest
         await client.WaitPost(() => client.System<RpPhraseEditorSystem>()
             .Save("OilMassage:self", [new RpPhrase("растирает плечи маслом.", RpPhraseSex.Female)]));
         await pair.RunTicksSync(10);
-        await server.WaitPost(() => server.System<RpPanelSystem>().ReloadPhrases());
+        await server.WaitAssertion(() =>
+        {
+            var file = server.ResolveDependency<IResourceManager>().UserData.ReadAllText(new ResPath("/rp_phrases.json"));
+            Assert.That(file, Does.Contain("\"userState\": \"naked\""));
+            Assert.That(file, Does.Contain("\"targetState\": \"undressed, onBed|onTable\""));
+            server.System<RpPanelSystem>().ReloadPhrases();
+        });
         await pair.RunTicksSync(10);
 
         var editor = default(RpPhraseEditorTab);
@@ -162,6 +168,10 @@ public sealed class RpPanelCatalogTest
             Assert.That(massage is { Custom: true, Erp: true, Quick: true, ForTarget: true, Hidden: false });
             Assert.That(massage?.Sound, Is.Not.Null);
             Assert.That(massage?.TargetRequirements, Has.One.Matches<RpRequirement>(r => r is SexRequirement { Sex: Sex.Female }));
+            Assert.That(massage?.FitsScene(new RpScene(RpState.Standing, RpState.Undressed | RpState.OnTable)), Is.True);
+            Assert.That(massage?.FitsScene(new RpScene(RpState.Sitting, RpState.Undressed | RpState.OnTable)), Is.False);
+            Assert.That(massage?.FitsScene(new RpScene(RpState.Standing, RpState.Dressed | RpState.OnTable)), Is.False);
+            Assert.That(massage?.FitsScene(new RpScene(RpState.Standing, RpState.Undressed | RpState.Standing)), Is.False);
 
             Assert.That(catalog.TryGetInteraction("TailStroke", out var tail));
             Assert.That(tail is { Custom: true, Erp: false, ForTarget: true, ForSelf: false });
@@ -170,7 +180,7 @@ public sealed class RpPanelCatalogTest
 
             Assert.That(catalog.TryGetInteraction("Afterglow", out var afterglow));
             Assert.That(afterglow?.Name, Is.EqualTo("Нежиться"));
-            Assert.That(afterglow is { Custom: false, Erp: true, ForTarget: true, ForSelf: true });
+            Assert.That(afterglow is { Custom: false, Erp: true, ForTarget: true, ForSelf: true, TargetRule: null });
 
             Assert.That(catalog.TryGetInteraction("TailPat", out var hidden));
             Assert.That(hidden is { Hidden: true });

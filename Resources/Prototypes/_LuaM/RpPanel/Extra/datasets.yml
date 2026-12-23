@@ -1299,3 +1299,123 @@
   values:
     prefix: rp-interaction-solo-arch-moan-self-
     count: 5
+
+- type: localizedDataset
+  id: RpTableLeanMessages
+  values:
+    prefix: rp-interaction-table-lean-
+    count: 5
+
+- type: localizedDataset
+  id: RpTablePressMessages
+  values:
+    prefix: rp-interaction-table-press-
+    count: 5
+
+- type: localizedDataset
+  id: RpTableMakeLoveMessages
+  values:
+    prefix: rp-interaction-table-make-love-
+    count: 5
+
+- type: localizedDataset
+  id: RpWallKissMessages
+  values:
+    prefix: rp-interaction-wall-kiss-
+    count: 5
+
+- type: localizedDataset
+  id: RpWallMakeLoveMessages
+  values:
+    prefix: rp-interaction-wall-make-love-
+    count: 5
+
+- type: localizedDataset
+  id: RpBedCuddleMessages
+  values:
+    prefix: rp-interaction-bed-cuddle-
+    count: 5
+
+- type: localizedDataset
+  id: RpBedMakeLoveMessages
+  values:
+    prefix: rp-interaction-bed-make-love-
+    count: 5
+
+- type: localizedDataset
+  id: RpChairRideMessages
+  values:
+    prefix: rp-interaction-chair-ride-
+    count: 5
+
+- type: localizedDataset
+  id: RpChairMakeLoveMessages
+  values:
+    prefix: rp-interaction-chair-make-love-
+    count: 5
+
+- type: localizedDataset
+  id: RpFloorTangleMessages
+  values:
+    prefix: rp-interaction-floor-tangle-
+    count: 5
+
+- type: localizedDataset
+  id: RpCarryKissMessages
+  values:
+    prefix: rp-interaction-carry-kiss-
+    count: 5
+
+- type: localizedDataset
+  id: RpLingerieTeaseMessages
+  values:
+    prefix: rp-interaction-lingerie-tease-
+    count: 5
+
+- type: localizedDataset
+  id: RpStockingStrokeMessages
+  values:
+    prefix: rp-interaction-stocking-stroke-
+    count: 5
+
+- type: localizedDataset
+  id: RpClothedTeaseMessages
+  values:
+    prefix: rp-interaction-clothed-tease-
+    count: 5
+
+- type: localizedDataset
+  id: RpSkinToSkinMessages
+  values:
+    prefix: rp-interaction-skin-to-skin-
+    count: 5
+
+- type: localizedDataset
+  id: RpEdgeWhisperMessages
+  values:
+    prefix: rp-interaction-edge-whisper-
+    count: 5
+
+- type: localizedDataset
+  id: RpWallPoseSelfMessages
+  values:
+    prefix: rp-interaction-wall-pose-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpTablePoseSelfMessages
+  values:
+    prefix: rp-interaction-table-pose-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpBedPoseSelfMessages
+  values:
+    prefix: rp-interaction-bed-pose-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpLingeriePoseSelfMessages
+  values:
+    prefix: rp-interaction-lingerie-pose-self-
+    count: 5

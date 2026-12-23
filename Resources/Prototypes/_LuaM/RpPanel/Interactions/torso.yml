@@ -49,3 +49,4 @@
     collection: RpClick
   selfMessages: RpBowSelfMessages
   icon: _LuaM/Interface/RpPanel/cool_pose.png
+  userState: standing

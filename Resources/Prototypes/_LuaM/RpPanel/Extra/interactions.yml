@@ -6,6 +6,7 @@
     collection: RpKiss
   messages: RpKissCheekMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: KissForehead
@@ -15,6 +16,7 @@
     collection: RpKiss
   messages: RpKissForeheadMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: KissNose
@@ -24,6 +26,7 @@
     collection: RpKiss
   messages: RpKissNoseMessages
   icon: _LuaM/Interface/RpPanel/friendly_nose_boop.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: PinchCheek
@@ -61,6 +64,7 @@
     collection: RpKiss
   messages: RpBlowKissMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: SmileAt
@@ -77,6 +81,7 @@
   range: 4
   messages: RpStickTongueMessages
   icon: _LuaM/Interface/RpPanel/mewing.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: Stare
@@ -159,6 +164,7 @@
   range: 3
   messages: RpSpitMessages
   icon: _LuaM/Interface/RpPanel/blow_slap.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: Headbutt
@@ -218,6 +224,7 @@
   kind: Soft
   messages: RpBlowInEarMessages
   icon: _LuaM/Interface/RpPanel/pat_ears.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: NuzzleNeck
@@ -297,6 +304,7 @@
     collection: LuaMHug
   messages: RpHugFromBehindMessages
   icon: _LuaM/Interface/RpPanel/hug-wings.png
+  targetState: "!lying"
 
 - type: rpInteraction
   id: Tickle
@@ -333,6 +341,7 @@
     collection: LuaMHug
   messages: RpLiftUpMessages
   icon: _LuaM/Interface/RpPanel/hug-wings.png
+  targetState: "!carried"
 
 - type: rpInteraction
   id: SpinAround
@@ -342,6 +351,8 @@
     collection: LuaMHug
   messages: RpSpinAroundMessages
   icon: _LuaM/Interface/RpPanel/hug-wings.png
+  userState: standing
+  targetState: standing
 
 - type: rpInteraction
   id: Cuddle
@@ -359,6 +370,8 @@
   range: 1.5
   messages: RpDanceMessages
   icon: _LuaM/Interface/RpPanel/cool_pose.png
+  userState: standing
+  targetState: standing
 
 - type: rpInteraction
   id: FixClothes
@@ -368,6 +381,7 @@
     collection: RpFriction
   selfMessages: RpFixClothesSelfMessages
   icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: dressed
 
 - type: rpInteraction
   id: PunchBelly
@@ -395,6 +409,8 @@
     collection: LuaMHug
   messages: RpPiggybackMessages
   icon: _LuaM/Interface/RpPanel/hug-wings.png
+  userState: standing
+  targetState: standing
 
 - type: rpInteraction
   id: ScratchBack
@@ -431,6 +447,7 @@
     collection: RpKiss
   messages: RpKissHandMessages
   icon: _LuaM/Interface/RpPanel/kiss_hand.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: InterlaceFingers
@@ -449,6 +466,7 @@
     collection: RpFriction
   messages: RpReadPalmMessages
   icon: _LuaM/Interface/RpPanel/kiss_hand.png
+  targetState: bareHands
 
 - type: rpInteraction
   id: ThumbWar
@@ -560,6 +578,7 @@
   userRequirements:
   - !type:MarkingCategoryRequirement
     category: Tail
+  userState: standing
 
 - type: rpInteraction
   id: WingShelter
@@ -600,6 +619,8 @@
     collection: RpKiss
   messages: RpKissLipsMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: freeMouth
 
 - type: rpInteraction
   id: FrenchKiss
@@ -611,6 +632,8 @@
     collection: RpKiss
   messages: RpFrenchKissMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: freeMouth
 
 - type: rpInteraction
   id: NibbleLip
@@ -622,6 +645,8 @@
     collection: RpKiss
   messages: RpNibbleLipMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: freeMouth
 
 - type: rpInteraction
   id: TraceLips
@@ -632,6 +657,7 @@
     collection: RpFriction
   messages: RpTraceLipsMessages
   icon: _LuaM/Interface/RpPanel/cheeks_pat.png
+  targetState: freeMouth
 
 - type: rpInteraction
   id: SultryLook
@@ -662,6 +688,7 @@
     collection: RpKiss
   messages: RpKissEyelidsMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: LickCheek
@@ -672,6 +699,7 @@
     collection: RpFriction
   messages: RpLickCheekMessages
   icon: _LuaM/Interface/RpPanel/mewing.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: LickLips
@@ -680,6 +708,7 @@
   erp: true
   selfMessages: RpLickLipsSelfMessages
   icon: _LuaM/Interface/RpPanel/mewing.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: BiteOwnLip
@@ -689,6 +718,7 @@
   quick: true
   selfMessages: RpBiteOwnLipSelfMessages
   icon: _LuaM/Interface/RpPanel/mewing.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: NibbleEar
@@ -700,6 +730,7 @@
     collection: RpKiss
   messages: RpNibbleEarMessages
   icon: _LuaM/Interface/RpPanel/bite_ears.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: DirtyWhisper
@@ -720,6 +751,7 @@
     collection: RpKiss
   messages: RpKissBehindEarMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: BreatheInEar
@@ -729,6 +761,7 @@
   moanChance: 0.2
   messages: RpBreatheInEarMessages
   icon: _LuaM/Interface/RpPanel/pat_ears.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: CaressEars
@@ -752,6 +785,7 @@
     collection: RpKiss
   messages: RpKissNeckMessages
   icon: _LuaM/Interface/RpPanel/bite_neck.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: Hickey
@@ -763,6 +797,7 @@
     collection: RpKiss
   messages: RpHickeyMessages
   icon: _LuaM/Interface/RpPanel/bite_neck.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: LickNeck
@@ -774,6 +809,7 @@
     collection: RpFriction
   messages: RpLickNeckMessages
   icon: _LuaM/Interface/RpPanel/bite_neck.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: NibbleNeck
@@ -785,6 +821,7 @@
     collection: RpKiss
   messages: RpNibbleNeckMessages
   icon: _LuaM/Interface/RpPanel/bite_neck.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: PullByCollar
@@ -797,6 +834,7 @@
     collection: RpFriction
   messages: RpPullByCollarMessages
   icon: _LuaM/Interface/RpPanel/grab_neck.png
+  targetState: dressed
 
 - type: rpInteraction
   id: KissShoulder
@@ -810,6 +848,7 @@
     collection: RpKiss
   messages: RpKissShoulderMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: SlipStrap
@@ -821,6 +860,7 @@
     collection: RpFriction
   messages: RpSlipStrapMessages
   icon: _LuaM/Interface/RpPanel/pat_shoulder.png
+  targetState: dressed
 
 - type: rpInteraction
   id: SensualMassage
@@ -878,6 +918,8 @@
     collection: RpKiss
   messages: RpKissChestMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: bareTop
 
 - type: rpInteraction
   id: KissBelly
@@ -889,6 +931,8 @@
     collection: RpKiss
   messages: RpKissBellyMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: undressed
 
 - type: rpInteraction
   id: Undress
@@ -1028,6 +1072,7 @@
     collection: RpBang
   messages: RpPinToWallMessages
   icon: _LuaM/Interface/RpPanel/push_ups.png
+  targetState: nearWall, standing
 
 - type: rpInteraction
   id: SitOnLap
@@ -1039,6 +1084,7 @@
     collection: RpFriction
   messages: RpSitOnLapMessages
   icon: _LuaM/Interface/RpPanel/hug-wings.png
+  targetState: sitting
 
 - type: rpInteraction
   id: LayDown
@@ -1050,6 +1096,7 @@
     collection: LuaMHug
   messages: RpLayDownMessages
   icon: _LuaM/Interface/RpPanel/push_ups.png
+  targetState: "!lying"
 
 - type: rpInteraction
   id: TraceBody
@@ -1072,6 +1119,8 @@
     collection: RpFriction
   messages: RpLickBodyMessages
   icon: _LuaM/Interface/RpPanel/mewing.png
+  userState: freeMouth
+  targetState: undressed
 
 - type: rpInteraction
   id: Arch
@@ -1108,6 +1157,8 @@
     collection: RpKiss
   messages: RpKissSpineMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: undressed
 
 - type: rpInteraction
   id: ClawBack
@@ -1145,6 +1196,7 @@
   messages: RpSpankPlayfulMessages
   selfMessages: RpSpankPlayfulSelfMessages
   icon: _LuaM/Interface/RpPanel/blow_slap.png
+  targetState: "!sitting"
 
 - type: rpInteraction
   id: SpankHard
@@ -1156,6 +1208,7 @@
     collection: LuaMSpankSeries
   messages: RpSpankHardMessages
   icon: _LuaM/Interface/RpPanel/blow_slap.png
+  targetState: "!sitting"
 
 - type: rpInteraction
   id: SpankLoud
@@ -1168,6 +1221,7 @@
   messages: RpSpankLoudMessages
   selfMessages: RpSpankLoudSelfMessages
   icon: _LuaM/Interface/RpPanel/blow_slap.png
+  targetState: "!sitting"
 
 - type: rpInteraction
   id: SpankGrab
@@ -1180,6 +1234,7 @@
   messages: RpSpankGrabMessages
   selfMessages: RpSpankGrabSelfMessages
   icon: _LuaM/Interface/RpPanel/blow_slap.png
+  targetState: "!sitting"
 
 - type: rpInteraction
   id: SpankTease
@@ -1191,6 +1246,7 @@
     collection: LuaMSpankLight
   messages: RpSpankTeaseMessages
   icon: _LuaM/Interface/RpPanel/blow_slap.png
+  targetState: "!sitting"
 
 - type: rpInteraction
   id: SpankThigh
@@ -1214,6 +1270,7 @@
     collection: RpFriction
   messages: RpGrabButtMessages
   icon: _LuaM/Interface/RpPanel/hug-wings.png
+  targetState: "!sitting"
 
 - type: rpInteraction
   id: StrokeThigh
@@ -1236,6 +1293,8 @@
     collection: RpKiss
   messages: RpKissThighMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: undressed
 
 - type: rpInteraction
   id: KneelBefore
@@ -1244,6 +1303,7 @@
   erp: true
   messages: RpKneelBeforeMessages
   icon: _LuaM/Interface/RpPanel/push_ups.png
+  userState: "!lying"
 
 - type: rpInteraction
   id: KissFingers
@@ -1255,6 +1315,8 @@
     collection: RpKiss
   messages: RpKissFingersMessages
   icon: _LuaM/Interface/RpPanel/kiss_hand.png
+  userState: freeMouth
+  targetState: bareHands
 
 - type: rpInteraction
   id: SuckFinger
@@ -1266,6 +1328,8 @@
     collection: RpKiss
   messages: RpSuckFingerMessages
   icon: _LuaM/Interface/RpPanel/kiss_hand.png
+  userState: freeMouth
+  targetState: bareHands
 
 - type: rpInteraction
   id: GuideHand
@@ -1361,6 +1425,7 @@
   range: 3
   messages: RpInviteToBedMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  targetState: "!onBed"
 
 - type: rpInteraction
   id: PrivateDance
@@ -1371,6 +1436,7 @@
   range: 3
   messages: RpPrivateDanceMessages
   icon: _LuaM/Interface/RpPanel/cool_pose.png
+  userState: standing
 
 - type: rpInteraction
   id: Foreplay
@@ -1393,6 +1459,8 @@
     collection: RpFriction
   messages: RpGentleIntimacyMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: bareBottom
+  targetState: bareBottom
 
 - type: rpInteraction
   id: MakeLove
@@ -1404,6 +1472,8 @@
     collection: RpFriction
   messages: RpMakeLoveMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: bareBottom
+  targetState: bareBottom
 
 - type: rpInteraction
   id: PassionateNight
@@ -1415,6 +1485,8 @@
     collection: RpFriction
   messages: RpPassionateNightMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: bareBottom
+  targetState: bareBottom
 
 - type: rpInteraction
   id: Climax
@@ -1454,6 +1526,8 @@
     collection: RpKiss
   messages: RpKissThighsMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: undressed
 
 - type: rpInteraction
   id: KissBelowNavel
@@ -1473,6 +1547,8 @@
     collection: RpKiss
   messages: RpKissBelowNavelMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: undressed
 
 - type: rpInteraction
   id: TeaseWithTongue
@@ -1492,6 +1568,8 @@
     collection: RpKiss
   messages: RpTeaseWithTongueMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: freeMouth
+  targetState: bareBottom
 
 - type: rpInteraction
   id: KissTip
@@ -1511,6 +1589,8 @@
     collection: RpKiss
   messages: RpKissTipMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: bareBottom
 
 - type: rpInteraction
   id: LickShaft
@@ -1530,6 +1610,8 @@
     collection: RpKiss
   messages: RpLickShaftMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: freeMouth
+  targetState: bareBottom
 
 - type: rpInteraction
   id: CaressBalls
@@ -1549,6 +1631,7 @@
     collection: RpKiss
   messages: RpCaressBallsMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  targetState: bareBottom
 
 - type: rpInteraction
   id: TakeInMouth
@@ -1568,6 +1651,8 @@
     collection: RpKiss
   messages: RpTakeInMouthMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: freeMouth
+  targetState: bareBottom
 
 - type: rpInteraction
   id: SlowBlowjob
@@ -1587,6 +1672,8 @@
     collection: RpFriction
   messages: RpSlowBlowjobMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: freeMouth
+  targetState: bareBottom
 
 - type: rpInteraction
   id: DeepThroat
@@ -1606,6 +1693,8 @@
     collection: RpFriction
   messages: RpDeepThroatMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: freeMouth
+  targetState: bareBottom
 
 - type: rpInteraction
   id: LookUpWhileSucking
@@ -1625,6 +1714,8 @@
     collection: RpKiss
   messages: RpLookUpWhileSuckingMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: freeMouth
+  targetState: bareBottom
 
 - type: rpInteraction
   id: FallAsleepTogether
@@ -1634,6 +1725,8 @@
     collection: LuaMHug
   messages: RpFallAsleepTogetherMessages
   icon: _LuaM/Interface/RpPanel/hug-wings.png
+  userState: lying
+  targetState: lying
 
 - type: rpInteraction
   id: SelfCaress
@@ -1748,6 +1841,7 @@
   erp: true
   selfMessages: RpTouchOwnLipsSelfMessages
   icon: _LuaM/Interface/RpPanel/cheeks_pat.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: BiteFinger
@@ -1756,6 +1850,7 @@
   erp: true
   selfMessages: RpBiteFingerSelfMessages
   icon: _LuaM/Interface/RpPanel/mewing.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: KissOwnWrist
@@ -1766,6 +1861,7 @@
     collection: RpKiss
   selfMessages: RpKissOwnWristSelfMessages
   icon: _LuaM/Interface/RpPanel/kiss_hand.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: BareShoulderSelf
@@ -1777,6 +1873,7 @@
     collection: RpFriction
   selfMessages: RpBareShoulderSelfSelfMessages
   icon: _LuaM/Interface/RpPanel/pat_shoulder.png
+  userState: dressed
 
 - type: rpInteraction
   id: UnbuttonSelf
@@ -1787,6 +1884,7 @@
     collection: RpFriction
   selfMessages: RpUnbuttonSelfSelfMessages
   icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: dressed
 
 - type: rpInteraction
   id: LoosenCollar
@@ -1797,6 +1895,7 @@
     collection: RpFriction
   selfMessages: RpLoosenCollarSelfMessages
   icon: _LuaM/Interface/RpPanel/grab_neck.png
+  userState: dressed
 
 - type: rpInteraction
   id: FanSelf
@@ -1822,6 +1921,7 @@
   erp: true
   selfMessages: RpCrossLegsSelfMessages
   icon: _LuaM/Interface/RpPanel/cool_pose.png
+  userState: sitting
 
 - type: rpInteraction
   id: SeductivePose
@@ -1838,6 +1938,7 @@
   erp: true
   selfMessages: RpSwayHipsSelfMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: standing
 
 - type: rpInteraction
   id: SoloDance
@@ -1846,6 +1947,7 @@
   erp: true
   selfMessages: RpSoloDanceSelfMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: standing
 
 - type: rpInteraction
   id: Daydream
@@ -1915,6 +2017,7 @@
   erp: true
   selfMessages: RpLieInvitinglySelfMessages
   icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: lying
 
 - type: rpInteraction
   id: UnbuttonSlowly
@@ -1927,6 +2030,7 @@
     collection: RpFriction
   messages: RpUnbuttonSlowlyMessages
   icon: _LuaM/Interface/RpPanel/pat_shoulder.png
+  targetState: dressed
 
 - type: rpInteraction
   id: KissCollarbone
@@ -1938,6 +2042,7 @@
     collection: RpKiss
   messages: RpKissCollarboneMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: WhisperDesire
@@ -1958,6 +2063,7 @@
     collection: RpFriction
   messages: RpSlideUnderClothesMessages
   icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+  targetState: dressed
 
 - type: rpInteraction
   id: PullOntoBed
@@ -1969,6 +2075,8 @@
     collection: LuaMHug
   messages: RpPullOntoBedMessages
   icon: _LuaM/Interface/RpPanel/hug-wings.png
+  userState: nearBed
+  targetState: "!onBed"
 
 - type: rpInteraction
   id: HoldChin
@@ -2002,6 +2110,7 @@
     collection: RpFriction
   messages: RpPinToBedMessages
   icon: _LuaM/Interface/RpPanel/grab_neck.png
+  targetState: onBed
 
 - type: rpInteraction
   id: PressAgainstSurface
@@ -2013,6 +2122,7 @@
     collection: RpFriction
   messages: RpPressAgainstSurfaceMessages
   icon: _LuaM/Interface/RpPanel/grab_neck.png
+  targetState: nearWall, standing
 
 - type: rpInteraction
   id: CommandKneel
@@ -2022,6 +2132,7 @@
   moanChance: 0.45
   messages: RpCommandKneelMessages
   icon: _LuaM/Interface/RpPanel/step_on_neck.png
+  targetState: standing|sitting
 
 - type: rpInteraction
   id: ChokeLight
@@ -2044,6 +2155,8 @@
     collection: RpKiss
   messages: RpKissDownBodyMessages
   icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: undressed
 
 - type: rpInteraction
   id: CaressInnerThigh
@@ -2066,6 +2179,7 @@
     collection: RpKiss
   messages: RpBiteShoulderMessages
   icon: _LuaM/Interface/RpPanel/bite_neck.png
+  userState: freeMouth
 
 - type: rpInteraction
   id: SqueezeHips
@@ -2099,6 +2213,8 @@
     collection: RpFriction
   messages: RpIntimacyOnTopMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: bareBottom
+  targetState: bareBottom, lying|sitting|onTable
 
 - type: rpInteraction
   id: IntimacyFromBehind
@@ -2110,6 +2226,8 @@
     collection: RpFriction
   messages: RpIntimacyFromBehindMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: bareBottom
+  targetState: bareBottom
 
 - type: rpInteraction
   id: IntimacySlowDeep
@@ -2121,6 +2239,8 @@
     collection: RpFriction
   messages: RpIntimacySlowDeepMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: bareBottom
+  targetState: bareBottom
 
 - type: rpInteraction
   id: IntimacyFastTempo
@@ -2132,6 +2252,8 @@
     collection: RpFriction
   messages: RpIntimacyFastTempoMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: bareBottom
+  targetState: bareBottom
 
 - type: rpInteraction
   id: IntimacyGrind
@@ -2154,6 +2276,8 @@
     collection: LuaMHug
   messages: RpIntimacyBreathlessHoldMessages
   icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: bareBottom
+  targetState: bareBottom
 
 - type: rpInteraction
   id: SoloTeaseEdge
@@ -2176,3 +2300,251 @@
     collection: RpFriction
   selfMessages: RpSoloArchMoanSelfMessages
   icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: TableLean
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.35
+  sound:
+    collection: LuaMHug
+  messages: RpTableLeanMessages
+  icon: _LuaM/Interface/RpPanel/grab_neck.png
+  userState: standing
+  targetState: nearTable, standing
+
+- type: rpInteraction
+  id: TablePress
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.45
+  sound:
+    collection: RpFriction
+  messages: RpTablePressMessages
+  icon: _LuaM/Interface/RpPanel/grab_neck.png
+  userState: "!onTable"
+  targetState: onTable
+
+- type: rpInteraction
+  id: TableMakeLove
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.85
+  sound:
+    collection: RpFriction
+  messages: RpTableMakeLoveMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: bareBottom
+  targetState: onTable, bareBottom
+
+- type: rpInteraction
+  id: WallKiss
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.35
+  sound:
+    collection: RpKiss
+  messages: RpWallKissMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: standing, freeMouth
+  targetState: nearWall, standing, freeMouth
+
+- type: rpInteraction
+  id: WallMakeLove
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.85
+  sound:
+    collection: RpFriction
+  messages: RpWallMakeLoveMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: standing, bareBottom
+  targetState: nearWall, standing, bareBottom
+
+- type: rpInteraction
+  id: BedCuddle
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.25
+  sound:
+    collection: LuaMHug
+  messages: RpBedCuddleMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+  userState: onBed
+  targetState: onBed
+
+- type: rpInteraction
+  id: BedMakeLove
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.85
+  sound:
+    collection: RpFriction
+  messages: RpBedMakeLoveMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: onBed, bareBottom
+  targetState: onBed, bareBottom
+
+- type: rpInteraction
+  id: ChairRide
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  sound:
+    collection: RpFriction
+  messages: RpChairRideMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: "!lying"
+  targetState: sitting
+
+- type: rpInteraction
+  id: ChairMakeLove
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.85
+  sound:
+    collection: RpFriction
+  messages: RpChairMakeLoveMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: "!lying, bareBottom"
+  targetState: sitting, bareBottom
+
+- type: rpInteraction
+  id: FloorTangle
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  sound:
+    collection: RpFriction
+  messages: RpFloorTangleMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: onFloor
+  targetState: onFloor
+
+- type: rpInteraction
+  id: CarryKiss
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  sound:
+    collection: RpKiss
+  messages: RpCarryKissMessages
+  icon: _LuaM/Interface/RpPanel/kiss.png
+  userState: freeMouth
+  targetState: carried, freeMouth
+
+- type: rpInteraction
+  id: LingerieTease
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  sound:
+    collection: RpFriction
+  messages: RpLingerieTeaseMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+  targetState: underwear
+
+- type: rpInteraction
+  id: StockingStroke
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.35
+  sound:
+    collection: RpFriction
+  messages: RpStockingStrokeMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+  targetState: stockings
+
+- type: rpInteraction
+  id: ClothedTease
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.35
+  sound:
+    collection: RpFriction
+  messages: RpClothedTeaseMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+  targetState: dressed
+
+- type: rpInteraction
+  id: SkinToSkin
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  sound:
+    collection: LuaMHug
+  messages: RpSkinToSkinMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+  userState: undressed
+  targetState: undressed
+
+- type: rpInteraction
+  id: EdgeWhisper
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.7
+  sound:
+    collection: RpFriction
+  messages: RpEdgeWhisperMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  targetState: edge
+
+- type: rpInteraction
+  id: WallPoseSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpWallPoseSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: nearWall, standing
+
+- type: rpInteraction
+  id: TablePoseSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpTablePoseSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: onTable
+
+- type: rpInteraction
+  id: BedPoseSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpBedPoseSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: onBed
+
+- type: rpInteraction
+  id: LingeriePoseSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpLingeriePoseSelfMessages
+  icon: _LuaM/Interface/RpPanel/cool_pose.png
+  userState: underwear

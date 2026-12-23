@@ -158,6 +158,7 @@
     inverted: true
     species:
     - IPC
+  userState: freeMouth
 
 - type: rpInteraction
   id: Wink

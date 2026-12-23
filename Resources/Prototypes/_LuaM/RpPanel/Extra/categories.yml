@@ -1,36 +1,41 @@
 - type: rpInteractionCategory
+  id: Situation
+  icon: _LuaM/Interface/RpPanel/friendly.png
+  order: 10
+
+- type: rpInteractionCategory
   id: Undressing
   icon:
     sprite: Clothing/Uniforms/Jumpsuit/color.rsi
     state: icon
-  order: 10
+  order: 11
 
 - type: rpInteractionCategory
   id: Foreplay
   icon: _LuaM/Interface/RpPanel/kiss.png
-  order: 11
+  order: 12
 
 - type: rpInteractionCategory
   id: Dominance
   icon: _LuaM/Interface/RpPanel/grab_neck.png
-  order: 12
+  order: 13
 
 - type: rpInteractionCategory
   id: Caresses
   icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
-  order: 13
+  order: 14
 
 - type: rpInteractionCategory
   id: Intimacy
   icon: _LuaM/Interface/RpPanel/heart_icon.png
-  order: 14
+  order: 15
 
 - type: rpInteractionCategory
   id: Spanks
   icon: _LuaM/Interface/RpPanel/blow_slap.png
-  order: 15
+  order: 16
 
 - type: rpInteractionCategory
   id: Solo
   icon: _LuaM/Interface/RpPanel/stretch_full_body.png
-  order: 16
+  order: 17

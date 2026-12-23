@@ -33,6 +33,7 @@ public sealed partial class RpPanelSystem
     private const int MaxPathLength = 160;
     private const float MinRange = 0.5f;
     private const float MaxRange = 6f;
+    private const float StatePhraseChance = 0.7f;
 
     private static readonly ResPath PhrasesPath = new("/rp_phrases.json");
     private static readonly ResPath PhrasesBackupPath = new("/rp_phrases.json.bak");
@@ -126,7 +127,11 @@ public sealed partial class RpPanelSystem
         {
             var userSex = GetSex(user);
             var targetSex = target == null ? null : GetSex(target.Value);
-            var fitting = phrases.Where(p => p.Fits(userSex, targetSex)).ToList();
+            var scene = _states.GetScene(user, target ?? user);
+            var fitting = phrases.Where(p => p.Fits(userSex, targetSex, scene)).ToList();
+            if (fitting.Any(p => p.HasState) && _random.Prob(StatePhraseChance))
+                fitting.RemoveAll(p => !p.HasState);
+
             if (fitting.Count > 0)
                 return _random.Pick(fitting).Text.Replace(RpCustomEmote.TargetPlaceholder, name);
         }
@@ -271,11 +276,17 @@ public sealed partial class RpPanelSystem
         RaiseNetworkEvent(new RpPhraseStateEvent(CopyPhrases()), player);
     }
 
-    private static List<RpPhrase> Normalize(IEnumerable<RpPhrase> phrases)
+    private List<RpPhrase> Normalize(IEnumerable<RpPhrase> phrases)
     {
         return phrases
             .Where(p => p.Text != null && Enum.IsDefined(p.User) && Enum.IsDefined(p.Target))
-            .Select(p => p with { Text = RpCustomEmote.Sanitize(p.Text, RpPhraseDatasets.MaxLength) })
+            .Where(p => IsState(p.UserState) && IsState(p.TargetState))
+            .Select(p => p with
+            {
+                Text = RpCustomEmote.Sanitize(p.Text, RpPhraseDatasets.MaxLength),
+                UserState = string.IsNullOrWhiteSpace(p.UserState) ? null : p.UserState,
+                TargetState = string.IsNullOrWhiteSpace(p.TargetState) ? null : p.TargetState,
+            })
             .Where(p => p.Text.Length > 0)
             .Distinct()
             .Take(RpPhraseDatasets.MaxPhrases)
@@ -406,7 +417,7 @@ public sealed partial class RpPanelSystem
         return patch with { Name = NormalizeName(patch.Name), Icon = NormalizeIcon(patch.Icon) };
     }
 
-    private static RpInteractionPatch NormalizeInteraction(RpInteractionPatch patch)
+    private RpInteractionPatch NormalizeInteraction(RpInteractionPatch patch)
     {
         return patch with
         {
@@ -414,7 +425,18 @@ public sealed partial class RpPanelSystem
             Icon = NormalizeIcon(patch.Icon),
             Range = patch.Range is { } range ? Math.Clamp(range, MinRange, MaxRange) : null,
             Moan = patch.Moan is { } moan ? Math.Clamp(moan, 0f, 1f) : null,
+            UserState = IsState(patch.UserState) ? patch.UserState : null,
+            TargetState = IsState(patch.TargetState) ? patch.TargetState : null,
         };
+    }
+
+    private bool IsState(string? text)
+    {
+        if (RpStateRule.TryParse(text, out _))
+            return true;
+
+        Log.Warning($"ERP-панель: не понято условие \"{text}\", пропущено");
+        return false;
     }
 
     private static string? NormalizeName(string? name)
@@ -445,6 +467,8 @@ public sealed partial class RpPanelSystem
             var text = string.Empty;
             var user = RpPhraseSex.Any;
             var target = RpPhraseSex.Any;
+            string? userState = null;
+            string? targetState = null;
 
             while (reader.Read() && reader.TokenType != JsonTokenType.EndObject)
             {
@@ -462,18 +486,24 @@ public sealed partial class RpPanelSystem
                     case "target":
                         target = ParseSex(reader.GetString());
                         break;
+                    case "userstate":
+                        userState = reader.GetString();
+                        break;
+                    case "targetstate":
+                        targetState = reader.GetString();
+                        break;
                     default:
                         reader.Skip();
                         break;
                 }
             }
 
-            return new RpPhrase(text, user, target);
+            return new RpPhrase(text, user, target, userState, targetState);
         }
 
         public override void Write(Utf8JsonWriter writer, RpPhrase value, JsonSerializerOptions options)
         {
-            if (value.User == RpPhraseSex.Any && value.Target == RpPhraseSex.Any)
+            if (value is { User: RpPhraseSex.Any, Target: RpPhraseSex.Any, HasState: false })
             {
                 writer.WriteStringValue(value.Text);
                 return;
@@ -487,6 +517,12 @@ public sealed partial class RpPanelSystem
 
             if (value.Target != RpPhraseSex.Any)
                 writer.WriteString("target", value.Target.ToString().ToLowerInvariant());
+
+            if (value.UserState != null)
+                writer.WriteString("userState", value.UserState);
+
+            if (value.TargetState != null)
+                writer.WriteString("targetState", value.TargetState);
 
             writer.WriteEndObject();
         }

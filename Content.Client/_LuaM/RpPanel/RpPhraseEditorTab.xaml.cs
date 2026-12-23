@@ -251,6 +251,9 @@ public sealed partial class RpPhraseEditorTab : Control
         row.Edit.Text = phrase.Text;
         row.User = phrase.User;
         row.Target = phrase.Target;
+        row.UserState = phrase.UserState;
+        row.TargetState = phrase.TargetState;
+        UpdateCondition(row);
         row.TargetSex.Visible = !_self;
         UpdateSex(row);
         row.UserSex.OnPressed += _ =>
@@ -289,6 +292,22 @@ public sealed partial class RpPhraseEditorTab : Control
             row.Edit.GrabKeyboardFocus();
 
         UpdateState();
+    }
+
+    private static void UpdateCondition(PhraseRow row)
+    {
+        var parts = new List<string>();
+        if (RpStateRule.TryParse(row.UserState, out var user) && user != null)
+            parts.Add(Loc.GetString("rp-state-need-user", ("states", user.Describe())));
+
+        if (RpStateRule.TryParse(row.TargetState, out var target) && target != null)
+            parts.Add(Loc.GetString("rp-state-need-target", ("states", target.Describe())));
+
+        if (parts.Count == 0)
+            return;
+
+        row.Number.FontColorOverride = RpPanelStyles.WaitColor;
+        row.Number.ToolTip = Loc.GetString("rp-phrase-editor-condition", ("states", string.Join("; ", parts)));
     }
 
     private static RpPhraseSex NextSex(RpPhraseSex sex)
@@ -351,7 +370,7 @@ public sealed partial class RpPhraseEditorTab : Control
     private List<RpPhrase> GetTexts()
     {
         return _rows
-            .Select(r => new RpPhrase(r.Edit.Text.Trim(), r.User, _self ? RpPhraseSex.Any : r.Target))
+            .Select(r => new RpPhrase(r.Edit.Text.Trim(), r.User, _self ? RpPhraseSex.Any : r.Target, r.UserState, r.TargetState))
             .Where(p => p.Text.Length > 0)
             .ToList();
     }
@@ -425,7 +444,7 @@ public sealed partial class RpPhraseEditorTab : Control
 
     private sealed class PhraseRow : BoxContainer
     {
-        public readonly Label Number = new() { MinWidth = 24, StyleClasses = { StyleBase.StyleClassLabelSubText } };
+        public readonly Label Number = new() { MinWidth = 24, MouseFilter = MouseFilterMode.Pass, StyleClasses = { StyleBase.StyleClassLabelSubText } };
         public readonly Button UserSex = new() { SetWidth = 36, ToolTip = Loc.GetString("rp-phrase-editor-user-tooltip") };
         public readonly Button TargetSex = new() { SetWidth = 36, ToolTip = Loc.GetString("rp-phrase-editor-target-tooltip") };
         public readonly LineEdit Edit = new() { HorizontalExpand = true };
@@ -438,6 +457,8 @@ public sealed partial class RpPhraseEditorTab : Control
 
         public RpPhraseSex User;
         public RpPhraseSex Target;
+        public string? UserState;
+        public string? TargetState;
 
         public PhraseRow()
         {

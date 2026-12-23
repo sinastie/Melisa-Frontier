@@ -1157,3 +1157,186 @@ rp-interaction-solo-arch-moan-self-2 = игриво прогибается в с
 rp-interaction-solo-arch-moan-self-3 = резко выгибается от накрывающей волны и громко, горячо стонет.
 rp-interaction-solo-arch-moan-self-4 = напрягается всем телом, запрокидывает голову и срывается на низкий, хриплый стон.
 rp-interaction-solo-arch-moan-self-5 = дрожит всем телом, беспомощно выгибаясь и издавая тонкий, сбивчивый стон.
+
+rp-panel-interaction-table-lean-name = Склонить над столом
+rp-interaction-table-lean-1 = мягко подводит { $target } к столу и склоняется следом, накрывая ладони своими.
+rp-interaction-table-lean-2 = с хитрой улыбкой теснит { $target } к столу, пока отступать не становится некуда.
+rp-interaction-table-lean-3 = нетерпеливо разворачивает { $target } к столу и прижимается сзади всем телом.
+rp-interaction-table-lean-4 = властно склоняет { $target } над столом, придерживая ладонью между лопаток.
+rp-interaction-table-lean-5 = тянет { $target } за собой к столу и сдаётся, подставляя шею под дыхание.
+
+rp-panel-interaction-table-press-name = Прижать к столешнице
+rp-interaction-table-press-1 = бережно укладывает { $target } на столешницу, подложив ладонь под затылок.
+rp-interaction-table-press-2 = сметает со стола всё лишнее и со смешком нависает над { $target }.
+rp-interaction-table-press-3 = жарко прижимает { $target } к столешнице, не отрываясь ни на вдох.
+rp-interaction-table-press-4 = придавливает запястья { $target } к столу и ждёт, пока дыхание собьётся.
+rp-interaction-table-press-5 = устраивается у стола перед { $target } и ловит каждое движение снизу вверх.
+
+rp-panel-interaction-table-make-love-name = Близость на столе
+rp-interaction-table-make-love-1 = медленно притягивает { $target } к краю стола и сливается в тёплом, тягучем ритме.
+rp-interaction-table-make-love-2 = дразнит { $target } на краю стола, то замирая, то снова подаваясь навстречу.
+rp-interaction-table-make-love-3 = жадно берёт { $target } прямо на столе под жалобный скрип столешницы.
+rp-interaction-table-make-love-4 = держит { $target } на столе крепко и задаёт темп, не слушая возражений.
+rp-interaction-table-make-love-5 = обвивает { $target } на столе руками и ногами, целиком отдаваясь чужому ритму.
+
+rp-panel-interaction-wall-kiss-name = Поцелуй у стены
+rp-interaction-wall-kiss-1 = прислоняет { $target } спиной к стене и долго, нежно целует.
+rp-interaction-wall-kiss-2 = ставит ладонь на стену у плеча { $target } и крадёт поцелуй за поцелуем.
+rp-interaction-wall-kiss-3 = вжимает { $target } в стену и целует так, что не хватает воздуха.
+rp-interaction-wall-kiss-4 = запирает { $target } у стены руками и берёт поцелуй без спроса.
+rp-interaction-wall-kiss-5 = тянет { $target } на себя, прижимаясь спиной к стене, и подставляет губы.
+
+rp-panel-interaction-wall-make-love-name = Близость у стены
+rp-interaction-wall-make-love-1 = придерживает { $target } у стены под бёдра и движется неспешно, щека к щеке.
+rp-interaction-wall-make-love-2 = прижимает { $target } к стене и смеётся в шею, сбивая ритм нарочно.
+rp-interaction-wall-make-love-3 = берёт { $target } у стены горячо и торопливо, хватая губами воздух.
+rp-interaction-wall-make-love-4 = фиксирует { $target } у стены и не даёт отстраниться, пока ритм не станет общим.
+rp-interaction-wall-make-love-5 = цепляется за { $target }, скользя спиной по стене, и просит не останавливаться.
+
+rp-panel-interaction-bed-cuddle-name = Притянуть под одеяло
+rp-interaction-bed-cuddle-1 = накрывает { $target } одеялом и притягивает к себе, грея дыханием макушку.
+rp-interaction-bed-cuddle-2 = ныряет под одеяло к { $target } и щекочет холодными пальцами.
+rp-interaction-bed-cuddle-3 = сплетается с { $target } под одеялом так, что не разобрать, где чьи руки.
+rp-interaction-bed-cuddle-4 = подминает { $target } под себя среди подушек и никуда не отпускает.
+rp-interaction-bed-cuddle-5 = забирается к { $target } под бок и утыкается носом в ключицу.
+
+rp-panel-interaction-bed-make-love-name = Близость в постели
+rp-interaction-bed-make-love-1 = укрывает { $target } собой среди смятых простыней и любит медленно, не торопя ночь.
+rp-interaction-bed-make-love-2 = перекатывается с { $target } по постели, споря, кто окажется сверху.
+rp-interaction-bed-make-love-3 = комкает простыни и жадно вжимается в { $target }, забыв обо всём.
+rp-interaction-bed-make-love-4 = вдавливает { $target } в матрас и ведёт за собой, ускоряясь с каждым вдохом.
+rp-interaction-bed-make-love-5 = раскрывается навстречу { $target } среди подушек, ловя каждое движение.
+
+rp-panel-interaction-chair-ride-name = Оседлать на стуле
+rp-interaction-chair-ride-1 = мягко усаживается верхом на { $target } и обнимает за шею, лоб ко лбу.
+rp-interaction-chair-ride-2 = седлает { $target } прямо на стуле и ёрзает с невинным видом.
+rp-interaction-chair-ride-3 = опускается на { $target } верхом и плавно ведёт бёдрами, не отводя взгляда.
+rp-interaction-chair-ride-4 = толкает { $target } в спинку стула, садится сверху и велит не шевелиться.
+rp-interaction-chair-ride-5 = забирается на { $target } верхом и прячет пылающее лицо у шеи.
+
+rp-panel-interaction-chair-make-love-name = Близость на стуле
+rp-interaction-chair-make-love-1 = сливается с { $target } на стуле, покачиваясь медленно и нежно.
+rp-interaction-chair-make-love-2 = то поднимается, то дразняще опускается на { $target } под скрип стула.
+rp-interaction-chair-make-love-3 = двигается на { $target } всё быстрее, вцепившись в спинку стула.
+rp-interaction-chair-make-love-4 = прижимает { $target } к спинке стула и оставляет выбор темпа за собой.
+rp-interaction-chair-make-love-5 = держится за плечи { $target } и послушно следует за ладонями на бёдрах.
+
+rp-panel-interaction-floor-tangle-name = Сплестись на полу
+rp-interaction-floor-tangle-1 = подтягивает { $target } к себе на полу и укладывает голову на своё плечо.
+rp-interaction-floor-tangle-2 = катается с { $target } по полу, пока смех не сменяется жаром.
+rp-interaction-floor-tangle-3 = сплетается с { $target } прямо на полу, не дотерпев до постели.
+rp-interaction-floor-tangle-4 = прижимает { $target } к полу всем весом и удерживает взглядом.
+rp-interaction-floor-tangle-5 = распластывается на полу рядом с { $target } и тянет ладонь себе на грудь.
+
+rp-panel-interaction-carry-kiss-name = Поцеловать на руках
+rp-interaction-carry-kiss-1 = покачивает { $target } на руках и касается губ лёгким поцелуем.
+rp-interaction-carry-kiss-2 = подбрасывает { $target } на руках и ловит вместе с поцелуем.
+rp-interaction-carry-kiss-3 = прижимает { $target } на руках к груди и целует глубоко и долго.
+rp-interaction-carry-kiss-4 = держит { $target } на весу и целует, не давая опоры, кроме себя.
+rp-interaction-carry-kiss-5 = бережно держит { $target } на руках и подставляет губы, ожидая ответа.
+
+rp-panel-interaction-lingerie-tease-name = Провести по кромке белья
+rp-interaction-lingerie-tease-1 = едва касаясь, ведёт пальцем по кромке белья { $target }.
+rp-interaction-lingerie-tease-2 = щёлкает резинкой белья { $target } и делает вид, что случайно.
+rp-interaction-lingerie-tease-3 = скользит ладонями по белью { $target }, горячо дыша в плечо.
+rp-interaction-lingerie-tease-4 = поддевает бельё { $target } пальцем и велит стоять смирно.
+rp-interaction-lingerie-tease-5 = робко гладит { $target } по краю белья и спрашивает взглядом разрешения.
+
+rp-panel-interaction-stocking-stroke-name = Гладить ногу в чулке
+rp-interaction-stocking-stroke-1 = медленно ведёт ладонью по ноге { $target }, грея её сквозь тонкую ткань.
+rp-interaction-stocking-stroke-2 = щекочет ногу { $target } сквозь ткань и ловит её, не давая отдёрнуть.
+rp-interaction-stocking-stroke-3 = жадно гладит ногу { $target } от щиколотки вверх, сминая тонкую ткань.
+rp-interaction-stocking-stroke-4 = берёт { $target } за щиколотку и ведёт пальцами вверх, не позволяя убрать ногу.
+rp-interaction-stocking-stroke-5 = склоняется к ноге { $target } и прижимается к ней щекой.
+
+rp-panel-interaction-clothed-tease-name = Дразнить сквозь одежду
+rp-interaction-clothed-tease-1 = гладит { $target } сквозь одежду, угадывая тепло кожи под тканью.
+rp-interaction-clothed-tease-2 = водит пальцами по одежде { $target } и убирает руку в самый интересный момент.
+rp-interaction-clothed-tease-3 = жадно сминает одежду { $target }, прижимаясь всем телом.
+rp-interaction-clothed-tease-4 = неторопливо проверяет ладонями каждую складку одежды { $target }.
+rp-interaction-clothed-tease-5 = перебирает край одежды { $target } и смотрит снизу вверх, не решаясь на большее.
+
+rp-panel-interaction-skin-to-skin-name = Кожа к коже
+rp-interaction-skin-to-skin-1 = прижимается к { $target } кожа к коже и слушает, как выравнивается дыхание.
+rp-interaction-skin-to-skin-2 = обнимает { $target } и ойкает от прохладной кожи, грея её собой.
+rp-interaction-skin-to-skin-3 = вжимается в { $target } всем телом, впитывая жар обнажённой кожи.
+rp-interaction-skin-to-skin-4 = привлекает { $target } к себе вплотную, не оставляя ни зазора, ни ткани.
+rp-interaction-skin-to-skin-5 = льнёт к { $target } обнажённой кожей и замирает в чужом тепле.
+
+rp-panel-interaction-edge-whisper-name = Не дать остыть
+rp-interaction-edge-whisper-1 = чувствует дрожь { $target } и замедляется, шепча, что спешить некуда.
+rp-interaction-edge-whisper-2 = замечает, как близко { $target }, и нарочно убирает руки со смешком.
+rp-interaction-edge-whisper-3 = не даёт { $target } остыть ни на миг, подгоняя дыханием и ладонями.
+rp-interaction-edge-whisper-4 = приказывает { $target } терпеть и держит на самом краю.
+rp-interaction-edge-whisper-5 = умоляюще смотрит на { $target } и ускоряется, мечтая увидеть финал.
+
+rp-panel-interaction-wall-pose-self-name = Прислониться к стене
+rp-interaction-wall-pose-self-1 = мягко прислоняется к стене и прикрывает глаза, оставляя место рядом.
+rp-interaction-wall-pose-self-2 = опирается о стену, поигрывает плечом и ждёт, кто подойдёт первым.
+rp-interaction-wall-pose-self-3 = прижимается спиной к прохладной стене и медленно выгибается.
+rp-interaction-wall-pose-self-4 = приваливается к стене с видом, что подойти придётся остальным.
+rp-interaction-wall-pose-self-5 = жмётся к стене и поглядывает из-под ресниц.
+
+rp-panel-interaction-table-pose-self-name = Красоваться на столе
+rp-interaction-table-pose-self-1 = устраивается на столе поудобнее и болтает ногами, мягко улыбаясь.
+rp-interaction-table-pose-self-2 = разваливается на столе, будто это главное блюдо вечера.
+rp-interaction-table-pose-self-3 = откидывается на столешницу и медленно выгибается.
+rp-interaction-table-pose-self-4 = восседает на столе как на троне и оглядывает всех сверху вниз.
+rp-interaction-table-pose-self-5 = робко ёрзает на краю стола, не зная, куда деть руки.
+
+rp-panel-interaction-bed-pose-self-name = Нежиться в постели
+rp-interaction-bed-pose-self-1 = сладко потягивается в постели и зарывается в подушку.
+rp-interaction-bed-pose-self-2 = похлопывает по постели рядом с собой и играет бровями.
+rp-interaction-bed-pose-self-3 = мечется по простыням, не находя места от жара.
+rp-interaction-bed-pose-self-4 = раскидывается на всю постель, показывая, кто здесь хозяйничает.
+rp-interaction-bed-pose-self-5 = кутается в одеяло до носа и смотрит с надеждой.
+
+rp-panel-interaction-lingerie-pose-self-name = Красоваться в белье
+rp-interaction-lingerie-pose-self-1 = поправляет бельё и смущённо улыбается своему отражению.
+rp-interaction-lingerie-pose-self-2 = крутится в одном белье, показывая его со всех сторон.
+rp-interaction-lingerie-pose-self-3 = проводит ладонями по белью, медленно и с придыханием.
+rp-interaction-lingerie-pose-self-4 = расправляет плечи в одном белье, точно зная, какое производит впечатление.
+rp-interaction-lingerie-pose-self-5 = прикрывается руками в одном белье и заливается краской.
+
+rp-panel-category-situation-name = По ситуации
+
+rp-state-dressed = в одежде
+rp-state-undressed = без верхней одежды
+rp-state-underwear = в белье
+rp-state-naked = голышом
+rp-state-bare-top = верх открыт
+rp-state-bare-bottom = низ открыт
+rp-state-bare-hands = без перчаток
+rp-state-barefoot = босиком
+rp-state-stockings = в чулках или носках
+rp-state-free-mouth = рот открыт
+rp-state-standing = стоя
+rp-state-sitting = сидя
+rp-state-lying = лёжа
+rp-state-on-floor = на полу
+rp-state-on-bed = на кровати
+rp-state-on-table = на столе
+rp-state-carried = на руках
+rp-state-near-wall = у стены
+rp-state-near-table = у стола
+rp-state-near-bed = у кровати
+rp-state-aroused = возбуждение от 30%
+rp-state-edge = возбуждение от 60%
+rp-state-undressed-not = в верхней одежде
+rp-state-bare-top-not = верх закрыт
+rp-state-bare-bottom-not = низ закрыт
+rp-state-bare-hands-not = в перчатках
+rp-state-free-mouth-not = рот закрыт
+rp-state-aroused-not = возбуждение ниже 30%
+rp-state-edge-not = возбуждение ниже 60%
+rp-state-not = не { $state }
+rp-state-or = или
+rp-state-need-user = вы: { $states }
+rp-state-need-target = цель: { $states }
+rp-panel-state-user = Вы: { $states }
+rp-panel-state-target = Цель: { $states }
+rp-panel-state-unfit = Сейчас не выйдет, надо так ({ $reason }).
+rp-panel-unfit = Не подходят сейчас: { $count }
+rp-panel-unfit-line = { $name } ({ $reason })
+rp-panel-unfit-more = и ещё { $count }
+rp-phrase-editor-condition = Выпадает при условии ({ $states })

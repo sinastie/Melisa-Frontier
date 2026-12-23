@@ -170,6 +170,8 @@ public sealed partial class RpPanelCatalogSystem : EntitySystem
             Order = patch.Order ?? 0,
             UserRequirements = GetRequirements(proto?.UserRequirements, patch.UserSex),
             TargetRequirements = GetRequirements(proto?.TargetRequirements, patch.TargetSex),
+            UserRule = GetRule(id, patch.UserState ?? proto?.UserState),
+            TargetRule = GetRule(id, patch.TargetState ?? proto?.TargetState),
         };
     }
 
@@ -178,6 +180,14 @@ public sealed partial class RpPanelCatalogSystem : EntitySystem
         category = null;
         return id != null && _categories.TryGetValue(id, out category)
                || proto != null && _categories.TryGetValue(proto.Category.Id, out category);
+    }
+
+    private RpStateRule? GetRule(string id, string? text)
+    {
+        if (!RpStateRule.TryParse(text, out var rule))
+            Log.Error($"{id}: не понято условие \"{text}\"");
+
+        return rule;
     }
 
     private SoundSpecifier? GetSound(string id)

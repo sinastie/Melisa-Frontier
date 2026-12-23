@@ -228,3 +228,186 @@ rp-interaction-solo-arch-moan-self-2 = acts out arch with a moan.
 rp-interaction-solo-arch-moan-self-3 = acts out arch with a moan.
 rp-interaction-solo-arch-moan-self-4 = acts out arch with a moan.
 rp-interaction-solo-arch-moan-self-5 = acts out arch with a moan.
+
+rp-panel-interaction-table-lean-name = Bend over the table
+rp-interaction-table-lean-1 = gently leads { $target } to the table and leans in after them, covering their hands.
+rp-interaction-table-lean-2 = grins and crowds { $target } against the table until there is nowhere left to go.
+rp-interaction-table-lean-3 = impatiently turns { $target } to the table and presses close from behind.
+rp-interaction-table-lean-4 = firmly bends { $target } over the table with a palm between the shoulder blades.
+rp-interaction-table-lean-5 = draws { $target } along to the table and gives in, baring their neck.
+
+rp-panel-interaction-table-press-name = Pin to the tabletop
+rp-interaction-table-press-1 = carefully lays { $target } down on the tabletop, a palm under their head.
+rp-interaction-table-press-2 = sweeps the table clear and leans over { $target } with a chuckle.
+rp-interaction-table-press-3 = hotly presses { $target } to the tabletop without coming up for air.
+rp-interaction-table-press-4 = pins the wrists of { $target } to the table and waits for their breath to break.
+rp-interaction-table-press-5 = settles by the table in front of { $target }, following every move from below.
+
+rp-panel-interaction-table-make-love-name = Intimacy on the table
+rp-interaction-table-make-love-1 = slowly draws { $target } to the edge of the table and melts into a warm rhythm.
+rp-interaction-table-make-love-2 = teases { $target } on the edge of the table, pausing and moving in again.
+rp-interaction-table-make-love-3 = greedily takes { $target } right on the creaking table.
+rp-interaction-table-make-love-4 = holds { $target } firmly on the table and sets the pace.
+rp-interaction-table-make-love-5 = wraps around { $target } on the table and gives in to their rhythm.
+
+rp-panel-interaction-wall-kiss-name = Kiss against the wall
+rp-interaction-wall-kiss-1 = leans { $target } against the wall and kisses them long and tenderly.
+rp-interaction-wall-kiss-2 = puts a palm on the wall by the shoulder of { $target } and steals kiss after kiss.
+rp-interaction-wall-kiss-3 = presses { $target } into the wall and kisses them breathless.
+rp-interaction-wall-kiss-4 = traps { $target } against the wall and takes the kiss without asking.
+rp-interaction-wall-kiss-5 = pulls { $target } close, back to the wall, and offers their lips.
+
+rp-panel-interaction-wall-make-love-name = Intimacy against the wall
+rp-interaction-wall-make-love-1 = holds { $target } up against the wall and moves unhurriedly, cheek to cheek.
+rp-interaction-wall-make-love-2 = presses { $target } to the wall and laughs into their neck, breaking the rhythm on purpose.
+rp-interaction-wall-make-love-3 = takes { $target } against the wall, hot and hurried.
+rp-interaction-wall-make-love-4 = keeps { $target } in place against the wall until the rhythm becomes shared.
+rp-interaction-wall-make-love-5 = clings to { $target }, back sliding along the wall, asking not to stop.
+
+rp-panel-interaction-bed-cuddle-name = Pull under the blanket
+rp-interaction-bed-cuddle-1 = covers { $target } with the blanket and pulls them close.
+rp-interaction-bed-cuddle-2 = dives under the blanket to { $target } with ticklish cold fingers.
+rp-interaction-bed-cuddle-3 = tangles up with { $target } under the blanket until all arms look the same.
+rp-interaction-bed-cuddle-4 = pins { $target } among the pillows and does not let go.
+rp-interaction-bed-cuddle-5 = curls up at the side of { $target }, nose against their collarbone.
+
+rp-panel-interaction-bed-make-love-name = Intimacy in bed
+rp-interaction-bed-make-love-1 = covers { $target } among the rumpled sheets and loves them slowly.
+rp-interaction-bed-make-love-2 = rolls across the bed with { $target }, arguing over who ends up on top.
+rp-interaction-bed-make-love-3 = crumples the sheets, pressing into { $target } and forgetting everything else.
+rp-interaction-bed-make-love-4 = pushes { $target } into the mattress and leads, faster with every breath.
+rp-interaction-bed-make-love-5 = opens up to { $target } among the pillows, catching every move.
+
+rp-panel-interaction-chair-ride-name = Straddle on the chair
+rp-interaction-chair-ride-1 = softly straddles { $target } and hugs them, forehead to forehead.
+rp-interaction-chair-ride-2 = straddles { $target } right on the chair and fidgets innocently.
+rp-interaction-chair-ride-3 = sinks onto { $target } and slowly rolls their hips, holding the gaze.
+rp-interaction-chair-ride-4 = pushes { $target } back in the chair, sits on top and orders them not to move.
+rp-interaction-chair-ride-5 = climbs onto { $target } and hides a burning face in their neck.
+
+rp-panel-interaction-chair-make-love-name = Intimacy on the chair
+rp-interaction-chair-make-love-1 = melts together with { $target } on the chair, rocking slowly.
+rp-interaction-chair-make-love-2 = rises and teasingly sinks onto { $target } while the chair creaks.
+rp-interaction-chair-make-love-3 = moves on { $target } faster and faster, gripping the back of the chair.
+rp-interaction-chair-make-love-4 = presses { $target } to the back of the chair and keeps the pace to themselves.
+rp-interaction-chair-make-love-5 = holds the shoulders of { $target } and follows the palms on their hips.
+
+rp-panel-interaction-floor-tangle-name = Tangle on the floor
+rp-interaction-floor-tangle-1 = pulls { $target } close on the floor and offers a shoulder to rest on.
+rp-interaction-floor-tangle-2 = rolls around the floor with { $target } until laughter turns into heat.
+rp-interaction-floor-tangle-3 = tangles with { $target } right on the floor, not making it to the bed.
+rp-interaction-floor-tangle-4 = pins { $target } to the floor and holds them with a gaze.
+rp-interaction-floor-tangle-5 = sprawls on the floor beside { $target } and draws their palm to the chest.
+
+rp-panel-interaction-carry-kiss-name = Kiss while carrying
+rp-interaction-carry-kiss-1 = rocks { $target } in their arms with a light kiss.
+rp-interaction-carry-kiss-2 = tosses { $target } up a little and catches them with a kiss.
+rp-interaction-carry-kiss-3 = presses { $target } to the chest and kisses them deep and long.
+rp-interaction-carry-kiss-4 = holds { $target } off the ground and kisses them, leaving no other support.
+rp-interaction-carry-kiss-5 = carefully holds { $target } and offers their lips, waiting for an answer.
+
+rp-panel-interaction-lingerie-tease-name = Trace the lingerie
+rp-interaction-lingerie-tease-1 = traces the edge of the lingerie of { $target } with a fingertip.
+rp-interaction-lingerie-tease-2 = snaps the elastic of the lingerie of { $target } and acts innocent.
+rp-interaction-lingerie-tease-3 = slides their palms over the lingerie of { $target }, breathing hotly.
+rp-interaction-lingerie-tease-4 = hooks a finger under the lingerie of { $target } and orders them to stay still.
+rp-interaction-lingerie-tease-5 = shyly strokes along the lingerie of { $target }, asking for permission with a look.
+
+rp-panel-interaction-stocking-stroke-name = Stroke the stocking
+rp-interaction-stocking-stroke-1 = slowly runs a palm along the leg of { $target }, warming it through the thin fabric.
+rp-interaction-stocking-stroke-2 = tickles the leg of { $target } through the fabric and catches it.
+rp-interaction-stocking-stroke-3 = greedily strokes the leg of { $target } from the ankle up.
+rp-interaction-stocking-stroke-4 = takes { $target } by the ankle and leads their fingers up, not letting go.
+rp-interaction-stocking-stroke-5 = bends down to the leg of { $target } and presses a cheek to it.
+
+rp-panel-interaction-clothed-tease-name = Tease through clothes
+rp-interaction-clothed-tease-1 = strokes { $target } through the clothes, guessing the warmth underneath.
+rp-interaction-clothed-tease-2 = runs their fingers over the clothes of { $target } and stops at the best moment.
+rp-interaction-clothed-tease-3 = greedily crumples the clothes of { $target }, pressing close.
+rp-interaction-clothed-tease-4 = unhurriedly checks every fold of the clothes of { $target }.
+rp-interaction-clothed-tease-5 = toys with the hem of the clothes of { $target }, looking up and not daring more.
+
+rp-panel-interaction-skin-to-skin-name = Skin to skin
+rp-interaction-skin-to-skin-1 = presses to { $target }, skin to skin, listening to their breath.
+rp-interaction-skin-to-skin-2 = hugs { $target } and gasps at the cool skin, warming it.
+rp-interaction-skin-to-skin-3 = presses into { $target }, drinking in the heat of bare skin.
+rp-interaction-skin-to-skin-4 = draws { $target } close with no gap and no fabric between.
+rp-interaction-skin-to-skin-5 = nestles against { $target } with bare skin and freezes in their warmth.
+
+rp-panel-interaction-edge-whisper-name = Keep on the edge
+rp-interaction-edge-whisper-1 = feels { $target } trembling and slows down, whispering there is no rush.
+rp-interaction-edge-whisper-2 = notices how close { $target } is and pulls their hands away with a chuckle.
+rp-interaction-edge-whisper-3 = does not let { $target } cool down for a moment.
+rp-interaction-edge-whisper-4 = orders { $target } to hold on and keeps them right on the edge.
+rp-interaction-edge-whisper-5 = looks at { $target } pleadingly and speeds up, longing to see them finish.
+
+rp-panel-interaction-wall-pose-self-name = Lean on the wall
+rp-interaction-wall-pose-self-1 = softly leans on the wall with eyes half closed, leaving room beside.
+rp-interaction-wall-pose-self-2 = leans on the wall, playing with a shoulder and waiting for company.
+rp-interaction-wall-pose-self-3 = presses their back to the cool wall and slowly arches.
+rp-interaction-wall-pose-self-4 = leans on the wall as if everyone else should come over.
+rp-interaction-wall-pose-self-5 = huddles by the wall, glancing from under their lashes.
+
+rp-panel-interaction-table-pose-self-name = Pose on the table
+rp-interaction-table-pose-self-1 = gets comfortable on the table, dangling their legs with a soft smile.
+rp-interaction-table-pose-self-2 = sprawls on the table like the main course of the evening.
+rp-interaction-table-pose-self-3 = leans back on the tabletop and slowly arches.
+rp-interaction-table-pose-self-4 = sits on the table as on a throne, looking down at everyone.
+rp-interaction-table-pose-self-5 = shyly fidgets on the edge of the table, not knowing where to put their hands.
+
+rp-panel-interaction-bed-pose-self-name = Bask in bed
+rp-interaction-bed-pose-self-1 = stretches sweetly in bed and burrows into the pillow.
+rp-interaction-bed-pose-self-2 = pats the bed beside them and wiggles their eyebrows.
+rp-interaction-bed-pose-self-3 = tosses on the sheets, restless with heat.
+rp-interaction-bed-pose-self-4 = spreads out over the whole bed, showing who is in charge here.
+rp-interaction-bed-pose-self-5 = wraps up in the blanket to the nose with a hopeful look.
+
+rp-panel-interaction-lingerie-pose-self-name = Show off lingerie
+rp-interaction-lingerie-pose-self-1 = adjusts their lingerie and smiles shyly.
+rp-interaction-lingerie-pose-self-2 = twirls in nothing but lingerie, showing it off from every side.
+rp-interaction-lingerie-pose-self-3 = runs their palms over the lingerie, slow and breathless.
+rp-interaction-lingerie-pose-self-4 = squares their shoulders in lingerie, well aware of the impression.
+rp-interaction-lingerie-pose-self-5 = covers up with their hands, blushing in nothing but lingerie.
+
+rp-panel-category-situation-name = Right now
+
+rp-state-dressed = dressed
+rp-state-undressed = without clothes on
+rp-state-underwear = in underwear
+rp-state-naked = naked
+rp-state-bare-top = top bare
+rp-state-bare-bottom = bottom bare
+rp-state-bare-hands = no gloves
+rp-state-barefoot = barefoot
+rp-state-stockings = in stockings or socks
+rp-state-free-mouth = mouth uncovered
+rp-state-standing = standing
+rp-state-sitting = sitting
+rp-state-lying = lying down
+rp-state-on-floor = on the floor
+rp-state-on-bed = on a bed
+rp-state-on-table = on a table
+rp-state-carried = being carried
+rp-state-near-wall = by a wall
+rp-state-near-table = by a table
+rp-state-near-bed = by a bed
+rp-state-aroused = arousal at 30%
+rp-state-edge = arousal at 60%
+rp-state-undressed-not = with clothes on
+rp-state-bare-top-not = top covered
+rp-state-bare-bottom-not = bottom covered
+rp-state-bare-hands-not = in gloves
+rp-state-free-mouth-not = mouth covered
+rp-state-aroused-not = arousal below 30%
+rp-state-edge-not = arousal below 60%
+rp-state-not = not { $state }
+rp-state-or = or
+rp-state-need-user = you: { $states }
+rp-state-need-target = target: { $states }
+rp-panel-state-user = You: { $states }
+rp-panel-state-target = Target: { $states }
+rp-panel-state-unfit = Not right now, needs to be ({ $reason }).
+rp-panel-unfit = Not fitting now: { $count }
+rp-panel-unfit-line = { $name } ({ $reason })
+rp-panel-unfit-more = and { $count } more
+rp-phrase-editor-condition = Picked when ({ $states })

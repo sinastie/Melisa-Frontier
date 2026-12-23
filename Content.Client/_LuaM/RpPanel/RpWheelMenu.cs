@@ -65,6 +65,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private readonly SharedInteractionSystem _interaction;
     private readonly MobStateSystem _mobState;
     private readonly RpPanelCatalogSystem _catalog;
+    private readonly RpStateSystem _states;
     private readonly RpWheelSystem _wheel;
 
     private readonly Font _font;
@@ -91,6 +92,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private List<string> _title = new();
     private int _page;
     private int _catalogVersion;
+    private RpScene _scene;
     private TimeSpan _nextReady;
     private Vector2 _mouse;
 
@@ -116,6 +118,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         _interaction = _entManager.System<SharedInteractionSystem>();
         _mobState = _entManager.System<MobStateSystem>();
         _catalog = _entManager.System<RpPanelCatalogSystem>();
+        _states = _entManager.System<RpStateSystem>();
         _wheel = _entManager.System<RpWheelSystem>();
 
         _font = LobbyHudStyles.UiFont(_resources, 12, "Medium");
@@ -256,7 +259,15 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         if (_catalogVersion != _catalog.Version)
             Rebuild();
         else if (_timing.CurTime >= _nextReady)
+            Refresh();
+    }
+
+    private void Refresh()
+    {
+        if (_entManager.Deleted(_user) || _entManager.Deleted(_target) || _states.GetScene(_user, _target) == _scene)
             UpdateReady();
+        else
+            Rebuild();
     }
 
     private void SetMode(bool intimate)
@@ -356,9 +367,10 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
             return;
         }
 
+        _scene = _states.GetScene(_user, _target);
         var saved = _cfg.GetCVar(LuaMCVars.RpFavoriteInteractions).Split(',');
         var actions = _catalog.Interactions
-            .Where(action => _catalog.Fits(action, _user, _target, _intimate))
+            .Where(action => _catalog.Fits(action, _user, _target, _intimate) && action.FitsScene(_scene))
             .OrderBy(action => action.Order)
             .ThenBy(action => action.Name)
             .ToList();
@@ -368,6 +380,12 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         {
             foreach (var action in _category == FavoritesId ? favorites : actions.Where(a => a.Category.ID == _category))
                 _items.Add(new RpWheelItem(action.Name, _sprite.Frame0(action.Icon), null, new List<RpInteraction> { action }));
+
+            if (_items.Count == 0)
+            {
+                OpenCategory(null);
+                return;
+            }
         }
         else
         {

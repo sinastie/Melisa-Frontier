@@ -63,6 +63,12 @@ public sealed partial class RpInteractionPrototype : IPrototype
 
     [DataField]
     public List<RpRequirement>? TargetRequirements;
+
+    [DataField]
+    public string? UserState;
+
+    [DataField]
+    public string? TargetState;
 }
 
 [Prototype]
