@@ -641,6 +641,18 @@
     count: 2
 
 - type: localizedDataset
+  id: RpUndressBeltMessages
+  values:
+    prefix: rp-interaction-undress-belt-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressBeltSelfMessages
+  values:
+    prefix: rp-interaction-undress-belt-self-
+    count: 2
+
+- type: localizedDataset
   id: RpUndressJumpsuitMessages
   values:
     prefix: rp-interaction-undress-jumpsuit-
@@ -1418,4 +1430,148 @@
   id: RpLingeriePoseSelfMessages
   values:
     prefix: rp-interaction-lingerie-pose-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpTableSitSelfMessages
+  values:
+    prefix: rp-interaction-table-sit-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpTableSwingSelfMessages
+  values:
+    prefix: rp-interaction-table-swing-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpTableLieSelfMessages
+  values:
+    prefix: rp-interaction-table-lie-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpBedLieSelfMessages
+  values:
+    prefix: rp-interaction-bed-lie-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpBedStretchSelfMessages
+  values:
+    prefix: rp-interaction-bed-stretch-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpBedBlanketSelfMessages
+  values:
+    prefix: rp-interaction-bed-blanket-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpChairSitSelfMessages
+  values:
+    prefix: rp-interaction-chair-sit-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpChairCrossSelfMessages
+  values:
+    prefix: rp-interaction-chair-cross-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpChairSlumpSelfMessages
+  values:
+    prefix: rp-interaction-chair-slump-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpWallLeanSelfMessages
+  values:
+    prefix: rp-interaction-wall-lean-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpWallFootSelfMessages
+  values:
+    prefix: rp-interaction-wall-foot-self-
+    count: 3
+
+- type: localizedDataset
+  id: RpTableSpreadSelfMessages
+  values:
+    prefix: rp-interaction-table-spread-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpTableArchSelfMessages
+  values:
+    prefix: rp-interaction-table-arch-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpTableBendSelfMessages
+  values:
+    prefix: rp-interaction-table-bend-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpTableTouchSelfMessages
+  values:
+    prefix: rp-interaction-table-touch-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpBedSpreadSelfMessages
+  values:
+    prefix: rp-interaction-bed-spread-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpBedFoursSelfMessages
+  values:
+    prefix: rp-interaction-bed-fours-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpBedBeckonSelfMessages
+  values:
+    prefix: rp-interaction-bed-beckon-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpBedTouchSelfMessages
+  values:
+    prefix: rp-interaction-bed-touch-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpChairSpreadSelfMessages
+  values:
+    prefix: rp-interaction-chair-spread-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpChairLapSelfMessages
+  values:
+    prefix: rp-interaction-chair-lap-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpChairTouchSelfMessages
+  values:
+    prefix: rp-interaction-chair-touch-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpWallHandsSelfMessages
+  values:
+    prefix: rp-interaction-wall-hands-self-
+    count: 5
+
+- type: localizedDataset
+  id: RpWallTouchSelfMessages
+  values:
+    prefix: rp-interaction-wall-touch-self-
     count: 5

@@ -9,6 +9,9 @@ using Content.Shared.Inventory;
 using Content.Shared.Placeable;
 using Content.Shared.Standing;
 using Content.Shared.Tag;
+using Content.Shared.Toilet.Components;
+using Content.Shared.Vehicle.Components;
+using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 
@@ -26,8 +29,11 @@ public sealed partial class RpStateSystem : EntitySystem
     private const float NearRange = 1f;
     private const float OnBedRange = 0.7f;
     private const float OnTableRange = 0.8f;
+    private const float ClickRange = 0.3f;
     private const float ArousedLevel = 30f;
     private const float EdgeLevel = 60f;
+    private const RpState Poses = RpState.Standing | RpState.Sitting | RpState.Lying | RpState.OnFloor |
+                                  RpState.OnBed | RpState.OnTable | RpState.Carried;
 
     private static readonly string[] MouthSlots = { "mask", "head", "balaclava" };
     private static readonly ProtoId<TagPrototype> WallTag = "Wall";
@@ -44,6 +50,89 @@ public sealed partial class RpStateSystem : EntitySystem
     public RpState GetState(EntityUid uid)
     {
         return GetClothes(uid) | GetPose(uid) | GetArousal(uid);
+    }
+
+    public RpState GetSpotState(EntityUid spot)
+    {
+        if (TryComp<StrapComponent>(spot, out var strap) && strap.Enabled &&
+            strap.Position != StrapPosition.None &&
+            !HasComp<VehicleComponent>(spot) && !HasComp<ToiletComponent>(spot))
+            return strap.Position == StrapPosition.Down ? RpState.OnBed : RpState.Sitting;
+
+        if (IsTable(spot))
+            return RpState.OnTable;
+
+        return IsWall(spot) ? RpState.NearWall : RpState.None;
+    }
+
+    public EntityUid? FindSpot(EntityCoordinates point)
+    {
+        _near.Clear();
+        _lookup.GetEntitiesInRange(point, ClickRange, _near, LookupFlags.Uncontained);
+        return GetSpots(_transform.ToMapCoordinates(point).Position).Select(spot => (EntityUid?) spot.Spot).FirstOrDefault();
+    }
+
+    public Dictionary<RpState, EntityUid> GetSpots(EntityUid user)
+    {
+        _near.Clear();
+        _lookup.GetEntitiesInRange(user, NearRange, _near, LookupFlags.Uncontained);
+        return GetSpots(_transform.GetWorldPosition(user))
+            .GroupBy(spot => spot.State)
+            .ToDictionary(group => group.Key, group => group.First().Spot);
+    }
+
+    private List<(RpState State, EntityUid Spot)> GetSpots(Vector2 position)
+    {
+        return _near
+            .Select(spot => (State: GetSpotState(spot), Spot: spot))
+            .Where(spot => spot.State is not (RpState.None or RpState.NearWall))
+            .OrderBy(spot => Vector2.Distance(position, _transform.GetWorldPosition(spot.Spot)))
+            .ToList();
+    }
+
+    public bool TryGetSpotScene(EntityUid user, EntityUid spot, RpInteraction interaction, out RpScene scene)
+    {
+        scene = default;
+        var place = GetSpotState(spot);
+        var state = GetState(user);
+        if (place == RpState.None || state.HasFlag(RpState.Carried) || interaction.UserRule?.Uses(place) != true)
+            return false;
+
+        foreach (var pose in GetSpotPoses(place, state.HasFlag(RpState.OnFloor) || state.HasFlag(RpState.OnTable | RpState.Lying)))
+        {
+            var there = state & ~Poses | pose;
+            scene = new RpScene(there, there);
+            if (interaction.FitsScene(scene))
+                return true;
+        }
+
+        return false;
+    }
+
+    private static RpState[] GetSpotPoses(RpState place, bool down)
+    {
+        switch (place)
+        {
+            case RpState.OnBed:
+                return new[] { RpState.OnBed | RpState.NearBed | RpState.Lying };
+            case RpState.Sitting:
+                return new[] { RpState.Sitting };
+            case RpState.OnTable:
+                var lying = RpState.OnTable | RpState.NearTable | RpState.Lying;
+                return down ? new[] { lying } : new[] { RpState.OnTable | RpState.NearTable | RpState.Standing, lying };
+            default:
+                return new[] { RpState.NearWall | (down ? RpState.Lying | RpState.OnFloor : RpState.Standing) };
+        }
+    }
+
+    private bool IsTable(EntityUid uid)
+    {
+        return HasComp<ClimbableComponent>(uid) && TryComp<PlaceableSurfaceComponent>(uid, out var table) && table.IsPlaceable;
+    }
+
+    private bool IsWall(EntityUid uid)
+    {
+        return _tags.HasTag(uid, WallTag) || _tags.HasTag(uid, WindowTag);
     }
 
     private RpState GetClothes(EntityUid uid)
@@ -108,13 +197,13 @@ public sealed partial class RpStateSystem : EntitySystem
                 onBed |= lying && distance <= OnBedRange;
             }
 
-            if (HasComp<ClimbableComponent>(other) && TryComp<PlaceableSurfaceComponent>(other, out var table) && table.IsPlaceable)
+            if (IsTable(other))
             {
                 state |= RpState.NearTable;
                 onTable |= climbing && distance <= OnTableRange;
             }
 
-            if (_tags.HasTag(other, WallTag) || _tags.HasTag(other, WindowTag))
+            if (IsWall(other))
                 state |= RpState.NearWall;
         }
 

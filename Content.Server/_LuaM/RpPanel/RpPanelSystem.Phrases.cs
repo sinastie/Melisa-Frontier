@@ -119,7 +119,8 @@ public sealed partial class RpPanelSystem
         bool erp = false,
         int dominance = 0,
         RpErpMood mood = RpErpMood.Passionate,
-        float arousal = 0f)
+        float arousal = 0f,
+        RpScene? place = null)
     {
         var name = target == null ? string.Empty : Identity.Name(target.Value, EntityManager, user);
 
@@ -127,7 +128,7 @@ public sealed partial class RpPanelSystem
         {
             var userSex = GetSex(user);
             var targetSex = target == null ? null : GetSex(target.Value);
-            var scene = _states.GetScene(user, target ?? user);
+            var scene = place ?? _states.GetScene(user, target ?? user);
             var fitting = phrases.Where(p => p.Fits(userSex, targetSex, scene)).ToList();
             if (fitting.Any(p => p.HasState) && _random.Prob(StatePhraseChance))
                 fitting.RemoveAll(p => !p.HasState);

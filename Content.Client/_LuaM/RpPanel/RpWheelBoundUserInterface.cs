@@ -20,13 +20,16 @@ public sealed partial class RpWheelBoundUserInterface(EntityUid owner, Enum uiKe
         _menu.OnClose += Close;
         _menu.OnCarry += () => SendMessage(new RpWheelCarryMessage());
         _menu.OnStopConsent += () => SendMessage(new RpPanelStopConsentMessage());
-        _menu.OnAction += id =>
+        _menu.OnAction += (id, spot) =>
         {
             var mood = (RpErpMood) _cfg.GetCVar(LuaMCVars.RpErpMood);
             SendMessage(new RpPanelSendMessage(id, false, _cfg.GetCVar(LuaMCVars.RpErpDominance),
-                Enum.IsDefined(mood) ? mood : RpErpMood.Passionate));
+                Enum.IsDefined(mood) ? mood : RpErpMood.Passionate, EntMan.GetNetEntity(spot)));
         };
-        _menu.OpenAt(EntMan.System<RpWheelSystem>().ClickPosition);
+
+        var wheel = EntMan.System<RpWheelSystem>();
+        _menu.Spot = wheel.Spot;
+        _menu.OpenAt(wheel.ClickPosition);
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)

@@ -38,12 +38,14 @@ public sealed class RpPanelSendMessage(
     string interaction,
     bool privateMode,
     int dominance = 0,
-    RpErpMood mood = RpErpMood.Passionate) : BoundUserInterfaceMessage
+    RpErpMood mood = RpErpMood.Passionate,
+    NetEntity? spot = null) : BoundUserInterfaceMessage
 {
     public readonly string Interaction = interaction;
     public readonly bool PrivateMode = privateMode;
     public readonly int Dominance = Math.Clamp(dominance, -100, 100);
     public readonly RpErpMood Mood = mood;
+    public readonly NetEntity? Spot = spot;
 }
 
 [Serializable, NetSerializable]

@@ -65,6 +65,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         InitializeErp();
         InitializePhrases();
         InitializeWheel();
+        InitializeSpots();
     }
 
     private void OnMapInit(Entity<RpPanelOwnerComponent> entity, ref MapInitEvent args)
@@ -123,7 +124,7 @@ public sealed partial class RpPanelSystem : EntitySystem
             return;
 
         var mood = Enum.IsDefined(args.Mood) ? args.Mood : RpErpMood.Passionate;
-        ProcessInteraction(args.Actor, target.Value, args.Interaction, args.PrivateMode, args.Dominance, mood);
+        ProcessInteraction(args.Actor, target.Value, args.Interaction, args.PrivateMode, args.Dominance, mood, GetEntity(args.Spot));
     }
 
     private void OnStopConsent(Entity<RpPanelOwnerComponent> entity, ref RpPanelStopConsentMessage args)
@@ -194,7 +195,8 @@ public sealed partial class RpPanelSystem : EntitySystem
         string interactionId,
         bool privateMode = false,
         int? dominanceOverride = null,
-        RpErpMood? moodOverride = null)
+        RpErpMood? moodOverride = null,
+        EntityUid? spot = null)
     {
         if (!_catalog.TryGetInteraction(interactionId, out var interaction))
             return false;
@@ -214,6 +216,12 @@ public sealed partial class RpPanelSystem : EntitySystem
             return false;
 
         var scene = _states.GetScene(user, target);
+        if (spot != null && (!self || TerminatingOrDeleted(spot) || !_states.TryGetSpotScene(user, spot.Value, interaction, out scene)))
+        {
+            Popup(user, "rp-panel-target-unavailable");
+            return false;
+        }
+
         if (!interaction.FitsScene(scene))
         {
             _popup.PopupEntity(Loc.GetString("rp-panel-state-unfit", ("reason", interaction.DescribeUnmet(scene))), user, user, PopupType.SmallCaution);
@@ -242,8 +250,12 @@ public sealed partial class RpPanelSystem : EntitySystem
             return false;
         }
 
+        if (spot != null && !TakeSpot((user, userPanel), scene.User,
+                new RpSpotAction(spot.Value, interactionId, privateMode, dominance, mood, _timing.CurTime + SpotTime)))
+            return false;
+
         var userArousal = GetCurrentArousal(user);
-        var message = PickPhrase(interaction.GetSet(self), user, target, interaction.Erp, dominance, mood, userArousal);
+        var message = PickPhrase(interaction.GetSet(self), user, target, interaction.Erp, dominance, mood, userArousal, scene);
         if (message == null)
         {
             Popup(user, "rp-panel-target-unavailable");

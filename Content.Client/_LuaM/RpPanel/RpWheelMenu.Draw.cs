@@ -49,7 +49,7 @@ public sealed partial class RpWheelMenu
     {
         var index = _page * PageSize + slot;
         var item = index < _items.Count ? _items[index] : null;
-        var active = item != null && index == hovered && (item.Ready || item.Category != null);
+        var active = item != null && index == hovered && (item.Ready || item.Folder);
         var from = SectorStart + slot * SectorAngle;
         var to = from + SectorAngle;
 
@@ -63,33 +63,35 @@ public sealed partial class RpWheelMenu
         if (active)
             Outline(handle, SectorInner + 1f, SectorOuter - 1f, from, to, Accent);
 
-        if (item != null)
-            DrawItem(handle, item, GetPoint(slot));
+        if (item?.Label is { } label)
+            DrawItem(handle, item, label);
     }
 
-    private void DrawItem(DrawingHandleScreen handle, RpWheelItem item, Vector2 middle)
+    private void DrawItem(DrawingHandleScreen handle, RpWheelItem item, RpWheelLabel label)
     {
         var alpha = item.Ready ? 1f : 0.4f;
-        var line = _font.GetLineHeight(UIScale) / UIScale;
-        var height = IconSize + LabelGap + line * item.Lines.Count;
-        if (item.Category != null)
-            height += _smallFont.GetLineHeight(UIScale) / UIScale;
+        var side = label.Step.Icon;
+        var line = RpWheelLayout.LineHeight(label.Step.Font);
+        var height = side + RpWheelLayout.IconGap + line * label.Lines.Count;
+        if (item.Folder)
+            height += _smallFont.GetLineHeight(1f);
 
+        var middle = Middle + label.Middle;
         var y = middle.Y - height / 2f;
-        var icon = item.Icon.Size * (IconSize / Math.Max(item.Icon.Width, item.Icon.Height)) / 2f;
-        var iconMiddle = new Vector2(middle.X, y + IconSize / 2f);
+        var icon = item.Icon.Size * (side / Math.Max(item.Icon.Width, item.Icon.Height)) / 2f;
+        var iconMiddle = new Vector2(middle.X, y + side / 2f);
         handle.DrawTextureRect(item.Icon,
             new UIBox2((iconMiddle - icon) * UIScale, (iconMiddle + icon) * UIScale),
             Color.White.WithAlpha(alpha));
 
-        y += IconSize + LabelGap;
-        foreach (var text in item.Lines)
+        y += side + RpWheelLayout.IconGap;
+        foreach (var text in label.Lines)
         {
-            Caption(handle, _font, text, middle.X, y, HudPalette.Text.WithAlpha(alpha));
+            Caption(handle, label.Step.Font, text, middle.X, y, HudPalette.Text.WithAlpha(alpha));
             y += line;
         }
 
-        if (item.Category != null)
+        if (item.Folder)
             Caption(handle, _smallFont, item.Actions.Count.ToString(), middle.X, y, AccentLine.WithAlpha(alpha));
     }
 
@@ -110,7 +112,7 @@ public sealed partial class RpWheelMenu
         Caption(handle, _modeFont, Loc.GetString("rp-wheel-mode-intimate"), Middle.X, IntimatePoint.Y - half,
             _intimate ? Accent : HudPalette.TextDim);
 
-        var hint = _category == null ? string.Empty : Loc.GetString("rp-wheel-back");
+        var hint = _category == null && Spot == null ? string.Empty : Loc.GetString("rp-wheel-back");
         if (Pages > 1)
         {
             var page = Loc.GetString("rp-wheel-page", ("page", _page + 1), ("pages", Pages));
@@ -155,7 +157,7 @@ public sealed partial class RpWheelMenu
 
     private void Caption(DrawingHandleScreen handle, Font font, string text, float x, float y, Color color)
     {
-        var position = new Vector2(x * UIScale - TextWidth(font, text, UIScale) / 2f, y * UIScale);
+        var position = new Vector2(x * UIScale - RpWheelLayout.TextWidth(font, text, UIScale) / 2f, y * UIScale);
         handle.DrawString(font, position.Rounded(), text, UIScale, color);
     }
 

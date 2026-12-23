@@ -937,7 +937,7 @@
 - type: rpInteraction
   id: Undress
   category: Undressing
-  strip: [ outerClothing, jumpsuit, shoes, gloves, socks, bra, pants ]
+  strip: [ belt, outerClothing, jumpsuit, shoes, gloves, socks, bra, pants ]
   kind: Soft
   erp: true
   moanChance: 0.25
@@ -949,7 +949,7 @@
 - type: rpInteraction
   id: UndressSelf
   category: Undressing
-  strip: [ outerClothing, jumpsuit, shoes, gloves, socks, bra, pants ]
+  strip: [ belt, outerClothing, jumpsuit, shoes, gloves, socks, bra, pants ]
   kind: Soft
   erp: true
   sound:
@@ -969,6 +969,20 @@
   selfMessages: RpUndressOuterSelfMessages
   icon:
     sprite: Clothing/OuterClothing/Coats/bomber.rsi
+    state: icon
+
+- type: rpInteraction
+  id: UndressBelt
+  category: Undressing
+  strip: [ belt ]
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpUndressBeltMessages
+  selfMessages: RpUndressBeltSelfMessages
+  icon:
+    sprite: Clothing/Belt/utility.rsi
     state: icon
 
 - type: rpInteraction
@@ -2548,3 +2562,267 @@
   selfMessages: RpLingeriePoseSelfMessages
   icon: _LuaM/Interface/RpPanel/cool_pose.png
   userState: underwear
+
+- type: rpInteraction
+  id: TableSitSelf
+  category: Situation
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpTableSitSelfMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulders.png
+  userState: onTable
+
+- type: rpInteraction
+  id: TableSwingSelf
+  category: Situation
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpTableSwingSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: onTable
+
+- type: rpInteraction
+  id: TableLieSelf
+  category: Situation
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpTableLieSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: onTable, lying
+
+- type: rpInteraction
+  id: BedLieSelf
+  category: Situation
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpBedLieSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: onBed
+
+- type: rpInteraction
+  id: BedStretchSelf
+  category: Situation
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpBedStretchSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: onBed
+
+- type: rpInteraction
+  id: BedBlanketSelf
+  category: Situation
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpBedBlanketSelfMessages
+  icon: _LuaM/Interface/RpPanel/hug-wings.png
+  userState: onBed
+
+- type: rpInteraction
+  id: ChairSitSelf
+  category: Situation
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpChairSitSelfMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulders.png
+  userState: sitting
+
+- type: rpInteraction
+  id: ChairCrossSelf
+  category: Situation
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpChairCrossSelfMessages
+  icon: _LuaM/Interface/RpPanel/cool_pose.png
+  userState: sitting
+
+- type: rpInteraction
+  id: ChairSlumpSelf
+  category: Situation
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpChairSlumpSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: sitting
+
+- type: rpInteraction
+  id: WallLeanSelf
+  category: Situation
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpWallLeanSelfMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulder.png
+  userState: nearWall, standing
+
+- type: rpInteraction
+  id: WallFootSelf
+  category: Situation
+  kind: Soft
+  sound:
+    collection: RpFriction
+  selfMessages: RpWallFootSelfMessages
+  icon: _LuaM/Interface/RpPanel/cool_pose.png
+  userState: nearWall, standing
+
+- type: rpInteraction
+  id: TableSpreadSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.25
+  sound:
+    collection: RpFriction
+  selfMessages: RpTableSpreadSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: onTable
+
+- type: rpInteraction
+  id: TableArchSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.25
+  sound:
+    collection: RpFriction
+  selfMessages: RpTableArchSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: onTable, lying
+
+- type: rpInteraction
+  id: TableBendSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.25
+  sound:
+    collection: RpFriction
+  selfMessages: RpTableBendSelfMessages
+  icon: _LuaM/Interface/RpPanel/grab_neck.png
+  userState: onTable, lying
+
+- type: rpInteraction
+  id: TableTouchSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.6
+  sound:
+    collection: RpFriction
+  selfMessages: RpTableTouchSelfMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+  userState: onTable
+
+- type: rpInteraction
+  id: BedSpreadSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.25
+  sound:
+    collection: RpFriction
+  selfMessages: RpBedSpreadSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: onBed
+
+- type: rpInteraction
+  id: BedFoursSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.25
+  sound:
+    collection: RpFriction
+  selfMessages: RpBedFoursSelfMessages
+  icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+  userState: onBed
+
+- type: rpInteraction
+  id: BedBeckonSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpBedBeckonSelfMessages
+  icon: _LuaM/Interface/RpPanel/kiss_hand.png
+  userState: onBed
+
+- type: rpInteraction
+  id: BedTouchSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.6
+  sound:
+    collection: RpFriction
+  selfMessages: RpBedTouchSelfMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+  userState: onBed
+
+- type: rpInteraction
+  id: ChairSpreadSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.25
+  sound:
+    collection: RpFriction
+  selfMessages: RpChairSpreadSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  userState: sitting
+
+- type: rpInteraction
+  id: ChairLapSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  selfMessages: RpChairLapSelfMessages
+  icon: _LuaM/Interface/RpPanel/pat_shoulders.png
+  userState: sitting
+
+- type: rpInteraction
+  id: ChairTouchSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.6
+  sound:
+    collection: RpFriction
+  selfMessages: RpChairTouchSelfMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+  userState: sitting
+
+- type: rpInteraction
+  id: WallHandsSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.25
+  sound:
+    collection: RpFriction
+  selfMessages: RpWallHandsSelfMessages
+  icon: _LuaM/Interface/RpPanel/pat_back_of_head.png
+  userState: nearWall, standing
+
+- type: rpInteraction
+  id: WallTouchSelf
+  category: Situation
+  kind: Soft
+  erp: true
+  moanChance: 0.6
+  sound:
+    collection: RpFriction
+  selfMessages: RpWallTouchSelfMessages
+  icon: _LuaM/Interface/RpPanel/friendly_finger_tap.png
+  userState: nearWall, standing

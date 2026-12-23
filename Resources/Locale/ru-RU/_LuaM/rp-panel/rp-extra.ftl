@@ -542,6 +542,12 @@ rp-interaction-undress-outer-2 = стягивает верхнюю одежду 
 rp-interaction-undress-outer-self-1 = снимает верхнюю одежду.
 rp-interaction-undress-outer-self-2 = сбрасывает верхнюю одежду с плеч.
 
+rp-panel-interaction-undress-belt-name = Снять пояс и разгрузку
+rp-interaction-undress-belt-1 = расстёгивает и снимает с { $target } разгрузку.
+rp-interaction-undress-belt-2 = стягивает с { $target } пояс и откладывает в сторону.
+rp-interaction-undress-belt-self-1 = расстёгивает и сбрасывает разгрузку.
+rp-interaction-undress-belt-self-2 = снимает пояс и откладывает в сторону.
+
 rp-panel-interaction-undress-jumpsuit-name = Снять комбинезон
 rp-interaction-undress-jumpsuit-1 = расстёгивает и снимает с { $target } комбинезон.
 rp-interaction-undress-jumpsuit-2 = медленно стягивает комбинезон с { $target }.
@@ -1340,3 +1346,149 @@ rp-panel-unfit = Не подходят сейчас: { $count }
 rp-panel-unfit-line = { $name } ({ $reason })
 rp-panel-unfit-more = и ещё { $count }
 rp-phrase-editor-condition = Выпадает при условии ({ $states })
+
+rp-panel-interaction-table-sit-self-name = Сесть на стол
+rp-interaction-table-sit-self-1 = усаживается на край стола.
+rp-interaction-table-sit-self-2 = запрыгивает на стол и устраивается поудобнее.
+rp-interaction-table-sit-self-3 = садится на стол, отодвинув всё лишнее.
+
+rp-panel-interaction-table-swing-self-name = Болтать ногами на столе
+rp-interaction-table-swing-self-1 = сидит на столе и болтает ногами.
+rp-interaction-table-swing-self-2 = покачивает ногой, сидя на столе.
+rp-interaction-table-swing-self-3 = опирается руками о столешницу и болтает ногами.
+
+rp-panel-interaction-table-lie-self-name = Лечь на стол
+rp-interaction-table-lie-self-1 = ложится на стол и закидывает руки за голову.
+rp-interaction-table-lie-self-2 = растягивается на столе во весь рост.
+rp-interaction-table-lie-self-3 = укладывается на стол и смотрит в потолок.
+
+rp-panel-interaction-bed-lie-self-name = Прилечь
+rp-interaction-bed-lie-self-1 = укладывается в постель и выдыхает.
+rp-interaction-bed-lie-self-2 = падает на кровать лицом в подушку.
+rp-interaction-bed-lie-self-3 = ложится и закидывает руки за голову.
+
+rp-panel-interaction-bed-stretch-self-name = Потянуться в постели
+rp-interaction-bed-stretch-self-1 = сладко потягивается в постели.
+rp-interaction-bed-stretch-self-2 = потягивается и переворачивается на другой бок.
+rp-interaction-bed-stretch-self-3 = зевает и потягивается, не вставая.
+
+rp-panel-interaction-bed-blanket-self-name = Забраться под одеяло
+rp-interaction-bed-blanket-self-1 = забирается под одеяло.
+rp-interaction-bed-blanket-self-2 = натягивает одеяло до подбородка.
+rp-interaction-bed-blanket-self-3 = кутается в одеяло и закрывает глаза.
+
+rp-panel-interaction-chair-sit-self-name = Сесть поудобнее
+rp-interaction-chair-sit-self-1 = устраивается на сиденье поудобнее.
+rp-interaction-chair-sit-self-2 = садится и откидывается на спинку.
+rp-interaction-chair-sit-self-3 = опускается на сиденье и вытягивает ноги.
+
+rp-panel-interaction-chair-cross-self-name = Закинуть ногу на ногу
+rp-interaction-chair-cross-self-1 = закидывает ногу на ногу.
+rp-interaction-chair-cross-self-2 = сидит нога на ногу и покачивает носком.
+rp-interaction-chair-cross-self-3 = неспешно меняет ногу, сидя нога на ногу.
+
+rp-panel-interaction-chair-slump-self-name = Развалиться на сиденье
+rp-interaction-chair-slump-self-1 = разваливается на сиденье.
+rp-interaction-chair-slump-self-2 = сползает по спинке и вытягивает ноги.
+rp-interaction-chair-slump-self-3 = сидит развалившись и никуда не спешит.
+
+rp-panel-interaction-wall-lean-self-name = Опереться о стену
+rp-interaction-wall-lean-self-1 = опирается плечом о стену.
+rp-interaction-wall-lean-self-2 = прислоняется спиной к стене и складывает руки на груди.
+rp-interaction-wall-lean-self-3 = приваливается к стене и переводит дух.
+
+rp-panel-interaction-wall-foot-self-name = Упереться ногой в стену
+rp-interaction-wall-foot-self-1 = прислоняется к стене, упираясь в неё ступнёй.
+rp-interaction-wall-foot-self-2 = стоит у стены, согнув ногу.
+rp-interaction-wall-foot-self-3 = упирается пяткой в стену и ждёт.
+
+rp-panel-interaction-table-spread-self-name = Сесть и раздвинуть ноги
+rp-interaction-table-spread-self-1 = плавно садится на край стола и разводит колени, не отводя мягкого взгляда.
+rp-interaction-table-spread-self-2 = запрыгивает на стол, разводит ноги и болтает ими, будто ничего не происходит.
+rp-interaction-table-spread-self-3 = садится на стол, широко разводит ноги и выгибается от нетерпения.
+rp-interaction-table-spread-self-4 = по-хозяйски усаживается на стол, разводит ноги и кивком указывает на место между ними.
+rp-interaction-table-spread-self-5 = робко садится на край стола и медленно разводит колени, заливаясь краской.
+
+rp-panel-interaction-table-arch-self-name = Выгнуться на столе
+rp-interaction-table-arch-self-1 = ложится на стол и мягко выгибается, прикрыв глаза.
+rp-interaction-table-arch-self-2 = растягивается на столе и игриво водит носком по краю столешницы.
+rp-interaction-table-arch-self-3 = откидывается на стол и выгибается дугой, цепляясь за край.
+rp-interaction-table-arch-self-4 = вытягивается на столе во весь рост и взглядом велит подойти.
+rp-interaction-table-arch-self-5 = ложится на стол, раскинув руки, и замирает в ожидании.
+
+rp-panel-interaction-table-bend-self-name = Лечь грудью на стол
+rp-interaction-table-bend-self-1 = ложится грудью на стол и кладёт щёку на ладони.
+rp-interaction-table-bend-self-2 = ложится грудью на стол и покачивает бёдрами.
+rp-interaction-table-bend-self-3 = прижимается грудью к столешнице и прогибает спину.
+rp-interaction-table-bend-self-4 = ложится грудью на стол и оглядывается через плечо, требуя внимания.
+rp-interaction-table-bend-self-5 = послушно ложится грудью на стол и вытягивает руки вперёд.
+
+rp-panel-interaction-table-touch-self-name = Ласкать себя на столе
+rp-interaction-table-touch-self-1 = сидит на столе и нежно гладит себя по бёдрам.
+rp-interaction-table-touch-self-2 = сидит на столе и дразняще ведёт ладонью по бедру.
+rp-interaction-table-touch-self-3 = запрокидывает голову, сидя на столе, и ласкает себя всё смелее.
+rp-interaction-table-touch-self-4 = ласкает себя на столе напоказ, не разрешая никому отвести взгляд.
+rp-interaction-table-touch-self-5 = ласкает себя на столе, прикусив губу и пряча глаза.
+
+rp-panel-interaction-bed-spread-self-name = Лечь и раздвинуть ноги
+rp-interaction-bed-spread-self-1 = ложится на спину и мягко разводит колени.
+rp-interaction-bed-spread-self-2 = падает на постель, разводит ноги и похлопывает рядом с собой.
+rp-interaction-bed-spread-self-3 = раскидывается на постели, разводит ноги и комкает простыню.
+rp-interaction-bed-spread-self-4 = ложится, разводит ноги и пальцем указывает, где сейчас чьё место.
+rp-interaction-bed-spread-self-5 = ложится на спину и несмело разводит колени, закрыв лицо ладонями.
+
+rp-panel-interaction-bed-fours-self-name = Встать на четвереньки
+rp-interaction-bed-fours-self-1 = плавно встаёт на четвереньки и прогибает спину.
+rp-interaction-bed-fours-self-2 = встаёт на четвереньки и покачивает бёдрами.
+rp-interaction-bed-fours-self-3 = встаёт на четвереньки, прогибается и нетерпеливо оглядывается.
+rp-interaction-bed-fours-self-4 = встаёт на четвереньки и через плечо велит не тянуть.
+rp-interaction-bed-fours-self-5 = послушно встаёт на четвереньки и утыкается лицом в подушку.
+
+rp-panel-interaction-bed-beckon-self-name = Поманить в постель
+rp-interaction-bed-beckon-self-1 = приподнимает край одеяла и тихо зовёт к себе.
+rp-interaction-bed-beckon-self-2 = манит пальцем из постели и хитро щурится.
+rp-interaction-bed-beckon-self-3 = тянет руки из постели и зовёт, сбиваясь с дыхания.
+rp-interaction-bed-beckon-self-4 = хлопает ладонью по постели, и на просьбу это не похоже.
+rp-interaction-bed-beckon-self-5 = отодвигается к краю и взглядом просит лечь рядом.
+
+rp-panel-interaction-bed-touch-self-name = Ласкать себя в постели
+rp-interaction-bed-touch-self-1 = нежится в постели и неторопливо гладит себя.
+rp-interaction-bed-touch-self-2 = прячет руку под одеяло и загадочно улыбается.
+rp-interaction-bed-touch-self-3 = ласкает себя в постели, комкая простыню свободной рукой.
+rp-interaction-bed-touch-self-4 = ласкает себя на виду и велит смотреть.
+rp-interaction-bed-touch-self-5 = ласкает себя под одеялом, стараясь не издать ни звука.
+
+rp-panel-interaction-chair-spread-self-name = Сесть, раздвинув ноги
+rp-interaction-chair-spread-self-1 = садится и мягко разводит колени, откинувшись на спинку.
+rp-interaction-chair-spread-self-2 = садится, разводит ноги и постукивает пальцами по бедру.
+rp-interaction-chair-spread-self-3 = садится, широко разводит ноги и съезжает к краю сиденья.
+rp-interaction-chair-spread-self-4 = разваливается на сиденье, разведя ноги, и ждёт, пока подойдут.
+rp-interaction-chair-spread-self-5 = садится на самый край и несмело разводит колени.
+
+rp-panel-interaction-chair-lap-self-name = Похлопать по коленям
+rp-interaction-chair-lap-self-1 = гладит себя по коленям и мягко зовёт присесть.
+rp-interaction-chair-lap-self-2 = хлопает по коленям и подмигивает.
+rp-interaction-chair-lap-self-3 = нетерпеливо хлопает по бёдрам и тянет руки.
+rp-interaction-chair-lap-self-4 = указывает на свои колени коротким жестом.
+rp-interaction-chair-lap-self-5 = смущённо сдвигает колени и предлагает присесть.
+
+rp-panel-interaction-chair-touch-self-name = Ласкать себя сидя
+rp-interaction-chair-touch-self-1 = откидывается на спинку и нежно гладит себя.
+rp-interaction-chair-touch-self-2 = поглаживает себя по бедру, поглядывая из-под ресниц.
+rp-interaction-chair-touch-self-3 = ёрзает на сиденье и ласкает себя всё быстрее.
+rp-interaction-chair-touch-self-4 = ласкает себя, развалившись на сиденье, и не сводит взгляда.
+rp-interaction-chair-touch-self-5 = ласкает себя, вцепившись свободной рукой в сиденье.
+
+rp-panel-interaction-wall-hands-self-name = Упереться руками в стену
+rp-interaction-wall-hands-self-1 = упирается ладонями в стену и мягко прогибает спину.
+rp-interaction-wall-hands-self-2 = встаёт лицом к стене, упирается руками и покачивает бёдрами.
+rp-interaction-wall-hands-self-3 = упирается в стену, прогибается и тяжело дышит.
+rp-interaction-wall-hands-self-4 = упирается руками в стену и через плечо велит подойти.
+rp-interaction-wall-hands-self-5 = встаёт лицом к стене, кладёт на неё ладони и замирает.
+
+rp-panel-interaction-wall-touch-self-name = Ласкать себя у стены
+rp-interaction-wall-touch-self-1 = прислоняется к стене и медленно гладит себя.
+rp-interaction-wall-touch-self-2 = прижимается к стене и дразняще ведёт рукой по бедру.
+rp-interaction-wall-touch-self-3 = вжимается спиной в стену и ласкает себя, запрокинув голову.
+rp-interaction-wall-touch-self-4 = ласкает себя у стены и держит всех на расстоянии одним взглядом.
+rp-interaction-wall-touch-self-5 = отворачивается к стене и ласкает себя, пряча лицо.

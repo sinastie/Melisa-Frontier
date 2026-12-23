@@ -87,6 +87,11 @@ public sealed class RpStateRule
         return _groups.All(group => Fits(group, state));
     }
 
+    public bool Uses(RpState state)
+    {
+        return _groups.Any(group => group.Contains((state, false)));
+    }
+
     public string Describe(RpState? unmet = null)
     {
         var groups = _groups

@@ -124,3 +124,7 @@ rp-wheel-carry-fail = Не получается взять на руки. Нуж
 rp-wheel-erp-off = У тебя 18+ выключено
 rp-wheel-erp-enable = Включить
 rp-wheel-erp-age = Только для персонажей от 18 лет
+rp-wheel-spot-on-bed = На кровать
+rp-wheel-spot-on-table = На стол
+rp-wheel-spot-sitting = На сиденье
+rp-wheel-spot-fail = Не получается. Место должно быть свободно, а ты на ногах.

@@ -24,6 +24,7 @@ public sealed class RpConsentTest
     private static readonly Dictionary<string, EntProtoId> Clothes = new()
     {
         ["jumpsuit"] = "ClothingUniformJumpsuitColorGrey",
+        ["belt"] = "ClothingBeltMilitaryWebbingCMO",
         ["shoes"] = "ClothingShoesColorBlack",
         ["gloves"] = "ClothingHandsGlovesColorBlack",
         ["socks"] = "ClothingUnderSocksBee",

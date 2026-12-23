@@ -12,7 +12,11 @@ public sealed partial class RpPanelOwnerComponent : Component
 
     public TimeSpan LastInteraction;
 
+    public RpSpotAction? SpotAction;
+
     public readonly Dictionary<EntityUid, NetUserId> Consents = new();
 
     public readonly Dictionary<EntityUid, TimeSpan> Refusals = new();
 }
+
+public sealed record RpSpotAction(EntityUid Spot, string Interaction, bool Private, int Dominance, RpErpMood Mood, TimeSpan Until);

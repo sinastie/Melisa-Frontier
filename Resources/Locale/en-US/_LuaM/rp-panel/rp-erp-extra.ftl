@@ -25,6 +25,12 @@ rp-interaction-undress-outer-2 = takes off outerwear from { $target }.
 rp-interaction-undress-outer-self-1 = takes off outerwear.
 rp-interaction-undress-outer-self-2 = takes off outerwear.
 
+rp-panel-interaction-undress-belt-name = Take off belt and webbing
+rp-interaction-undress-belt-1 = unbuckles the webbing and takes it off { $target }.
+rp-interaction-undress-belt-2 = takes a belt off { $target } and puts it aside.
+rp-interaction-undress-belt-self-1 = unbuckles the webbing and drops it.
+rp-interaction-undress-belt-self-2 = takes off the belt and puts it aside.
+
 rp-panel-interaction-undress-jumpsuit-name = Take off jumpsuit
 rp-interaction-undress-jumpsuit-1 = takes off a jumpsuit from { $target }.
 rp-interaction-undress-jumpsuit-2 = takes off a jumpsuit from { $target }.
@@ -411,3 +417,149 @@ rp-panel-unfit = Not fitting now: { $count }
 rp-panel-unfit-line = { $name } ({ $reason })
 rp-panel-unfit-more = and { $count } more
 rp-phrase-editor-condition = Picked when ({ $states })
+
+rp-panel-interaction-table-sit-self-name = Sit on the table
+rp-interaction-table-sit-self-1 = sits down on the edge of the table.
+rp-interaction-table-sit-self-2 = hops onto the table and gets comfortable.
+rp-interaction-table-sit-self-3 = clears some space and sits down on the table.
+
+rp-panel-interaction-table-swing-self-name = Swing legs on the table
+rp-interaction-table-swing-self-1 = sits on the table, swinging their legs.
+rp-interaction-table-swing-self-2 = rocks one foot, sitting on the table.
+rp-interaction-table-swing-self-3 = leans on the tabletop with both hands and swings their legs.
+
+rp-panel-interaction-table-lie-self-name = Lie down on the table
+rp-interaction-table-lie-self-1 = lies down on the table, hands behind their head.
+rp-interaction-table-lie-self-2 = stretches out on the table at full length.
+rp-interaction-table-lie-self-3 = lies down on the table and stares at the ceiling.
+
+rp-panel-interaction-bed-lie-self-name = Lie down
+rp-interaction-bed-lie-self-1 = gets into bed and lets out a breath.
+rp-interaction-bed-lie-self-2 = drops onto the bed face first into the pillow.
+rp-interaction-bed-lie-self-3 = lies down, hands behind their head.
+
+rp-panel-interaction-bed-stretch-self-name = Stretch in bed
+rp-interaction-bed-stretch-self-1 = stretches sweetly in bed.
+rp-interaction-bed-stretch-self-2 = stretches and rolls over to the other side.
+rp-interaction-bed-stretch-self-3 = yawns and stretches without getting up.
+
+rp-panel-interaction-bed-blanket-self-name = Get under the blanket
+rp-interaction-bed-blanket-self-1 = gets under the blanket.
+rp-interaction-bed-blanket-self-2 = pulls the blanket up to their chin.
+rp-interaction-bed-blanket-self-3 = wraps up in the blanket and closes their eyes.
+
+rp-panel-interaction-chair-sit-self-name = Sit comfortably
+rp-interaction-chair-sit-self-1 = gets comfortable in the seat.
+rp-interaction-chair-sit-self-2 = sits down and leans back.
+rp-interaction-chair-sit-self-3 = sinks into the seat and stretches their legs.
+
+rp-panel-interaction-chair-cross-self-name = Cross legs
+rp-interaction-chair-cross-self-1 = crosses their legs.
+rp-interaction-chair-cross-self-2 = sits with legs crossed, bobbing a foot.
+rp-interaction-chair-cross-self-3 = unhurriedly recrosses their legs.
+
+rp-panel-interaction-chair-slump-self-name = Slump in the seat
+rp-interaction-chair-slump-self-1 = slumps in the seat.
+rp-interaction-chair-slump-self-2 = slides down the backrest and stretches their legs.
+rp-interaction-chair-slump-self-3 = lounges in the seat, in no hurry at all.
+
+rp-panel-interaction-wall-lean-self-name = Lean on the wall
+rp-interaction-wall-lean-self-1 = leans a shoulder on the wall.
+rp-interaction-wall-lean-self-2 = leans back on the wall and folds their arms.
+rp-interaction-wall-lean-self-3 = slumps against the wall to catch their breath.
+
+rp-panel-interaction-wall-foot-self-name = Prop a foot on the wall
+rp-interaction-wall-foot-self-1 = leans on the wall, one foot propped against it.
+rp-interaction-wall-foot-self-2 = stands by the wall with one knee bent.
+rp-interaction-wall-foot-self-3 = rests a heel on the wall and waits.
+
+rp-panel-interaction-table-spread-self-name = Sit and spread legs
+rp-interaction-table-spread-self-1 = smoothly sits on the edge of the table and parts their knees with a soft gaze.
+rp-interaction-table-spread-self-2 = hops onto the table, parts their legs and swings them as if nothing is going on.
+rp-interaction-table-spread-self-3 = sits on the table, spreads their legs wide and arches with impatience.
+rp-interaction-table-spread-self-4 = takes the table like a throne, spreads their legs and nods at the spot between them.
+rp-interaction-table-spread-self-5 = shyly sits on the edge of the table and slowly parts their knees, blushing.
+
+rp-panel-interaction-table-arch-self-name = Arch on the table
+rp-interaction-table-arch-self-1 = lies down on the table and gently arches with eyes closed.
+rp-interaction-table-arch-self-2 = stretches out on the table, playfully tracing its edge with a toe.
+rp-interaction-table-arch-self-3 = falls back on the table and arches, clutching its edge.
+rp-interaction-table-arch-self-4 = stretches out along the table and orders someone closer with a look.
+rp-interaction-table-arch-self-5 = lies down on the table with arms spread and freezes, waiting.
+
+rp-panel-interaction-table-bend-self-name = Bend over the table
+rp-interaction-table-bend-self-1 = lies chest down on the table, cheek resting on their palms.
+rp-interaction-table-bend-self-2 = lies chest down on the table and sways their hips.
+rp-interaction-table-bend-self-3 = presses their chest to the tabletop and arches their back.
+rp-interaction-table-bend-self-4 = lies chest down on the table and looks over a shoulder, demanding attention.
+rp-interaction-table-bend-self-5 = obediently lies chest down on the table and stretches their arms out.
+
+rp-panel-interaction-table-touch-self-name = Touch yourself on the table
+rp-interaction-table-touch-self-1 = sits on the table, tenderly stroking their own thighs.
+rp-interaction-table-touch-self-2 = sits on the table and teasingly runs a palm along their thigh.
+rp-interaction-table-touch-self-3 = throws their head back on the table, touching themselves more and more boldly.
+rp-interaction-table-touch-self-4 = puts on a show on the table and allows no one to look away.
+rp-interaction-table-touch-self-5 = touches themselves on the table, biting their lip and hiding their eyes.
+
+rp-panel-interaction-bed-spread-self-name = Lie down and spread legs
+rp-interaction-bed-spread-self-1 = lies on their back and softly parts their knees.
+rp-interaction-bed-spread-self-2 = drops onto the bed, parts their legs and pats the spot beside them.
+rp-interaction-bed-spread-self-3 = sprawls on the bed, spreads their legs and crumples the sheet.
+rp-interaction-bed-spread-self-4 = lies down, spreads their legs and points out who belongs where.
+rp-interaction-bed-spread-self-5 = lies on their back and hesitantly parts their knees, face hidden in their palms.
+
+rp-panel-interaction-bed-fours-self-name = Get on all fours
+rp-interaction-bed-fours-self-1 = smoothly gets on all fours and arches their back.
+rp-interaction-bed-fours-self-2 = gets on all fours and sways their hips.
+rp-interaction-bed-fours-self-3 = gets on all fours, arches and glances back impatiently.
+rp-interaction-bed-fours-self-4 = gets on all fours and tells someone over a shoulder not to dawdle.
+rp-interaction-bed-fours-self-5 = obediently gets on all fours, face buried in the pillow.
+
+rp-panel-interaction-bed-beckon-self-name = Beckon to bed
+rp-interaction-bed-beckon-self-1 = lifts the edge of the blanket and quietly invites someone in.
+rp-interaction-bed-beckon-self-2 = beckons from the bed with a finger and a sly squint.
+rp-interaction-bed-beckon-self-3 = reaches out from the bed and calls, breath catching.
+rp-interaction-bed-beckon-self-4 = slaps the bed with a palm, and it is not a request.
+rp-interaction-bed-beckon-self-5 = moves to the edge and asks with a look to lie down beside them.
+
+rp-panel-interaction-bed-touch-self-name = Touch yourself in bed
+rp-interaction-bed-touch-self-1 = basks in bed, unhurriedly stroking themselves.
+rp-interaction-bed-touch-self-2 = hides a hand under the blanket with a mysterious smile.
+rp-interaction-bed-touch-self-3 = touches themselves in bed, crumpling the sheet with their free hand.
+rp-interaction-bed-touch-self-4 = touches themselves in plain sight and orders others to watch.
+rp-interaction-bed-touch-self-5 = touches themselves under the blanket, trying not to make a sound.
+
+rp-panel-interaction-chair-spread-self-name = Sit with legs spread
+rp-interaction-chair-spread-self-1 = sits down and softly parts their knees, leaning back.
+rp-interaction-chair-spread-self-2 = sits down, parts their legs and drums their fingers on a thigh.
+rp-interaction-chair-spread-self-3 = sits down, spreads their legs wide and slides to the edge of the seat.
+rp-interaction-chair-spread-self-4 = lounges in the seat with legs spread, waiting to be approached.
+rp-interaction-chair-spread-self-5 = sits on the very edge and hesitantly parts their knees.
+
+rp-panel-interaction-chair-lap-self-name = Pat your lap
+rp-interaction-chair-lap-self-1 = strokes their own lap and softly invites someone to sit.
+rp-interaction-chair-lap-self-2 = pats their lap and winks.
+rp-interaction-chair-lap-self-3 = impatiently slaps their thighs and reaches out.
+rp-interaction-chair-lap-self-4 = points at their own lap with a short gesture.
+rp-interaction-chair-lap-self-5 = shyly brings their knees together and offers a seat.
+
+rp-panel-interaction-chair-touch-self-name = Touch yourself sitting
+rp-interaction-chair-touch-self-1 = leans back and tenderly strokes themselves.
+rp-interaction-chair-touch-self-2 = strokes their own thigh, glancing from under their lashes.
+rp-interaction-chair-touch-self-3 = squirms in the seat, touching themselves faster and faster.
+rp-interaction-chair-touch-self-4 = touches themselves, lounging in the seat and never looking away.
+rp-interaction-chair-touch-self-5 = touches themselves, free hand clutching the seat.
+
+rp-panel-interaction-wall-hands-self-name = Hands on the wall
+rp-interaction-wall-hands-self-1 = puts both palms on the wall and gently arches their back.
+rp-interaction-wall-hands-self-2 = faces the wall, braces their hands and sways their hips.
+rp-interaction-wall-hands-self-3 = braces against the wall, arches and breathes heavily.
+rp-interaction-wall-hands-self-4 = braces their hands on the wall and orders someone closer over a shoulder.
+rp-interaction-wall-hands-self-5 = faces the wall, lays their palms on it and freezes.
+
+rp-panel-interaction-wall-touch-self-name = Touch yourself by the wall
+rp-interaction-wall-touch-self-1 = leans on the wall and slowly strokes themselves.
+rp-interaction-wall-touch-self-2 = presses against the wall, teasingly running a hand along their thigh.
+rp-interaction-wall-touch-self-3 = presses their back into the wall and touches themselves, head thrown back.
+rp-interaction-wall-touch-self-4 = touches themselves by the wall, keeping everyone at a distance with one look.
+rp-interaction-wall-touch-self-5 = turns to the wall and touches themselves, hiding their face.

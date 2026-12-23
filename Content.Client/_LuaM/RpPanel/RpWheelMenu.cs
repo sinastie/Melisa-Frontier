@@ -35,7 +35,6 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private const int MinSectors = 3;
     private const int ErpAge = 18;
     private const int ErpCategoryOrder = 9;
-    private const int NameLines = 3;
 
     private const float Edge = 8f;
     private const float Radius = 230f;
@@ -45,9 +44,6 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private const float SectorOuter = Radius - 15f;
     private const float SectorMiddle = (SectorInner + SectorOuter) / 2f;
     private const float SectorGap = 2f;
-    private const float IconSize = 32f;
-    private const float LabelGap = 3f;
-    private const float LabelWidth = 118f;
     private const float StatusSpace = 44f;
     private const float ArcStep = MathF.Tau / 96f;
 
@@ -96,10 +92,12 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private TimeSpan _nextReady;
     private Vector2 _mouse;
 
-    public event Action<string>? OnAction;
+    public event Action<string, EntityUid?>? OnAction;
     public event Action? OnCarry;
     public event Action? OnStopConsent;
 
+    public EntityUid? Spot { get; set; }
+    public RpWheelLayout Layout { get; }
     public IReadOnlyList<RpWheelItem> Items => _items;
     public Vector2 NormalPoint => Middle - new Vector2(0f, (CoreRadius + CapHeight) / 2f);
     public Vector2 IntimatePoint => Middle + new Vector2(0f, (CoreRadius + CapHeight) / 2f);
@@ -125,6 +123,17 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         _nameFont = LobbyHudStyles.UiFont(_resources, 13);
         _smallFont = LobbyHudStyles.MonoFont(_resources, 11);
         _modeFont = LobbyHudStyles.MonoFont(_resources, 12, true);
+
+        Layout = new RpWheelLayout(new[]
+        {
+            new RpWheelStep(_font, 32f, 3),
+            new RpWheelStep(_font, 26f, 3),
+            new RpWheelStep(LobbyHudStyles.UiFont(_resources, 11, "Medium"), 26f, 3),
+            new RpWheelStep(LobbyHudStyles.UiFont(_resources, 11, "Medium"), 22f, 4),
+            new RpWheelStep(LobbyHudStyles.UiFont(_resources, 10, "Medium"), 20f, 4),
+            new RpWheelStep(LobbyHudStyles.UiFont(_resources, 9, "Medium"), 18f, 4),
+            new RpWheelStep(LobbyHudStyles.UiFont(_resources, 9, "Medium"), 14f, 4),
+        }, SectorInner, SectorOuter);
 
         Resizable = false;
         MouseFilter = MouseFilterMode.Stop;
@@ -286,10 +295,16 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
 
     private void GoBack()
     {
-        if (_category == null)
+        if (_category == null && Spot == null)
+        {
             Close();
-        else
-            OpenCategory(null);
+            return;
+        }
+
+        if (_category == null)
+            Spot = null;
+
+        OpenCategory(null);
     }
 
     private void OpenCategory(string? category)
@@ -316,8 +331,9 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
             return;
 
         var item = _items[index];
-        if (item.Category != null)
+        if (item.Folder)
         {
+            Spot = item.Spot;
             OpenCategory(item.Category);
             return;
         }
@@ -335,7 +351,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         if (_wheel.CooldownEnd > _timing.CurTime)
             return;
 
-        OnAction?.Invoke(item.Actions[0].ID);
+        OnAction?.Invoke(item.Actions[0].ID, Spot);
         if (_intimate && !Self && _consent != RpConsentStatus.Granted)
             return;
 
@@ -367,19 +383,28 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
             return;
         }
 
+        if (Spot is { } place && _entManager.Deleted(place))
+            Spot = null;
+
         _scene = _states.GetScene(_user, _target);
         var saved = _cfg.GetCVar(LuaMCVars.RpFavoriteInteractions).Split(',');
         var actions = _catalog.Interactions
-            .Where(action => _catalog.Fits(action, _user, _target, _intimate) && action.FitsScene(_scene))
+            .Where(action => _catalog.Fits(action, _user, _target, _intimate))
             .OrderBy(action => action.Order)
             .ThenBy(action => action.Name)
             .ToList();
+        var spots = Self ? _states.GetSpots(_user) : new Dictionary<RpState, EntityUid>();
+        var onSpots = spots
+            .Where(spot => Spot == null && !_scene.User.HasFlag(spot.Key))
+            .Select(spot => (spot.Key, Spot: spot.Value, Actions: GetSpotActions(actions, spot.Value)))
+            .Where(spot => spot.Actions.Count > 0)
+            .ToList();
+        actions = Spot == null ? actions.Where(action => action.FitsScene(_scene)).ToList() : GetSpotActions(actions, Spot.Value);
         var favorites = actions.Where(action => saved.Contains(action.ID)).ToList();
 
         if (_category != null)
         {
-            foreach (var action in _category == FavoritesId ? favorites : actions.Where(a => a.Category.ID == _category))
-                _items.Add(new RpWheelItem(action.Name, _sprite.Frame0(action.Icon), null, new List<RpInteraction> { action }));
+            AddActions(_category == FavoritesId ? favorites : actions.Where(a => a.Category.ID == _category));
 
             if (_items.Count == 0)
             {
@@ -387,10 +412,21 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
                 return;
             }
         }
+        else if (Spot != null)
+        {
+            AddActions(actions);
+        }
         else
         {
             if (favorites.Count > 0)
                 AddCategory(FavoritesId, Loc.GetString("rp-panel-favorites-category-name"), FavoritesIcon, favorites);
+
+            foreach (var (state, spot, inside) in onSpots)
+            {
+                var name = Loc.GetString($"rp-wheel-spot-{RpPanelCatalogSystem.ToKebabCase(state.ToString())}");
+                if (_entManager.GetComponent<MetaDataComponent>(spot).EntityPrototype is { } prototype)
+                    _items.Add(new RpWheelItem(name, _sprite.Frame0(prototype), null, inside, spot));
+            }
 
             foreach (var category in _catalog.Categories.OrderBy(c => !_intimate || c.Order <= ErpCategoryOrder).ThenBy(c => c.Order))
             {
@@ -405,17 +441,32 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
 
         _page = Math.Min(_page, Pages - 1);
 
-        var width = MathF.Min(LabelWidth, 2f * SectorMiddle * MathF.Sin(SectorAngle / 2f) - 10f);
-        foreach (var item in _items)
-            item.Lines = Wrap(_font, item.Name, width, NameLines);
+        var count = _smallFont.GetLineHeight(1f);
+        for (var i = 0; i < _items.Count; i++)
+        {
+            var from = SectorStart + i % PageSize * SectorAngle;
+            _items[i].Label = Layout.Fit(_items[i].Name, from, from + SectorAngle, _items[i].Folder ? count : 0f);
+        }
 
-        var title = _category == null ? Identity.Name(_target, _entManager, _user)
+        var title = Spot is { } opened ? _entManager.GetComponent<MetaDataComponent>(opened).EntityName
+            : _category == null ? Identity.Name(_target, _entManager, _user)
             : _category == FavoritesId ? Loc.GetString("rp-panel-favorites-category-name")
-            : _catalog.TryGetCategory(_category, out var opened) ? opened.Name
+            : _catalog.TryGetCategory(_category, out var current) ? current.Name
             : string.Empty;
         _title = Wrap(_nameFont, title, CoreRadius * 1.7f, 2);
 
         UpdateReady();
+    }
+
+    private List<RpInteraction> GetSpotActions(List<RpInteraction> actions, EntityUid spot)
+    {
+        return actions.Where(action => _states.TryGetSpotScene(_user, spot, action, out _)).ToList();
+    }
+
+    private void AddActions(IEnumerable<RpInteraction> actions)
+    {
+        foreach (var action in actions)
+            _items.Add(new RpWheelItem(action.Name, _sprite.Frame0(action.Icon), null, new List<RpInteraction> { action }));
     }
 
     private void AddCategory(string id, string name, SpriteSpecifier icon, List<RpInteraction> actions)
@@ -438,13 +489,14 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
 
         var here = !_entManager.Deleted(_user) && !_entManager.Deleted(_target) && !_mobState.IsIncapacitated(_user);
         var awake = here && !_mobState.IsIncapacitated(_target);
+        var near = Spot is not { } spot || !_entManager.Deleted(spot) && _interaction.InRangeUnobstructed(_user, spot);
         var ranges = new Dictionary<float, bool>();
 
         foreach (var item in _items)
         {
-            item.Ready = item.Category == null && item.Actions.Count == 0
+            item.Ready = !item.Folder && item.Actions.Count == 0
                 ? here && InRange(SharedInteractionSystem.InteractionRange)
-                : awake && (item.Category != null || !blocked) && item.Actions.Any(action => InRange(action.Range));
+                : awake && near && (item.Folder || !blocked) && item.Actions.Any(action => InRange(action.Range));
         }
 
         bool InRange(float range)
@@ -493,7 +545,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         foreach (var word in text.Split(' '))
         {
             var longer = line.Length == 0 ? word : $"{line} {word}";
-            if (line.Length > 0 && TextWidth(font, longer, 1f) > width)
+            if (line.Length > 0 && RpWheelLayout.TextWidth(font, longer, 1f) > width)
             {
                 lines.Add(line);
                 line = word;
@@ -512,15 +564,6 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         }
 
         return lines;
-    }
-
-    private static float TextWidth(Font font, string text, float scale)
-    {
-        var width = 0f;
-        foreach (var rune in text.EnumerateRunes())
-            width += font.GetCharMetrics(rune, scale)?.Advance ?? 0;
-
-        return width;
     }
 
     private static Vector2 Direction(float angle)
