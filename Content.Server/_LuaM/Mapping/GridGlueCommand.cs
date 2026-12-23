@@ -9,6 +9,7 @@ namespace Content.Server._LuaM.Mapping;
 public sealed partial class GridGlueCommand : LocalizedEntityCommands
 {
     [Dependency] private SharedMapSystem _map = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private GridGlueSystem _glue = default!;
 
     public override string Command => "gridglue";
@@ -21,9 +22,10 @@ public sealed partial class GridGlueCommand : LocalizedEntityCommands
             return;
         }
 
+        var player = EntityManager.GetComponentOrNull<TransformComponent>(shell.Player?.AttachedEntity);
         EntityUid? map = null;
         if (args.Length == 0)
-            map = EntityManager.GetComponentOrNull<TransformComponent>(shell.Player?.AttachedEntity)?.MapUid;
+            map = player?.MapUid;
         else if (int.TryParse(args[0], out var id))
             _map.TryGetMap(new MapId(id), out map);
 
@@ -33,14 +35,8 @@ public sealed partial class GridGlueCommand : LocalizedEntityCommands
             return;
         }
 
-        if (_map.IsInitialized(target))
-        {
-            shell.WriteError(Loc.GetString("cmd-gridglue-live-map"));
-            return;
-        }
-
-        var (joined, skipped) = _glue.JoinAll(target);
-        shell.WriteLine(Loc.GetString("cmd-gridglue-result", ("joined", joined), ("skipped", skipped)));
+        var (joined, left) = _glue.JoinAll(target, player?.MapUid == target ? _transform.GetWorldPosition(player) : null);
+        shell.WriteLine(Loc.GetString("cmd-gridglue-result", ("joined", joined), ("left", left)));
     }
 
     public override CompletionResult GetCompletion(IConsoleShell shell, string[] args)

@@ -46,8 +46,10 @@ public sealed class GridGlueOverlay : Overlay
             var fade = 1f - time;
             if (glued)
             {
-                var size = 0.55f + 0.45f * MathF.Min(1f, time * 4f);
-                handle.DrawRect(Box2.CenteredAround(spot.Position, new Vector2(size)), HudPalette.Good.WithAlpha(0.35f * fade));
+                var burst = MathF.Max(0f, 1f - time * 3f);
+                var size = 0.4f + 0.6f * MathF.Min(1f, time * 4f);
+                handle.DrawRect(Box2.CenteredAround(spot.Position, new Vector2(size)), HudPalette.Good.WithAlpha(0.45f * fade));
+                handle.DrawRect(Box2.CenteredAround(spot.Position, new Vector2(size)), Color.White.WithAlpha(0.6f * burst));
                 handle.DrawRect(Box2.CenteredAround(spot.Position, new Vector2(0.96f)), HudPalette.Good.WithAlpha(0.9f * fade), false);
                 continue;
             }

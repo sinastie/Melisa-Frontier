@@ -1,3 +1,4 @@
+using System.Numerics;
 using Content.Shared._LuaM.Mapping;
 using Robust.Client.Graphics;
 using Robust.Shared.Map;
@@ -9,10 +10,13 @@ public sealed partial class GridGlueFxSystem : EntitySystem
 {
     [Dependency] private IOverlayManager _overlays = default!;
     [Dependency] private IGameTiming _timing = default!;
+    [Dependency] private SharedTransformSystem _transform = default!;
 
-    public const float GluedLife = 0.9f;
+    public const float GluedLife = 1.2f;
     public const float LooseLife = 1.8f;
     private const int Limit = 2048;
+    private const float WaveStep = 0.035f;
+    private const float WaveLimit = 1.5f;
 
     public readonly List<(EntityCoordinates Spot, bool Glued, TimeSpan Born)> Flashes = new();
     private GridGlueOverlay _overlay = default!;
@@ -46,15 +50,20 @@ public sealed partial class GridGlueFxSystem : EntitySystem
     {
         var now = _timing.RealTime;
         foreach (var spot in args.Glued)
-            Add(GetCoordinates(spot), true, now);
+            Add(GetCoordinates(spot), true, now, args.Center);
         foreach (var spot in args.Loose)
-            Add(GetCoordinates(spot), false, now);
+            Add(GetCoordinates(spot), false, now, args.Center);
     }
 
-    private void Add(EntityCoordinates spot, bool glued, TimeSpan now)
+    private void Add(EntityCoordinates spot, bool glued, TimeSpan now, Vector2 center)
     {
+        if (!spot.IsValid(EntityManager))
+            return;
+
+        var distance = (_transform.ToMapCoordinates(spot).Position - center).Length();
+        var born = now + TimeSpan.FromSeconds(MathF.Min(distance * WaveStep, WaveLimit));
         if (Flashes.Count >= Limit)
             Flashes.RemoveAt(0);
-        Flashes.Add((spot, glued, now));
+        Flashes.Add((spot, glued, born));
     }
 }

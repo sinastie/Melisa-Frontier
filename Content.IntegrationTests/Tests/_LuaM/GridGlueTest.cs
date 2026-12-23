@@ -4,6 +4,7 @@ using System.Linq;
 using System.Numerics;
 using Content.Server._LuaM.Mapping;
 using Content.Server.Decals;
+using Content.Shared._NF.Shipyard.Components;
 using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.IoC;
@@ -18,31 +19,24 @@ namespace Content.IntegrationTests.Tests._LuaM;
 public sealed class GridGlueTest
 {
     [Test]
-    public async Task GluesOnlyMappingMaps()
+    public async Task GluesPlacedTilesOnMappingMap()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
         var maps = server.System<SharedMapSystem>();
-        EntityUid mapping = default;
-        EntityUid live = default;
+        EntityUid map = default;
 
         await server.WaitPost(() =>
         {
-            mapping = maps.CreateMap(out var mappingId, false);
-            live = maps.CreateMap(out var liveId);
-
-            foreach (var id in new[] { mappingId, liveId })
-            {
-                AddGrid(id, Vector2.Zero, Angle.Zero, 3);
-                AddGrid(id, new Vector2(5.3f, 0.2f), Angle.Zero, 1);
-                Place(id, new Vector2(5.8f, 0.7f));
-            }
+            map = maps.CreateMap(out var id, false);
+            AddGrid(server.EntMan, id, Vector2.Zero, Angle.Zero, 3);
+            Place(server.EntMan, map, id, 5);
         });
         await server.WaitRunTicks(3);
 
         await server.WaitAssertion(() =>
         {
-            var host = Grids(mapping).Single();
+            var host = Grids(server.EntMan, map).Single();
             Assert.That(maps.GetAllTiles(host, host.Comp).Select(tile => tile.GridIndices),
                 Is.EquivalentTo(new Vector2i[] { new(0, 0), new(1, 0), new(2, 0), new(5, 0) }));
             Assert.That(host.Comp.CanSplit, Is.False);
@@ -51,22 +45,53 @@ public sealed class GridGlueTest
             Assert.That(server.System<MapLoaderSystem>().TrySaveGrid(host, saved));
             Assert.That(saved.ToString(), Does.Not.Contain("canSplit"));
             Assert.That(host.Comp.CanSplit, Is.False);
-            Assert.That(Grids(live), Has.Length.EqualTo(2));
         });
 
         await pair.CleanReturnAsync();
-        return;
+    }
 
-        void Place(MapId id, Vector2 position)
+    [Test]
+    public async Task GluesBuildingsOnLiveMapButNotShips()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var maps = server.System<SharedMapSystem>();
+        EntityUid map = default;
+        MapId id = default;
+        Entity<MapGridComponent> ship = default;
+
+        await server.WaitPost(() =>
         {
-            var coordinates = new EntityCoordinates(maps.GetMap(id), position);
-            server.EntMan.EventBus.RaiseEvent(EventSource.Local, new PlacementTileEvent(1, coordinates, null));
-        }
+            map = maps.CreateMap(out id);
+            ship = AddGrid(server.EntMan, id, Vector2.Zero, Angle.Zero, 3);
+            server.EntMan.EnsureComponent<ShuttleDeedComponent>(ship);
+            Place(server.EntMan, map, id, 10);
+        });
+        await server.WaitRunTicks(3);
+        await server.WaitPost(() =>
+        {
+            AddGrid(server.EntMan, id, new Vector2(18f, 0f), Angle.Zero, 2);
+            var wreck = AddGrid(server.EntMan, id, new Vector2(24f, 0f), Angle.Zero, 1);
+            server.System<MetaDataSystem>().SetEntityName(wreck, "Wreck");
+            Place(server.EntMan, map, id, 14);
+        });
+        await server.WaitRunTicks(3);
 
-        Entity<MapGridComponent> AddGrid(MapId id, Vector2 position, Angle rotation, int length) =>
-            GridGlueTest.AddGrid(server.EntMan, id, position, rotation, length);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(Grids(server.EntMan, map), Has.Length.EqualTo(3));
+            var built = Grids(server.EntMan, map).Single(grid => server.EntMan.HasComponent<GluedGridComponent>(grid));
+            Assert.That(maps.GetAllTiles(built, built.Comp).Select(tile => tile.GridIndices),
+                Is.EquivalentTo(new Vector2i[] { new(0, 0), new(4, 0), new(8, 0), new(9, 0) }));
 
-        Entity<MapGridComponent>[] Grids(EntityUid map) => GridGlueTest.Grids(server.EntMan, map);
+            Assert.That(server.System<GridGlueSystem>().JoinAll(map, new Vector2(24f, 0f)), Is.EqualTo((1, 0)));
+
+            built = Grids(server.EntMan, map).Single(grid => grid.Owner != ship.Owner);
+            Assert.That(maps.GetFilledTileCount(built), Is.EqualTo(5));
+            Assert.That(maps.GetFilledTileCount(ship), Is.EqualTo(3));
+        });
+
+        await pair.CleanReturnAsync();
     }
 
     [Test]
@@ -98,6 +123,13 @@ public sealed class GridGlueTest
         });
 
         await pair.CleanReturnAsync();
+    }
+
+    private static void Place(IEntityManager entities, EntityUid map, MapId id, int x)
+    {
+        AddGrid(entities, id, new Vector2(x + 0.3f, 0.2f), Angle.Zero, 1);
+        entities.EventBus.RaiseEvent(EventSource.Local,
+            new PlacementTileEvent(1, new EntityCoordinates(map, new Vector2(x + 0.8f, 0.7f)), null));
     }
 
     private static Entity<MapGridComponent> AddGrid(IEntityManager entities, MapId id, Vector2 position, Angle rotation, int length)
