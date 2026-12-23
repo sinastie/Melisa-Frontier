@@ -194,6 +194,14 @@ public static class ServerPackaging
             ServerContentIgnoresResources.Concat(RobustSharedPackaging.SharedIgnoredResources).ToHashSet(),
             cancel);
 
+        // LuaM-start
+        foreach (var seed in new[] { "seed.json", "changes.json" })
+        {
+            var path = $"ServerInfo/_LuaM/Lore/{seed}";
+            inputPassResources.InjectFileFromDisk(path, Path.Combine(contentDir, "Resources", path));
+        }
+        // LuaM-end
+
         if (hybridAcz)
         {
             inputPassCore.InjectFileFromDisk("Content.Client.zip", Path.Combine("release", "SS14.Client.zip"));
