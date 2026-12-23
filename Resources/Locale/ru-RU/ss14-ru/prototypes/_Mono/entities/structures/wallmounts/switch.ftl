@@ -1,5 +1,5 @@
 ent-LockableButtonUSSP = { ent-LockableButton }
-    .suffix = СССП
+    .suffix = Коалиция
     .desc = { ent-LockableButton.desc }
 ent-LockableButtonViper = { ent-LockableButton }
     .desc = { ent-LockableButton.desc }

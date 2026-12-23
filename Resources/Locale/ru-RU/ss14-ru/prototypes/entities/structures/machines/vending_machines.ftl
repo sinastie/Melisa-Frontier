@@ -155,4 +155,4 @@ ent-VendingMachineSmite = Smite Vendor
 ent-VendingMachinePride = Pride-O-Mat
     .desc = A vending machine containing pride.
 ent-VendingMachineChemicalsSyndicate = СиндиСок
-    .desc = Надеюсь, его делают не из свежевыжатых синдикатовцев.
+    .desc = Надеюсь, его делают не из свежевыжатых агентов Картеля.

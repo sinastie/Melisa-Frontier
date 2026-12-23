@@ -30,7 +30,7 @@
         description: "Чё?.."
       components:
       - type: StationNameSetup
-        mapNameTemplate: '«Стрела» ТСФ{1}'
+        mapNameTemplate: '«Стрела» Альянса{1}'
         nameGenerator:
           !type:NanotrasenNameGenerator
           prefixCreator: '14'

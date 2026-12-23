@@ -64,8 +64,8 @@ uplink-pirate-radio-jammer-desc = При активации это устрой�
 uplink-pirate-hypopen-name = Гипоручка
 uplink-pirate-hypopen-desc = Химический гипоспрей, замаскированный под ручку, способный мгновенно ввести до 10 единиц реагентов. Поставляется пустым.
 
-uplink-pirate-implanter-freelance-name = Имплантер «радио Авангарда»
-uplink-pirate-implanter-freelance-desc = Одноразовый шприц, предназначенный для введения радиоимпланта с частотой «Авангард».
+uplink-pirate-implanter-freelance-name = Имплантер «радио Дамаса»
+uplink-pirate-implanter-freelance-desc = Одноразовый шприц, предназначенный для введения радиоимпланта с частотой «Дамас».
 
 uplink-pirate-emag-name = Криптографический секвенсор
 uplink-pirate-emag-desc = Многоцелевое взламывающее устройство, способное изменять принцип работы некоторых машин.
@@ -73,14 +73,14 @@ uplink-pirate-emag-desc = Многоцелевое взламывающее ус
 uplink-pirate-access-breaker-name = Разрушитель аутентификации
 uplink-pirate-access-breaker-desc = Устройство, которое взламывает считыватель доступа на машине или двери, позволяя свободно пользоваться им.
 
-uplink-pirate-jaws-name = Челюсти жизни Авангарда
+uplink-pirate-jaws-name = Челюсти жизни Дамаса
 uplink-pirate-jaws-desc = Нелегально модифицированные челюсти жизни, что работают в два раза быстрее обычных.
 
 uplink-pirate-thruster-kit-name = Набор для улучшения двигателей
 uplink-pirate-thruster-kit-desc = Содержит 32 суперконденсатора. Идеально подходит для улучшения восьми двигателей.
 
-uplink-pirate-comms-computer-circuitboard-name = Плата консоли связи Авангарда
-uplink-pirate-comms-computer-circuitboard-desc = Печатная плата, с помощью которой можно собрать консоль связи Авангарда.
+uplink-pirate-comms-computer-circuitboard-name = Плата консоли связи Дамаса
+uplink-pirate-comms-computer-circuitboard-desc = Печатная плата, с помощью которой можно собрать консоль связи Дамаса.
 
 uplink-pirate-security-cyborg-module-name = Модуль киборга «Страж»
 uplink-pirate-security-cyborg-module-desc = Модуль, содержащий мачете, энергетический пистолет и стандартную дубинку СБ. Можно установить в вашего киборга.
@@ -203,7 +203,7 @@ uplink-pirate-blast-grenade-desc = Чрезвычайно смертоносна
 
 # Экипировка
 uplink-pirate-combat-hardsuit-name = Скафандр CV-11
-uplink-pirate-combat-hardsuit-desc = Базовая защитная экипировка военных подразделений Авангарда.
+uplink-pirate-combat-hardsuit-desc = Базовая защитная экипировка военных подразделений Дамаса.
 
 uplink-pirate-viper-group-standard-hardsuit-name = Скафандр Viper Group JACKAL
 uplink-pirate-viper-group-standard-hardsuit-desc = Тяжёлый скафандр с характерными знаками Viper Group. Броня примечательно гибка для своей защиты и имеет встроенную систему ночного видения.
@@ -214,10 +214,10 @@ uplink-pirate-viper-group-medic-hardsuit-desc = Лёгкий скафандр с
 uplink-pirate-webvest-name = Тактический жилет
 uplink-pirate-webvest-desc = Синтетический жилет, в прошлом ввезённый в сектор, как контрабанда. Не имеет отрицательных характеристик, однако, явно не защитит вас от космоса. Отличная защита от пробития, слабая защита от тепла.
 
-uplink-pirate-syndie-mask-name = Противогаз Авангарда
+uplink-pirate-syndie-mask-name = Противогаз Дамаса
 uplink-pirate-syndie-mask-desc = Тактический огнестойкий противогаз, который можно подключить к системе подачи воздуха.
 
-uplink-pirate-modsuit-name = МОД RX-01 Авангарда
+uplink-pirate-modsuit-name = МОД RX-01 Дамаса
 uplink-pirate-modsuit-desc = Экспериментальный прототип МОДа. При включении обеспечивает повышенную ловкость и улучшенные сенсоры. «Первый клиент умер, так что... отрывайтесь».
 
 
@@ -248,11 +248,11 @@ uplink-pirate-explosivegrenade-box-desc = Коробка, содержащая 4
 
 
 # Казино
-uplink-pirate-syndisurplus-name = Ящик припасов Синдиката
-uplink-pirate-syndisurplus-desc = Содержит большое количество импортных товаров от компании, поддерживающей Авангард Нордфолла. Этот предмет не подлежит возврату, не спорьте с нашими юристами.
+uplink-pirate-syndisurplus-name = Ящик припасов Картеля
+uplink-pirate-syndisurplus-desc = Содержит большое количество импортных товаров от компании, поддерживающей Дамасский протекторат. Этот предмет не подлежит возврату, не спорьте с нашими юристами.
 
-uplink-pirate-syndisupersurplus-name = Ящик суперприпасов Синдиката
-uplink-pirate-syndisupersurplus-desc = Содержит огромное количество импортных товаров от компании, поддерживающей Авангард Нордфолла. Этот предмет не подлежит возврату, не спорьте с нашими юристами.
+uplink-pirate-syndisupersurplus-name = Ящик суперприпасов Картеля
+uplink-pirate-syndisupersurplus-desc = Содержит огромное количество импортных товаров от компании, поддерживающей Дамасский протекторат. Этот предмет не подлежит возврату, не спорьте с нашими юристами.
 
 
 # Ваучеры
@@ -303,7 +303,7 @@ uplink-pirate-overwatch-jammer-name = Глушилка
 uplink-pirate-overwatch-jammer-desc = Это устройство не даёт обнаруживать труп, к которому оно прикреплено.
 
 uplink-pirate-voicemask-name = Голосовая маска
-uplink-pirate-voicemask-desc = Маска для подрывной деятельности и озорства... или просто чтобы скрыть свою личность. Настоятельно рекомендуется искажать голос при разговоре по рации Авангарда.
+uplink-pirate-voicemask-desc = Маска для подрывной деятельности и озорства... или просто чтобы скрыть свою личность. Настоятельно рекомендуется искажать голос при разговоре по рации Дамаса.
 
 uplink-pirate-blank-id-name = Пустая ID-карта
 uplink-pirate-blank-id-desc = Пустая ID-карта без опознавательных знаков. Можно настроить по своему вкусу на консоли ID-карт.
@@ -368,7 +368,7 @@ uplink-pirate-stealth-hardsuit-name = Стелс-скафандр CyberSun
 uplink-pirate-stealth-hardsuit-desc = Разработанный на основе технологий Клана Паука, этот скафандр оснащён стелс-бронёй для специальных операций. Немного медленнее и имеет меньшую защиту, чем стандартные скафандры.
 
 uplink-pirate-elite-webvest-name = Элитный тактический жилет
-uplink-pirate-elite-webvest-desc = Модифицированный тактический жилет, специализированный против энергетического оружия TSFMC. Отличная защита от тепла, слабая защита от пробития.
+uplink-pirate-elite-webvest-desc = Модифицированный тактический жилет, специализированный против энергетического оружия Альянса. Отличная защита от тепла, слабая защита от пробития.
 
 uplink-pirate-flashbanggrenade-name = Светошумовая граната
 uplink-pirate-flashbanggrenade-desc = Граната, создающая ослепляющую вспышку.
@@ -376,7 +376,7 @@ uplink-pirate-smokegrenade-name = Дымовая граната
 uplink-pirate-smokegrenade-desc = Граната, создающая большое облако дыма, скрывающее всё внутри и прячущее его от тепловизоров.
 
 uplink-pirate-MobImperiroach-name = Телепорт империракана
-uplink-pirate-MobImperiroach-desc = Вызывает верно обученную имперскую тараканомоль с имплантом микробомбы. Взрывается при серьёзных ранениях. Умеет злобно ругаться.
+uplink-pirate-MobImperiroach-desc = Вызывает верно обученную тараканомоль Дамаса с имплантом микробомбы. Взрывается при серьёзных ранениях. Умеет злобно ругаться.
 
 uplink-pirate-empgrenade-name = ЭМИ-граната
 uplink-pirate-empgrenade-desc = Ручная граната, испускающая мощный энергетический импульс, нарушающий работу электроники и энергосистем в довольно большом радиусе.
@@ -391,16 +391,16 @@ uplink-pirate-explosivegrenade-name = Взрывная граната
 uplink-pirate-explosivegrenade-desc = Граната, вызывающая крупный взрыв, повреждающий инфраструктуру и персонал поблизости.
 
 uplink-pdv-t1-voucher-name = Ваучер на простой шаттл
-uplink-pdv-t1-voucher-desc = Небольшая карта, позволяющая получить любой корабль простой шаттл Авангарда из резервов империи.
+uplink-pdv-t1-voucher-desc = Небольшая карта, позволяющая получить любой корабль простой шаттл Дамаса из резервов империи.
 
 uplink-pdv-t2-voucher-name = Ваучер на продвинутый шаттл
-uplink-pdv-t2-voucher-desc = Небольшая карта, позволяющая получить любой корабль продвинутый шаттл Авангарда из резервов империи.
+uplink-pdv-t2-voucher-desc = Небольшая карта, позволяющая получить любой корабль продвинутый шаттл Дамаса из резервов империи.
 
 uplink-pdv-t3-voucher-name = Ваучер на элитный шаттл
-uplink-pdv-t3-voucher-desc = Небольшая карта, позволяющая получить любой корабль элитный шаттл Авангарда из резервов империи.
+uplink-pdv-t3-voucher-desc = Небольшая карта, позволяющая получить любой корабль элитный шаттл Дамаса из резервов империи.
 
 uplink-HardBomb-PDV-name = Бомба «Адам»
-uplink-HardBomb-PDV-desc = Ответ Авангарда на недостаток взрывов.
+uplink-HardBomb-PDV-desc = Ответ Дамаса на недостаток взрывов.
 
 uplink-pdv-t1-hourglass-voucher-name = Ваучер на «Песочные часы»
 uplink-pdv-t1-hourglass-voucher-desc = Небольшая карта, содержащая данные для получения эскорта класса «Песочные часы» из резервов флагмана.

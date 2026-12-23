@@ -1,6 +1,6 @@
-ent-ThrusterLargeNfsd = большой ракетный двигатель ТСФ
+ent-ThrusterLargeNfsd = большой ракетный двигатель Альянса
     .desc = { ent-Thruster.desc }
-    .suffix = ТСФ
+    .suffix = Альянс
 ent-ThrusterNfsdStealh = малозаметный двигатель
     .desc = Двигатель с уменьшенным факелом и тепловым излучением, но заметно меньшей тягой.
-    .suffix = TSFMC, Stealth
+    .suffix = Альянс, Stealth

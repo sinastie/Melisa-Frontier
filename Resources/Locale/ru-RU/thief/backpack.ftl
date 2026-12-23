@@ -176,11 +176,11 @@ thief-backpack-category-chemistry-description =
     Вы достигли пика физической формы... с небольшой помощью.
     В комплект входят: имплантер-хранилище, имплантер-миксер ДНК,
     бутылочка эфедрина, шприц, пустой шейкер и омега мыло
-thief-backpack-category-syndie-name = Набор Синдиката
+thief-backpack-category-syndie-name = Набор Картеля
 thief-backpack-category-syndie-description =
     Побрякушки из забытого прошлого или украденные у нерадивого агента?
     Вы нашли кое-какую связь. Виски, эхо...
-    В комплект входят: ID-карта агента, емаг, пИИ Синдиката, сигареты Interdyne,
+    В комплект входят: ID-карта агента, емаг, пИИ Картеля, сигареты Interdyne,
     и несколько странных красных кристаллов.
 thief-backpack-category-sleeper-name = Набор сони
 thief-backpack-category-sleeper-description =

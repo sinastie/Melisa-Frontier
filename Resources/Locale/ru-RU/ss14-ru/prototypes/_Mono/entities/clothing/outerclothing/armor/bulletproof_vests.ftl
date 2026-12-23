@@ -9,4 +9,4 @@ ent-ClothingOuterArmorBPVestPolyvalent = универсальный бронеж
 ent-ClothingOuterArmorBPVestStabproof = антирежущий бронежилет
     .desc = Простой кевларовый жилет неизвестного происхождения. Этот усилен против режущих ударов.
 ent-ClothingOuterArmorBPVestMediumPDV = бронежилет PD-VI STZ-M
-    .desc = Часть системы бронезащиты STZ для пехоты Авангарда. Умеренно защищает от пуль.
+    .desc = Часть системы бронезащиты STZ для пехоты Дамаса. Умеренно защищает от пуль.

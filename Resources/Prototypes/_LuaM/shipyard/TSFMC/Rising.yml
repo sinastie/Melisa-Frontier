@@ -30,7 +30,7 @@
         description: "Бесславный Ублюдок"
       components:
       - type: StationNameSetup
-        mapNameTemplate: '«Восход» ТСФ{1}'
+        mapNameTemplate: '«Восход» Альянса{1}'
         nameGenerator:
           !type:NanotrasenNameGenerator
           prefixCreator: '14'

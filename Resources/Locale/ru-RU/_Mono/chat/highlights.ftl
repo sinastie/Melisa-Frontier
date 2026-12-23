@@ -13,20 +13,20 @@ highlights-janitor = "Jani", "Janitor", "КЦ", "Централ"
 highlights-mail-carrier = "Посылка", "Почтальон", "Почта", "Письмо", "КЦ", "Централ"
 highlights-cyborg = "борг", "киборг", "робот", "КЦ", "Централ"
 
-highlights-pdv-grand-vizier = "Командор", "Визарь", "СВ", Юпитер, Авангард
-highlights-pdv-asvaran = "Командир", "Полевой", "Полевой Командир", Юпитер, Авангард
-highlights-pdv-denasvar = Преторианец, Претор, Прет, Юпитер, Авангард
-highlights-pdv-spasaka = Медик, Юпитер, Авангард
-highlights-pdv-rahkshan = Оперативник, Опер, Юпитер, Авангард
-highlights-pdv-cyborg = "борг", "киборг", "робот"," Юпитер, Авангард
+highlights-pdv-grand-vizier = "Командор", "Визарь", "СВ", Юпитер, Дамас
+highlights-pdv-asvaran = "Командир", "Полевой", "Полевой Командир", Юпитер, Дамас
+highlights-pdv-denasvar = Преторианец, Претор, Прет, Юпитер, Дамас
+highlights-pdv-spasaka = Медик, Юпитер, Дамас
+highlights-pdv-rahkshan = Оперативник, Опер, Юпитер, Дамас
+highlights-pdv-cyborg = "борг", "киборг", "робот"," Юпитер, Дамас
 
 highlights-director-of-care = "ДМЦ", "Директор", "Помоги", "МЦ", "Помогите"
 highlights-emergency-responder = "Мед", "Помогите", "Спасатель", "Медик", "Док", "Доктор", "Помоги", "МЦ", "Парамед", "Парамедик"
 
-highlights-tsfmc-colonel = Полковник, ТСФ, ТСФКМ
-highlights-tsfmc-captain = Капитан, "Кэп", Кеп, ТСФ, ТСФКМ
-highlights-tsfmc-fireteam-leader = "FTL", "Leader", "SL", Halcyon, ТСФ, ТСФКМ
-highlights-tsfmc-corpsman = Фельдшер, Мед, Хирург, "Медик", "Док", ТСФ, ТСФКМ
-highlights-tsfmc-marine = Морпех, ТСФ, ТСФКМ
-highlights-tsfmc-engineer = Инженер, "Инж", ТСФ, ТСФКМ
-highlights-tsfmc-cyborg = "борг", "киборг", "робот", ТСФ, ТСФКМ
+highlights-tsfmc-colonel = Полковник, Альянс, КМП
+highlights-tsfmc-captain = Капитан, "Кэп", Кеп, Альянс, КМП
+highlights-tsfmc-fireteam-leader = "FTL", "Leader", "SL", Halcyon, Альянс, КМП
+highlights-tsfmc-corpsman = Фельдшер, Мед, Хирург, "Медик", "Док", Альянс, КМП
+highlights-tsfmc-marine = Морпех, Альянс, КМП
+highlights-tsfmc-engineer = Инженер, "Инж", Альянс, КМП
+highlights-tsfmc-cyborg = "борг", "киборг", "робот", Альянс, КМП

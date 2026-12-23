@@ -1,2 +1,2 @@
-ent-NfsdWhistle = свисток ТСФ
+ent-NfsdWhistle = свисток Альянса
     .desc = Его звуки заставляют вас бояться.

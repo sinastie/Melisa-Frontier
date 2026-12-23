@@ -6,5 +6,5 @@ ent-VehicleKeyATV = ключ от квадроцикла
     .desc = Какой формы ключ от квадроцикла? Конечно же квадратной!
 ent-VehicleKeySkeleton = мастер-ключ от транспорта
     .desc = Открывает любое транспортное средство.
-ent-VehicleKeySyndicateSegway = ключ от сегвея Синдиката
+ent-VehicleKeySyndicateSegway = ключ от сегвея Картеля
     .desc = Узор выполнен по образцу культового дизайна емага.

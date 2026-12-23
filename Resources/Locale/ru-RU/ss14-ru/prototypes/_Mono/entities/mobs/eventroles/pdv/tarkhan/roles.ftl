@@ -1,3 +1,3 @@
-ent-MobHumanTarkhanBase = паладин Авангарда
+ent-MobHumanTarkhanBase = паладин Дамаса
     .desc = { ent-MobHuman.desc }
-    .suffix = Human, PDV, Event, Ghostrole
+    .suffix = Human, Дамас, Event, Ghostrole

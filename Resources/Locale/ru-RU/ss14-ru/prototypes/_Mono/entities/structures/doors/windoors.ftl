@@ -1,5 +1,5 @@
 ent-PlasmaWindoorSecureRogueLocked = { ent-WindoorSecurePlasma }
-    .suffix = Авангард, Закрыт, Плазма
+    .suffix = Дамас, Закрыт, Плазма
     .desc = { ent-WindoorSecurePlasma.desc }
 ent-WindoorSecureMieyoLocked = { ent-WindoorSecure }
     .desc = { ent-WindoorSecure.desc }

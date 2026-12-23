@@ -1,2 +1,2 @@
-vessel-venture-name = СССП «Авантюр»
+vessel-venture-name = Коалиция «Авантюр»
 vessel-venture-desc = Научно-исследовательский шаттл. На борту два буровых лазера «Пульсар».

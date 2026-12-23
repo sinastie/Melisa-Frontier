@@ -1,18 +1,18 @@
 ent-BorgModuleAdvancedWeapon = продвинутый оружейный модуль киборга
     .desc = { ent-BaseBorgModule.desc }
 
-ent-BorgModuleTSFStandardWeapon = оружейный модуль киборга ТСФ
+ent-BorgModuleTSFStandardWeapon = оружейный модуль киборга Альянса
     .desc = { ent-BaseBorgModule.desc }
-ent-BorgModuleTSFStandardAssault = базовый штурмовой модуль киборга ТСФ
+ent-BorgModuleTSFStandardAssault = базовый штурмовой модуль киборга Альянса
     .desc = { ent-BaseBorgModule.desc }
-ent-BorgModuleTSFAdvancedWeapon = продвинутый оружейный модуль киборга ТСФ
+ent-BorgModuleTSFAdvancedWeapon = продвинутый оружейный модуль киборга Альянса
     .desc = { ent-BaseBorgModule.desc }
 
-ent-BorgModulePDVStandardWeapon = оружейный модуль киборга Авангарда
+ent-BorgModulePDVStandardWeapon = оружейный модуль киборга Дамаса
     .desc = { ent-BaseBorgModule.desc }
-ent-BorgModulePDVStandardAssault = базовый штурмовой модуль киборга Авангарда
+ent-BorgModulePDVStandardAssault = базовый штурмовой модуль киборга Дамаса
     .desc = { ent-BaseBorgModule.desc }
-ent-BorgModulePDVAdvancedWeapon = продвинутый оружейный модуль киборга Авангарда
+ent-BorgModulePDVAdvancedWeapon = продвинутый оружейный модуль киборга Дамаса
     .desc = { ent-BaseBorgModule.desc }
 
 ent-BorgModuleRedactedRCD = древний РСУ-модуль киборга

@@ -6,5 +6,5 @@ ent-CrateNanotrasenDS = зловещий ящик NanoTrasen
     .desc = Красно-чёрный ящик из бывших запасов NanoTrasen. Корпорации давно нет, но от одного взгляда на ящик по спине пробегает холод.
 ent-CrateMilitaryEquipment = ящик военного снаряжения
     .desc = { ent-CrateGenericSteel.desc }
-ent-CratePDVEquippment = ящик снаряжения Авангарда
-    .desc = Чёрно-коричневый ящик Авангарда для хранения различного снаряжения.
+ent-CratePDVEquippment = ящик снаряжения Дамаса
+    .desc = Чёрно-коричневый ящик Дамаса для хранения различного снаряжения.

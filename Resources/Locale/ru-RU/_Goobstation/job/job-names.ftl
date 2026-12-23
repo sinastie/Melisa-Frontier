@@ -8,7 +8,7 @@ job-name-navy-officer-undercover = Оперативник Зимнего Сол�
 job-name-navycaptain = Капитан Зимнего Солнцестояния
 job-name-navy-captain = Капитан Зимнего Солнцестояния
 job-name-special-operations-officer = Офицер спецопераций Зимнего Солнцестояния
-job-name-diplomat = Дипломат TSF
+job-name-diplomat = Дипломат Альянса
 job-name-exec = Исполнительный доступ
 job-name-governmentman = Человек в костюме
 
@@ -16,5 +16,5 @@ job-name-governmentman = Человек в костюме
 JobNavyOfficer = Офицер Зимнего Солнцестояния
 JobNavyOfficerUndercover = Оперативник Зимнего Солнцестояния
 JobNavyCaptain = Капитан Зимнего Солнцестояния
-JobDiplomat = Дипломат ТСФ
+JobDiplomat = Дипломат Альянса
 JobGovernmentMan = G-man

@@ -1,12 +1,12 @@
-ent-SpawnMobWeaponTurretLaserSyndicateNF = спавнер лазерной турели Синдиката
-    .suffix = Синдикат, Фронтир
+ent-SpawnMobWeaponTurretLaserSyndicateNF = спавнер лазерной турели Картеля
+    .suffix = Картель, Фронтир
     .desc = { ent-MarkerBase.desc }
-ent-SpawnMobWeaponTurretSyndicate = спавнер баллистической турели Синдиката
-    .suffix = Синдикат, Фронтир
+ent-SpawnMobWeaponTurretSyndicate = спавнер баллистической турели Картеля
+    .suffix = Картель, Фронтир
     .desc = { ent-MarkerBase.desc }
 ent-SpawnMobWeaponTurretLaserNanoTrasenDeployed = спавнер САЛТ
     .suffix = NT, Фронтир
     .desc = { ent-MarkerBase.desc }
 ent-NFSpawnMobWeaponTurretLaserSyndicate = { ent-SpawnMobWeaponTurretLaserNanoTrasenDeployed }
-    .suffix = Синдикат, Фронтир
+    .suffix = Картель, Фронтир
     .desc = { ent-MarkerBase.desc }

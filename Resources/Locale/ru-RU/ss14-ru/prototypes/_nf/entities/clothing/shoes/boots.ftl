@@ -1,8 +1,8 @@
 ent-ClothingShoesBootsPilot = ботинки пилота
     .desc = Стильные ботинки для бега кругами по палубе во время чрезвычайных ситуаций.
-ent-ClothingShoesBootsNfsdBrown = ботинки Авангарда
+ent-ClothingShoesBootsNfsdBrown = ботинки Дамаса
     .desc = Стильные ботинки для бега кругами по палубе во время чрезвычайных ситуаций.
-ent-ClothingShoesBootsNfsdCream = ботинки Авангарда
+ent-ClothingShoesBootsNfsdCream = ботинки Дамаса
     .desc = Стильные ботинки для бега кругами по палубе во время чрезвычайных ситуаций.
 ent-ClothingShoesBootsPirate = Пиратские ботинки
     .desc = Эти ботинки способны вместить бесконечное множество ног.

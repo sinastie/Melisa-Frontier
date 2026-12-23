@@ -47,43 +47,43 @@ ent-AirlockHeavyGrey = { ent-AirlockHeavy }
 
 ent-AirlockHeavyPDV = { ent-AirlockHeavy }
     .desc = { ent-AirlockHeavy.desc }
-    .suffix = Авангард
+    .suffix = Дамас
 
 ent-AirlockHeavyPDVCommandLocked = { ent-AirlockHeavy }
     .desc = { ent-AirlockHeavy.desc }
-    .suffix = Авангард, Командный, Закрыт
+    .suffix = Дамас, Командный, Закрыт
 
 ent-AirlockHeavyPDVLocked = { ent-AirlockHeavy }
     .desc = { ent-AirlockHeavy.desc }
-    .suffix = Авангард, Закрыт
+    .suffix = Дамас, Закрыт
 
 ent-AirlockHeavyTsfEngineeringLocked = { ent-AirlockHeavy }
     .desc = { ent-AirlockHeavy.desc }
-    .suffix = ТСФ Инженерный, Закрыт
+    .suffix = Альянс Инженерный, Закрыт
 
 ent-AirlockHeavyTSFMC = { ent-AirlockHeavy }
     .desc = { ent-AirlockHeavy.desc }
-    .suffix = TСФ
+    .suffix = Альянс
 
 ent-AirlockHeavyTSFMCArmoryLocked = { ent-AirlockHeavy }
     .desc = { ent-AirlockHeavy.desc }
-    .suffix = ТСФ Оружейная, Закрыт
+    .suffix = Альянс Оружейная, Закрыт
 
 ent-AirlockHeavyTSFMCLocked = { ent-AirlockHeavy }
     .desc = { ent-AirlockHeavy.desc }
-    .suffix = ТСФ, Закрыт
+    .suffix = Альянс, Закрыт
 
 ent-AirlockHeavyUSSP = { ent-AirlockHeavy }
     .desc = { ent-AirlockHeavy.desc }
-    .suffix = СССП
+    .suffix = Коалиция
 
 ent-AirlockHeavyUSSPCommandLocked = { ent-AirlockHeavy }
     .desc = { ent-AirlockHeavy.desc }
-    .suffix = СССП, Командный, Закрыт
+    .suffix = Коалиция, Командный, Закрыт
 
 ent-AirlockHeavyUSSPLocked = { ent-AirlockHeavy }
     .desc = { ent-AirlockHeavy.desc }
-    .suffix = СССП, Закрыт
+    .suffix = Коалиция, Закрыт
 
 ent-AirlockHeavyGlass = стеклянный укреплённый шлюз
     .desc = { ent-AirlockHeavy.desc }

@@ -1,4 +1,4 @@
-ent-BedsheetNfsd = одеяло ТСФ
+ent-BedsheetNfsd = одеяло Альянса
     .desc = { ent-BedsheetBase.desc }
 ent-BedsheetNfsdBrigmedic = одеяло фельдшера
     .desc = { ent-BedsheetBase.desc }

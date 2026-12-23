@@ -10,7 +10,7 @@
 
 - type: company
   id: TSF
-  name: Корпус Морпехов ТСФ # LuaM: TSF > Корпус Морпехов ТСФ
+  name: Корпус Морпехов Альянса # LuaM: TSF > Корпус Морпехов Альянса
   color: "#047ABD"
   friendlyIffGroup: TSF # LuaM: sees own hidden-IFF shuttles
   wallStyle: TSF # LuaM: faction walls on bought shuttles
@@ -19,14 +19,14 @@
 
 - type: company
   id: TSFCivilian
-  name: Trans-Solarian Federation
+  name: Альянс # LuaM: Trans-Solarian Federation > Альянс
   color: "#047ABD"
   disabled: true
   companyUplinkCurrency: FederationMilitaryCredit
 
 - type: company
   id: PDV
-  name: Авангард «Нордфолл» # LuaM: PDV > Vanguard Nordfall Locale: «Авангард Нордфолл»
+  name: Дамасский протекторат # LuaM: PDV > Дамасский протекторат
   color: "#E03131FF" # LuaM: #D2B48C > #E03131FF
   friendlyIffGroup: PDV # LuaM: sees own hidden-IFF shuttles
   wallStyle: PDV # LuaM: faction walls on bought shuttles
@@ -35,7 +35,7 @@
 
 - type: company
   id: PDVCivilian
-  name: Phaethon Dynasty
+  name: Дамас # LuaM: Phaethon Dynasty > Дамас
   color: "#D2B48C"
   disabled: true
   companyUplinkCurrency: Doubloon
@@ -67,7 +67,7 @@
 
 - type: company
   id: PDVHighComm
-  name: Dynasty High Command
+  name: Командование Дамаса # LuaM: Dynasty High Command > Командование Дамаса
   description: pdv-highcomm-description
   color: "#D2B48C"
   friendlyIffGroup: PDV # LuaM: sees own hidden-IFF shuttles
@@ -112,7 +112,7 @@
 
 - type: company
   id: USSP
-  name: USSP
+  name: Остатки Коалиции # LuaM: USSP > Остатки Коалиции
   color: "#B01340"
   friendlyIffGroup: USSP # LuaM: sees own hidden-IFF shuttles, allied with Viper Group
   disabled: true # USSP are now USSP-pilled.

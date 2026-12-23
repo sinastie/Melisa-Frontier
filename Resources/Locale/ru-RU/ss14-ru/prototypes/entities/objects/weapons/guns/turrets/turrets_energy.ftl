@@ -12,5 +12,5 @@ ent-WeaponEnergyTurretAI = { ent-WeaponEnergyTurretStationBase }
     .desc = Высокотехнологичная автономная система вооружения под непосредственным управлением местного искусственного интеллекта.
     .suffix = ИИ, Борги
 ent-WeaponEnergyTurretSyndicate = { ent-WeaponEnergyTurretStationBase }
-    .suffix = Синдикат
+    .suffix = Картель
     .desc = Высокотехнологичная автономная система вооружения под непосредственным управлением местного Cиндиката.

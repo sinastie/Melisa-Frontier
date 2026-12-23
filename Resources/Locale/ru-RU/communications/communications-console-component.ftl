@@ -17,7 +17,7 @@ comms-console-announcement-unknown-sender = Неизвестный
 # Comms console variant titles
 comms-console-announcement-title-station = Консоль связи
 comms-console-announcement-title-centcom = Управление Секторальным Флотом
-comms-console-announcement-title-nukie = Ядерные оперативники Синдиката
+comms-console-announcement-title-nukie = Ядерные оперативники Картеля
 comms-console-menu-announcement-button-tooltip = Отправить ваше сообщение как общесекторное радиооповещение.
 comms-console-menu-broadcast-button-tooltip = Транслировать сообщение на настенные экраны по всему сектору. Примечание: вмещают только 10 символов!
 # Frontier: station<sector
@@ -27,5 +27,5 @@ comms-console-announcement-title-station-ai = Станционный ИИ
 comms-console-announcement-title-wizard = Волшебник
 
 # Mono
-comms-console-announcement-title-rogue = Авангард Нордфолла
+comms-console-announcement-title-rogue = Дамасский протекторат
 comms-console-announcement-title-mieyo = Производственный концерн ММС

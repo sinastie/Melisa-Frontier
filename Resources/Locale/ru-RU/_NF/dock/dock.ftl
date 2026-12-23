@@ -44,5 +44,5 @@ dock-label-trade-seven-c = Т7C
 dock-label-bus = Автобусная остановка
 dock-label-janitor = Уборщик
 dock-label-guard = Охрана
-dock-label-nfsd = ТСФ
+dock-label-nfsd = Альянс
 dock-label-drive-thru = МакДрайв

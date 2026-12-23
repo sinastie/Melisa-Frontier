@@ -1,6 +1,6 @@
-ent-SuitStorageWallmountUssp = настенное хранилище скафандра СССП
+ent-SuitStorageWallmountUssp = настенное хранилище скафандра Коалиции
     .desc = { ent-StorageFillEVASuitNfsd.desc }
-    .suffix = L27, СССП
-ent-SuitStorageWallmountUsspL10 = настенное хранилище скафандра СССП
+    .suffix = L27, Коалиция
+ent-SuitStorageWallmountUsspL10 = настенное хранилище скафандра Коалиции
     .desc = { ent-StorageFillEVASuitNfsd.desc }
-    .suffix = L10, СССП
+    .suffix = L10, Коалиция

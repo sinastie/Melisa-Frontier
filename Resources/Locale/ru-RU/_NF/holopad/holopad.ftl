@@ -14,9 +14,9 @@ nf-holopad-general-medical-dispatch = Госпиталь - Приёмная
 # Forge
 nf-holopad-general-medical-dispatch-doc = Госпиталь - Офис Директора медицинского центра
 # Forge end
-nf-holopad-general-nfsd-sheriff-office = ТСФ — офис полковника
-nf-holopad-general-nfsd-reception = ТСФ - Приёмная
-nf-holopad-general-nfsd-lobby = ТСФ - Лобби
+nf-holopad-general-nfsd-sheriff-office = Альянс - офис полковника
+nf-holopad-general-nfsd-reception = Альянс - Приёмная
+nf-holopad-general-nfsd-lobby = Альянс - Лобби
 nf-holopad-general-edison-reception = Электростанция Эдисона - Приёмная
 nf-holopad-general-tinnia = Ресторан Тринньки
 nf-holopad-general-barrier-gate = Барьерные врата

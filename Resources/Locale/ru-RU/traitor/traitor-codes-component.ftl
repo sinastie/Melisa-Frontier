@@ -1,3 +1,3 @@
-traitor-codes-message-singular = syndicate codeword:
-traitor-codes-message-plural = syndicate codewords:
+traitor-codes-message-singular = Кодовое слово Картеля:
+traitor-codes-message-plural = Кодовые слова Картеля:
 traitor-codes-none = no known codewords

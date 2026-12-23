@@ -77,6 +77,6 @@ ent-ClothingBackpackDuffelEVABundleMercenary = набор EVA наёмника
 ent-ClothingBackpackDuffelEVABundlePrivateSec = набор EVA телохранителя
     .suffix = Заполненный
     .desc = { ent-ClothingBackpackDuffel.desc }
-ent-ClothingBackpackDuffelEVABundleNfsd = набор EVA ТСФ
+ent-ClothingBackpackDuffelEVABundleNfsd = набор EVA Альянса
     .suffix = Заполненный
     .desc = { ent-ClothingBackpackDuffelNfsdBrown.desc }

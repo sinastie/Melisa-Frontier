@@ -6,5 +6,5 @@ uplink-rickenbacker4001-desc = Когда дело доходит до реша�
 
 
 # Экипировка
-uplink-samurai-bundle-name = Самурайский комплект Синдиката
+uplink-samurai-bundle-name = Самурайский комплект Картеля
 uplink-samurai-bundle-desc = Комплект включает в себя современную реплику полного доспеха Тосэй-Гусоку, готового к битве.

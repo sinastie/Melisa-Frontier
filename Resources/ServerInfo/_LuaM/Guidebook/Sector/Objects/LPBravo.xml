@@ -1,7 +1,7 @@
 <Document>
 # Прослушка «Браво»
 
-Удалённая база с оборудованием Синдиката, средствами наблюдения и верфью.
+Удалённая база с оборудованием Картеля, средствами наблюдения и верфью.
 
 <GuideEntityCards><GuideTexture Entity="ComputerShipyardSyndicate" Powered="true" Caption="auto"/><GuideTexture Entity="ComputerAdvancedRadar" Powered="true" Caption="auto"/></GuideEntityCards>
 

@@ -1,7 +1,7 @@
-﻿ent-ComputerIFFImperial = имперская консоль опознавания
-    .desc = Полностью скрывает обозначение корабля на чужих сенсорах. Работает только на кораблях Авангарда Нордфолла.
+﻿ent-ComputerIFFImperial = консоль опознавания Дамаса
+    .desc = Полностью скрывает обозначение корабля на чужих сенсорах. Работает только на кораблях Дамасского протектората.
 ent-ComputerTabletopIFFImperial = { ent-ComputerIFFImperial }
     .desc = { ent-ComputerIFFImperial.desc }
     .suffix = Настольная
-ent-ComputerIFFImperialCircuitboard = плата имперской консоли опознавания
-    .desc = Печатная плата имперской консоли опознавания.
+ent-ComputerIFFImperialCircuitboard = плата консоли опознавания Дамаса
+    .desc = Печатная плата консоли опознавания Дамаса.

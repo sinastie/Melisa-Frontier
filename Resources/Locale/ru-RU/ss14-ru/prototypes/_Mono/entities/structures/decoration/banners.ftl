@@ -1,5 +1,5 @@
-ent-BannerNGC = знамя ТСФ
-    .desc = Знамя, что с гордостью демонстрирует планеты Транс-Солнечной Федерации.
+ent-BannerNGC = знамя Альянса
+    .desc = Знамя, что с гордостью демонстрирует планеты Альянса.
 ent-BannerSHM = знамя SHM
     .desc = Знамя с узнаваемой символикой Steel Hammer Manufacturing Inc.
 ent-BannerDrakeIndustries = знамя DI

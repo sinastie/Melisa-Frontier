@@ -1,7 +1,7 @@
-ent-JetpackNfsd = джетпак ТСФ
+ent-JetpackNfsd = джетпак Альянса
     .suffix = Пустой
     .desc = { ent-JetpackSecurity.desc }
-ent-JetpackNfsdFilled = джетпак ТСФ
+ent-JetpackNfsdFilled = джетпак Альянса
     .suffix = Заполненный
     .desc = { ent-JetpackNfsd.desc }
 

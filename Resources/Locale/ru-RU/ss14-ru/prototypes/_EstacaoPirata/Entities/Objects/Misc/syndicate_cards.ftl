@@ -1,7 +1,7 @@
 ent-CardBaseSyndicate = карта
-ent-CardBoxSyndicate = колода карт Синдиката
+ent-CardBoxSyndicate = колода карт Картеля
     .desc = { ent-CardBoxBase.desc }
-ent-CardDeckSyndicate = колода карт Синдиката
+ent-CardDeckSyndicate = колода карт Картеля
 ent-CardSc2OfClubsSyndicate = { ent-CardBaseSyndicate }
 ent-CardSc3OfClubsSyndicate = { ent-CardBaseSyndicate }
 ent-CardSc4OfClubsSyndicate = { ent-CardBaseSyndicate }

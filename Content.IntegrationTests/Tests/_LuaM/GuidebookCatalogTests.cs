@@ -60,7 +60,7 @@ public sealed class GuidebookCatalogTests
             Assert.That(catalog.Shipyards.All(y => y.Locations.Count > 0), Is.True, "Unmapped admin consoles must not create extra catalogues.");
             Assert.That(catalog.StoreListings.Keys, Is.EquivalentTo(new[] { "VendingMachinePDVUplink", "VendingMachineTSFMCUplink", "VendingMachineMMCUplink", "VendingMachineSyndieContrabandPOI" }));
             Assert.That(catalog.Acquisitions.SelectMany(e => e.Offers).Select(o => o.Faction).Distinct(),
-                Is.SubsetOf(new[] { "Авангард", "ТСФ", "СССП", "ЧВК Вайпер", "Колосс Централ", "ММС", "МЦ", "Наёмники" }));
+                Is.SubsetOf(new[] { "Дамас", "Альянс", "Коалиция", "ЧВК Вайпер", "Централ", "ММС", "МЦ", "Наёмники" }));
             foreach (var group in catalog.Acquisitions.GroupBy(e => e.IdentityKey))
             {
                 var offers = group.SelectMany(e => e.Offers).ToList();
@@ -73,11 +73,11 @@ public sealed class GuidebookCatalogTests
             Assert.That(armed.Any(e => e.Stats.Any(s => s.Label == "Штатный выстрел")), Is.True);
             Assert.That(armed.All(e => e.Stats.Any(s => s.Label == "Разброс")), Is.True);
             Assert.That(catalog.Acquisitions.Single(e => e.PrototypeId == "ClothingOuterHardsuitSecurityRed")
-                .Offers.Any(o => o.Faction == "Колосс Централ"), Is.True, "The representative's selectable suit must not be missed.");
+                .Offers.Any(o => o.Faction == "Централ"), Is.True, "The representative's selectable suit must not be missed.");
             Assert.That(catalog.Acquisitions.Single(e => e.PrototypeId == "ClothingOuterHardsuitMieyoCombat")
-                .Offers.Any(o => o.SourceId.StartsWith("role:MMC") && o.Faction == "Колосс Централ"), Is.False,
+                .Offers.Any(o => o.SourceId.StartsWith("role:MMC") && o.Faction == "Централ"), Is.False,
                 "MMC security role IDs must not match the CSEC prefix.");
-            TestContext.Out.WriteLine("COLOSS: " + string.Join(", ", catalog.Acquisitions.Where(e => e.Offers.Any(o => o.Faction == "Колосс Централ")).Select(e => e.PrototypeId)));
+            TestContext.Out.WriteLine("COLOSS: " + string.Join(", ", catalog.Acquisitions.Where(e => e.Offers.Any(o => o.Faction == "Централ")).Select(e => e.PrototypeId)));
             Assert.That(catalog.Vessels.Select(v => v.Id), Is.EquivalentTo(
                 prototypes.EnumeratePrototypes<VesselPrototype>().Select(v => v.ID)));
             Assert.That(catalog.Vessels.Single(v => v.Id == "QJ270").Group, Is.EqualTo("Shipyard"));

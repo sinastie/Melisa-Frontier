@@ -50,7 +50,7 @@ ent-FakeMindShieldImplanter = { ent-BaseImplantOnlyImplanterSyndi }
 # Corvax anti-meta localization end
 
 ent-RadioImplanter = { ent-BaseImplantOnlyImplanterSyndi }
-    .suffix = радио Синдикат
+    .suffix = радио Картель
     .desc = { ent-BaseImplantOnlyImplanterSyndi.desc }
 
 # Forge-Frontier

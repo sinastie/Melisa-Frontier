@@ -17,9 +17,9 @@ chat-radio-science = Научный
 chat-radio-security = Безопасность
 chat-radio-service = Централ
 chat-radio-supply = Снабжение
-chat-radio-syndicate = Синдикат
-chat-radio-freelance = Авангард Нордфолла
-chat-radio-vanguard-command = Командование Авангарда
+chat-radio-syndicate = Картель
+chat-radio-freelance = Дамасский протекторат
+chat-radio-vanguard-command = Командование Дамаса
 # not headset but whatever
 chat-radio-handheld = Портативный
 chat-radio-binary = Двоичный

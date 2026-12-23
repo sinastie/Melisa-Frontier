@@ -1,3 +1,3 @@
 ent-SMESIndustrial = Индустриальный СМЭС
-    .suffix = 20МДж, Синдикат|VG
+    .suffix = 20МДж, Картель|VG
     .desc = { ent-BaseSMES.desc }

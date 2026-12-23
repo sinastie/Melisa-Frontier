@@ -1,4 +1,4 @@
-ent-HoloprojectorNfsd = голопроектор барьеров ТСФ
+ent-HoloprojectorNfsd = голопроектор барьеров Альянса
     .desc = Создаёт прочный, но хрупкий голографический барьер. Идеально для временной защиты от назойливых космических нарушителей.
 ent-HoloprojectorNfsdEmpty = { ent-HoloprojectorSecurityEmpty }
     .suffix = Пустой

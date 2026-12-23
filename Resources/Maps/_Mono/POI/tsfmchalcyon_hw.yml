@@ -47203,11 +47203,11 @@ entities:
         stampedColor: '#00BE00FF'
         stampedName: stamp-component-stamped-name-approved
       content: >-
-        [bold]Производственный манифест ТСФКМ «Халкион Доминион» (ETSD 0.34.12)[/bold]
+        [bold]Производственный манифест КМП Альянса «Халкион Доминион» (ETSD 0.34.12)[/bold]
 
         Фронтовой линкор модели BB №7
 
-        Произведён по заказу: 17-я боевая группа ТСФСК
+        Произведён по заказу: 17-я боевая группа Альянса
 
         Производитель: мануфактура «Стальной молот»
 
@@ -52381,7 +52381,7 @@ entities:
       setupAvailableNetworks:
       - SurveillanceCameraTSF
       nameSet: True
-      id: Кухня (ТСФ)
+      id: Кухня (Альянс)
     - type: Physics
       canCollide: False
     - type: Fixtures

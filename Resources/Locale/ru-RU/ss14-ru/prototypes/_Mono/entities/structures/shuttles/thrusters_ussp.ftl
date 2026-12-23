@@ -1,8 +1,8 @@
-ent-ThrusterUSSP = ракетный двигатель СССП
+ent-ThrusterUSSP = ракетный двигатель Коалиции
     .desc = { ent-Thruster.desc }
 ent-DebugThrusterUSSP = { ent-ThrusterUSSP }
     .desc = { ent-Thruster.desc }
     .suffix = ДЕБАГ
-ent-ThrusterLargeUSSP = большой ракетный двигатель СССП
+ent-ThrusterLargeUSSP = большой ракетный двигатель Коалиции
     .desc = { ent-Thruster.desc }
-    .suffix = СССП
+    .suffix = Коалиция

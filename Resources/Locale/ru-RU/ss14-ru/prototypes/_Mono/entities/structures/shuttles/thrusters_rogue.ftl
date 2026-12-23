@@ -1,12 +1,12 @@
-ent-ThrusterRogue = ракетный двигатель Авангарда
+ent-ThrusterRogue = ракетный двигатель Дамаса
     .desc = { ent-Thruster.desc }
-    .suffix = Авангард
+    .suffix = Дамас
 ent-DebugThrusterRogue = { ent-ThrusterRogue }
     .desc = { ent-Thruster.desc }
     .suffix = ДЕБАГ
-ent-ThrusterLargeRogue = большой ракетный двигатель Авангарда
+ent-ThrusterLargeRogue = большой ракетный двигатель Дамаса
     .desc = { ent-Thruster.desc }
-    .suffix = Авангард
+    .suffix = Дамас
 ent-ThrusterRogueStealth = малозаметный двигатель
     .desc = Двигатель с уменьшенным факелом и тепловым излучением, но заметно меньшей тягой.
     .suffix = Rogue, Stealth

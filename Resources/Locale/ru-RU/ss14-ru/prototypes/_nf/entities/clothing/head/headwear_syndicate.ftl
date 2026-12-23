@@ -1,13 +1,13 @@
-ent-ClothingHeadHelmetBombSuitSyndie = сапёрный шлем синдиката
+ent-ClothingHeadHelmetBombSuitSyndie = сапёрный шлем картеля
     .desc = { ent-ClothingHeadHelmetBombSuit.desc }
 ent-ClothingHeadHatHoodBioArmoredSyndicate = капюшон биозащитного костюма
     .desc = Капюшон, защищающий голову и лицо от биологического заражения.
-    .suffix = Синдикат
+    .suffix = Картель
 ent-ClothingHeadHelmetHardsuitSyndieEliteUnremoveable = { ent-ClothingHeadHelmetHardsuitSyndieElite }
     .desc = { ent-ClothingHeadHelmetHardsuitSyndieElite.desc }
 ent-ClothingHeadHelmetHardsuitSyndieUnremoveable = { ent-ClothingHeadHelmetHardsuitSyndie }
     .desc = { ent-ClothingHeadHelmetHardsuitSyndie.desc }
 ent-ClothingHeadHelmetHardsuitSyndieMedicUnremoveable = { ent-ClothingHeadHelmetHardsuitSyndieMedic }
     .desc = { ent-ClothingHeadHelmetHardsuitSyndieMedic.desc }
-ent-ClothingHeadHatHoodWinterSyndieUnremoveable = капюшон плаща синдиката
+ent-ClothingHeadHatHoodWinterSyndieUnremoveable = капюшон плаща картеля
     .desc = { ent-ClothingHeadHatHoodWinterSyndie.desc }

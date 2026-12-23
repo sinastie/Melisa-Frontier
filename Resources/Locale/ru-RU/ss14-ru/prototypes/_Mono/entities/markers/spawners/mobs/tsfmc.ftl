@@ -1,12 +1,12 @@
-ent-MobTSFMCBase = заражённый морпех ТСФ
-    .desc = Морской пехотинец ТСФ, некогда потерянный в пустоте. Заражение давно выело в нём всё человеческое, но он по-прежнему несёт свой последний караул.
+ent-MobTSFMCBase = заражённый морпех Альянса
+    .desc = Морской пехотинец Альянса, некогда потерянный в пустоте. Заражение давно выело в нём всё человеческое, но он по-прежнему несёт свой последний караул.
     .suffix = { ent-MobHumanoidHostileBase.suffix }
-ent-MobTSFMCBaseA = заражённый морпех ТСФ
+ent-MobTSFMCBaseA = заражённый морпех Альянса
     .desc = { ent-MobTSFMCBase.desc } Судя по всему, вооружён QBZ-410 «Лектер».
     .suffix = { ent-MobTSFMCBase.suffix }
-ent-SpawnMobTSFMC = спавнер заражённых морпехов ТСФ T1
+ent-SpawnMobTSFMC = спавнер заражённых морпехов Альянса T1
     .desc = { ent-MarkerBase.desc }
-    .suffix = ИИ, Враждебный, ТСФ
+    .suffix = ИИ, Враждебный, Альянс
 ent-MobTSFMCBaseB = { ent-MobTSFMCBaseA }
     .desc = { ent-MobTSFMCBaseA.desc }
     .suffix = { ent-MobTSFMCBaseA.suffix }

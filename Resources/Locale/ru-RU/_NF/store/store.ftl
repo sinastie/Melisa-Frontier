@@ -1,2 +1,2 @@
-store-preset-name-pirate-uplink = аплинк Авангарда
-store-preset-name-nfsd-uplink = аплинк ТСФ
+store-preset-name-pirate-uplink = аплинк Дамаса
+store-preset-name-nfsd-uplink = аплинк Альянса

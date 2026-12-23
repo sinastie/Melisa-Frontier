@@ -1,7 +1,7 @@
-ent-SyndieDuffelGiftBox = набор оперативника Синдиката
+ent-SyndieDuffelGiftBox = набор оперативника Картеля
     .desc = Лутбоксы? Тут?
     .suffix = Лут НПС
-ent-SyndieMessengerGiftBox = набор оперативника Синдиката
+ent-SyndieMessengerGiftBox = набор оперативника Картеля
     .desc = Лутбоксы? Тут?
     .suffix = Лут НПС
 ent-ClothingBackpackSyndicateCaptainLootA = { ent-SyndieMessengerGiftBox }

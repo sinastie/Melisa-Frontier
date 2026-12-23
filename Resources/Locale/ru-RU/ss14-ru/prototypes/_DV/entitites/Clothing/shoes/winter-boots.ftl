@@ -38,5 +38,5 @@ ent-ClothingShoesBootsWinterRobo = зимние ботинки робототе�
     .desc = { ent-ClothingShoesBaseWinterBoots.desc }
 ent-ClothingShoesBootsWinterViro = зимние ботинки вирусолога
     .desc = { ent-ClothingShoesBaseWinterBoots.desc }
-ent-ClothingShoesBootsWinterWarden = зимние ботинки капитана ТСФ
+ent-ClothingShoesBootsWinterWarden = зимние ботинки капитана Альянса
     .desc = { ent-ClothingShoesBaseWinterBoots.desc }

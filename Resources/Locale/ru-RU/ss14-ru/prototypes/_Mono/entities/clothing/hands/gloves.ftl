@@ -1,4 +1,4 @@
-ent-ClothingHandsGlovesMopp = защитные перчатки ТСФ
+ent-ClothingHandsGlovesMopp = защитные перчатки Альянса
     .desc = Качественные резиновые перчатки с изоляцией для защиты от РХБ-угроз.
 ent-ClothingHandsGlovesTacticalCombatTan = боевые перчатки цвета хаки
     .desc = Боевые перчатки огнестойкие и ударопрочные.

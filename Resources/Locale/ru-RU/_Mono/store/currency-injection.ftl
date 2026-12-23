@@ -1,3 +1,3 @@
-tsfmc-currency-injection-alert = Стационарный аплинк ТСФ получил{ $amount } ТК.
-pdv-currency-injection-alert = Стационарный аплинк Авангарда получил{ $amount } чипов.
+tsfmc-currency-injection-alert = Стационарный аплинк Альянса получил{ $amount } ТК.
+pdv-currency-injection-alert = Стационарный аплинк Дамаса получил{ $amount } чипов.
 mmc-currency-injection-alert = Стационарный аплинк ММС получил { $amount } МПКМ.

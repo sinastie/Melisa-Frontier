@@ -4,4 +4,4 @@ language-Gary-description = Какой-то ужасный "язык" из гл�
 
 language-NovaCygni-name = Нова Цигни
 chat-language-NovaCygni-name = Нова Цигни
-language-NovaCygni-description = Государственный язык СССП.
+language-NovaCygni-description = Государственный язык Коалиции.

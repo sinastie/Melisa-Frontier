@@ -1,6 +1,6 @@
-ent-ClothingHeadHelmetHardsuitAshen = шлем боевого тактического костюма Авангарда CV-32
-    .desc = Боевой тактический костюм, разработанный в Авангарде Нордфолла.
-ent-ClothingHeadHelmetHardsuitAshenElite = шлем боевого скафандра Авангарда CV-53
+ent-ClothingHeadHelmetHardsuitAshen = шлем боевого тактического костюма Дамаса CV-32
+    .desc = Боевой тактический костюм, разработанный в Дамасском протекторате.
+ent-ClothingHeadHelmetHardsuitAshenElite = шлем боевого скафандра Дамаса CV-53
     .desc = Основан на CV-32, жертвует боевой защитой ради защиты окружающей среды.
-ent-ClothingHeadHelmetHardsuitVizier = шлем боевого скафандра Авангарда CV-68
+ent-ClothingHeadHelmetHardsuitVizier = шлем боевого скафандра Дамаса CV-68
     .desc = Украшенный тактический костюм, разработанный с несовершенным наноламинатным составом. Высокая манёвренность, прочная броня.

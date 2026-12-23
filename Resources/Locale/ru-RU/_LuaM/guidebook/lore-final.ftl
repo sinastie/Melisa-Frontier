@@ -1,10 +1,10 @@
-guide-entry-luamlore = Лор сектора
-guide-entry-luamloresector = Техновойд и циклы Харибды
+guide-entry-luamlore = Лор Техновойда
+guide-entry-luamloresector = Природа Техновойда
 guide-entry-luamloremonolith = Монолит
-guide-entry-luamloretsf = Транс-Солнечная Федерация
-guide-entry-luamlorean = Авангард Нордфолла
-guide-entry-luamlorecoloss = Техновойд
+guide-entry-luamloretsf = Альянс
+guide-entry-luamlorean = Дамасский протекторат
+guide-entry-luamlorecoloss = Централ
 guide-entry-luamloremmc = ММС
-guide-entry-luamloreussp = СССП
+guide-entry-luamloreussp = Остатки Коалиции
 guide-entry-luamloreviper = ЧВК «Вайпер»
 guide-entry-luamlorejupiter = Крах крейсера «Юпитер»

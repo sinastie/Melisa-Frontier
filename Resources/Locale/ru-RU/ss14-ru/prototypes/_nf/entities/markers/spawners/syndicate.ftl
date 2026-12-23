@@ -1,1 +1,1 @@
-ent-PinpointerSyndicatePOISpawner = пинпоинтер POI Синдиката
+ent-PinpointerSyndicatePOISpawner = пинпоинтер POI Картеля

@@ -44,10 +44,10 @@ overwatch-member-coordinates-none = —
 
 overwatch-stop-watching-button = ПРЕКРАТИТЬ НАБЛЮДЕНИЕ
 
-overwatch-title-tsf = Корпус Морпехов ТСФ
-overwatch-title-tsfhighcomm = Корпус Морпехов ТСФ
-overwatch-title-pdv = Авангард Нордфолла
-overwatch-title-ussp = СССП
+overwatch-title-tsf = Корпус Морпехов Альянса
+overwatch-title-tsfhighcomm = Корпус Морпехов Альянса
+overwatch-title-pdv = Дамасский протекторат
+overwatch-title-ussp = Коалиция
 overwatch-title-md = Медицинский Персонал
 overwatch-title-colonial = Персонал Централа
 overwatch-title-mmc = ММС

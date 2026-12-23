@@ -18,7 +18,7 @@ public sealed partial class GuideAcquisitions : BoxContainer, IDocumentTag
     private readonly BoxContainer _rows = new() { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true };
     private readonly Button _prev = new() { Text = "Назад" };
     private readonly Button _next = new() { Text = "Далее" };
-    private static readonly string[] Factions = { "Авангард", "ТСФ", "СССП и ЧВК Вайпер", "Централ", "ММС", "МЦ", "Наёмники" };
+    private static readonly string[] Factions = { "Дамас", "Альянс", "Коалиция и ЧВК Вайпер", "Централ", "ММС", "МЦ", "Наёмники" };
     private string _kind = "armor";
     private string _faction = "";
     private int _page;
@@ -83,7 +83,7 @@ public sealed partial class GuideAcquisitions : BoxContainer, IDocumentTag
         }
         browser.SelectFirst();
     }
-    private static string FactionLabel(string faction) => faction is "СССП" or "ЧВК Вайпер" ? "СССП и ЧВК Вайпер" : faction;
+    private static string FactionLabel(string faction) => faction is "Коалиция" or "ЧВК Вайпер" ? "Коалиция и ЧВК Вайпер" : faction;
     private bool MatchesFaction(string faction) => _faction == "" || FactionLabel(faction) == _faction;
     private static RichTextLabel Text(string value)
     { var label = new RichTextLabel { HorizontalExpand = true }; label.SetMessage(value); return label; }

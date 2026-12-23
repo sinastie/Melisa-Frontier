@@ -15,5 +15,5 @@ roadmap-item-economy = Попытка переработать экономик�
 roadmap-item-blueprint-resave = Система обновления чертежей
 roadmap-item-ship-repair = Система починки корабля
 roadmap-item-sbkc-redesign = Редизайн СБКЦ
-roadmap-item-vanguard-redesign = Редизайн Авангарда
+roadmap-item-vanguard-redesign = Редизайн Дамаса
 roadmap-item-vg-redesign = Редизайн VG

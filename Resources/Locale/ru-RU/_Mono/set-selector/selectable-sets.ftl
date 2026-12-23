@@ -20,7 +20,7 @@ selectable-set-pdvinfiltrator-sabotage-kit-desc =
 
 selectable-set-pdvinfiltrator-chameleon-kit-name = Набор шпиона
 selectable-set-pdvinfiltrator-chameleon-kit-desc =
-    Полный набор хамелеонного снаряжения и шпионских инструментов, идеально подходящих для сотруника, действующего за пределами рядов Авангарда.
+    Полный набор хамелеонного снаряжения и шпионских инструментов, идеально подходящих для сотруника, действующего за пределами рядов Дамаса.
 selectable-set-pdvtarkhan-breacher-kit-name = Набор знаменосца
 selectable-set-pdvtarkhan-breacher-kit-desc =
     Набор с:

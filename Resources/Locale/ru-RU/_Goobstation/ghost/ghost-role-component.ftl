@@ -14,6 +14,6 @@ ghost-role-information-navy-officer-undercover-name = Оперативник Win
 ghost-role-information-navy-officer-undercover-description = Скрытые задания. Устраняйте цели, собирайте разведданные, сохраняйте легенду любой ценой. Удачи.
 ghost-role-information-navy-officer-undercover-rules = Следуйте приказам [color=#yellow][bold]Высшего Командования[/bold][/color] или другого официального лица Winter Solstice. Выживание зависит от скрытности и точности.
 
-ghost-role-information-diplomat-name = Дипломат ТСФ
-ghost-role-information-diplomat-description = Поддерживайте отношения между ТСФ и другими фракциями сектора. Сглаживайте конфликты и смягчайте последствия агрессивных операций ТСФ. Устраняйте проблемы, которые, вероятно, создал Полковник.
-ghost-role-information-diplomat-rules = Отдавайте приоритет переговорам, но защищайте интересы ТСФ любой ценой. Иногда дипломатия требует… твёрдой руки.
+ghost-role-information-diplomat-name = Дипломат Альянса
+ghost-role-information-diplomat-description = Поддерживайте отношения между Альянсом и другими фракциями сектора. Сглаживайте конфликты и смягчайте последствия агрессивных операций Альянса. Устраняйте проблемы, которые, вероятно, создал Полковник.
+ghost-role-information-diplomat-rules = Отдавайте приоритет переговорам, но защищайте интересы Альянса любой ценой. Иногда дипломатия требует… твёрдой руки.

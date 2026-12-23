@@ -1,4 +1,4 @@
 # Forge
 department-Frontier = Централ
 # Forge end
-department-Antag = Авангард Нордфолла
+department-Antag = Дамасский протекторат

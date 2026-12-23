@@ -1,3 +1,3 @@
-ent-MobHumanPrinceBase = принц Авангарда
+ent-MobHumanPrinceBase = принц Дамаса
     .desc = { ent-MobHuman.desc }
-    .suffix = Human, PDV, Event
+    .suffix = Human, Дамас, Event

@@ -1,2 +1,2 @@
-ent-ClothingOuterSuitBombSyndie = сапёрный костюм синдиката
+ent-ClothingOuterSuitBombSyndie = сапёрный костюм картеля
     .desc = { ent-ClothingOuterSuitBomb.desc }

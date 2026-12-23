@@ -71,7 +71,7 @@ ent-SuitStorageWallmountEVAPrivateSec = { ent-StorageFillEVASuitPrivateSec }
     .suffix = EVA, Частная охрана
     .desc = { ent-StorageFillEVASuitPrivateSec.desc }
 ent-SuitStorageWallmountEVANfsd = { ent-StorageFillEVASuitNfsd }
-    .suffix = EVA, ТСФ
+    .suffix = EVA, Альянс
     .desc = { ent-StorageFillEVASuitNfsd.desc }
 
 ent-SuitStorageWallmountQuartermaster = { ent-SuitStorageQuartermaster }

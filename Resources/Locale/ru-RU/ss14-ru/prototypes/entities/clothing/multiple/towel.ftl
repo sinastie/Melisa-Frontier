@@ -44,5 +44,5 @@ ent-TowelColorNT = полотенце марки NanoTrasen
     .desc = { ent-BaseTowel.desc } На бирке ещё читается название производителя — давно прекратившей существование корпорации NanoTrasen.
 ent-TowelColorCentcom = полотенце УСФ
     .desc = { ent-BaseTowel.desc }
-ent-TowelColorSyndicate = полотенце Синдиката
+ent-TowelColorSyndicate = полотенце Картеля
     .desc = { ent-BaseTowel.desc }

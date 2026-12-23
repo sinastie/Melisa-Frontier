@@ -58,7 +58,7 @@
       stationProto: RecordsFrontierOutpostCargo
       gridComponents:
       - type: VesselInfo
-        description: "Крепость, годами служившая Авангарду Нордфолла. Её орудия стерегут рубежи Империи Феникс от тех, кто посмеет посягнуть на священную землю." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
+        description: "Командная крепость Дамасского протектората. Её орудия держат рубеж между Техновойдом и системами Дамаса и не пускают заражение дальше." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
       # Commented by LuaM: Helios no longer jams sensors and hides docked ships
       # - type: JamDeathrattles
       #   exclusions:
@@ -130,7 +130,7 @@
       stationProto: RecordsFrontierOutpostCargo
       gridComponents:
       - type: VesselInfo
-        description: "Крепость, годами служившая Авангарду Нордфолла. Её орудия стерегут рубежи Империи Феникс от тех, кто посмеет посягнуть на священную землю." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
+        description: "Командная крепость Дамасского протектората. Её орудия держат рубеж между Техновойдом и системами Дамаса и не пускают заражение дальше." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
       - type: Tag
         tags:
         - PdvStation

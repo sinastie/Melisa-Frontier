@@ -19,7 +19,7 @@ ent-AirlockHeavyAssemblyGrey = { ent-AirlockHeavyAssembly }
 
 ent-AirlockHeavyAssemblyPDV = { ent-AirlockHeavyAssembly }
     .desc = { ent-AirlockHeavyAssembly.desc }
-    .suffix = Авангард
+    .suffix = Дамас
 
 ent-AirlockHeavyAssemblySecurity = { ent-AirlockHeavyAssembly }
     .desc = { ent-AirlockHeavyAssembly.desc }
@@ -27,11 +27,11 @@ ent-AirlockHeavyAssemblySecurity = { ent-AirlockHeavyAssembly }
 
 ent-AirlockHeavyAssemblyTSFMC = { ent-AirlockHeavyAssembly }
     .desc = { ent-AirlockHeavyAssembly.desc }
-    .suffix = ТСФ
+    .suffix = Альянс
 
 ent-AirlockHeavyAssemblyUSSP = { ent-AirlockHeavyAssembly }
     .desc = { ent-AirlockHeavyAssembly.desc }
-    .suffix = СССП
+    .suffix = Коалиция
 ent-AirlockHeavyAssemblyMieyo = { ent-AirlockHeavyAssembly }
     .desc = { ent-AirlockHeavyAssembly.desc }
     .suffix = ММС

@@ -1,11 +1,11 @@
 ent-ComputerShuttleTSFNVWS = консоль управления шаттлом
-    .desc = Используется для пилотирования шаттла. Оснащена системой VWS ВМС ТСФ для сигналов о ракетной угрозе.
+    .desc = Используется для пилотирования шаттла. Оснащена системой VWS ВМС Альянса для сигналов о ракетной угрозе.
     .suffix = TSFN/TSFMC VWS
 ent-ComputerTabletopShuttleTSFNVWS = { ent-ComputerShuttleTSFNVWS }
     .desc = { ent-ComputerShuttleTSFNVWS.desc }
     .suffix = Tabletop, TSFN/TSFMC VWS
-ent-ShuttleConsoleCircuitboardTSFN = плата консоли управления шаттлом (VWS ВМС ТСФ)
-    .desc = Печатная плата для консоли управления шаттлом. Оснащена системой VWS ВМС ТСФ для сигналов о захвате ракетой.
+ent-ShuttleConsoleCircuitboardTSFN = плата консоли управления шаттлом (VWS ВМС Альянса)
+    .desc = Печатная плата для консоли управления шаттлом. Оснащена системой VWS ВМС Альянса для сигналов о захвате ракетой.
     .suffix = Tabletop, TSFN/TSFMC VWS
 ent-ComputerShuttleKPV63RWR = консоль управления шаттлом
     .desc = Используется для пилотирования шаттла. Оснащена СПО KPV-63 для сигналов о ракетной угрозе.

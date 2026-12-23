@@ -9,5 +9,5 @@ ent-PinpointerDeadDrop = пинпоинтер скрытых тайников
     .desc = Указывает на скрытый тайник.
 ent-PinpointerSyndicatePOI = { ent-PinpointerSyndicateNuclear }
     .desc = Указывает на какое-то неизвестное место.
-    .suffix = Syndicate FOB
+    .suffix = ФОБ Картеля
 

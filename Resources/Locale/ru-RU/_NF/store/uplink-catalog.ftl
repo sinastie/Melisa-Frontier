@@ -3,5 +3,5 @@ uplink-emp-grenade-launcher-bundle-desc = Старый гранатомет "Chi
 
 
 # Безделушки
-uplink-spaceblade-syndicate-name = Спинер Синдиката
+uplink-spaceblade-syndicate-name = Спинер Картеля
 uplink-spaceblade-syndicate-desc = Остро заточен, благодаря чему не очень безопасен в качестве детской игрушки.

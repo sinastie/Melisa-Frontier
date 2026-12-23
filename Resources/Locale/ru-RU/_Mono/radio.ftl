@@ -1,5 +1,5 @@
-chat-radio-ussp = СССП
-chat-radio-ussp-command = Командование СССП
+chat-radio-ussp = Коалиция
+chat-radio-ussp-command = Командование Коалиции
 chat-radio-letoferol = Рой Химеры
 chat-radio-cortical-borer = Рой Бореров
 chat-radio-remnants = Предтеч

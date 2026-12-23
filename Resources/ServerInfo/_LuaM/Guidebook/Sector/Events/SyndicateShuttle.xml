@@ -1,5 +1,5 @@
 <Document>
-# Шаттл Синдиката
+# Шаттл Картеля
 
 Неопознанное судно с вооружённым экипажем и турелями.
 
@@ -9,7 +9,7 @@
 
 [bold]Время существования — 40 минут.[/bold] Перед исчезновением приходит предупреждение. Заранее вывозите людей и добычу: присутствие экипажа не удерживает объект.
 
-<GuideMap Map="/Maps/_NF/Bluespace/syndieftlintercept.yml" Name="Шаттл Синдиката"/>
+<GuideMap Map="/Maps/_NF/Bluespace/syndieftlintercept.yml" Name="Шаттл Картеля"/>
 
 [textlink="Другие события" link="LuaMGameModes"] · [textlink="Подготовка к бою" link="ColossusCombat"]
 </Document>

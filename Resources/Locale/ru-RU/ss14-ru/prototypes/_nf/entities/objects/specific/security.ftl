@@ -1,7 +1,7 @@
-ent-BaseSecurityUplinkRadioDeputy = аплинк ТСФ
+ent-BaseSecurityUplinkRadioDeputy = аплинк Альянса
     .desc = Винтажно выглядящее радио...
     .suffix = Рядовой, 25 ТК
-ent-BaseSecurityUplinkRadio = аплинк ТСФ
+ent-BaseSecurityUplinkRadio = аплинк Альянса
     .desc = Винтажно выглядящее радио...
     .suffix = Пустой
 ent-BaseSecurityUplinkRadioDebug = { ent-BaseSecurityUplinkRadio }
@@ -16,11 +16,11 @@ ent-BaseSecurityUplinkRadioOfficer = { ent-BaseSecurityUplinkRadio }
 ent-BaseSecurityUplinkRadioCaptain = { ent-BaseSecurityUplinkRadio }
     .desc = { ent-BaseSecurityUplinkRadio.desc }
     .suffix = Капитан, 30 ТК
-ent-NfsdDeployableBarrier = развертываемый барьер ТСФ
+ent-NfsdDeployableBarrier = развертываемый барьер Альянса
     .desc = Развертываемый барьер. Для разблокировки приложите свою ID-карту.
 
 ent-FederationMilitaryCredit = таможенный кредит
-    .desc = Таможенные кредиты, которые выдаются за представителям ТСФ за успешный перехват контрабанды.
+    .desc = Таможенные кредиты, которые выдаются за представителям Альянса за успешный перехват контрабанды.
     .suffix = 100 ТК
 ent-FederationMilitaryCredit25 = { ent-FederationMilitaryCredit }
     .desc = { ent-FederationMilitaryCredit.desc }

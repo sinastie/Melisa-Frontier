@@ -1,6 +1,6 @@
 ent-AirlockHeavyUSSPSecureLocked = { ent-AirlockHeavyUSSP }
     .desc = { ent-AirlockHeavyUSSP.desc }
-    .suffix = Охраняемый USSP, Закрыт
+    .suffix = Охраняемый, Коалиция, Закрыт
 ent-AirlockHeavyViperLocked = { ent-AirlockHeavyCommand }
     .desc = { ent-AirlockHeavyCommand.desc }
     .suffix = Viper Group, Закрыт

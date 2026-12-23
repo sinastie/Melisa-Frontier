@@ -21,5 +21,5 @@ ent-HoloprojectorSecurity = проектор голобарьера
 ent-HoloprojectorSecurityEmpty = { ent-HoloprojectorSecurity }
     .suffix = Пустой
     .desc = { ent-HoloprojectorSecurity.desc }
-ent-HoloprojectorFieldTSF = проектор силового поля КМП ТСФ
+ent-HoloprojectorFieldTSF = проектор силового поля КМП Альянса
     .desc = Создаёт непроницаемое силовое поле, которое ничего не пропускает. Нахождение рядом может вызвать рак. А может и не вызвать.

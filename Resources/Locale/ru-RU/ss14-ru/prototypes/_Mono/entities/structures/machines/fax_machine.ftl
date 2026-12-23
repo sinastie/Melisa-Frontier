@@ -1,3 +1,3 @@
-ent-FaxMachineUSSP = POI, СССП
-ent-FaxMachineUSSPCommisar = POI, СССП комиссар
-ent-FaxMachinePDVJupiter = POI, Авангард "Юпитер"
+ent-FaxMachineUSSP = POI, Коалиция
+ent-FaxMachineUSSPCommisar = POI, комиссар Коалиции
+ent-FaxMachinePDVJupiter = POI, Дамас "Юпитер"
