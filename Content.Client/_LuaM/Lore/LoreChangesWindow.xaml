@@ -1,0 +1,41 @@
+<controls:FancyWindow xmlns="https://spacestation14.io"
+                      xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                      xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:lore="clr-namespace:Content.Client._LuaM.Lore"
+                      Title="{Loc 'lore-changes-window-title'}"
+                      MinSize="760 480"
+                      SetSize="960 700">
+    <BoxContainer Orientation="Vertical" Margin="10 8" SeparationOverride="8">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <WrapContainer Name="KindButtons" HorizontalExpand="True" SeparationOverride="4" CrossSeparationOverride="4" />
+            <LineEdit Name="SearchInput" MinWidth="220" VerticalAlignment="Top" PlaceHolder="{Loc 'lore-changes-search'}" />
+        </BoxContainer>
+        <PanelContainer Name="EditPanel" Visible="False">
+            <PanelContainer.PanelOverride>
+                <graphics:StyleBoxFlat BackgroundColor="#1C27318C" BorderColor="#35495A" BorderThickness="1"
+                                       ContentMarginLeftOverride="12" ContentMarginRightOverride="12"
+                                       ContentMarginTopOverride="8" ContentMarginBottomOverride="8" />
+            </PanelContainer.PanelOverride>
+            <BoxContainer Orientation="Vertical" SeparationOverride="6">
+                <lore:LoreChangeColumns>
+                    <LineEdit Name="FromEdit" PlaceHolder="{Loc 'lore-changes-from-placeholder'}" />
+                    <lore:LoreChangeArrow ArrowColor="#DFB063" Running="True" />
+                    <LineEdit Name="ToEdit" PlaceHolder="{Loc 'lore-changes-to-placeholder'}" />
+                </lore:LoreChangeColumns>
+                <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+                    <OptionButton Name="KindSelector" MinWidth="130" />
+                    <LineEdit Name="NoteEdit" HorizontalExpand="True" PlaceHolder="{Loc 'lore-changes-note-placeholder'}" />
+                    <Button Name="CancelButton" Text="{Loc 'lore-changes-cancel'}" Visible="False" />
+                    <Button Name="SaveButton" MinWidth="110" StyleClasses="ButtonColorGreen" />
+                </BoxContainer>
+            </BoxContainer>
+        </PanelContainer>
+        <ScrollContainer Name="ChangeScroll" VerticalExpand="True" HScrollEnabled="False">
+            <BoxContainer Name="ChangeList" Orientation="Vertical" HorizontalExpand="True" SeparationOverride="6" />
+        </ScrollContainer>
+        <BoxContainer Orientation="Horizontal" SeparationOverride="8">
+            <Label Name="CountLabel" StyleClasses="LabelSubText" HorizontalExpand="True" />
+            <Label Name="StatusLabel" StyleClasses="LabelSubText" />
+        </BoxContainer>
+    </BoxContainer>
+</controls:FancyWindow>

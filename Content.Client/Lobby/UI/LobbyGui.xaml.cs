@@ -26,6 +26,7 @@ namespace Content.Client.Lobby.UI
             GuideButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client.UserInterface.Systems.Guidebook.GuidebookUIController>().ToggleGuidebook();
             WorldButton.OnPressed += _ => _consoleHost.ExecuteCommand("lore world");
             FactionsButton.OnPressed += _ => _consoleHost.ExecuteCommand("lore faction");
+            ChangesButton.OnPressed += _ => _consoleHost.ExecuteCommand("lorechanges");
             BottomOptionsButton.OnPressed += _ => UserInterfaceManager.GetUIController<OptionsUIController>().ToggleWindow();
             RoadmapButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client._LuaM.Roadmap.RoadmapUIController>().ToggleWindow();
             HideBannerDuplicates();

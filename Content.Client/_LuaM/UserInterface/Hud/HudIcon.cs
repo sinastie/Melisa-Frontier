@@ -34,6 +34,7 @@ public enum HudIconKind : byte
     Monitor,
     ShieldLogo,
     Signal,
+    Swap,
 }
 
 public sealed class HudIcon : Control
@@ -254,6 +255,14 @@ public sealed class HudIcon : Control
                 AddRect(new Vector2(4.2f, 14f), new Vector2(7.4f, 19.8f));
                 AddRect(new Vector2(10.4f, 9.8f), new Vector2(13.6f, 19.8f));
                 AddRect(new Vector2(16.6f, 5.2f), new Vector2(19.8f, 19.8f));
+                break;
+            case HudIconKind.Swap:
+                Line(new Vector2(3.5f, 8), new Vector2(17.5f, 8));
+                Line(new Vector2(13.5f, 4), new Vector2(17.5f, 8));
+                Line(new Vector2(17.5f, 8), new Vector2(13.5f, 12));
+                Line(new Vector2(20.5f, 16), new Vector2(6.5f, 16));
+                Line(new Vector2(10.5f, 12), new Vector2(6.5f, 16));
+                Line(new Vector2(6.5f, 16), new Vector2(10.5f, 20));
                 break;
         }
     }

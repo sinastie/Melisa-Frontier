@@ -165,6 +165,7 @@ lobby-hud-sections = РАЗДЕЛЫ
 lobby-hud-nav-world = МИР
 lobby-hud-nav-factions = ФРАКЦИИ
 lobby-hud-nav-archive = АРХИВ
+lobby-hud-nav-changes = ИЗМЕНЕНИЯ
 lobby-hud-nav-ready = ГОТОВ К ПОДКЛЮЧЕНИЮ
 lobby-hud-enter-system = ВХОД В СИСТЕМУ
 lobby-hud-chat-lobby = ЧАТ ЛОББИ

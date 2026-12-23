@@ -290,6 +290,8 @@ public static class LobbyHudStyles
             Element<Label>().Class(BodyBold)
                 .Prop(Label.StylePropertyFont, ui15)
                 .Prop(Label.StylePropertyFontColor, HudPalette.Text),
+            Element<RichTextLabel>().Class(BodyBold)
+                .Prop("font", ui15),
 
             Element<ContainerButton>().Class(Button)
                 .Prop(ContainerButton.StylePropertyStyleBox, normal)

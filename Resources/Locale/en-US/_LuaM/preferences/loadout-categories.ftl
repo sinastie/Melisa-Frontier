@@ -165,6 +165,7 @@ lobby-hud-sections = SECTIONS
 lobby-hud-nav-world = WORLD
 lobby-hud-nav-factions = FACTIONS
 lobby-hud-nav-archive = ARCHIVE
+lobby-hud-nav-changes = CHANGES
 lobby-hud-nav-ready = READY TO CONNECT
 lobby-hud-enter-system = SYSTEM ACCESS
 lobby-hud-chat-lobby = LOBBY CHAT

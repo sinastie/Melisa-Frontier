@@ -1,0 +1,25 @@
+<PanelContainer xmlns="https://spacestation14.io"
+                xmlns:graphics="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
+                xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                xmlns:lore="clr-namespace:Content.Client._LuaM.Lore">
+    <PanelContainer.PanelOverride>
+        <graphics:StyleBoxFlat BackgroundColor="#121920E6" BorderColor="#22303B" BorderThickness="1"
+                               ContentMarginLeftOverride="12" ContentMarginRightOverride="12"
+                               ContentMarginTopOverride="8" ContentMarginBottomOverride="8" />
+    </PanelContainer.PanelOverride>
+    <lore:LoreChangeColumns>
+        <BoxContainer Orientation="Vertical" SeparationOverride="6">
+            <RichTextLabel Name="FromLabel" StyleClasses="LuaMHudBody" HorizontalAlignment="Right" Margin="0 3 0 0" />
+            <WrapContainer Name="ActionButtons" HorizontalAlignment="Right" SeparationOverride="4" CrossSeparationOverride="4" Visible="False">
+                <Button Name="DoneButton" />
+                <Button Name="EditButton" Text="{Loc 'lore-changes-edit'}" />
+                <controls:ConfirmButton Name="DeleteButton" Text="{Loc 'lore-changes-delete'}" StyleClasses="ButtonColorRed" />
+            </WrapContainer>
+        </BoxContainer>
+        <lore:LoreChangeArrow Name="Arrow" VerticalAlignment="Top" />
+        <BoxContainer Orientation="Vertical" SeparationOverride="2">
+            <RichTextLabel Name="ToLabel" StyleClasses="LuaMHudBodyBold" HorizontalAlignment="Left" Margin="0 1 0 0" />
+            <RichTextLabel Name="NoteLabel" StyleClasses="LuaMHudBody" HorizontalAlignment="Left" />
+        </BoxContainer>
+    </lore:LoreChangeColumns>
+</PanelContainer>

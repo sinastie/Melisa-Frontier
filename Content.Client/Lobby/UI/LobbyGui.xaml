@@ -242,6 +242,12 @@
                                         <Label Text="{Loc 'lobby-hud-nav-archive'}" StyleClasses="LuaMHudTab" FontColorOverride="#D5E1EA" VAlign="Center" />
                                     </BoxContainer>
                                 </Button>
+                                <Button Name="ChangesButton" StyleClasses="LuaMTechnovoidNav" MinSize="156 42">
+                                    <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalAlignment="Center" VerticalAlignment="Center">
+                                        <hud:HudIcon Kind="Swap" SetSize="20 20" IconColor="#C5D3DE" />
+                                        <Label Text="{Loc 'lobby-hud-nav-changes'}" StyleClasses="LuaMHudTab" FontColorOverride="#D5E1EA" VAlign="Center" />
+                                    </BoxContainer>
+                                </Button>
                                 <Button Name="BottomOptionsButton" StyleClasses="LuaMTechnovoidNav" MinSize="152 42">
                                     <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <hud:HudIcon Kind="Gear" SetSize="20 20" IconColor="#C5D3DE" />
