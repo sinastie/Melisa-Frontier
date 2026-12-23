@@ -176,4 +176,10 @@ public sealed class LuaMCVars
     // -- Зум камеры колесом мыши над игровым экраном
     public static readonly CVarDef<bool> MouseWheelZoom =
         CVarDef.Create("luam.mouse_wheel_zoom", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
+    public static readonly CVarDef<bool> GridGlue =
+        CVarDef.Create("luam.grid_glue", true, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> GridGlueReach =
+        CVarDef.Create("luam.grid_glue_reach", 64f, CVar.SERVERONLY);
 }
