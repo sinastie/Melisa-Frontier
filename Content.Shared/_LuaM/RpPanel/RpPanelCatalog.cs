@@ -31,6 +31,7 @@ public sealed class RpInteraction
     public bool Quick { get; init; }
     public Sex? QuickSex { get; init; }
     public bool Climax { get; init; }
+    public List<string>? Strip { get; init; }
     public bool Custom { get; init; }
     public bool ForTarget { get; init; }
     public bool ForSelf { get; init; }

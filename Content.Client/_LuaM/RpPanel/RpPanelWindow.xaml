@@ -40,6 +40,21 @@
                 </BoxContainer>
             </PanelContainer>
 
+            <PanelContainer Name="ConsentPanel" StyleClasses="RpPanelSectionErp" HorizontalExpand="True" Visible="False">
+                <BoxContainer Orientation="Horizontal" Margin="10 6" SeparationOverride="8" MinHeight="32">
+                    <Label Name="ConsentLabel"
+                           StyleClasses="RpPanelText"
+                           ClipText="True"
+                           HorizontalExpand="True"
+                           VerticalAlignment="Center"/>
+                    <Button Name="StopConsentButton"
+                            StyleClasses="DS14MenuProfileControlDanger"
+                            Visible="False"
+                            VerticalAlignment="Center"
+                            Text="{Loc rp-consent-stop}"/>
+                </BoxContainer>
+            </PanelContainer>
+
             <PanelContainer Name="ArousalPanel" StyleClasses="RpPanelSectionErp" HorizontalExpand="True" Visible="False">
                 <BoxContainer Orientation="Vertical" Margin="10 8" SeparationOverride="6">
                     <BoxContainer Orientation="Horizontal" SeparationOverride="8">

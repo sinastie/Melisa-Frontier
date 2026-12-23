@@ -629,6 +629,90 @@
     count: 3
 
 - type: localizedDataset
+  id: RpUndressOuterMessages
+  values:
+    prefix: rp-interaction-undress-outer-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressOuterSelfMessages
+  values:
+    prefix: rp-interaction-undress-outer-self-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressJumpsuitMessages
+  values:
+    prefix: rp-interaction-undress-jumpsuit-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressJumpsuitSelfMessages
+  values:
+    prefix: rp-interaction-undress-jumpsuit-self-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressBraMessages
+  values:
+    prefix: rp-interaction-undress-bra-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressBraSelfMessages
+  values:
+    prefix: rp-interaction-undress-bra-self-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressPantsMessages
+  values:
+    prefix: rp-interaction-undress-pants-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressPantsSelfMessages
+  values:
+    prefix: rp-interaction-undress-pants-self-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressSocksMessages
+  values:
+    prefix: rp-interaction-undress-socks-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressSocksSelfMessages
+  values:
+    prefix: rp-interaction-undress-socks-self-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressShoesMessages
+  values:
+    prefix: rp-interaction-undress-shoes-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressShoesSelfMessages
+  values:
+    prefix: rp-interaction-undress-shoes-self-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressGlovesMessages
+  values:
+    prefix: rp-interaction-undress-gloves-
+    count: 2
+
+- type: localizedDataset
+  id: RpUndressGlovesSelfMessages
+  values:
+    prefix: rp-interaction-undress-gloves-self-
+    count: 2
+
+- type: localizedDataset
   id: RpBodyRubMessages
   values:
     prefix: rp-interaction-body-rub-

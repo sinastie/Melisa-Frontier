@@ -29,6 +29,26 @@ rp-panel-climax-not-ready = Ещё рано: шкала должна быть з
 rp-panel-verb-category-intimacy = Близость
 rp-panel-verb-undress = Раздеть
 rp-panel-verb-undress-self = Раздеться
+rp-panel-category-undressing-name = Раздевание
+rp-panel-undress-nothing = Снимать нечего. Скафандры и бронекостюмы так не снять.
+
+rp-consent-title = Запрос близости
+rp-consent-first = Первое действие: { $action }
+rp-consent-question = Разрешить действия 18+ между вами? Согласие общее для двоих, действует до конца смены, отозвать можно в любой момент.
+rp-consent-yes = Да
+rp-consent-no = Нет ({ $seconds })
+rp-consent-stop = Прекратить
+rp-consent-stop-verb = Прекратить близость
+rp-consent-active = Близость с { $name } разрешена
+rp-consent-status-none = Согласия ещё нет. Первое действие отправит запрос.
+rp-consent-status-waiting = Ждём ответа, осталось { $seconds } с
+rp-consent-status-refused = Отказ. Спросить снова можно через { $time }
+rp-consent-status-granted = Согласие есть, до конца смены
+rp-consent-sent = Запрос отправлен, ждём ответа.
+rp-consent-busy = Подожди, запрос ещё без ответа.
+rp-consent-refused = Отказ. Снова спросить можно позже.
+rp-consent-stopped-self = Согласие отозвано.
+rp-consent-stopped-other = Согласие на близость отозвано.
 
 rp-climax-female-1 = выгибается всем телом и срывается на протяжный стон.
 rp-climax-female-2 = дрожит, крепко зажмурившись, и бессильно обмякает.
@@ -506,15 +526,57 @@ rp-interaction-kiss-belly-1 = целует { $target } в живот.
 rp-interaction-kiss-belly-2 = спускается дорожкой поцелуев по животу { $target }.
 rp-interaction-kiss-belly-3 = касается губами живота { $target }.
 
-rp-panel-interaction-undress-name = Раздевать
+rp-panel-interaction-undress-name = Раздеть целиком
 rp-interaction-undress-1 = медленно расстёгивает одежду { $target }.
-rp-interaction-undress-2 = стягивает с { $target } верхнюю одежду.
+rp-interaction-undress-2 = снимает с { $target } вещь за вещью.
 rp-interaction-undress-3 = помогает { $target } избавиться от одежды.
 
-rp-panel-interaction-undress-self-name = Раздеться
+rp-panel-interaction-undress-self-name = Раздеться целиком
 rp-interaction-undress-self-self-1 = медленно раздевается.
 rp-interaction-undress-self-self-2 = стягивает с себя одежду.
 rp-interaction-undress-self-self-3 = расстёгивает одежду, не сводя глаз.
+
+rp-panel-interaction-undress-outer-name = Снять верхнюю одежду
+rp-interaction-undress-outer-1 = снимает с { $target } верхнюю одежду.
+rp-interaction-undress-outer-2 = стягивает верхнюю одежду с плеч { $target }.
+rp-interaction-undress-outer-self-1 = снимает верхнюю одежду.
+rp-interaction-undress-outer-self-2 = сбрасывает верхнюю одежду с плеч.
+
+rp-panel-interaction-undress-jumpsuit-name = Снять комбинезон
+rp-interaction-undress-jumpsuit-1 = расстёгивает и снимает с { $target } комбинезон.
+rp-interaction-undress-jumpsuit-2 = медленно стягивает комбинезон с { $target }.
+rp-interaction-undress-jumpsuit-self-1 = расстёгивает и снимает комбинезон.
+rp-interaction-undress-jumpsuit-self-2 = медленно выбирается из комбинезона.
+
+rp-panel-interaction-undress-bra-name = Снять бельё сверху
+rp-interaction-undress-bra-1 = расстёгивает и снимает с { $target } верх белья.
+rp-interaction-undress-bra-2 = стягивает с { $target } верх белья.
+rp-interaction-undress-bra-self-1 = расстёгивает и снимает верх белья.
+rp-interaction-undress-bra-self-2 = стягивает с себя верх белья.
+
+rp-panel-interaction-undress-pants-name = Снять бельё снизу
+rp-interaction-undress-pants-1 = снимает с { $target } нижнее бельё.
+rp-interaction-undress-pants-2 = медленно стягивает с { $target } нижнее бельё.
+rp-interaction-undress-pants-self-1 = снимает нижнее бельё.
+rp-interaction-undress-pants-self-2 = медленно стягивает с себя нижнее бельё.
+
+rp-panel-interaction-undress-socks-name = Снять чулки и носки
+rp-interaction-undress-socks-1 = скатывает и снимает с { $target } чулки.
+rp-interaction-undress-socks-2 = стягивает чулки с ног { $target }.
+rp-interaction-undress-socks-self-1 = скатывает и снимает чулки.
+rp-interaction-undress-socks-self-2 = стягивает чулки, не торопясь.
+
+rp-panel-interaction-undress-shoes-name = Снять обувь
+rp-interaction-undress-shoes-1 = разувает { $target }.
+rp-interaction-undress-shoes-2 = снимает с { $target } обувь и отставляет в сторону.
+rp-interaction-undress-shoes-self-1 = разувается.
+rp-interaction-undress-shoes-self-2 = снимает обувь и отставляет в сторону.
+
+rp-panel-interaction-undress-gloves-name = Снять перчатки
+rp-interaction-undress-gloves-1 = стягивает с { $target } перчатки, палец за пальцем.
+rp-interaction-undress-gloves-2 = снимает перчатки с рук { $target }.
+rp-interaction-undress-gloves-self-1 = стягивает перчатки, палец за пальцем.
+rp-interaction-undress-gloves-self-2 = снимает перчатки.
 
 rp-panel-interaction-body-rub-name = Тереться телом
 rp-interaction-body-rub-1 = трётся всем телом о { $target }.

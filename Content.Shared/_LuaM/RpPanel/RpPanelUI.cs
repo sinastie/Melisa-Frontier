@@ -18,11 +18,18 @@ public enum RpErpMood : byte
 }
 
 [Serializable, NetSerializable]
-public sealed class RpPanelBuiState(NetEntity user, NetEntity target, bool erp) : BoundUserInterfaceState
+public sealed class RpPanelBuiState(
+    NetEntity user,
+    NetEntity target,
+    bool erp,
+    RpConsentStatus consent,
+    TimeSpan consentUntil) : BoundUserInterfaceState
 {
     public NetEntity User { get; } = user;
     public NetEntity Target { get; } = target;
     public bool Erp { get; } = erp;
+    public RpConsentStatus Consent { get; } = consent;
+    public TimeSpan ConsentUntil { get; } = consentUntil;
 }
 
 [Serializable, NetSerializable]
@@ -43,6 +50,9 @@ public sealed class RpPanelSetArousalMessage(float value) : BoundUserInterfaceMe
 {
     public readonly float Value = value;
 }
+
+[Serializable, NetSerializable]
+public sealed class RpPanelStopConsentMessage : BoundUserInterfaceMessage;
 
 [Serializable, NetSerializable]
 public sealed class RpPanelCustomEmoteMessage(RpCustomEmote emote, bool privateMode) : BoundUserInterfaceMessage

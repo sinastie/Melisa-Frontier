@@ -56,6 +56,9 @@ public sealed partial class RpInteractionPrototype : IPrototype
     public bool Climax;
 
     [DataField]
+    public List<string>? Strip;
+
+    [DataField]
     public List<RpRequirement>? UserRequirements;
 
     [DataField]

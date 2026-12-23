@@ -145,6 +145,7 @@ public sealed partial class RpPanelCatalogSystem : EntitySystem
             Quick = patch.Quick ?? proto?.Quick ?? false,
             QuickSex = patch.QuickSex == null ? proto?.QuickSex : GetSex(patch.QuickSex.Value),
             Climax = !custom && proto is { Climax: true },
+            Strip = proto?.Strip,
             Custom = custom,
             ForTarget = target != null || Patch.Sets.Contains(targetSet),
             ForSelf = self != null || Patch.Sets.Contains(selfSet),

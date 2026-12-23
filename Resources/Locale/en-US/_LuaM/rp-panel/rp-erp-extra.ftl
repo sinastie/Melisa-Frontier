@@ -1,3 +1,66 @@
+rp-panel-category-undressing-name = Undressing
+rp-panel-undress-nothing = Nothing to take off. Spacesuits and hardsuits stay on.
+
+rp-consent-title = Intimacy request
+rp-consent-first = First action: { $action }
+rp-consent-question = Allow 18+ actions between the two of you? The consent is mutual, lasts until the end of the shift and can be withdrawn at any moment.
+rp-consent-yes = Yes
+rp-consent-no = No ({ $seconds })
+rp-consent-stop = Stop
+rp-consent-stop-verb = Stop intimacy
+rp-consent-active = Intimacy with { $name } is allowed
+rp-consent-status-none = No consent yet. The first action sends a request.
+rp-consent-status-waiting = Waiting for an answer, { $seconds } s left
+rp-consent-status-refused = Refused. You can ask again in { $time }
+rp-consent-status-granted = Consent given until the end of the shift
+rp-consent-sent = Request sent, waiting for an answer.
+rp-consent-busy = Wait, a request is still unanswered.
+rp-consent-refused = Refused. You can ask again later.
+rp-consent-stopped-self = Consent withdrawn.
+rp-consent-stopped-other = Consent to intimacy was withdrawn.
+
+rp-panel-interaction-undress-outer-name = Take off outerwear
+rp-interaction-undress-outer-1 = takes off outerwear from { $target }.
+rp-interaction-undress-outer-2 = takes off outerwear from { $target }.
+rp-interaction-undress-outer-self-1 = takes off outerwear.
+rp-interaction-undress-outer-self-2 = takes off outerwear.
+
+rp-panel-interaction-undress-jumpsuit-name = Take off jumpsuit
+rp-interaction-undress-jumpsuit-1 = takes off a jumpsuit from { $target }.
+rp-interaction-undress-jumpsuit-2 = takes off a jumpsuit from { $target }.
+rp-interaction-undress-jumpsuit-self-1 = takes off a jumpsuit.
+rp-interaction-undress-jumpsuit-self-2 = takes off a jumpsuit.
+
+rp-panel-interaction-undress-bra-name = Take off upper underwear
+rp-interaction-undress-bra-1 = takes off upper underwear from { $target }.
+rp-interaction-undress-bra-2 = takes off upper underwear from { $target }.
+rp-interaction-undress-bra-self-1 = takes off upper underwear.
+rp-interaction-undress-bra-self-2 = takes off upper underwear.
+
+rp-panel-interaction-undress-pants-name = Take off lower underwear
+rp-interaction-undress-pants-1 = takes off lower underwear from { $target }.
+rp-interaction-undress-pants-2 = takes off lower underwear from { $target }.
+rp-interaction-undress-pants-self-1 = takes off lower underwear.
+rp-interaction-undress-pants-self-2 = takes off lower underwear.
+
+rp-panel-interaction-undress-socks-name = Take off socks
+rp-interaction-undress-socks-1 = takes off socks from { $target }.
+rp-interaction-undress-socks-2 = takes off socks from { $target }.
+rp-interaction-undress-socks-self-1 = takes off socks.
+rp-interaction-undress-socks-self-2 = takes off socks.
+
+rp-panel-interaction-undress-shoes-name = Take off shoes
+rp-interaction-undress-shoes-1 = takes off shoes from { $target }.
+rp-interaction-undress-shoes-2 = takes off shoes from { $target }.
+rp-interaction-undress-shoes-self-1 = takes off shoes.
+rp-interaction-undress-shoes-self-2 = takes off shoes.
+
+rp-panel-interaction-undress-gloves-name = Take off gloves
+rp-interaction-undress-gloves-1 = takes off gloves from { $target }.
+rp-interaction-undress-gloves-2 = takes off gloves from { $target }.
+rp-interaction-undress-gloves-self-1 = takes off gloves.
+rp-interaction-undress-gloves-self-2 = takes off gloves.
+
 rp-panel-interaction-unbutton-slowly-name = Undress slowly
 rp-interaction-unbutton-slowly-1 = acts out undress slowly with { $target }.
 rp-interaction-unbutton-slowly-2 = acts out undress slowly with { $target }.

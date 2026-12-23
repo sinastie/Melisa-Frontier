@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Client._LuaM.UserInterface.Hud;
 using Content.Client.Stylesheets;
 using Robust.Client.Graphics;
@@ -29,6 +30,7 @@ public static class RpPanelStyles
     public const string ListErp = "RpPanelListErp";
     public const string CategoryErp = "RpPanelCategoryErp";
     public const string ButtonErp = "RpPanelButtonErp";
+    public const string ButtonYes = "RpPanelButtonYes";
     public const string SliderErp = "RpPanelSliderErp";
 
     public static readonly Color HeaderBg = Color.FromHex("#202631F5");
@@ -47,6 +49,8 @@ public static class RpPanelStyles
     public static readonly Color TextPlaceholder = Color.FromHex("#7A8590");
     public static readonly Color AccentColor = Color.FromHex("#4EC6E8");
     public static readonly Color DangerColor = Color.FromHex("#F85149");
+    public static readonly Color AllowColor = Color.FromHex("#5FD39A");
+    public static readonly Color WaitColor = Color.FromHex("#F2C14E");
     public static readonly Color ErpColor = Color.FromHex("#E255A8");
     public static readonly Color ErpPanelBg = Color.FromHex("#1E1220F0");
     public static readonly Color ErpListBg = Color.FromHex("#130A13F6");
@@ -177,23 +181,29 @@ public static class RpPanelStyles
             .Prop(Slider.StylePropertyFill, new StyleBoxFlat { BackgroundColor = ErpColor.WithAlpha(0.75f) })
             .Prop(Slider.StylePropertyGrabber, sliderGrabber);
 
-        var text = StyleBoxLamp.Mix(ErpColor, HudPalette.Text, 0.6f);
+        foreach (var rule in GetButtonRules(ButtonErp, ErpColor).Concat(GetButtonRules(ButtonYes, AllowColor)))
+            yield return rule;
+    }
+
+    private static IEnumerable<StyleRule> GetButtonRules(string style, Color color)
+    {
+        var text = StyleBoxLamp.Mix(color, HudPalette.Text, 0.6f);
         foreach (var (pseudo, box, label) in new (string, StyleBox, Color)[]
                  {
                      (ContainerButton.StylePseudoClassNormal,
-                         HudThemeStyles.Lamp(ErpColor, StyleBoxLamp.Lit.Off, StyleBoxLamp.Mix(ErpColor, HudPalette.Border, 0.4f)), text),
-                     (ContainerButton.StylePseudoClassHover, HudThemeStyles.Lamp(ErpColor, StyleBoxLamp.Lit.Off, ErpColor), ErpColor),
-                     (ContainerButton.StylePseudoClassPressed, HudThemeStyles.Lamp(ErpColor, StyleBoxLamp.Lit.Fill), HudPalette.Void),
+                         HudThemeStyles.Lamp(color, StyleBoxLamp.Lit.Off, StyleBoxLamp.Mix(color, HudPalette.Border, 0.4f)), text),
+                     (ContainerButton.StylePseudoClassHover, HudThemeStyles.Lamp(color, StyleBoxLamp.Lit.Off, color), color),
+                     (ContainerButton.StylePseudoClassPressed, HudThemeStyles.Lamp(color, StyleBoxLamp.Lit.Fill), HudPalette.Void),
                      (ContainerButton.StylePseudoClassDisabled,
                          HudThemeStyles.Lamp(HudPalette.Offline, StyleBoxLamp.Lit.Off, HudPalette.LineDim), HudPalette.Offline),
                  })
         {
-            yield return Element<ContainerButton>().Class(ContainerButton.StyleClassButton).Class(ButtonErp).Pseudo(pseudo)
+            yield return Element<ContainerButton>().Class(ContainerButton.StyleClassButton).Class(style).Pseudo(pseudo)
                 .Prop(ContainerButton.StylePropertyStyleBox, box)
                 .Prop(Control.StylePropertyModulateSelf, Color.White);
 
             yield return new StyleRule(new SelectorChild(
-                    new SelectorElement(typeof(ContainerButton), new[] { ButtonErp }, null, new[] { pseudo }),
+                    new SelectorElement(typeof(ContainerButton), new[] { style }, null, new[] { pseudo }),
                     new SelectorElement(typeof(Label), null, null, null)),
                 new[] { new StyleProperty(Label.StylePropertyFontColor, label) });
         }

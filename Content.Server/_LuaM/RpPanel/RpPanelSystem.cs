@@ -1,4 +1,5 @@
 using System.Diagnostics.CodeAnalysis;
+using System.Linq;
 using System.Numerics;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
@@ -65,6 +66,7 @@ public sealed partial class RpPanelSystem : EntitySystem
             subs.Event<RpPanelSendMessage>(OnSendMessage);
             subs.Event<RpPanelCustomEmoteMessage>(OnCustomEmote);
             subs.Event<RpPanelSetArousalMessage>(OnSetArousal);
+            subs.Event<RpPanelStopConsentMessage>(OnStopConsent);
         });
     }
 
@@ -98,7 +100,7 @@ public sealed partial class RpPanelSystem : EntitySystem
             return;
 
         entity.Comp.Target = args.Target;
-        _ui.SetUiState(user, RpPanelKey.Key, new RpPanelBuiState(GetNetEntity(user), GetNetEntity(args.Target), TargetAllowsErp(user, args.Target)));
+        UpdatePanel(user);
     }
 
     private void OnBoundUIClosed(Entity<RpPanelOwnerComponent> entity, ref BoundUIClosedEvent args)
@@ -119,6 +121,12 @@ public sealed partial class RpPanelSystem : EntitySystem
 
         var mood = Enum.IsDefined(args.Mood) ? args.Mood : RpErpMood.Passionate;
         ProcessInteraction(args.Actor, target.Value, args.Interaction, args.PrivateMode, args.Dominance, mood);
+    }
+
+    private void OnStopConsent(Entity<RpPanelOwnerComponent> entity, ref RpPanelStopConsentMessage args)
+    {
+        if (TryGetTarget(entity, args.Actor, out var target))
+            StopConsent(args.Actor, target.Value);
     }
 
     private void OnSetArousal(Entity<RpPanelOwnerComponent> entity, ref RpPanelSetArousalMessage args)
@@ -173,6 +181,7 @@ public sealed partial class RpPanelSystem : EntitySystem
             Priority = 2,
         });
 
+        AddConsentVerb(user, ent.Owner, args);
         AddIntimacyVerbs(user, ent.Owner, args);
     }
 
@@ -197,19 +206,31 @@ public sealed partial class RpPanelSystem : EntitySystem
             return false;
         }
 
+        var self = user == target;
+        if (!interaction.Climax && !interaction.IsFor(self))
+            return false;
+
         var privateFilter = privateMode ? Filter.Entities(user, target) : null;
         var dominance = Math.Clamp(dominanceOverride ?? GetErpDominance(user), -100, 100);
         var mood = moodOverride ?? GetErpMood(user);
 
+        if (interaction.Erp && !HasConsent(user, target))
+        {
+            AskConsent(user, target, interaction, privateMode, dominance, mood);
+            return false;
+        }
+
         if (interaction.Climax)
             return TryClimax(user, target, privateFilter, dominance, mood);
 
-        var self = user == target;
-        if (!interaction.IsFor(self))
-            return false;
-
         if (!CanRunInteraction(user, target, interaction.Range, out var userPanel))
             return false;
+
+        if (interaction.Strip is { } slots && !slots.Any(slot => CanStrip(user, target, slot)))
+        {
+            Popup(user, "rp-panel-undress-nothing");
+            return false;
+        }
 
         var userArousal = GetCurrentArousal(user);
         var message = PickPhrase(interaction.GetSet(self), user, target, interaction.Erp, dominance, mood, userArousal);
@@ -220,6 +241,9 @@ public sealed partial class RpPanelSystem : EntitySystem
         }
 
         RunInteraction(user, target, userPanel, interaction.Sound, message, privateMode);
+
+        if (interaction.Strip != null)
+            Strip(user, target, interaction.Strip);
 
         var moanChance = interaction.MoanChance;
         if (interaction.Erp && moanChance > 0f)

@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Server.Atmos.Components;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
@@ -23,7 +24,6 @@ public sealed partial class RpPanelSystem
     private const string UndressSelfInteraction = "UndressSelf";
 
     private static readonly TimeSpan ClimaxRest = TimeSpan.FromSeconds(90);
-    private static readonly string[] UndressSlots = { "outerClothing", "jumpsuit" };
 
     private void AddIntimacyVerbs(EntityUid user, EntityUid target, GetVerbsEvent<Verb> args)
     {
@@ -33,14 +33,15 @@ public sealed partial class RpPanelSystem
         var category = new VerbCategory("rp-panel-verb-category-intimacy", IntimacyIcon);
         var self = user == target;
 
-        if (IsDressed(target))
+        var undress = self ? UndressSelfInteraction : UndressInteraction;
+        if (_catalog.TryGetInteraction(undress, out var strip) && !strip.Hidden && strip.Strip?.Any(slot => CanStrip(user, target, slot)) == true)
         {
             args.Verbs.Add(new Verb
             {
                 Text = Loc.GetString(self ? "rp-panel-verb-undress-self" : "rp-panel-verb-undress"),
                 Category = category,
                 Priority = 10,
-                Act = () => Undress(user, target),
+                Act = () => ProcessInteraction(user, target, undress),
             });
         }
 
@@ -72,28 +73,20 @@ public sealed partial class RpPanelSystem
         }
     }
 
-    private void Undress(EntityUid user, EntityUid target)
+    private bool CanStrip(EntityUid user, EntityUid target, string slot)
     {
-        if (!IsDressed(target) ||
-            !ProcessInteraction(user, target, user == target ? UndressSelfInteraction : UndressInteraction))
-            return;
-
-        foreach (var slot in UndressSlots)
-        {
-            if (_inventory.TryGetSlotEntity(target, slot, out var item) && !HasComp<PressureProtectionComponent>(item))
-                _inventory.TryUnequip(user, target, slot, out _, silent: true, keepDependents: true);
-        }
+        return _inventory.TryGetSlotEntity(target, slot, out var item)
+               && !HasComp<PressureProtectionComponent>(item)
+               && _inventory.CanUnequip(user, target, slot, out _);
     }
 
-    private bool IsDressed(EntityUid uid)
+    private void Strip(EntityUid user, EntityUid target, List<string> slots)
     {
-        foreach (var slot in UndressSlots)
+        foreach (var slot in slots)
         {
-            if (_inventory.TryGetSlotEntity(uid, slot, out var item) && !HasComp<PressureProtectionComponent>(item))
-                return true;
+            if (CanStrip(user, target, slot))
+                _inventory.TryUnequip(user, target, slot, out _, silent: true, keepDependents: true);
         }
-
-        return false;
     }
 
     private int GetErpDominance(EntityUid uid)

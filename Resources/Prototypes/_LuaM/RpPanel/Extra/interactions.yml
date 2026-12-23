@@ -892,7 +892,8 @@
 
 - type: rpInteraction
   id: Undress
-  category: Foreplay
+  category: Undressing
+  strip: [ outerClothing, jumpsuit, shoes, gloves, socks, bra, pants ]
   kind: Soft
   erp: true
   moanChance: 0.25
@@ -903,13 +904,108 @@
 
 - type: rpInteraction
   id: UndressSelf
-  category: Torso
+  category: Undressing
+  strip: [ outerClothing, jumpsuit, shoes, gloves, socks, bra, pants ]
   kind: Soft
   erp: true
   sound:
     collection: RpFriction
   selfMessages: RpUndressSelfSelfMessages
   icon: _LuaM/Interface/RpPanel/stretch_full_body.png
+
+- type: rpInteraction
+  id: UndressOuter
+  category: Undressing
+  strip: [ outerClothing ]
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpUndressOuterMessages
+  selfMessages: RpUndressOuterSelfMessages
+  icon:
+    sprite: Clothing/OuterClothing/Coats/bomber.rsi
+    state: icon
+
+- type: rpInteraction
+  id: UndressJumpsuit
+  category: Undressing
+  strip: [ jumpsuit ]
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpUndressJumpsuitMessages
+  selfMessages: RpUndressJumpsuitSelfMessages
+  icon:
+    sprite: Clothing/Uniforms/Jumpsuit/color.rsi
+    state: icon
+
+- type: rpInteraction
+  id: UndressBra
+  category: Undressing
+  strip: [ bra ]
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpUndressBraMessages
+  selfMessages: RpUndressBraSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: UndressPants
+  category: Undressing
+  strip: [ pants ]
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpUndressPantsMessages
+  selfMessages: RpUndressPantsSelfMessages
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+
+- type: rpInteraction
+  id: UndressSocks
+  category: Undressing
+  strip: [ socks ]
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpUndressSocksMessages
+  selfMessages: RpUndressSocksSelfMessages
+  icon:
+    sprite: Clothing/Under/Socks/bee.rsi
+    state: icon
+
+- type: rpInteraction
+  id: UndressShoes
+  category: Undressing
+  strip: [ shoes ]
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpUndressShoesMessages
+  selfMessages: RpUndressShoesSelfMessages
+  icon:
+    sprite: Clothing/Shoes/Boots/workboots.rsi
+    state: icon
+
+- type: rpInteraction
+  id: UndressGloves
+  category: Undressing
+  strip: [ gloves ]
+  kind: Soft
+  erp: true
+  sound:
+    collection: RpFriction
+  messages: RpUndressGlovesMessages
+  selfMessages: RpUndressGlovesSelfMessages
+  icon:
+    sprite: Clothing/Hands/Gloves/leather.rsi
+    state: icon
 
 - type: rpInteraction
   id: BodyRub
@@ -1822,7 +1918,8 @@
 
 - type: rpInteraction
   id: UnbuttonSlowly
-  category: Foreplay
+  category: Undressing
+  strip: [ outerClothing, jumpsuit ]
   kind: Soft
   erp: true
   moanChance: 0.35

@@ -1,4 +1,11 @@
 - type: rpInteractionCategory
+  id: Undressing
+  icon:
+    sprite: Clothing/Uniforms/Jumpsuit/color.rsi
+    state: icon
+  order: 10
+
+- type: rpInteractionCategory
   id: Foreplay
   icon: _LuaM/Interface/RpPanel/kiss.png
   order: 11

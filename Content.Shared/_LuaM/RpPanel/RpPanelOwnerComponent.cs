@@ -1,11 +1,18 @@
+using Robust.Shared.Network;
+
 namespace Content.Shared._LuaM.RpPanel;
 
 [RegisterComponent]
 public sealed partial class RpPanelOwnerComponent : Component
 {
     public static readonly TimeSpan Cooldown = TimeSpan.FromSeconds(2);
+    public static readonly TimeSpan ConsentAnswerTime = TimeSpan.FromSeconds(30);
 
     public EntityUid? Target;
 
     public TimeSpan LastInteraction;
+
+    public readonly Dictionary<EntityUid, NetUserId> Consents = new();
+
+    public readonly Dictionary<EntityUid, TimeSpan> Refusals = new();
 }

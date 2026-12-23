@@ -8,6 +8,8 @@ public sealed class RpPanelBoundUserInterface(EntityUid owner, Enum uiKey) : Bou
     [ViewVariables]
     private RpPanelWindow? _menu;
 
+    private (NetEntity User, NetEntity Target, bool Erp)? _shown;
+
     protected override void Open()
     {
         base.Open();
@@ -19,16 +21,22 @@ public sealed class RpPanelBoundUserInterface(EntityUid owner, Enum uiKey) : Bou
             SendMessage(new RpPanelCustomEmoteMessage(emote, privateMode));
         _menu.OnSetArousal += value =>
             SendMessage(new RpPanelSetArousalMessage(value));
+        _menu.OnStopConsent += () => SendMessage(new RpPanelStopConsentMessage());
     }
 
     protected override void UpdateState(BoundUserInterfaceState state)
     {
         base.UpdateState(state);
 
-        if (_menu is null)
+        if (_menu is null || state is not RpPanelBuiState newState)
             return;
 
-        if (state is RpPanelBuiState newState)
+        if (_shown != (newState.User, newState.Target, newState.Erp))
+        {
+            _shown = (newState.User, newState.Target, newState.Erp);
             _menu.SetTarget(newState.User, newState.Target, newState.Erp);
+        }
+
+        _menu.SetConsent(newState.Consent, newState.ConsentUntil);
     }
 }
