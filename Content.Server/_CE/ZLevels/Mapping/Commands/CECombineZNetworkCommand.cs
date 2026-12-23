@@ -12,7 +12,7 @@ using Robust.Shared.Map;
 
 namespace Content.Server._CE.ZLevels.Mapping.Commands;
 
-[AdminCommand(AdminFlags.Server | AdminFlags.Mapping)]
+[AdminCommand(AdminFlags.Mapping)] // LuaM
 public sealed partial class CECombineZNetworkCommand : LocalizedEntityCommands
 {
     [Dependency] private IEntityManager _entities = default!;

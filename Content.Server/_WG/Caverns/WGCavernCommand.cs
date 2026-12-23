@@ -20,7 +20,7 @@ using Robust.Shared.Player;
 namespace Content.Server._WG.Caverns;
 
 /// <summary>Lists caverns and their mouths, teleports to a gate, carves mouths by hand and samples cavern terrain.</summary>
-[AdminCommand(AdminFlags.Server | AdminFlags.Mapping)]
+[AdminCommand(AdminFlags.Mapping)] // LuaM
 public sealed partial class WGCavernCommand : LocalizedEntityCommands
 {
     [Dependency] private CESharedZLevelsSystem _zLevels = default!;

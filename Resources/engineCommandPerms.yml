@@ -80,6 +80,7 @@
   - loadgrid
   - loadmap
   - pausemap
+  - unpausemap # LuaM
   - querymappaused
   - rmgrid
   - rmmap

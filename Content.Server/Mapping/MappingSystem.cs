@@ -132,7 +132,7 @@ public sealed partial class MappingSystem : EntitySystem
 
     #region Commands
 
-    [AdminCommand(AdminFlags.Server | AdminFlags.Mapping)]
+    [AdminCommand(AdminFlags.Mapping)] // LuaM
     private void ToggleAutosaveCommand(IConsoleShell shell, string argstr, string[] args)
     {
         if (args.Length != 1 && args.Length != 2)

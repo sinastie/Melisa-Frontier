@@ -19,7 +19,7 @@ using Robust.Shared.Prototypes;
 namespace Content.Server._WG.Planets.Commands;
 
 /// <summary>Builds, lists and deletes planet networks, and seeds a star system for dev environments.</summary>
-[AdminCommand(AdminFlags.Server | AdminFlags.Mapping)]
+[AdminCommand(AdminFlags.Mapping)] // LuaM
 public sealed partial class WGPlanetCommand : LocalizedEntityCommands
 {
     [Dependency] private WGPlanetRegistrySystem _registry = default!;
