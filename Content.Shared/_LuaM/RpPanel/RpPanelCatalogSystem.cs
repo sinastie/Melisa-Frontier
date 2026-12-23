@@ -3,6 +3,7 @@ using System.Linq;
 using System.Text;
 using Content.Shared._LuaM.RpPanel.Requirements;
 using Content.Shared.Humanoid;
+using Content.Shared.Inventory;
 using Robust.Shared.Audio;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
@@ -14,6 +15,7 @@ public sealed partial class RpPanelCatalogSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
     [Dependency] private IPrototypeManager _prototype = default!;
+    [Dependency] private InventorySystem _inventory = default!;
 
     public const char SetSeparator = ':';
 
@@ -57,6 +59,21 @@ public sealed partial class RpPanelCatalogSystem : EntitySystem
     public bool TryGetInteraction(string id, [NotNullWhen(true)] out RpInteraction? interaction)
     {
         return _interactions.TryGetValue(id, out interaction);
+    }
+
+    public bool Fits(RpInteraction interaction, EntityUid user, EntityUid target, bool erp)
+    {
+        return !interaction.Hidden
+               && interaction.Erp == erp
+               && interaction.IsFor(user == target)
+               && (interaction.Strip is not { } slots || slots.Any(slot => _inventory.TryGetSlotEntity(target, slot, out _)))
+               && MeetsRequirements(user, interaction.UserRequirements)
+               && MeetsRequirements(target, interaction.TargetRequirements);
+    }
+
+    public bool MeetsRequirements(EntityUid uid, List<RpRequirement>? requirements)
+    {
+        return requirements == null || requirements.All(requirement => requirement.IsAvailable(uid, EntityManager));
     }
 
     public bool IsEditable(string set)

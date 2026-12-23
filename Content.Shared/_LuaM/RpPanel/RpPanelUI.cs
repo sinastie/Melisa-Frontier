@@ -6,6 +6,7 @@ namespace Content.Shared._LuaM.RpPanel;
 public enum RpPanelKey : byte
 {
     Key,
+    Wheel,
 }
 
 [Serializable, NetSerializable]
@@ -59,6 +60,15 @@ public sealed class RpPanelCustomEmoteMessage(RpCustomEmote emote, bool privateM
 {
     public readonly RpCustomEmote Emote = emote;
     public readonly bool PrivateMode = privateMode;
+}
+
+[Serializable, NetSerializable]
+public sealed class RpWheelCarryMessage : BoundUserInterfaceMessage;
+
+[Serializable, NetSerializable]
+public sealed class RpWheelRequestEvent(NetEntity target) : EntityEventArgs
+{
+    public readonly NetEntity Target = target;
 }
 
 [ByRefEvent]

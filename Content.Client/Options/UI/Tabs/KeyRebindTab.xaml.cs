@@ -195,6 +195,7 @@ namespace Content.Client.Options.UI.Tabs
             AddButton(ContentKeyFunctions.AltUseItemInHand);
             AddButton(ContentKeyFunctions.RackGun); // LuaM
             AddButton(ContentKeyFunctions.ToggleAim); // LuaM
+            AddButton(ContentKeyFunctions.RpWheel); // LuaM
             AddButton(ContentKeyFunctions.ActivateItemInWorld);
             AddButton(ContentKeyFunctions.AltActivateItemInWorld);
             AddButton(ContentKeyFunctions.Drop);

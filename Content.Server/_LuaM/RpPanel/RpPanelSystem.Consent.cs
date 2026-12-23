@@ -156,8 +156,9 @@ public sealed partial class RpPanelSystem
             return;
 
         var (status, until) = GetConsentStatus(uid, target);
-        _ui.SetUiState(uid, RpPanelKey.Key,
-            new RpPanelBuiState(GetNetEntity(uid), GetNetEntity(target), TargetAllowsErp(uid, target), status, until));
+        var state = new RpPanelBuiState(GetNetEntity(uid), GetNetEntity(target), TargetAllowsErp(uid, target), status, until);
+        _ui.SetUiState(uid, RpPanelKey.Key, state);
+        _ui.SetUiState(uid, RpPanelKey.Wheel, state);
     }
 
     private (RpConsentStatus Status, TimeSpan Until) GetConsentStatus(EntityUid user, EntityUid target)

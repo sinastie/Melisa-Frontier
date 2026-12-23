@@ -57,8 +57,8 @@ public sealed partial class RpPanelSystem
             if (interaction.Climax && !IsClimaxReady(user))
                 continue;
 
-            if (!CheckRequirements(user, interaction.UserRequirements) ||
-                !CheckRequirements(target, interaction.TargetRequirements))
+            if (!_catalog.MeetsRequirements(user, interaction.UserRequirements) ||
+                !_catalog.MeetsRequirements(target, interaction.TargetRequirements))
                 continue;
 
             var id = interaction.ID;

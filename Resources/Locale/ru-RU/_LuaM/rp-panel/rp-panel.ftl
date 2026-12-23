@@ -113,3 +113,14 @@ rp-panel-arousal-rest = Передышка ({ $seconds } с)
 rp-panel-arousal-stage-low = Спокойно
 rp-panel-arousal-stage-mid = Разогрето
 rp-panel-arousal-stage-high = На пределе
+
+ui-options-function-rp-wheel = Колесо действий над персонажем
+rp-wheel-mode-normal = ОБЫЧНОЕ
+rp-wheel-mode-intimate = 18+
+rp-wheel-back = назад
+rp-wheel-page = { $page } из { $pages }
+rp-wheel-carry = Взять на руки
+rp-wheel-carry-fail = Не получается взять на руки. Нужны две свободные руки.
+rp-wheel-erp-off = У тебя 18+ выключено
+rp-wheel-erp-enable = Включить
+rp-wheel-erp-age = Только для персонажей от 18 лет

@@ -6,7 +6,6 @@ using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
-using Content.Shared._LuaM.RpPanel.Requirements;
 using Content.Shared.ActionBlocker;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Chat;
@@ -58,16 +57,13 @@ public sealed partial class RpPanelSystem : EntitySystem
         SubscribeLocalEvent<RpPanelOwnerComponent, RpPanelOpenEvent>(OnOpenPanel);
         SubscribeLocalEvent<RpPanelOwnerComponent, BoundUIClosedEvent>(OnBoundUIClosed);
         SubscribeLocalEvent<RpPanelOwnerComponent, GetVerbsEvent<Verb>>(OnGetVerbs);
+        SubscribeLocalEvent<RpPanelOwnerComponent, RpPanelSendMessage>(OnSendMessage);
+        SubscribeLocalEvent<RpPanelOwnerComponent, RpPanelCustomEmoteMessage>(OnCustomEmote);
+        SubscribeLocalEvent<RpPanelOwnerComponent, RpPanelSetArousalMessage>(OnSetArousal);
+        SubscribeLocalEvent<RpPanelOwnerComponent, RpPanelStopConsentMessage>(OnStopConsent);
         InitializeErp();
         InitializePhrases();
-
-        Subs.BuiEvents<RpPanelOwnerComponent>(RpPanelKey.Key, subs =>
-        {
-            subs.Event<RpPanelSendMessage>(OnSendMessage);
-            subs.Event<RpPanelCustomEmoteMessage>(OnCustomEmote);
-            subs.Event<RpPanelSetArousalMessage>(OnSetArousal);
-            subs.Event<RpPanelStopConsentMessage>(OnStopConsent);
-        });
+        InitializeWheel();
     }
 
     private void OnMapInit(Entity<RpPanelOwnerComponent> entity, ref MapInitEvent args)
@@ -79,33 +75,39 @@ public sealed partial class RpPanelSystem : EntitySystem
         );
 
         _ui.SetUi(entity.Owner, RpPanelKey.Key, interfaceData);
+        _ui.SetUi(entity.Owner, RpPanelKey.Wheel, new InterfaceData(
+            clientType: "Content.Client._LuaM.RpPanel.RpWheelBoundUserInterface",
+            requireInputValidation: false));
     }
 
     private void OnOpenPanel(Entity<RpPanelOwnerComponent> entity, ref RpPanelOpenEvent args)
     {
-        var user = entity.Owner;
-        if (!IsValidUi(user, args.Target))
-            return;
+        if (IsValidUi(entity.Owner, args.Target))
+            OpenPanel(entity, args.Target, RpPanelKey.Key);
+    }
 
-        if (!_interaction.IsAccessible(user, args.Target))
+    private void OpenPanel(Entity<RpPanelOwnerComponent> entity, EntityUid target, RpPanelKey key)
+    {
+        var user = entity.Owner;
+        if (!_interaction.IsAccessible(user, target))
         {
             Popup(user, "rp-panel-out-of-reach");
             return;
         }
 
-        if (!CanAct(user, args.Target))
+        if (!CanAct(user, target))
             return;
 
-        if (!_ui.TryOpenUi(user, RpPanelKey.Key, user))
+        if (!_ui.TryOpenUi(user, key, user))
             return;
 
-        entity.Comp.Target = args.Target;
+        entity.Comp.Target = target;
         UpdatePanel(user);
     }
 
     private void OnBoundUIClosed(Entity<RpPanelOwnerComponent> entity, ref BoundUIClosedEvent args)
     {
-        if (args.UiKey is not RpPanelKey.Key)
+        if (args.UiKey is not RpPanelKey key || _ui.IsUiOpen(entity.Owner, key == RpPanelKey.Key ? RpPanelKey.Wheel : RpPanelKey.Key))
             return;
 
         entity.Comp.Target = null;
@@ -196,8 +198,8 @@ public sealed partial class RpPanelSystem : EntitySystem
         if (!_catalog.TryGetInteraction(interactionId, out var interaction))
             return false;
 
-        if (!CheckRequirements(user, interaction.UserRequirements) ||
-            !CheckRequirements(target, interaction.TargetRequirements))
+        if (!_catalog.MeetsRequirements(user, interaction.UserRequirements) ||
+            !_catalog.MeetsRequirements(target, interaction.TargetRequirements))
             return false;
 
         if (interaction.Erp && !CanErp(user, target))
@@ -447,19 +449,5 @@ public sealed partial class RpPanelSystem : EntitySystem
             return false;
 
         return _netCfg.GetClientCVar(actor.PlayerSession.Channel, LuaMCVars.RpPanelEnabled);
-    }
-
-    private bool CheckRequirements(EntityUid uid, List<RpRequirement>? requirements)
-    {
-        if (requirements == null)
-            return true;
-
-        foreach (var requirement in requirements)
-        {
-            if (!requirement.IsAvailable(uid, EntityManager))
-                return false;
-        }
-
-        return true;
     }
 }

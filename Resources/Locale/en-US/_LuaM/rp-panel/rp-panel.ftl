@@ -117,3 +117,15 @@ rp-panel-arousal-rest = Resting ({ $seconds } s)
 rp-panel-arousal-stage-low = Calm
 rp-panel-arousal-stage-mid = Warmed up
 rp-panel-arousal-stage-high = On the edge
+
+ui-options-function-rp-wheel = Character action wheel
+rp-wheel-mode-normal = NORMAL
+rp-wheel-mode-intimate = 18+
+rp-wheel-back = back
+rp-wheel-page = { $page } of { $pages }
+rp-wheel-carry = Pick up
+rp-wheel-carry-fail = You can't pick them up. You need two free hands.
+rp-wheel-erp-off = Your 18+ setting is off
+rp-wheel-erp-enable = Turn on
+rp-wheel-erp-age = Only for characters aged 18 or older
+rp-panel-empty-erp-target = They haven't turned on 18+, or one of you is under 18.
