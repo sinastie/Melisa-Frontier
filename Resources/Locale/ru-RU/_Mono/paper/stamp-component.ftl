@@ -1,12 +1,12 @@
 stamp-component-stamped-name-paycheck-bratva = Paycheck Bratva
 stamp-component-stamped-name-winter-solstice = Командование локальных операций Альянса
-stamp-component-stamped-name-tsf-colonel = Полковник Альянса
-stamp-component-stamped-name-tsf-captain = Капитан Альянса
+stamp-component-stamped-name-tsf-colonel = Начальник экспедиции
+stamp-component-stamped-name-tsf-captain = Капитан корабля экспедиции
 stamp-component-stamped-name-ussp-stratcomm = СТРАТКОМ Коалиции
 stamp-component-stamped-name-ussp-taccomm = ТАККОМ Коалиции
 stamp-component-stamped-name-ussp = Коалиция Звёздных Систем
 stamp-component-stamped-name-pdv-overwatch = Локальное наблюдение Дамасского протектората
-stamp-component-stamped-name-pdv-vizier = Командор Дамаса
-stamp-component-stamped-name-pdv-asvaran = Полевой командир Дамаса
-stamp-component-stamped-name-pdv-spasaka = Медик Дамаса
+stamp-component-stamped-name-pdv-vizier = Комендант Дамаса
+stamp-component-stamped-name-pdv-asvaran = Командир штурмовой группы Дамаса
+stamp-component-stamped-name-pdv-spasaka = Полевой медик Дамаса
 stamp-component-stamped-name-mmc-liason = Директор ММС

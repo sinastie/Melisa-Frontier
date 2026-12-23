@@ -1,7 +1,7 @@
 ent-AirlockHatchUSSP = Коалиция, Закрыт
 ent-AirlockHatchUSSPSecure = Коалиция, охранный, Закрыт
 ent-AirlockHatchUSSPCommand = Коалиция, командный, Закрыт
-ent-AirlockHatchGrandVizierLocked = Командор Дамаса, Закрыт
+ent-AirlockHatchGrandVizierLocked = Комендант Дамаса, Закрыт
 ent-AirlockHatchPDVCommandLocked = Дамас командный, Закрыт
 ent-AirlockHatchViper = { ent-AirlockHatchSyndicate }
     .desc = { ent-AirlockHatchSyndicate.desc }

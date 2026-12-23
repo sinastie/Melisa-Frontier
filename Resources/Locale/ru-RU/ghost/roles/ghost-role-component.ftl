@@ -229,7 +229,7 @@ ghost-role-information-syndicate-cyborg-saboteur-name = Диверсионный
 ghost-role-information-syndicate-cyborg-description = Картелю нужно подкрепление. Вы - хладнокровная боевая машина.
 ghost-role-information-derelict-cyborg-name = Заброшенный борг
 ghost-role-information-derelict-cyborg-description = Заброшенный киборг. После долгих лет воздействия ионных бурь вы оказались у станции.
-ghost-role-information-security-name = Офицер СБ
+ghost-role-information-security-name = Портовый стражник
 ghost-role-information-security-description = Вы - часть группы безопасности в странной ситуации...
 ghost-role-information-medical-name = Медик
 ghost-role-information-medical-virologist-name = Вирусолог
@@ -277,7 +277,7 @@ ghost-role-information-moproach-description = Милая тараканомол�
 ghost-role-information-oworoach-name = OwOмоль
 ghost-role-information-oworoach-description = Очень милая, но озорная тараканомоль. Взрывной характер.
 ghost-role-information-imperiroach-name = ИмпериМоль
-ghost-role-information-imperiroach-description = Высокотренированный и преданный питомец оперативника Дамасского протектората, оснащённый микробомбой. Служи своему хозяину до смерти!
+ghost-role-information-imperiroach-description = Высокотренированный и преданный питомец пехотинца Дамасского протектората, оснащённый микробомбой. Служи своему хозяину до смерти!
 ghost-role-information-imperiroach-rules = Вы - [color=red][bold]Команда Дамасского протектората[/bold][/color], работайте с агентом, который вас призвал.
 ghost-role-information-boomroach-name = БумМоль
 ghost-role-information-boomroach-description = Последняя разработка Высшего командования Альянса, а возможно, и клоун с бутылкой клея.

@@ -8,5 +8,5 @@ ent-WindoorSecureFrontierCommandLocked = { ent-WindoorSecure }
     .suffix = Фронтир Командный, Закрыт
     .desc = { ent-WindoorSecure.desc }
 ent-WindoorSecureHeadOfSecurityLocked = { ent-WindoorSecure }
-    .suffix = Полковник, Закрыт
+    .suffix = Начальник экспедиции, Закрыт
     .desc = { ent-WindoorSecure.desc }

@@ -38,7 +38,7 @@ ent-ClothingHeadsetBrigmedicCommon = { ent-ClothingHeadsetBrigmedic }
 ent-ClothingHeadsetServiceCommon = { ent-ClothingHeadsetService }
     .desc = { ent-ClothingHeadsetService.desc }
 # Forge
-ent-ClothingHeadsetDoc = гарнитура директора медицинского центра
+ent-ClothingHeadsetDoc = гарнитура главврача
     .desc = Дает знать о случившемся директору. Забирает ключи шифрования.
 ent-ClothingHeadsetNfsdCreamMed = { ent-ClothingHeadsetNfsdCream }
     .desc = { ent-ClothingHeadsetNfsdCream.desc }

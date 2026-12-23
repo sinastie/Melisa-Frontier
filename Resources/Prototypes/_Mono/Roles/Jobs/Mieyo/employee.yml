@@ -3,6 +3,7 @@
   name: job-name-mmc-employee
   description: job-description-mmc-employee
   playTimeTracker: JobMMCEmployee
+  setPreference: false # LuaM: the role is closed
   requirements: # LuaM
   - !type:OverallPlaytimeRequirement # LuaM
     time: 72000 # 20 hrs

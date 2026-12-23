@@ -9,15 +9,15 @@ job-name-ussp-rifleman = Стрелок Коалиции
 job-name-md-medic = Парамедик
 
 # MARK: ТСФ
-job-name-tsf-engineer = Инженер Альянса
-job-name-tsf-borg = Киборг Альянса
+job-name-tsf-engineer = Бортинженер
+job-name-tsf-borg = Киборг экспедиции
 job-name-tsf-civilian = Подрядчик Альянса
 
 # MARK: Авангард
-job-name-pdv-borg = Киборг Дамаса
+job-name-pdv-borg = Киборг обеспечения
 job-name-pdv-civilian = Сотрудник Дамаса
 job-name-pdv-ambassador = Посол Дамаса
-job-name-pdv-prince = Руководитель Дамаса
+job-name-pdv-prince = Член Центрального Совета
 
 job-name-vg-infanteer = Пехотинец «Viper Group»
 job-name-vg-lieutenant = Лейтенант «Viper Group»

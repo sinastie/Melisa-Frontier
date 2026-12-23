@@ -84,6 +84,7 @@
   - StationTrafficController # Frontier
   - DirectorOfCare # Mono
   primary: false
+  editorHidden: true # LuaM: factions have no common command
   weight: 100
 
 - type: department

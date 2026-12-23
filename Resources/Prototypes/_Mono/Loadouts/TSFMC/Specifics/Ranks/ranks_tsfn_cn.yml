@@ -2,7 +2,7 @@
 
 - type: loadout
   id: TsfnCNRankE1
-  name: TSFN HJ1 (HJ1-LNG)
+  name: Техник # LuaM: TSFN HJ1 (HJ1-LNG) > Техник
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCNRanking
@@ -12,7 +12,7 @@
 
 - type: loadout
   id: TsfnCNRankE2
-  name: TSFN HJ2 (HJ2-SHW)
+  name: Старший техник # LuaM: TSFN HJ2 (HJ2-SHW) > Старший техник
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCNRanking
@@ -22,7 +22,7 @@
 
 - type: loadout
   id: TsfnCNRankE3
-  name: TSFN HJ3 (HJ3-ZW)
+  name: Инженер-изыскатель # LuaM: TSFN HJ3 (HJ3-ZW) > Инженер-изыскатель
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCNRanking
@@ -32,7 +32,7 @@
 
 - type: loadout
   id: TsfnCNRankE4
-  name: TSFN HJ4 (HJ4-SW)
+  name: Ведущий инженер # LuaM: TSFN HJ4 (HJ4-SW) > Ведущий инженер
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCNRanking
@@ -44,7 +44,7 @@
 
 - type: loadout
   id: TsfnCNRankE5
-  name: TSFN HJ5 (HJ5-SHX)
+  name: Начальник участка # LuaM: TSFN HJ5 (HJ5-SHX) > Начальник участка
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCNRanking
@@ -54,7 +54,7 @@
 
 - type: loadout
   id: TsfnCNRankE6
-  name: TSFN HJ6 (HJ6-ZX)
+  name: Штурман # LuaM: TSFN HJ6 (HJ6-ZX) > Штурман
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCNRanking
@@ -64,7 +64,7 @@
 
 - type: loadout
   id: TsfnCNRankE7
-  name: TSFN HJ7 (HJ7-SX)
+  name: Старший штурман # LuaM: TSFN HJ7 (HJ7-SX) > Старший штурман
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCNRanking
@@ -74,7 +74,7 @@
 
 - type: loadout
   id: TsfnCNRankE8
-  name: TSFN HJ8 (HJ8-DX)
+  name: Заместитель начальника # LuaM: TSFN HJ8 (HJ8-DX) > Заместитель начальника
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCNRanking
@@ -86,7 +86,7 @@
 
 - type: loadout
   id: TsfnCNRankE9
-  name: TSFN HJ9 (HJ9-SHJ)
+  name: Руководитель экспедиции # LuaM: TSFN HJ9 (HJ9-SHJ) > Руководитель экспедиции
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCNRanking

@@ -20,7 +20,7 @@ ent-SuitStorageM86 = хранилище скафандра
     .suffix = Скафандр Альянса M-86
     .desc = { ent-SuitStorageBase.desc }
 ent-SuitStorageSheriff = хранилище скафандра
-    .suffix = Полковник Альянса
+    .suffix = Начальник экспедиции
     .desc = { ent-SuitStorageBase.desc }
 
 # Syndicate

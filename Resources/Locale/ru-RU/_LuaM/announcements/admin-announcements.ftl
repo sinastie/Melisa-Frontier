@@ -16,4 +16,4 @@ admin-screen-channel-overwatch = Фракционное объявление
 
 admin-screen-channel-ordinary = Обычное объявление
 admin-screen-error-faction = Выберите оформление фракции для фракционного объявления.
-comms-console-announcement-title-tsf = Корпус Морпехов Альянса
+comms-console-announcement-title-tsf = Частная экспедиция

@@ -57,16 +57,16 @@
             TsfBorg: [ -1, -1 ]
             PdvBorg: [ -1, -1 ]
             # Prisoner: [ -1, -1] # Mono
-            USSPCommissar: [ -1, -1]
-            USSPSergeant: [ -1, -1]
-            USSPRifleman: [ -1, -1]
+            # LuaM: USSPCommissar: [ -1, -1], the role is closed
+            # LuaM: USSPSergeant: [ -1, -1], the role is closed
+            # LuaM: USSPRifleman: [ -1, -1], the role is closed
             TsfEngineer: [ -1, -1 ]
-            VGInfanteer: [ -1, -1 ]
-            VGLieutenant: [ -1, -1 ]
-            VGCommander: [ -1, -1 ]
-            MMCEmployee: [ -1, -1 ]
-            MMCSecurity: [ -1, -1 ]
-            MMCLiason: [ -1, -1 ]
+            # LuaM: VGInfanteer: [ -1, -1 ], the role is closed
+            # LuaM: VGLieutenant: [ -1, -1 ], the role is closed
+            # LuaM: VGCommander: [ -1, -1 ], the role is closed
+            # LuaM: MMCEmployee: [ -1, -1 ], the role is closed
+            # LuaM: MMCSecurity: [ -1, -1 ], the role is closed
+            # LuaM: MMCLiason: [ -1, -1 ], the role is closed
             # TsfInfantry: [ -1, -1 ] # Commented by LuaM
             TsfMarsoc: [ -1, -1 ]
             # PdvInfantry: [ -1, -1 ] # Commented by LuaM

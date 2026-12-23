@@ -11,7 +11,7 @@ store-category-pdvmaterials = Материалы
 # Скафандры
 uplink-pirate-hardsuit-name = Скафандр Дамаса
 uplink-pirate-hardsuit-desc = Тяжёлый скафандр, дающий базовую защиту от холода и суровых условий глубокого космоса. Стандартное снаряжение бойцов Дамасского протектората.
-uplink-pirate-hardsuit-captain-name = Скафандр командора Дамаса
+uplink-pirate-hardsuit-captain-name = Скафандр коменданта Дамаса
 uplink-pirate-hardsuit-captain-desc = Старый, но надёжный бронированный скафандр командного состава Дамаса. Прошёл через множество абордажей и рейдов и до сих пор не утратил своей грозной мощи.
 uplink-pirate-hardsuit-elite-name = Элитный скафандр Дамаса
 uplink-pirate-hardsuit-elite-desc = Старый бронированный скафандр элитного класса. Собран умелыми мастерами Дамаса и крепок, как чугунный утюг.
@@ -67,7 +67,7 @@ uplink-pirate-graygrenade-name = Серая граната
 uplink-pirate-graygrenade-desc = Тяжёлая граната, словно пушечное ядро в руке.
 
 # Наборы
-uplink-pirate-crate-captain-name = Ящик командора Дамаса
-uplink-pirate-crate-captain-desc = Ящик со всем необходимым для командора Дамаса. Здесь есть всё, чтобы внушать подчинённым уважение, а врагам - страх.
+uplink-pirate-crate-captain-name = Ящик коменданта Дамаса
+uplink-pirate-crate-captain-desc = Ящик со всем необходимым для коменданта Дамаса. Здесь есть всё, чтобы внушать подчинённым уважение, а врагам - страх.
 uplink-pirate-crate-name = Ящик бойца Дамаса
 uplink-pirate-crate-desc = Ящик со всем необходимым для бойца Дамаса.

@@ -12,9 +12,9 @@ nf-holopad-general-trade-station-stc = Торговая Станция - Дис�
 nf-holopad-general-trade-station-cafeteria = Торговая Станция - Кафетерий
 nf-holopad-general-medical-dispatch = Госпиталь - Приёмная
 # Forge
-nf-holopad-general-medical-dispatch-doc = Госпиталь - Офис Директора медицинского центра
+nf-holopad-general-medical-dispatch-doc = Госпиталь - Офис главврача
 # Forge end
-nf-holopad-general-nfsd-sheriff-office = Альянс - офис полковника
+nf-holopad-general-nfsd-sheriff-office = Альянс - офис начальника экспедиции
 nf-holopad-general-nfsd-reception = Альянс - Приёмная
 nf-holopad-general-nfsd-lobby = Альянс - Лобби
 nf-holopad-general-edison-reception = Электростанция Эдисона - Приёмная

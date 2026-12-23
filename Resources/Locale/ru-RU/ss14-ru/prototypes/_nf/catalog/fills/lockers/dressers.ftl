@@ -1,3 +1,3 @@
 ent-DresserStationRepresentativeFilled = { ent-Dresser }
-    .suffix = Заполненный, Представитель Фронтира
+    .suffix = Заполненный, Управляющий порта
     .desc = { ent-Dresser.desc }

@@ -3,6 +3,7 @@
   name: job-name-vg-lieutenant
   description: job-description-vg-lieutenant
   playTimeTracker: JobVGLieutenant
+  setPreference: false # LuaM: the role is closed
   whitelisted: false # LuaM: true > false
   requirements: # LuaM
   - !type:TraitsRequirement # LuaM: heretics can't take this job

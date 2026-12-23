@@ -13,7 +13,7 @@ comms-console-war-declaration-too-early = Объявить войну пока �
 comms-console-war-declaration-no-reason = Необходимо указать причину войны.
 comms-console-war-declaration-reason = Причина: {$reason}
 
-comms-console-war-declaration-tsf = Внимание! Корпус морской пехоты Альянса объявляет о начале боевых действий и намерении вступить в войну.
+comms-console-war-declaration-tsf = Внимание! Командование экспедиции Альянса объявляет о начале боевых действий и намерении вступить в войну.
 comms-console-war-declaration-pdv = Внимание! Дамасский протекторат объявляет о начале боевых действий и намерении вступить в войну.
 
 comms-console-war-declaration-auto-warning = Если другая сторона не ответит в течение {$minutes} мин., война будет объявлена автоматически.

@@ -17,13 +17,13 @@ ent-BasePirateUplinkRadioDebug = { ent-BasePirateUplink }
     .suffix = DEBUG
     .desc = { ent-BasePirateUplink.desc }
 ent-BasePirateUplinkRadioPirateCaptain = { ent-BasePirateUplink }
-    .suffix = Командор, 35 Ч
+    .suffix = Комендант, 35 Ч
     .desc = { ent-BasePirateUplink.desc }
 ent-BasePirateUplinkPirateCrew = { ent-BasePirateUplink }
-    .suffix = Оперативник, 25 Ч
+    .suffix = Пехотинец, 25 Ч
     .desc = { ent-BasePirateUplink.desc }
 ent-BasePirateUplinkAsvaran = { ent-BasePirateUplink }
-    .suffix = Полевой командир, 30 Ч
+    .suffix = Командир штурмовой группы, 30 Ч
     .desc = { ent-BasePirateUplink.desc }
 
 ent-PinpointerScannerUnpowered = сканер целей пинпойнтера

@@ -1,6 +1,6 @@
 ent-BaseSecurityUplinkRadioDeputy = аплинк Альянса
     .desc = Винтажно выглядящее радио...
-    .suffix = Рядовой, 25 ТК
+    .suffix = Изыскатель, 25 ТК
 ent-BaseSecurityUplinkRadio = аплинк Альянса
     .desc = Винтажно выглядящее радио...
     .suffix = Пустой
@@ -8,14 +8,14 @@ ent-BaseSecurityUplinkRadioDebug = { ent-BaseSecurityUplinkRadio }
     .suffix = Дебаг
     .desc = { ent-BaseSecurityUplinkRadio.desc }
 ent-BaseSecurityUplinkRadioSheriff = { ent-BaseSecurityUplinkRadio }
-    .suffix = Полковник, 35 ТК
+    .suffix = Начальник экспедиции, 35 ТК
     .desc = { ent-BaseSecurityUplinkRadio.desc }
 ent-BaseSecurityUplinkRadioOfficer = { ent-BaseSecurityUplinkRadio }
     .desc = { ent-BaseSecurityUplinkRadio.desc }
-    .suffix = Сержант, 25 ТК
+    .suffix = Старший изыскатель, 25 ТК
 ent-BaseSecurityUplinkRadioCaptain = { ent-BaseSecurityUplinkRadio }
     .desc = { ent-BaseSecurityUplinkRadio.desc }
-    .suffix = Капитан, 30 ТК
+    .suffix = Капитан корабля, 30 ТК
 ent-NfsdDeployableBarrier = развертываемый барьер Альянса
     .desc = Развертываемый барьер. Для разблокировки приложите свою ID-карту.
 

@@ -8,10 +8,7 @@
       time: 108000 # 65 hours
     - !type:RoleTimeRequirement
       role: JobPirate
-      time: 3600 # 1 hour
-    - !type:DepartmentTimeRequirement
-      department: Security
-      time: 36000 # 10 hours # mono end
+      time: 3600 # 1 hour # mono end # LuaM: Security department time > none
     - !type:TraitsRequirement # The trait doesn't do anything if you're PDV anyways, but this is 1 step closer to letting it actually give you points
       inverted: true
       traits:

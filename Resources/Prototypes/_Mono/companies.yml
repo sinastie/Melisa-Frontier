@@ -10,7 +10,7 @@
 
 - type: company
   id: TSF
-  name: Корпус Морпехов Альянса # LuaM: TSF > Корпус Морпехов Альянса
+  name: Частная экспедиция # LuaM: TSF > Частная экспедиция
   color: "#047ABD"
   friendlyIffGroup: TSF # LuaM: sees own hidden-IFF shuttles
   wallStyle: TSF # LuaM: faction walls on bought shuttles

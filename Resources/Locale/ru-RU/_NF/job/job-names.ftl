@@ -1,37 +1,37 @@
 # Frontier
-job-name-bailiff = Капитан Альянса
-job-name-brigmedic = Фельдшер Альянса
+job-name-bailiff = Капитан корабля
+job-name-brigmedic = Врач экспедиции
 job-name-cadet-nf = Кадет Альянса
-job-name-contractor = Наёмник
-job-name-deputy = Рядовой Альянса
+job-name-contractor = Вольный
+job-name-deputy = Изыскатель
 job-name-nf-detective = Детектив Альянса
 job-name-ertmailcarrier = Почтальон ОБР
 job-name-mercenary = Наёмник
 job-name-pilot = Пилот
-job-name-pirate = Оперативник Дамаса
-job-name-pirate-captain = Командор Дамаса
-job-name-pirate-first-mate = Полевой командир Дамаса
-job-name-sheriff = Полковник Альянса
+job-name-pirate = Пехотинец
+job-name-pirate-captain = Комендант
+job-name-pirate-first-mate = Командир штурмовой группы
+job-name-sheriff = Начальник экспедиции
 job-name-pal = Представитель ЮД
-job-name-pdv-infiltrator =  Медик Дамаса
-job-name-pdv-denasvar = Преторианец Дамаса
+job-name-pdv-infiltrator = Полевой медик
+job-name-pdv-denasvar = Штурмовик
 # Forge
-job-name-security-guard = Офицер СБ
+job-name-security-guard = Портовый стражник
 job-name-stc = Диспетчер Аванпоста
-job-name-sr = Комендант
-job-name-doc = Директор медицинского центра
+job-name-sr = Управляющий порта
+job-name-doc = Главврач
 # Forge end
 
 JobERTMailCarrier = ОБР почтальон
 JobMercenary = Наёмник
 JobPilot = Пилот
-JobPDVInfiltrator = Медик Дамаса
-JobPirate = Оперативник Дамаса
-JobPirateCaptain = Командор Дамаса
-JobPirateFirstMate = Полевой командир Дамаса
-JobPirateBoatswain = Преторианец Дамаса
+JobPDVInfiltrator = Полевой медик
+JobPirate = Пехотинец
+JobPirateCaptain = Комендант
+JobPirateFirstMate = Командир штурмовой группы
+JobPirateBoatswain = Штурмовик
 # Forge
-JobSecurityGuard = Офицер СБ
+JobSecurityGuard = Портовый стражник
 # Forge end
 JobSTC = Диспетчер Аванпоста
 
@@ -39,30 +39,30 @@ JobSTC = Диспетчер Аванпоста
 job-name-senior-engineer = Ведущий Инженер
 job-name-senior-researcher = Ведущий Учёный
 job-name-senior-physician = Старший Врач
-job-name-senior-officer = Сержант Альянса
+job-name-senior-officer = Старший изыскатель
 JobSeniorEngineer = Ведущий Инженер
-JobSeniorOfficer = Сержант
+JobSeniorOfficer = Старший изыскатель
 JobSeniorPhysician = Старший Врач
 JobSeniorResearcher = Ведущий Учёный
-job-name-contractor-interview = Кандидат на наёмника
+job-name-contractor-interview = Кандидат в вольные
 job-name-mercenary-interview = Кандидат на наемника
 job-name-pilot-interview = Кандидат на пилота
-job-name-nf-pirate = Оперативник Дамаса
-job-name-nf-pirate-captain = Командор Дамаса
-job-name-nf-pirate-first-mate = Полевой командир Дамаса
+job-name-nf-pirate = Пехотинец
+job-name-nf-pirate-captain = Комендант
+job-name-nf-pirate-first-mate = Командир штурмовой группы
 job-name-plant-manager = Директор электростанции
 job-name-plant-technician = Инженер электростанции
 job-title-ert-mail-carrier = Почтальон ОБР
 
 # Role timers - Keep these alphabetical, please
-JobContractorInterview = Кандидат на наёмника
+JobContractorInterview = Кандидат в вольные
 JobMercenaryInterview = Кандидат на наемника
 JobPilotInterview = Кандидат на пилота
 JobparaMedicalInterview = Кандидат на парамедика
 JobPlantManager = Директор электростанции
 JobPlantTechnician = Инженер электростанции
 JobPublicAffairsLiaison = Представитель ЮД
-job-name-pdv-tarkhan = Паладин Дамаса
+job-name-pdv-tarkhan = Ветеран-штурмовик
 job-name-pdv-infantry = Пехота Дамаса
-job-name-tsf-marsoc = Оперативник МАРСОК Альянса
+job-name-tsf-marsoc = Спецгруппа экспедиции
 job-name-tsf-infantry = Пехота Альянса

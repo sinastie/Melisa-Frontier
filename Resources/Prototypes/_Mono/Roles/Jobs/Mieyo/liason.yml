@@ -3,6 +3,7 @@
   name: job-name-mmc-liason
   description: job-description-mmc-liason
   playTimeTracker: JobMMCLiason
+  setPreference: false # LuaM: the role is closed
   requirements:
   - !type:DepartmentTimeRequirement
      department: MieyoManufacturingConcern

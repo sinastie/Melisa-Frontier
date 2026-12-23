@@ -20,7 +20,7 @@ selectable-set-security-modsuit-desc =
     МОД с керамическими вставками, обеспечивающий
     большую защиту, чем скафандр, но с меньшей мобильностью.
 
-selectable-set-headofsecurity-voidsuit-name = Скафандр коменданта
+selectable-set-headofsecurity-voidsuit-name = Скафандр управляющего порта
 selectable-set-headofsecurity-voidsuit-desc =
     Лёгкий скафандр с материалом, срезанным с нежизненно важных областей,
     что незначительно увеличивает защиту жизненно важных органов и повышает

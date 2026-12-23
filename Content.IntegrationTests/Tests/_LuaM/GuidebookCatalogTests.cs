@@ -88,8 +88,8 @@ public sealed class GuidebookCatalogTests
             Assert.That(catalog.Shipyards, Is.Not.Empty);
             Assert.That(catalog.Vouchers.Single(v => v.PrototypeId == "ShipVoucherBalor").ConsoleType, Is.EqualTo("Custom"));
             Assert.That(catalog.Shipyards.Single(y => y.PrototypeId == "BalorCarrierComputer").ConsoleType, Is.EqualTo("Custom"));
-            Assert.That(catalog.Shipyards.SelectMany(y => y.Vessels).Distinct(), Is.EquivalentTo(catalog.Vessels.Select(v => v.Id)),
-                "Every current vessel must be reachable through its actual console, including carrier listings.");
+            Assert.That(catalog.Shipyards.SelectMany(y => y.Vessels).Distinct(), Is.EquivalentTo(catalog.Vessels.Where(v => v.Group is not ("Ussp" or "Viper")).Select(v => v.Id)),
+                "Every vessel except the closed Coalition and Viper yards must be reachable through its actual console, including carrier listings.");
             foreach (var yard in catalog.Shipyards)
                 Assert.That(yard.Name, Is.EqualTo(prototypes.Index<EntityPrototype>(yard.PrototypeId).Name));
             Assert.That(catalog.Shipyards.Single(y => y.PrototypeId == "PDVMotleyAnneCarrierComputer").Vessels,

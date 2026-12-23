@@ -34,7 +34,8 @@ public sealed class GuidebookImplantTests
             }
             var implants = catalog.Acquisitions.Where(e => e.Kind == "implant").ToList();
             Assert.That(implants.Any(e => e.PrototypeId == "OrganBerserkHeart"), Is.True);
-            Assert.That(implants.Any(e => e.PrototypeId == "OrganCNSKerenzikov"), Is.True);
+            Assert.That(implants.Any(e => e.PrototypeId == "OrganCNSKerenzikov"), Is.False,
+                "Only the closed Coalition lathe prints it.");
             Assert.That(implants.Any(e => e.PrototypeId == "BioSynthLeftHand"), Is.True,
                 "Medical biofabricator limbs are an obtainable alternative to cybernetics.");
             Assert.That(implants.Any(e => e.PrototypeId == "OrganArmMantisBladeMaxTac"), Is.True,

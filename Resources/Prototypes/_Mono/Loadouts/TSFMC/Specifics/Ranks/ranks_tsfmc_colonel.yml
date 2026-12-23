@@ -1,13 +1,13 @@
 - type: loadout
   id: TsfmcRankO5
-  name: TSFMC O-5 (LTCOL)
+  name: Заместитель начальника # LuaM: TSFMC O-5 (LTCOL) > Заместитель начальника
   components:
   - type: ChatRank
     rank: tsf-o5
 
 - type: loadout
   id: TsfmcRankO6
-  name: TSFMC O-6 (COL)
+  name: Начальник экспедиции # LuaM: TSFMC O-6 (COL) > Начальник экспедиции
   components:
   - type: ChatRank
     rank: tsf-o6

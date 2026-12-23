@@ -1,8 +1,8 @@
 department-Cargo = Отдел снабжения
-department-Civilian = Исследователи
+department-Civilian = Вольные
 department-Command = Командование
 department-Engineering = Инженерный отдел
-department-Security = Корпус Морпехов Альянса
+department-Security = Частная экспедиция
 department-Science = Научный отдел
 department-Specific = На определённых станциях
 department-CentralCommand = Управление Секторальным Флотом

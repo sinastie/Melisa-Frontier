@@ -3,6 +3,7 @@
   name: job-name-vg-commander
   description: job-description-vg-commander
   playTimeTracker: JobVGCommander
+  setPreference: false # LuaM: the role is closed
   whitelisted: false # LuaM: true > false
   requirements: # LuaM
   - !type:TraitsRequirement # LuaM: heretics can't take this job

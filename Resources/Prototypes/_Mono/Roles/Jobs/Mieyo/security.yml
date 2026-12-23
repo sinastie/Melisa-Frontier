@@ -3,6 +3,7 @@
   name: job-name-mmc-security
   description: job-description-mmc-security
   playTimeTracker: JobMMCSecurity
+  setPreference: false # LuaM: the role is closed
   requirements:
   - !type:DepartmentTimeRequirement
     department: MieyoManufacturingConcern

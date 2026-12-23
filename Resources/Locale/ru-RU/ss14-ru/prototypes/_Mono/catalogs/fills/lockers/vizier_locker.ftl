@@ -1,2 +1,2 @@
-ent-LockerVizier = шкафчик командора Дамаса
+ent-LockerVizier = шкафчик коменданта Дамаса
     .desc = { ent-LockerSteel.desc }

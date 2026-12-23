@@ -29,5 +29,5 @@ ent-ClothingBeltPDVInfantry = разгрузка пехоты Дамаса
 ent-ClothingBeltSheathVizierFilled = { ent-ClothingBeltSheathVizier }
     .desc = { ent-ClothingBeltSheathVizier.desc }
     .suffix = Filled
-ent-ClothingBeltWebbingsPDVTarkhan = РПС паладина
-    .desc = Тактическая разгрузка, которую носят паладины.
+ent-ClothingBeltWebbingsPDVTarkhan = РПС ветерана-штурмовика
+    .desc = Тактическая разгрузка, которую носят ветераны-штурмовики.

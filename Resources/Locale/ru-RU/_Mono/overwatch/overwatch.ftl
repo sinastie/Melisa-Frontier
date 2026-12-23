@@ -44,8 +44,8 @@ overwatch-member-coordinates-none = —
 
 overwatch-stop-watching-button = ПРЕКРАТИТЬ НАБЛЮДЕНИЕ
 
-overwatch-title-tsf = Корпус Морпехов Альянса
-overwatch-title-tsfhighcomm = Корпус Морпехов Альянса
+overwatch-title-tsf = Частная экспедиция
+overwatch-title-tsfhighcomm = Частная экспедиция
 overwatch-title-pdv = Дамасский протекторат
 overwatch-title-ussp = Коалиция
 overwatch-title-md = Медицинский Персонал

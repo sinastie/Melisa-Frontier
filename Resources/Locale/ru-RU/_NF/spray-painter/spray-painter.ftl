@@ -13,10 +13,10 @@ spray-painter-style-locker-pilot = Пилот
 spray-painter-style-locker-nfsd = Альянс
 spray-painter-style-locker-nfsd-copper = Альянс (бронза)
 spray-painter-style-locker-nfsd-silver = Альянс (серебро)
-spray-painter-style-locker-nfsd-brigmedic = Альянс (фельдшер)
+spray-painter-style-locker-nfsd-brigmedic = Альянс (врач)
 spray-painter-style-locker-nfsd-gold = Альянс (золото)
-spray-painter-style-locker-nfsd-sheriff = Альянс (полковник)
-spray-painter-style-locker-station-representative = Представитель Фронтира
+spray-painter-style-locker-nfsd-sheriff = Альянс (начальник экспедиции)
+spray-painter-style-locker-station-representative = Управляющий порта
 spray-painter-style-locker-fsb = FSB
 
 spray-painter-style-closet-internals = аварийный (универсальные)
@@ -33,7 +33,7 @@ spray-painter-style-cratesecure-private-security = Частная охрана
 spray-painter-style-cratesecure-mercenary-ammo = Боеприпасы
 spray-painter-style-cratesecure-firearms = Огнестрельное оружие
 spray-painter-style-cratesecure-uranium = Уран
-spray-painter-style-cratesecure-brigmedic = Альянс (фельдшер)
+spray-painter-style-cratesecure-brigmedic = Альянс (врач)
 spray-painter-style-cratesecure-nfsd1 = Альянс
 spray-painter-style-cratesecure-nfsd2 = Альянс (полосы)
 

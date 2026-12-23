@@ -1,6 +1,6 @@
-ghost-role-information-tarkhan-leader-name = Паладин Дамаса
-ghost-role-information-tarkhan-operative-name = Паладин Дамаса
-ghost-role-information-tarkhan-description = Член элитных оперативников Дамаса.
+ghost-role-information-tarkhan-leader-name = Ветеран-штурмовик Дамаса
+ghost-role-information-tarkhan-operative-name = Ветеран-штурмовик Дамаса
+ghost-role-information-tarkhan-description = Штурмовик Дамаса с огромным боевым опытом.
 ghost-role-information-tarkhan-rules = Вы - член [color=red][bold]Дамаса[/bold][/color]. Как правило, вы не должны стремиться причинять вред своим товарищам по фракции или их кораблям.
                                              Как член [color=orange][bold]телохранителей Дамаса[/bold][/color], вы подчиняетесь только [color=orange][bold]высшему командованию Дамаса[/bold][/color].
                                              Вы не помните ничего из своей прошлой жизни и не помните ничего, что узнали, будучи призраком.

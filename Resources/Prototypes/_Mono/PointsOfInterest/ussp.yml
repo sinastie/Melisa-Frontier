@@ -14,7 +14,7 @@
   name: 'Станция «Камелот»' # LuaM: 'Camelot Station' > 'Станция «Камелот»'
   minimumDistance: 10650
   maximumDistance: 12400
-  spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueUSSP, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraTsf/MonoChimeraPdv > MonoChimeraTsfPdv
+  spawnGamePreset: [ MonoRogueUSSP, MonoTSFUSSP ] # LuaM: only the admin modes about the Coalition, its roles are closed in the others
   spawnGroup: Required
   separationGroup: FactionBases # LuaM: never closer than 7.5 km to Helios and Halcyon
   separationDistance: 7500 # LuaM

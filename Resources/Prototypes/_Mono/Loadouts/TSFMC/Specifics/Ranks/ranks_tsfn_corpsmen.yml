@@ -1,13 +1,13 @@
 - type: loadout
   id: TsfnCorpsmanRankE2
-  name: TSFN Corpsmen E-2 (HA)
+  name: Медицинский ассистент # LuaM: TSFN Corpsmen E-2 (HA) > Медицинский ассистент
   components:
   - type: ChatRank
     rank: tsfn-e2
 
 - type: loadout
   id: TsfnCorpsmanRankE3
-  name: TSFN Corpsmen E-3 (HN)
+  name: Медсестра # LuaM: TSFN Corpsmen E-3 (HN) > Медсестра
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCorpsmanHN
@@ -26,7 +26,7 @@
 
 - type: loadout
   id: TsfnCorpsmanRankE4
-  name: TSFN Corpsmen E-4 (HM3)
+  name: Медик 3 класса # LuaM: TSFN Corpsmen E-4 (HM3) > Медик 3 класса
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCorpsmanHM3
@@ -45,7 +45,7 @@
 
 - type: loadout
   id: TsfnCorpsmanRankE5
-  name: TSFN Corpsmen E-5 (HM2)
+  name: Медик 2 класса # LuaM: TSFN Corpsmen E-5 (HM2) > Медик 2 класса
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCorpsmanHM2
@@ -64,7 +64,7 @@
 
 - type: loadout
   id: TsfnCorpsmanRankE6
-  name: TSFN Corpsmen E-6 (HM1)
+  name: Медик 1 класса # LuaM: TSFN Corpsmen E-6 (HM1) > Медик 1 класса
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCorpsmanHM1
@@ -83,7 +83,7 @@
 
 - type: loadout
   id: TsfnCorpsmanRankE7
-  name: TSFN Corpsmen E-7 (HMC)
+  name: Главный медик # LuaM: TSFN Corpsmen E-7 (HMC) > Главный медик
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnCorpsmanHMC

@@ -3,6 +3,7 @@
   name: job-name-ussp-commissar
   description: job-description-ussp-commissar
   playTimeTracker: JobUSSPCommissar
+  setPreference: false # LuaM: the role is closed
   requirements:
   - !type:TraitsRequirement # LuaM: heretics and people wanted by the Federation can't take this job
     inverted: true

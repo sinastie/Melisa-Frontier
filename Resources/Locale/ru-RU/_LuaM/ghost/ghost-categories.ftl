@@ -4,7 +4,7 @@ ghost-warp-player-tooltip = { $name } ({ $job })
 
 ghost-category-mercenaries = Наёмники
 ghost-category-colossus = Централ
-ghost-category-tsf = Корпус Морпехов Альянса
+ghost-category-tsf = Частная экспедиция
 ghost-category-vanguard = Дамасский протекторат
 ghost-category-ussp = Коалиция
 ghost-category-viper = ЧВК Viper Group

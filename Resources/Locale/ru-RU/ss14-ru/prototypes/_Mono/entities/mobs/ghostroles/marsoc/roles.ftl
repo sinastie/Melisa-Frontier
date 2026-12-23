@@ -1,8 +1,8 @@
-ent-MobHumanMarsocFTL = командир огневой группы MARSOC
-ent-MobHumanMarsocOperative = оперативник MARSOC
-ent-MobHumanMarsocMarksman = снайпер MARSOC
-ent-MobHumanMarsocCorpsman = санитар MARSOC
-ent-MobHumanMarsocSGO = оператор смарт-пушки MARSOC
-ent-MobHumanMarsocAutorifleman = пулемётчик MARSOC
+ent-MobHumanMarsocFTL = старший спецгруппы экспедиции
+ent-MobHumanMarsocOperative = боец спецгруппы экспедиции
+ent-MobHumanMarsocMarksman = снайпер спецгруппы экспедиции
+ent-MobHumanMarsocCorpsman = медик спецгруппы экспедиции
+ent-MobHumanMarsocSGO = оператор смарт-пушки спецгруппы экспедиции
+ent-MobHumanMarsocAutorifleman = пулемётчик спецгруппы экспедиции
 ent-MobHumanMarsocBase = человек, базовый
 

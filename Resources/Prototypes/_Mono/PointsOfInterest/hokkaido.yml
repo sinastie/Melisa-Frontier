@@ -47,10 +47,7 @@
           stationSubtext: 'frontier-lobby-hokkaido-subtext'
           stationDescription: 'frontier-lobby-hokkaido-description'
         - type: StationJobs
-          availableJobs:
-            MMCLiason: [ 1, 1 ]
-            MMCSecurity: [ 2, 2 ] # LuaM: 5 > 2
-            MMCEmployee: [ 5, 5 ] # LuaM: -1 > 5
+          availableJobs: {} # LuaM: MMCLiason, MMCSecurity, MMCEmployee > none, the roles are closed
           tags:
           - MieyoLiason
         - type: StationDeadDropHintExempt

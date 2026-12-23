@@ -131,7 +131,7 @@ public sealed class GuidebookArchitectureTests
             Assert.That(pair.Client.ResolveDependency<DocumentParsingManager>().TryAddMarkup(page,
                 new ProtoId<GuideEntryPrototype>("ColossusHome")), Is.True);
             using var home = new GuideHome();
-            Assert.That(home.ChildCount, Is.EqualTo(9));
+            Assert.That(home.ChildCount, Is.EqualTo(8));
             Assert.That(home.Children.Last(), Is.TypeOf<Button>().With.Property("Text").EqualTo("Правила"));
             foreach (var width in new[] { 360f, 720f })
             {
