@@ -1,0 +1,17 @@
+ent-LuaMGridKeepMarker = Метка живого грида
+    .desc = Поставь на грид, и он останется между раундами со всем, что на нём стоит. Сотрёшь метку, грид снова станет обычным.
+    .suffix = Маппинг
+grid-keep-marked = Грид помечен. Всё, что на нём поменяешь, сохранится.
+grid-keep-refusal-off = Живые гриды выключены на сервере.
+grid-keep-refusal-no-grid = Метка ставится только на грид.
+grid-keep-refusal-planet = Это планета, её пометить нельзя.
+grid-keep-refusal-other-map = Метка работает только на карте раунда.
+grid-keep-refusal-ship = Это чей-то купленный корабль, его пометить нельзя.
+grid-keep-refusal-temporary = Этот грид временный, игра сама его уберёт.
+grid-keep-refusal-already = Грид уже помечен.
+grid-keep-refusal-twin = Такая станция на карте уже помечена.
+grid-keep-lifted = С грида "{ $name }" снята метка, он больше не сохраняется. Последняя копия лежит в gridkeep undo { $key }.
+grid-keep-wrecked = От грида "{ $name }" осталось меньше половины, такое не сохраняю. Прошлая копия цела. Если так и задумано, введи gridkeep save.
+grid-keep-failed = Не вышло сохранить грид "{ $name }", прошлая копия цела. Подробности в журнале сервера.
+grid-keep-broken = Сохранённый грид { $key } не загрузился. Прошлые копии: gridkeep undo { $key }.
+server-graceful-stop = Сервер перезапускается

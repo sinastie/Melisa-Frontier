@@ -1,3 +1,4 @@
+using Content.Server._LuaM.Mapping; // LuaM
 using Content.Server._Mono.Company; // Mono
 using Content.Server._Mono.MonoCoins; // Mono
 using Content.Server._NF.Auth;
@@ -215,6 +216,9 @@ namespace Content.Server.Entry
 
             _ = IoCManager.Resolve<DiscordLink>().Shutdown();
             IoCManager.Resolve<DiscordChatLink>().Shutdown();
+
+            if (_sysMan != null && _sysMan.TryGetEntitySystem<GridKeepSystem>(out var kept)) // LuaM
+                kept.Freeze(); // LuaM
         }
 
         private static void LoadConfigPresets(IConfigurationManager cfg, IResourceManager res, ISawmill sawmill)

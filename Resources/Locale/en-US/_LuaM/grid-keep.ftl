@@ -1,0 +1,17 @@
+ent-LuaMGridKeepMarker = Live grid mark
+    .desc = Put it on a grid and the grid stays between rounds with everything on it. Erase the mark and the grid is ordinary again.
+    .suffix = Mapping
+grid-keep-marked = Grid marked. Everything you change on it is kept.
+grid-keep-refusal-off = Live grids are switched off on this server.
+grid-keep-refusal-no-grid = The mark goes on a grid only.
+grid-keep-refusal-planet = This is a planet, it cannot be marked.
+grid-keep-refusal-other-map = The mark works on the round map only.
+grid-keep-refusal-ship = This ship is somebody's purchase, it cannot be marked.
+grid-keep-refusal-temporary = This grid is temporary, the game removes it by itself.
+grid-keep-refusal-already = The grid is already marked.
+grid-keep-refusal-twin = Another copy of this station is already marked.
+grid-keep-lifted = The mark is off "{ $name }", the grid is no longer kept. The last copy is in gridkeep undo { $key }.
+grid-keep-wrecked = Less than half of "{ $name }" is left, not saving that. The previous copy is safe. If it is meant to be so, run gridkeep save.
+grid-keep-failed = Could not save "{ $name }", the previous copy is safe. See the server log.
+grid-keep-broken = Kept grid { $key } failed to load. Previous copies: gridkeep undo { $key }.
+server-graceful-stop = The server is restarting

@@ -1,0 +1,18 @@
+- type: entity
+  id: LuaMGridKeepMarker
+  name: live grid mark
+  description: Put it on a grid and the grid is kept between rounds with everything on it. Erase the mark to stop.
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    noRot: true
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Visibility
+    layer: 2
+  - type: Sprite
+    sprite: _LuaM/Markers/grid_keep.rsi
+    state: icon
+    drawdepth: Overdoors
+  - type: GridKeepMarker

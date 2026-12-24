@@ -4,6 +4,7 @@ using System.Text;
 using System.Text.Json;
 using System.Text.Json.Serialization;
 using System.Threading.Tasks;
+using Content.Server._LuaM.Mapping; // LuaM
 using Content.Server._Mono.GameRule.Systems;
 using Content.Server._NF.Bank;
 using Content.Server._NF.GameRule.Components;
@@ -41,6 +42,7 @@ public sealed partial class NFAdventureRuleSystem : GameRuleSystem<NFAdventureRu
     [Dependency] private IBaseServer _baseServer = default!;
     [Dependency] private IEntitySystemManager _entSys = default!;
     [Dependency] private HyperwarRuleSystem _hyperwar = default!;
+    [Dependency] private GridKeepSystem _kept = default!; // LuaM
 
     private readonly HttpClient _httpClient = new();
 
@@ -357,6 +359,11 @@ public sealed partial class NFAdventureRuleSystem : GameRuleSystem<NFAdventureRu
                 }
             }
         }
+        // LuaM-start
+        foreach (var grid in _kept.RestoreLoose(mapUid))
+            _poi.AddStationCoordsToSet(Transform(grid).LocalPosition);
+        // LuaM-end
+
         _poi.GenerateDepots(mapUid, depotProtos, out component.CargoDepots);
         _poi.GenerateMarkets(mapUid, marketProtos, out component.MarketStations);
         _poi.GenerateRequireds(mapUid, requiredProtos, out component.RequiredPois);

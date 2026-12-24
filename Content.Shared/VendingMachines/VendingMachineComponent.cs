@@ -63,13 +63,13 @@ namespace Content.Shared.VendingMachines
 		[DataField] public float EjectNoCountChance = 0.3f;
         // End Frontier: random ejection
 
-        [DataField, AutoNetworkedField]
+        [AutoNetworkedField] // LuaM: DataField, AutoNetworkedField > AutoNetworkedField, the stock cannot be written to a map file
         public Dictionary<string, VendingMachineInventoryEntry> Inventory = new();
 
-        [DataField, AutoNetworkedField]
+        [AutoNetworkedField] // LuaM: DataField, AutoNetworkedField > AutoNetworkedField
         public Dictionary<string, VendingMachineInventoryEntry> EmaggedInventory = new();
 
-        [DataField, AutoNetworkedField]
+        [AutoNetworkedField] // LuaM: DataField, AutoNetworkedField > AutoNetworkedField
         public Dictionary<string, VendingMachineInventoryEntry> ContrabandInventory = new();
 
         [DataField, AutoNetworkedField]

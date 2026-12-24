@@ -1,0 +1,12 @@
+cmd-gridkeep-desc = Live grids: list, save, roll back to a previous copy
+cmd-gridkeep-help = gridkeep [list | save | undo key [copy] | drop key]
+cmd-gridkeep-hint-action = list, save now, undo to a previous copy, drop
+cmd-gridkeep-hint-key = [key from the list]
+cmd-gridkeep-hint-copy = [copy, empty: the latest one]
+cmd-gridkeep-empty = No marked grids.
+cmd-gridkeep-entry = { $key }: { $name }, previous copies { $copies }
+cmd-gridkeep-away = not on the map now
+cmd-gridkeep-saved = Saving grids: { $count }.
+cmd-gridkeep-undone = { $key }: the previous copy comes back next round, the grid is not saved until then.
+cmd-gridkeep-dropped = { $key }: no longer kept, it is ordinary again next round.
+cmd-gridkeep-missing = { $key }: no such grid or copy.

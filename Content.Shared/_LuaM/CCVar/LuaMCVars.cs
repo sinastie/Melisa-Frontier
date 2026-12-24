@@ -182,4 +182,13 @@ public sealed class LuaMCVars
 
     public static readonly CVarDef<float> GridGlueReach =
         CVarDef.Create("luam.grid_glue_reach", 64f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> GridKeep =
+        CVarDef.Create("luam.grid_keep", true, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> GridKeepMinutes =
+        CVarDef.Create("luam.grid_keep_minutes", 10f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> GridKeepCopies =
+        CVarDef.Create("luam.grid_keep_copies", 20, CVar.SERVERONLY);
 }

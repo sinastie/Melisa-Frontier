@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Server._LuaM.Mapping; // LuaM
 using Content.Server._NF.Trade;
 using Content.Server.GameTicking;
 using Content.Server.Station.Systems;
@@ -26,6 +27,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private GameTicker _ticker = default!;
+    [Dependency] private GridKeepSystem _kept = default!; // LuaM
     [Dependency] private MapLoaderSystem _map = default!;
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private StationRenameWarpsSystems _renameWarps = default!;
@@ -55,7 +57,7 @@ public sealed partial class PointOfInterestSystem : EntitySystem
         _separatedCoords.Clear(); // LuaM
     }
 
-    private void AddStationCoordsToSet(Vector2 coords)
+    public void AddStationCoordsToSet(Vector2 coords) // LuaM: private > public
     {
         _stationCoords.Add(coords);
     }
@@ -266,8 +268,14 @@ public sealed partial class PointOfInterestSystem : EntitySystem
     {
         gridUid = null;
         var rotation = proto.RandomRotation ? _random.NextAngle() : Angle.Zero; // LuaM
-        if (!_map.TryLoadGrid(mapUid, proto.GridPath, out var loadedGrid, offset: offset, rot: rotation)) // LuaM: _random.NextAngle() > rotation
+        // LuaM-start
+        var keepKey = overrideName == null ? proto.ID : $"{proto.ID}-{overrideName[(overrideName.LastIndexOf(' ') + 1)..]}";
+        if (!_kept.TryRestore(keepKey, mapUid, out var loadedGrid, (offset, rotation)) &&
+            !_map.TryLoadGrid(mapUid, proto.GridPath, out loadedGrid, offset: offset, rot: rotation)) // _random.NextAngle() > rotation
             return false;
+
+        _kept.Remember(loadedGrid.Value, keepKey);
+        // LuaM-end
         gridUid = loadedGrid.Value;
         List<EntityUid> gridList = [loadedGrid.Value];
 

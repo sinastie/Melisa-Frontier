@@ -1,4 +1,5 @@
-﻿using Content.Server.GameTicking.Rules.Components;
+﻿using Content.Server._LuaM.Mapping; // LuaM
+using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Components;
 using Content.Server.Station.Events;
@@ -13,6 +14,7 @@ namespace Content.Server.GameTicking.Rules;
 public sealed partial class RoundstartStationVariationRuleSystem : GameRuleSystem<RoundstartStationVariationRuleComponent>
 {
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private GridKeepSystem _kept = default!; // LuaM
 
     public override void Initialize()
     {
@@ -39,6 +41,9 @@ public sealed partial class RoundstartStationVariationRuleSystem : GameRuleSyste
         // this is unlikely, but could theoretically happen if it was saved and reloaded, so check anyway
         if (HasComp<StationVariationHasRunComponent>(ev.Station))
             return;
+
+        if (_kept.IsKept(ev.Station)) // LuaM
+            return; // LuaM
 
         Log.Info($"Running variation rules for station {ToPrettyString(ev.Station)}");
 

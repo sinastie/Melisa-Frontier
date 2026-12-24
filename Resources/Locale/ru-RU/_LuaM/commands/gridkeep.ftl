@@ -1,0 +1,12 @@
+cmd-gridkeep-desc = Живые гриды: список, сохранение, откат на прошлую копию
+cmd-gridkeep-help = gridkeep [list | save | undo ключ [копия] | drop ключ]
+cmd-gridkeep-hint-action = list - список, save - сохранить сейчас, undo - откатить, drop - забыть
+cmd-gridkeep-hint-key = [ключ из списка]
+cmd-gridkeep-hint-copy = [копия, пусто: самая свежая]
+cmd-gridkeep-empty = Помеченных гридов нет.
+cmd-gridkeep-entry = { $key }: { $name }, прошлых копий { $copies }
+cmd-gridkeep-away = сейчас не на карте
+cmd-gridkeep-saved = Сохраняю гридов: { $count }.
+cmd-gridkeep-undone = { $key }: прошлая копия вернётся в следующем раунде, до его начала этот грид не сохраняется.
+cmd-gridkeep-dropped = { $key }: больше не сохраняется, в следующем раунде будет обычным.
+cmd-gridkeep-missing = { $key }: такого грида или копии нет.
