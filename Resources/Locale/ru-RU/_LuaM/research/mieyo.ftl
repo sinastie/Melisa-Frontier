@@ -1,1 +1,1 @@
-research-technology-combat-implanters = ММС | Боевые импланты
+research-technology-combat-implanters = Мелиса | Боевые импланты

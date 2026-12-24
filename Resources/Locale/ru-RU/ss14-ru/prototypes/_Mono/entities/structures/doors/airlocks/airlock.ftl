@@ -18,4 +18,4 @@ ent-AirlockViperCommand = { ent-AirlockSyndicate }
     .suffix = Командование Viper Group, Закрыт
 ent-AirlockMieyo = { ent-Airlock }
     .desc = { ent-Airlock.desc }
-    .suffix = ММС
+    .suffix = Мелиса

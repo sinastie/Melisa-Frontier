@@ -6,4 +6,4 @@ ent-SurveillanceCameraRouterWirelessTSF = { ent-SurveillanceCameraWirelessRouter
     .suffix = Альянс (дальний)
 ent-SurveillanceCameraRouterWirelessMMC = { ent-SurveillanceCameraWirelessRouterBase }
     .desc = { ent-SurveillanceCameraWirelessRouterBase.desc }
-    .suffix = MMC (long range)
+    .suffix = Мелиса (long range)

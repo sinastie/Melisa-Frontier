@@ -33,7 +33,6 @@
   - MMCSecurity
   - MMCEmployee
   primary: false
-  editorHidden: true # LuaM: the roles are closed
 
 - type: department
   id: ViperGroup

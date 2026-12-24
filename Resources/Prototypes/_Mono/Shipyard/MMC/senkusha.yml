@@ -20,7 +20,7 @@
 
 - type: gameMap
   id: Senkusha
-  mapName: 'MMC-CSC Senku-sha'
+  mapName: 'МЛ-CSC Сэнку-ся' # LuaM: 'MMC-CSC Senku-sha' > 'МЛ-CSC Сэнку-ся'
   mapPath: /SharedMaps/_Mono/Shuttles/MMC/senkusha.yml
   minPlayers: 0
   stations:

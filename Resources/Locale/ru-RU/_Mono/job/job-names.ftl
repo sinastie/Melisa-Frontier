@@ -23,10 +23,10 @@ job-name-vg-infanteer = Пехотинец «Viper Group»
 job-name-vg-lieutenant = Лейтенант «Viper Group»
 job-name-vg-commander = Командир «Viper Group»
 
-job-name-mmc-liason = Директор ММС
-job-name-mmc-security = Охранник ММС
-job-name-mmc-employee = Сотрудник ММС
-job-supervisors-mmc-highcomm = Руководитель ММС
+job-name-mmc-liason = Координатор
+job-name-mmc-security = Агент
+job-name-mmc-employee = Техник узла
+job-supervisors-mmc-highcomm = Координационному совету Мелисы
 
-job-supervisors-mmc-liason = директора ММС
+job-supervisors-mmc-liason = координатору
 job-name-crocus-dockworker = Докер Цзянхуэй

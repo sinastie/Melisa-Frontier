@@ -18,7 +18,7 @@
 
 - type: gameMap
   id: kibishi
-  mapName: 'MMC-CSC Кибиси'
+  mapName: 'МЛ-CSC Кибиси'
   mapPath: /SharedMaps/_LuaM/Shuttles/MMC/kibishi.yml
   minPlayers: 0
   stations:

@@ -1,0 +1,20 @@
+- type: company
+  id: LuaMOriginLeague
+  name: Лига
+  description: luam-origin-league-description
+  color: "#C9A65A"
+  origin: true
+
+- type: company
+  id: LuaMOriginAlliance
+  name: Альянс
+  description: luam-origin-alliance-description
+  color: "#5A9BC9"
+  origin: true
+
+- type: company
+  id: LuaMOriginCoalition
+  name: Коалиция Звёздных Систем
+  description: luam-origin-coalition-description
+  color: "#C95A72"
+  origin: true

@@ -20,7 +20,7 @@ public sealed partial class GuideStorePreview : BoxContainer
     private static readonly (string Id, string Name)[] Stores =
     {
         ("VendingMachinePDVUplink", "Дамас"), ("VendingMachineTSFMCUplink", "Альянс"),
-        ("VendingMachineMMCUplink", "ММС"), ("VendingMachineSyndieContrabandPOI", "Контравенд"),
+        ("VendingMachineMMCUplink", "Мелиса"), ("VendingMachineSyndieContrabandPOI", "Контравенд"),
     };
 
     public GuideStorePreview()

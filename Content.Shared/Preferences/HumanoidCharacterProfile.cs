@@ -785,7 +785,7 @@ namespace Content.Shared.Preferences
             // Check if the company exists, if not set to "None"
             if (!string.IsNullOrEmpty(Company) &&
                 Company != CompanyPrototype.NoCompany.Id &&
-                !prototypeManager.HasIndex<CompanyPrototype>(Company))
+                (!prototypeManager.TryIndex<CompanyPrototype>(Company, out var company) || company.Disabled)) // LuaM
             {
                 Company = CompanyPrototype.NoCompany.Id;
             }

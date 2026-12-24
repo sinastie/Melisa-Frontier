@@ -25,5 +25,5 @@ ent-ClothingNeckWearableCameraPDV = бодикамера Дамаса
     .suffix = Хамелеон
 ent-ClothingNeckWearableCameraTSF = бодикамера Альянса
     .desc = { ent-ClothingNeckWearableCamera.desc }
-ent-ClothingNeckWearableCameraMMC = бодикамера ММС
+ent-ClothingNeckWearableCameraMMC = бодикамера Мелисы
     .desc = { ent-ClothingNeckWearableCamera.desc }

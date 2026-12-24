@@ -4,6 +4,7 @@ using Content.Shared.Hands.Components;
 using Content.Shared.ProximityDetection;
 using Robust.Shared.Containers;
 using Robust.Shared.Physics.Components;
+using Robust.Shared.Prototypes; // LuaM
 
 namespace Content.Shared._Mono.MotionDetector.Systems;
 
@@ -13,6 +14,7 @@ namespace Content.Shared._Mono.MotionDetector.Systems;
 public sealed partial class MotionDetectorIgnoreHolderSystem : EntitySystem
 {
     [Dependency] private SharedContainerSystem _containerSystem = default!;
+    [Dependency] private IPrototypeManager _prototype = default!; // LuaM
 
     public override void Initialize()
     {
@@ -81,6 +83,11 @@ public sealed partial class MotionDetectorIgnoreHolderSystem : EntitySystem
         {
             return false;
         }
+
+        // LuaM-start
+        if (_prototype.TryIndex(holderCompany.CompanyName, out var company) && company.Origin)
+            return false;
+        // LuaM-end
 
         return holderCompany.CompanyName == targetCompany.CompanyName;
     }

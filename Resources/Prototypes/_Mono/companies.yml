@@ -83,6 +83,7 @@
 - type: company
   id: DrakeIndustries
   name: Drake Industries
+  disabled: true # LuaM: origins are selected instead of companies
   description: drake-industries-description
   color: "#C97D7D"
   image: /Textures/_Mono/Companies/drake_industries.png
@@ -90,6 +91,7 @@
 - type: company
   id: SteelHammerManufacturing
   name: Steel Hammer Manufacturing
+  disabled: true # LuaM: origins are selected instead of companies
   description: steel-hammer-description
   color: "#92a2a1"
   image: /Textures/_Mono/Companies/steel_hammer.png
@@ -97,6 +99,7 @@
 - type: company
   id: HarmonyMedicalEnterprises
   name: Harmony Medical Enterprises
+  disabled: true # LuaM: origins are selected instead of companies
   description: harmony-medical-enterprises-description
   color: "#FC7303"
   image: /Textures/_Mono/Companies/HME.png
@@ -121,7 +124,7 @@
 
 - type: company
   id: MMC
-  name: Mieyo Manufacturing Concern
+  name: Мелиса # LuaM: Mieyo Manufacturing Concern > Мелиса
   color: "#fca503" # LuaM: #EEEEEE > #fca503 (Mieyo radio color)
   friendlyIffGroup: MMC # LuaM: sees own hidden-IFF shuttles
   disabled: true
@@ -131,6 +134,7 @@
 - type: company
   id: DarkMatterEnterprises
   name: Dark Matter Enterprises
+  disabled: true # LuaM: origins are selected instead of companies
   description: dark-matter-enterprises-description
   color: "#BF00B9"
   image: /Textures/_Mono/Companies/dme.png #DME Logo
@@ -146,6 +150,7 @@
 - type: company
   id: HorizonEnergy
   name: Horizon Energy
+  disabled: true # LuaM: origins are selected instead of companies
   description: horizon-energy-description
   color: "#69E37F"
   image: /Textures/_Mono/Companies/horizon_energy.png
@@ -165,6 +170,7 @@
 - type: company
   id: CivilDefenseMilita
   name: Civil Defense Militia
+  disabled: true # LuaM: origins are selected instead of companies
   description: civil-defense-milita-description
   color: "#666600"
 
@@ -187,6 +193,7 @@
 - type: company
   id: blackhawkpmc
   name: Blackhawk Military Contracting
+  disabled: true # LuaM: origins are selected instead of companies
   description: blackhawkpmc-description
   color: "#419E23"
   image: /Textures/_Mono/Companies/BMC.png
@@ -219,6 +226,7 @@
 - type: company
   id: paycheckbratva
   name: Пайчек Братва # LuaM: Paycheck Bratva > Пайчек Братва
+  disabled: true # LuaM: origins are selected instead of companies
   description: paycheck-bratva-description
   color: "#7a0303"
 

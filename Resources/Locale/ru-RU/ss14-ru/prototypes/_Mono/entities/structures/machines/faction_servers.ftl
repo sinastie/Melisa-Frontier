@@ -11,5 +11,5 @@ ent-ResearchAndDevelopmentServerDebug = РнД-сервер
     .desc = Содержит совокупные знания всех. Да, вообще всех.
 ent-ResearchAndDevelopmentServerMerc = РнД-сервер наёмников
     .desc = Содержит совокупные знания всех наёмников этого сектора.
-ent-ResearchAndDevelopmentServerMMC = сервер РнД ММС
-    .desc = Хранит все знания ММС в этом секторе.
+ent-ResearchAndDevelopmentServerMMC = сервер РнД Мелисы
+    .desc = Хранит все знания Мелисы в этом секторе.

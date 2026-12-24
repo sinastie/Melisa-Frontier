@@ -83,4 +83,4 @@ ent-NFVendingMachineCart = КЦТех
     .suffix = Управляющий порта
 ent-MonoVendingMachineCartMieyo = { ent-NFVendingMachineCart }
     .desc = { ent-NFVendingMachineCart.desc }
-    .suffix = MMC
+    .suffix = Мелиса

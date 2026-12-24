@@ -18,5 +18,5 @@ ent-RubberStampUSSPTaccomm = штамп тактического командо�
     .desc = Штамп Тактического Командования Коалиции Звёздных Систем.
 ent-RubberStampUSSPStratcomm = штамп стратегического командования Коалиции
     .desc = Штамп Стратегического Командования Коалиции Звёздных Систем.
-ent-RubberStampMMCLiason = штамп директора ММС
+ent-RubberStampMMCLiason = штамп координатора Мелисы
     .desc = { ent-RubberStampBase.desc }

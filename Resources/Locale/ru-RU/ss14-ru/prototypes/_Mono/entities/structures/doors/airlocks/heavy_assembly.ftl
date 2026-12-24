@@ -34,4 +34,4 @@ ent-AirlockHeavyAssemblyUSSP = { ent-AirlockHeavyAssembly }
     .suffix = Коалиция
 ent-AirlockHeavyAssemblyMieyo = { ent-AirlockHeavyAssembly }
     .desc = { ent-AirlockHeavyAssembly.desc }
-    .suffix = ММС
+    .suffix = Мелиса

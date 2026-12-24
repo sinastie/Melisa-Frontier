@@ -71,4 +71,8 @@ public sealed partial class CompanyPrototype : IPrototype
     /// </summary>
     [DataField]
     public ProtoId<WallStylePrototype>? WallStyle { get; private set; }
+
+    // LuaM
+    [DataField]
+    public bool Origin { get; private set; }
 }

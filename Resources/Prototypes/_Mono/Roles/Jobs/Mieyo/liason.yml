@@ -3,13 +3,12 @@
   name: job-name-mmc-liason
   description: job-description-mmc-liason
   playTimeTracker: JobMMCLiason
-  setPreference: false # LuaM: the role is closed
   requirements:
   - !type:DepartmentTimeRequirement
      department: MieyoManufacturingConcern
-     time: 144000 # LuaM 20 > 40 hours
+     time: 36000 # LuaM: 144000 > 36000, 10 hours
   - !type:OverallPlaytimeRequirement
-    time: 144000 # 40 hrs
+    time: 72000 # LuaM: 144000 > 72000, 20 hours
   - !type:TraitsRequirement # LuaM: heretics can't take this job
     inverted: true
     traits:
@@ -21,6 +20,7 @@
   #   - !type:OverallPlaytimeRequirement
   #     time: 216000 # 60 hours
   # LuaM-commented-end
+  whitelisted: true # LuaM
   startingGear: MMCLiasonGear
   alwaysUseSpawner: true
   hideConsoleVisibility: true
@@ -52,11 +52,9 @@
       rank: mmc-liason
   - !type:AddLanguageSpecial
     languagesSpoken:
-    - Nekomimetic
     - Tradeband
     - NovuNederic
     languagesUnderstood:
-    - Nekomimetic
     - Tradeband
     - NovuNederic
 

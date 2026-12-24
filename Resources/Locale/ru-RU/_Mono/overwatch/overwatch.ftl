@@ -50,7 +50,7 @@ overwatch-title-pdv = Дамасский протекторат
 overwatch-title-ussp = Коалиция
 overwatch-title-md = Медицинский Персонал
 overwatch-title-colonial = Персонал Централа
-overwatch-title-mmc = ММС
+overwatch-title-mmc = Мелиса
 overwatch-title-thevipergroup = Viper Group
 overwatch-title-default = Наблюдение
 

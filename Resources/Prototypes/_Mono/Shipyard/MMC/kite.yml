@@ -19,7 +19,7 @@
 
 - type: gameMap
   id: Kite
-  mapName: 'MMC-CSC Kite'
+  mapName: 'МЛ-CSC Кайт' # LuaM: 'MMC-CSC Kite' > 'МЛ-CSC Кайт'
   mapPath: /SharedMaps/_Mono/Shuttles/MMC/kite.yml
   minPlayers: 0
   stations:

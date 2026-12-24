@@ -20,7 +20,7 @@
 
 - type: gameMap
   id: Yukikaze
-  mapName: 'MMC-CSC Yukikaze'
+  mapName: 'МЛ-CSC Юкикадзэ' # LuaM: 'MMC-CSC Yukikaze' > 'МЛ-CSC Юкикадзэ'
   mapPath: /SharedMaps/_Mono/Shuttles/MMC/yukikaze.yml
   minPlayers: 0
   stations:

@@ -18,7 +18,7 @@ public sealed partial class GuideAcquisitions : BoxContainer, IDocumentTag
     private readonly BoxContainer _rows = new() { Orientation = LayoutOrientation.Vertical, HorizontalExpand = true };
     private readonly Button _prev = new() { Text = "Назад" };
     private readonly Button _next = new() { Text = "Далее" };
-    private static readonly string[] Factions = { "Дамас", "Альянс", "Коалиция и ЧВК Вайпер", "Централ", "ММС", "МЦ", "Наёмники" };
+    private static readonly string[] Factions = { "Дамас", "Альянс", "Коалиция и ЧВК Вайпер", "Централ", "Мелиса", "МЦ", "Наёмники" };
     private string _kind = "armor";
     private string _faction = "";
     private int _page;

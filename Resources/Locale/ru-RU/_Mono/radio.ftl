@@ -5,5 +5,5 @@ chat-radio-cortical-borer = Рой Бореров
 chat-radio-remnants = Предтеч
 chat-radio-monolithic = Монолит
 chat-radio-viper = Вайпер
-chat-radio-mieyo = ММС
-chat-radio-mieyo-command = Командование ММС
+chat-radio-mieyo = Мелиса
+chat-radio-mieyo-command = Координаторы Мелисы

@@ -1,1 +1,1 @@
-store-currency-display-mmc = МПКМ
+store-currency-display-mmc = промкредиты

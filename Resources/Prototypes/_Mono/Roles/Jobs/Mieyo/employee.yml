@@ -3,10 +3,9 @@
   name: job-name-mmc-employee
   description: job-description-mmc-employee
   playTimeTracker: JobMMCEmployee
-  setPreference: false # LuaM: the role is closed
   requirements: # LuaM
   - !type:OverallPlaytimeRequirement # LuaM
-    time: 72000 # 20 hrs
+    time: 14400 # LuaM: 72000 > 14400, 4 hours like the other factions
   - !type:TraitsRequirement # LuaM: heretics can't take this job
     inverted: true
     traits:
@@ -40,11 +39,6 @@
       - MMC
     - type: ChatRank
       rank: mmc-employee
-  - !type:AddLanguageSpecial
-    languagesSpoken:
-    - Nekomimetic
-    languagesUnderstood:
-    - Nekomimetic
 
 - type: startingGear
   id: MMCEmployeeGear

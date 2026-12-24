@@ -1,8 +1,8 @@
-ent-BaseMMCUplinkRadio = аплинк ММС
+ent-BaseMMCUplinkRadio = аплинк Мелисы
     .desc = Выглядящее промышленным радио...
     .suffix = Пустой
 
-ent-BaseMMCUplinkRadioDebug = аплинк ММС
+ent-BaseMMCUplinkRadioDebug = аплинк Мелисы
     .desc = Выглядящее промышленным радио...
     .suffix = DEBUG, Без биокода.
 ent-BaseSecurityUplinkRadioMarsocGhost = { ent-BaseSecurityUplinkRadio }

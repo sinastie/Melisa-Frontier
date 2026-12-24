@@ -29,7 +29,7 @@ public sealed partial class GuidebookCatalogSystem
     {
         ["VendingMachinePDVUplink"] = "Дамас",
         ["VendingMachineTSFMCUplink"] = "Альянс",
-        ["VendingMachineMMCUplink"] = "ММС",
+        ["VendingMachineMMCUplink"] = "Мелиса",
         ["VendingMachineSyndieContrabandPOI"] = "Контравенд",
     };
 
@@ -41,13 +41,13 @@ public sealed partial class GuidebookCatalogSystem
         if (device.Contains("ussp")) return "Коалиция";
         if (device.Contains("pdv") || device.StartsWith("pirate")) return "Дамас";
         if (device.Contains("tsf") || new[] { "Sheriff", "Bailiff", "Deputy", "SeniorOfficer", "Brigmedic" }.Contains(source)) return "Альянс";
-        if (device.Contains("mmc") || device.Contains("mieyo")) return "ММС";
+        if (device.Contains("mmc") || device.Contains("mieyo")) return "Мелиса";
         var value = path.ToLowerInvariant();
         if (value.Contains("/pdv/") || value.Contains("pdvhelios")) return "Дамас";
         if (value.Contains("/tsf/") || value.Contains("tsfmchalcyon") || value.Contains("arcturus")) return "Альянс";
         if (value.Contains("/ussp/") || value.Contains("camelot")) return "Коалиция";
         if (value.Contains("/vg/")) return "ЧВК Вайпер";
-        if (value.Contains("/mmc/") || value.Contains("hokkaido")) return "ММС";
+        if (value.Contains("/mmc/") || value.Contains("hokkaido")) return "Мелиса";
         if (value.Contains("medical") || device.StartsWith("mdmedic") || device.Contains("directorofcare")) return "МЦ";
         if (value.Contains("caelestinus") || value.Contains("/csec/")) return "Централ";
         return "Наёмники";
@@ -55,7 +55,7 @@ public sealed partial class GuidebookCatalogSystem
 
     private static readonly Dictionary<string, string> FactionCompanies = new()
     { ["USSP"] = "Коалиция", ["TheViperGroup"] = "ЧВК Вайпер", ["TSF"] = "Альянс", ["TSFCivilian"] = "Альянс",
-      ["PDV"] = "Дамас", ["PDVCivilian"] = "Дамас", ["MMC"] = "ММС" };
+      ["PDV"] = "Дамас", ["PDVCivilian"] = "Дамас", ["MMC"] = "Мелиса" };
 
     private static readonly HashSet<string> AcquisitionComponents = new()
     { "Lathe", "ResearchServer", "TechnologyDatabase", "VendingMachine", "Store", "ContainerFill", "StorageFill", "SuitStorage", "Clothing", "Gun", "Armor", "ArmorPlateItem", "CartridgeAmmo", "BallisticAmmoProvider", "SeedExtractor", "PlantHolder", "FuelGenerator", "NFSolarPanel", "TegGenerator", "Rtg", "PowerSupplier", "Generator", "Turbine", "Organ", "BodyPart", "SubdermalImplant", "AutoSurgeon", "Flatpack" };

@@ -88,5 +88,5 @@ ent-XenoborgCameraMonitorCircuitboard = монитор камер ксенобо
     .desc = Печатная плата для монитора камер ксеноборгов.
 ent-RogueCommsComputerCircuitboard = консоль связи Дамаса (компьютерная плата)
     .desc = Печатная плата для консоли Дамаса.
-ent-MieyoCommsComputerCircuitboard = плата консоли связи Миейо
-    .desc = Печатная плата для консоли ММС.
+ent-MieyoCommsComputerCircuitboard = плата консоли связи Мелисы
+    .desc = Печатная плата для консоли Мелисы.

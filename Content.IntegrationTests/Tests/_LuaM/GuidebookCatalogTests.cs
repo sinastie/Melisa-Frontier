@@ -60,7 +60,7 @@ public sealed class GuidebookCatalogTests
             Assert.That(catalog.Shipyards.All(y => y.Locations.Count > 0), Is.True, "Unmapped admin consoles must not create extra catalogues.");
             Assert.That(catalog.StoreListings.Keys, Is.EquivalentTo(new[] { "VendingMachinePDVUplink", "VendingMachineTSFMCUplink", "VendingMachineMMCUplink", "VendingMachineSyndieContrabandPOI" }));
             Assert.That(catalog.Acquisitions.SelectMany(e => e.Offers).Select(o => o.Faction).Distinct(),
-                Is.SubsetOf(new[] { "Дамас", "Альянс", "Коалиция", "ЧВК Вайпер", "Централ", "ММС", "МЦ", "Наёмники" }));
+                Is.SubsetOf(new[] { "Дамас", "Альянс", "Коалиция", "ЧВК Вайпер", "Централ", "Мелиса", "МЦ", "Наёмники" }));
             foreach (var group in catalog.Acquisitions.GroupBy(e => e.IdentityKey))
             {
                 var offers = group.SelectMany(e => e.Offers).ToList();

@@ -1,5 +1,5 @@
-ent-MMCIndustrialCredit = промышленный кредит ММС
-    .desc = Талон для киоска снабжения ММС. Хорошего вам Миейо-дня!
+ent-MMCIndustrialCredit = промышленный кредит Мелисы
+    .desc = Талон для киоска снабжения Мелисы. Каждый талон это вклад в работу узла.
     .suffix = 100 MIC
 ent-MMCIndustrialCredit1 = { ent-MMCIndustrialCredit }
     .desc = { ent-MMCIndustrialCredit.desc }
@@ -13,5 +13,5 @@ ent-MMCIndustrialCredit25 = { ent-MMCIndustrialCredit }
 ent-MMCIndustrialCredit50 = { ent-MMCIndustrialCredit }
     .desc = { ent-MMCIndustrialCredit.desc }
     .suffix = 50 MIC
-ent-VendingMachineRestockMMC = набор пополнения автомата ММС
-    .desc = Ящик с корпоративными припасами ММС. Загрузите его в автомат снабжения ММС, чтобы пополнить запас. На этикетке написано: "ТОЛЬКО ДЛЯ УПОЛНОМОЧЕННЫХ СОТРУДНИКОВ. ОБРАЩАТЬСЯ ОСТОРОЖНО".
+ent-VendingMachineRestockMMC = набор пополнения автомата Мелисы
+    .desc = Ящик с припасами Мелисы. Загрузите его в автомат снабжения Мелисы, чтобы пополнить запас. На этикетке написано: "ТОЛЬКО ДЛЯ УПОЛНОМОЧЕННЫХ СОТРУДНИКОВ. ОБРАЩАТЬСЯ ОСТОРОЖНО".

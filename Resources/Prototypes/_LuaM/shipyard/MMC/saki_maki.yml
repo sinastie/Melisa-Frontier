@@ -16,7 +16,7 @@
 
 - type: gameMap
   id: saki_maki
-  mapName: 'MMC-MNV Саки-Маки'
+  mapName: 'МЛ-MNV Саки-Маки'
   mapPath: /SharedMaps/_LuaM/Shuttles/MMC/saki_maki.yml
   minPlayers: 0
   stations:

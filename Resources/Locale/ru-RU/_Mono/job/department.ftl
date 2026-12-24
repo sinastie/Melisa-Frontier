@@ -2,6 +2,6 @@
 department-PMC = Частная Военная Компания
 department-UnionOfSovietSocialistPlanets = Остатки Коалиции
 department-Medical = Медицинский Центр
-department-MieyoManufacturingConcern = Производственный концерн ММС
-department-MieyoManufacturingConcern-description = Работайте под началом промышленного конгломерата MMC и производите как можно больше для компании.
+department-MieyoManufacturingConcern = Мелиса
+department-MieyoManufacturingConcern-description = Работайте на узел Мелисы: исследуйте Техновойд, производите оборудование и берегите данные.
 department-Viper = ЧВК Viper Group

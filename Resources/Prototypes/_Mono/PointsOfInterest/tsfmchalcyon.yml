@@ -13,7 +13,7 @@
 - type: pointOfInterest
   id: TSFMCHalcyon
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+  name: 'Экспедиционный корабль «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Халкион»'
   minimumDistance: 8000 # LuaM: 2500 > 8000
   maximumDistance: 10000 # LuaM: 3500 > 10000
   spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraTsf > MonoChimeraTsfPdv
@@ -52,7 +52,7 @@
 
 - type: gameMap
   id: TSFMCHalcyon
-  mapName: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+  mapName: 'Экспедиционный корабль «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Халкион»'
   mapPath: /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml # LuaM: /Maps/_Mono/POI/tsfmchalcyon.yml > /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml
   minPlayers: 0
   randomRotation: false
@@ -64,7 +64,7 @@
         description: "Бывший флагман Альянса, давно списанный с действительной службы. По бумагам его купила частная экспедиция, которая ищет в Техновойде старую технику." # LuaM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+          mapNameTemplate: 'Экспедиционный корабль «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Халкион»'
         - type: ExtraStationInformation
           icon:
             sprite: _NF/Structures/Decoration/banner.rsi
@@ -95,7 +95,7 @@
 - type: pointOfInterest
   id: TSFMCHalcyonHyperwar
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+  name: 'Экспедиционный корабль «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Халкион»'
   minimumDistance: 4500
   maximumDistance: 5500
   spawnGamePreset: [ MonoRogueTSFHyperwar ]
@@ -119,7 +119,7 @@
 
 - type: gameMap
   id: TSFMCHalcyonHyperwar
-  mapName: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+  mapName: 'Экспедиционный корабль «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Халкион»'
   mapPath: /Maps/_Mono/POI/tsfmchalcyon_hw.yml
   minPlayers: 0
   randomRotation: false
@@ -134,7 +134,7 @@
         - TsfStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Флагман TSF-113 «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Флагман TSF-113 «Халкион»'
+          mapNameTemplate: 'Экспедиционный корабль «Халкион»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Халкион»'
         - type: StationEventEligible
         - type: NpcFactionMember
           factions:

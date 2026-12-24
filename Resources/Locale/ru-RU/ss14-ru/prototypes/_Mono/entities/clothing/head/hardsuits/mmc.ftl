@@ -1,4 +1,4 @@
-ent-ClothingHelmetHardsuitMieyoMining = шлем шахтёрского скафандра ММС
+ent-ClothingHelmetHardsuitMieyoMining = шлем шахтёрского скафандра Мелисы
     .desc = Простой шлем для ВКД, рассчитанный на сложные промышленные работы в космосе.
-ent-ClothingHelmetHardsuitMieyoCombat = шлем тактического скафандра ММС "Курогане"
+ent-ClothingHelmetHardsuitMieyoCombat = шлем тактического скафандра Мелисы "Курогане"
     .desc = Сенсорный комплекс, замаскированный под шлем. Отличный ПНВ, средняя защита.

@@ -14,6 +14,7 @@ namespace Content.Server._LuaM.Turrets;
 public sealed partial class TurretIffSystem : SharedTurretIffSystem
 {
     [Dependency] private HTNSystem _htn = default!;
+    [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private NpcFactionSystem _faction = default!;
     [Dependency] private ShipAccessReaderSystem _shipAccess = default!;
 
@@ -105,7 +106,8 @@ public sealed partial class TurretIffSystem : SharedTurretIffSystem
         {
             if (TryComp<IdCardComponent>(card, out var id)
                 && !string.IsNullOrEmpty(id.CompanyName.Id)
-                && id.CompanyName != NoCompany)
+                && id.CompanyName != NoCompany
+                && !(_prototype.TryIndex(id.CompanyName, out var company) && company.Origin))
                 return id.CompanyName;
         }
 

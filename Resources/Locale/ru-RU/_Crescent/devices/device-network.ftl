@@ -7,4 +7,4 @@ device-frequency-prototype-name-surveillance-camera-interdyne = Камеры н�
 device-frequency-prototype-name-drone-control = Управление дронами
 device-frequency-prototype-name-surveillance-camera-vanguard = Камеры наблюдения Дамаса
 device-frequency-prototype-name-surveillance-camera-solarian = Камеры наблюдения Солариан
-device-frequency-prototype-name-surveillance-camera-mieyo = Камеры наблюдения Миейо
+device-frequency-prototype-name-surveillance-camera-mieyo = Камеры наблюдения Мелисы

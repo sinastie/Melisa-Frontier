@@ -7,7 +7,7 @@ ent-TSFOverwatchComputer = консоль наблюдения "Альянс"
 ent-PDVOverwatchComputer = консоль наблюдения "Дамаса"
     .desc = { ent-BaseComputerOverwatch.desc }
 
-ent-MMCOverwatchComputer = консоль наблюдения MMC
+ent-MMCOverwatchComputer = консоль наблюдения Мелисы
     .desc = { ent-BaseComputerOverwatch.desc }
 
 ent-MDOverwatchComputer = консоль наблюдения "Медицинского центра"
@@ -33,7 +33,7 @@ ent-TSFHandheldOverwatchConsole = портативная консоль набл
 ent-PDVHandheldOverwatchConsole = портативная консоль наблюдения "Дамаса"
     .desc = { ent-BaseHandheldOverwatchConsole.desc }
 
-ent-MMCHandheldOverwatchConsole = портативная консоль наблюдения MMC
+ent-MMCHandheldOverwatchConsole = портативная консоль наблюдения Мелисы
     .desc = { ent-BaseHandheldOverwatchConsole.desc }
 
 ent-MDHandheldOverwatchConsole = портативная консоль наблюдения "Медицинского центра"

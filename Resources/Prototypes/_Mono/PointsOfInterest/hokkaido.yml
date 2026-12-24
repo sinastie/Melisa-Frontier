@@ -4,7 +4,7 @@
 - type: pointOfInterest
   id: Hokkaido
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'ММС «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'ММС «Хоккайдо»'
+  name: 'Командный корабль «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'Командный корабль «Хоккайдо»'
   minimumDistance: 2000
   maximumDistance: 8000
   spawnGroup: Required
@@ -30,24 +30,27 @@
 
 - type: gameMap
   id: Hokkaido
-  mapName: 'ММС «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'ММС «Хоккайдо»'
+  mapName: 'Командный корабль «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'Командный корабль «Хоккайдо»'
   mapPath: /Maps/_LuaM/POI/hokkaidoLuaM.yml # LuaM: /Maps/_Mono/POI/hokkaido.yml > /Maps/_LuaM/POI/hokkaidoLuaM.yml
   minPlayers: 0
   stations:
     Hokkaido:
       gridComponents: # LuaM
       - type: VesselInfo
-        description: "Центр промышленной и торговой деятельности ММС в секторе. Здесь куют прибыль, а не войну."
+        description: "Командный корабль и рабочий узел Мелисы. Здесь изучают Техновойд и собирают оборудование для других узлов."
       stationProto: RecordsFrontierOutpostCargo
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'ММС «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'ММС «Хоккайдо»'
+          mapNameTemplate: 'Командный корабль «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'Командный корабль «Хоккайдо»'
         - type: ExtraStationInformation
           icon: /Textures/_Mono/Interface/Misc/LateJoin/lathe.png
           stationSubtext: 'frontier-lobby-hokkaido-subtext'
           stationDescription: 'frontier-lobby-hokkaido-description'
         - type: StationJobs
-          availableJobs: {} # LuaM: MMCLiason, MMCSecurity, MMCEmployee > none, the roles are closed
+          availableJobs:
+            MMCLiason: [ 1, 1 ]
+            MMCSecurity: [ 2, 2 ] # LuaM: 5 > 2
+            MMCEmployee: [ 5, 5 ] # LuaM: -1 > 5
           tags:
           - MieyoLiason
         - type: StationDeadDropHintExempt

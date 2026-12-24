@@ -1,7 +1,7 @@
 guide-sector-colossus-site-black-market = Бар «Веселый Роджер»
 guide-sector-colossus-site-sevastopol = Хранилище технологий «Севастополь»
 guide-sector-colossus-site-mining = Древняя Буровая Станция
-guide-sector-colossus-site-hokkaido = ММС «Хоккайдо»
+guide-sector-colossus-site-hokkaido = Командный корабль «Хоккайдо»
 guide-sector-colossus-site-edison = Электростанция Эдисона
 guide-sector-colossus-site-zvezda-lua-m = Орбитальный Комплекс «Звезда»
 guide-sector-colossus-site-zeta-node = Узел «Зета»

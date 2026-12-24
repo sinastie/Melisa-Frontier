@@ -28,4 +28,4 @@ comms-console-announcement-title-wizard = Волшебник
 
 # Mono
 comms-console-announcement-title-rogue = Дамасский протекторат
-comms-console-announcement-title-mieyo = Производственный концерн ММС
+comms-console-announcement-title-mieyo = Мелиса

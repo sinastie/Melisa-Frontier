@@ -9,4 +9,4 @@ stamp-component-stamped-name-pdv-overwatch = Локальное наблюден
 stamp-component-stamped-name-pdv-vizier = Комендант Дамаса
 stamp-component-stamped-name-pdv-asvaran = Командир штурмовой группы Дамаса
 stamp-component-stamped-name-pdv-spasaka = Полевой медик Дамаса
-stamp-component-stamped-name-mmc-liason = Директор ММС
+stamp-component-stamped-name-mmc-liason = Координатор Мелисы

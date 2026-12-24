@@ -1,6 +1,6 @@
 ﻿roadmap-item-ui-unification = Приведение UI к общей схеме
 roadmap-item-mc-updates-part-one = Новинки для МЦ. Часть 1
-roadmap-item-mmc-updates = Новинки для ММС
+roadmap-item-mmc-updates = Новинки для Мелисы
 roadmap-item-bratva-pirates = Пираты «Пайчек Братвы»
 roadmap-item-planets = Планеты
 roadmap-item-optimization = Оптимизация

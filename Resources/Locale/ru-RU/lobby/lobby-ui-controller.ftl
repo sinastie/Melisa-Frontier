@@ -1,1 +1,1 @@
-lobby-company-label = Компания:
+lobby-company-label = Происхождение:

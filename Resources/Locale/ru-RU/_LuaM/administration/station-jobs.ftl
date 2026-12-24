@@ -10,4 +10,4 @@ luam-admin-jobs-faction-TheViperGroup = Viper Group
 luam-admin-jobs-faction-USSP = Коалиция
 luam-admin-jobs-faction-MD = Медицинский персонал
 luam-admin-jobs-faction-Colonial = Централ
-luam-admin-jobs-faction-MMC = ММС
+luam-admin-jobs-faction-MMC = Мелиса

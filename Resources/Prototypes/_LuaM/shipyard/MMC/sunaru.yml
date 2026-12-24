@@ -18,7 +18,7 @@
 
 - type: gameMap
   id: sunaru
-  mapName: 'MMC-CSC Сунару'
+  mapName: 'МЛ-CSC Сунару'
   mapPath: /SharedMaps/_LuaM/Shuttles/MMC/sunaru.yml
   minPlayers: 0
   stations:
