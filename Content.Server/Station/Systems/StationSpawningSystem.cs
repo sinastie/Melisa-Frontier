@@ -122,7 +122,8 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
         HumanoidCharacterProfile? profile,
         EntityUid? station,
         EntityUid? entity = null,
-        ICommonSession? session = null) // Frontier
+        ICommonSession? session = null, // Frontier
+        bool free = false) // LuaM
     {
         _prototypeManager.TryIndex(job ?? string.Empty, out var prototype);
         RoleLoadout? loadout = null;
@@ -235,9 +236,10 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
                     //Frontier - we handle bank stuff so we are wrapping each item spawn inside our own cached check.
                     //If the user's preferences haven't been loaded, only give them free items or fallbacks.
                     //This way, we will spawn every item we can afford in the order that they were originally sorted.
-                    if (loadoutProto.Price <= bankBalance && (loadoutProto.Price <= 0 || hasBalance))
+                    if (free || loadoutProto.Price <= bankBalance && (loadoutProto.Price <= 0 || hasBalance)) // LuaM: free
                     {
-                        bankBalance -= int.Max(0, loadoutProto.Price); // Treat negatives as zero.
+                        if (!free) // LuaM
+                            bankBalance -= int.Max(0, loadoutProto.Price); // Treat negatives as zero.
                         EquipStartingGear(entity.Value, loadoutProto, raiseEvent: false, spawnedStorageItems: loadoutAutoUseItems, deferredStorage: deferredLoadoutStorage); // LuaM: spawnedStorageItems, deferredStorage
                         equippedItems.Add(loadoutProto.ID);
 
@@ -307,7 +309,7 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
 
             var bankComp = EnsureComp<BankAccountComponent>(entity.Value);
 
-            if (hasBalance)
+            if (hasBalance && !free) // LuaM: free
             {
                 // also spend long-term currency on this
                 _bank.TryBankWithdraw(session!, prefs!, profile!, (int)(initialBankBalance - bankBalance), out var newBalance, true);

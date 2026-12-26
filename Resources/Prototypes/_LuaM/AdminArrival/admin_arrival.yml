@@ -1,0 +1,313 @@
+- type: entity
+  id: LuaMAdminArrivalEffect
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Transform
+    gridTraversal: false
+  - type: AdminArrivalEffect
+  - type: PointLight
+    radius: 7
+    energy: 0
+    softness: 1
+    castShadows: false
+    netsync: false
+
+- type: adminArrival
+  id: LuaMAdminArrivalStorm
+  name: admin-arrival-storm
+  look: Storm
+  icon: /Textures/_LuaM/Interface/AdminArrival/storm.png
+  order: 1
+  reveal: 0.55
+  life: 2.1
+  hit: 0.55
+  shake: 0.7
+  light: "#a8d4ff"
+  lightEnergy: 5
+  cues:
+  - at: 0.15
+    sound:
+      path: /Audio/Effects/teleport_departure.ogg
+      params:
+        volume: -10
+  - at: 0.5
+    sound:
+      path: /Audio/Effects/Lightning/lightningbolt.ogg
+      params:
+        volume: 2
+  leaveCues:
+  - at: 0.9
+    sound:
+      path: /Audio/Effects/Lightning/lightningbolt.ogg
+      params:
+        volume: 0
+
+- type: adminArrival
+  id: LuaMAdminArrivalRift
+  name: admin-arrival-rift
+  look: Rift
+  icon: /Textures/_LuaM/Interface/AdminArrival/rift.png
+  order: 2
+  reveal: 0.8
+  life: 2.1
+  light: "#7fd1c7"
+  cues:
+  - at: 0.05
+    sound:
+      path: /Audio/Magic/ethereal_exit.ogg
+  leaveCues:
+  - sound:
+      path: /Audio/Magic/ethereal_enter.ogg
+
+- type: adminArrival
+  id: LuaMAdminArrivalHologram
+  name: admin-arrival-hologram
+  look: Hologram
+  icon: /Textures/_LuaM/Interface/AdminArrival/hologram.png
+  order: 3
+  reveal: 0.35
+  life: 2
+  light: "#7fd1c7"
+  lightEnergy: 2
+  cues:
+  - at: 0.05
+    sound:
+      path: /Audio/Effects/teleport_arrival.ogg
+  leaveCues:
+  - sound:
+      path: /Audio/Effects/teleport_departure.ogg
+
+- type: adminArrival
+  id: LuaMAdminArrivalPod
+  name: admin-arrival-pod
+  look: Pod
+  icon: /Textures/_LuaM/Interface/AdminArrival/pod.png
+  order: 4
+  reveal: 1.4
+  life: 3.2
+  hit: 1
+  shake: 1
+  light: "#ffb060"
+  lightEnergy: 4
+  cues:
+  - sound:
+      path: /Audio/Effects/shuttle_thruster.ogg
+      params:
+        volume: -4
+  - at: 0.95
+    sound:
+      path: /Audio/Effects/explosionsmallfar.ogg
+      params:
+        volume: 2
+  - at: 1.35
+    sound:
+      path: /Audio/Effects/metal_slam5.ogg
+      params:
+        volume: -4
+  leaveCues:
+  - at: 1.1
+    sound:
+      path: /Audio/Effects/metal_slam5.ogg
+      params:
+        volume: -4
+  - at: 1.4
+    sound:
+      path: /Audio/Effects/shuttle_thruster.ogg
+
+- type: adminArrival
+  id: LuaMAdminArrivalPhoenix
+  name: admin-arrival-phoenix
+  look: Phoenix
+  icon: /Textures/_LuaM/Interface/AdminArrival/phoenix.png
+  order: 5
+  reveal: 0.75
+  life: 2.3
+  light: "#ff9a3c"
+  lightEnergy: 4
+  cues:
+  - at: 0.1
+    sound:
+      path: /Audio/Magic/fireball.ogg
+  leaveCues:
+  - at: 0.3
+    sound:
+      path: /Audio/Magic/fireball.ogg
+
+- type: adminArrival
+  id: LuaMAdminArrivalPetals
+  name: admin-arrival-petals
+  look: Petals
+  icon: /Textures/_LuaM/Interface/AdminArrival/petals.png
+  order: 6
+  reveal: 1.05
+  life: 3.1
+  light: "#f7a8c6"
+  lightEnergy: 2
+  cues:
+  - at: 0.2
+    sound:
+      path: /Audio/Magic/staff_healing.ogg
+  leaveCues:
+  - at: 0.2
+    sound:
+      path: /Audio/Magic/staff_healing.ogg
+
+- type: adminArrival
+  id: LuaMAdminArrivalStars
+  name: admin-arrival-stars
+  look: Stars
+  icon: /Textures/_LuaM/Interface/AdminArrival/stars.png
+  order: 7
+  reveal: 1.05
+  life: 2.6
+  light: "#ffe296"
+  cues:
+  - at: 0.4
+    sound:
+      path: /Audio/Magic/staff_animation.ogg
+  leaveCues:
+  - at: 0.2
+    sound:
+      path: /Audio/Magic/staff_animation.ogg
+
+- type: adminArrival
+  id: LuaMAdminArrivalShadow
+  name: admin-arrival-shadow
+  look: Shadow
+  icon: /Textures/_LuaM/Interface/AdminArrival/shadow.png
+  order: 8
+  reveal: 0.95
+  life: 2.5
+  light: "#8c70ff"
+  lightEnergy: 1.5
+  cues:
+  - at: 0.1
+    sound:
+      path: /Audio/Magic/ethereal_enter.ogg
+  leaveCues:
+  - at: 0.2
+    sound:
+      path: /Audio/Magic/ethereal_enter.ogg
+
+- type: adminArrival
+  id: LuaMAdminArrivalFrost
+  name: admin-arrival-frost
+  look: Frost
+  icon: /Textures/_LuaM/Interface/AdminArrival/frost.png
+  order: 9
+  reveal: 1.35
+  life: 2.9
+  hit: 1.35
+  shake: 0.4
+  light: "#a8d8ff"
+  lightEnergy: 3.5
+  cues:
+  - at: 0.05
+    sound:
+      path: /Audio/Magic/forcewall.ogg
+      params:
+        volume: -8
+  - at: 0.95
+    sound:
+      path: /Audio/Effects/glass_crack1.ogg
+      params:
+        volume: 4
+  - at: 1.15
+    sound:
+      path: /Audio/Effects/glass_crack3.ogg
+      params:
+        volume: 4
+  - at: 1.33
+    sound:
+      path: /Audio/Effects/glass_break3.ogg
+      params:
+        volume: 5
+  leaveCues:
+  - at: 0.3
+    sound:
+      path: /Audio/Magic/forcewall.ogg
+      params:
+        volume: -8
+  - at: 0.9
+    sound:
+      path: /Audio/Effects/glass_crack1.ogg
+      params:
+        volume: 4
+
+- type: adminArrival
+  id: LuaMAdminArrivalSingularity
+  name: admin-arrival-singularity
+  look: Singularity
+  icon: /Textures/_LuaM/Interface/AdminArrival/singularity.png
+  order: 10
+  reveal: 1.3
+  life: 2.7
+  hit: 1.3
+  shake: 0.9
+  light: "#ffb35c"
+  lightEnergy: 4
+  cues:
+  - sound:
+      path: /Audio/Magic/Eldritch/voidblink.ogg
+      params:
+        volume: 6
+  - at: 1.28
+    sound:
+      path: /Audio/Effects/Grenades/Supermatter/supermatter_end.ogg
+      params:
+        volume: -6
+  leaveCues:
+  - sound:
+      path: /Audio/Magic/Eldritch/voidblink.ogg
+      params:
+        volume: 4
+  - at: 0.9
+    sound:
+      path: /Audio/Effects/Grenades/Supermatter/supermatter_end.ogg
+      params:
+        volume: -8
+
+- type: adminArrival
+  id: LuaMAdminArrivalButterflies
+  name: admin-arrival-butterflies
+  look: Butterflies
+  icon: /Textures/_LuaM/Interface/AdminArrival/butterflies.png
+  order: 11
+  reveal: 1.15
+  life: 3.2
+  light: "#e6a0ff"
+  lightEnergy: 2.2
+  cues:
+  - at: 0.1
+    sound:
+      path: /Audio/Effects/Footsteps/bells3.ogg
+      params:
+        volume: 2
+  - at: 0.55
+    sound:
+      path: /Audio/Effects/Footsteps/bells5.ogg
+  - at: 1.05
+    sound:
+      path: /Audio/Magic/blink.ogg
+      params:
+        volume: -6
+  - at: 1.7
+    sound:
+      path: /Audio/Effects/Footsteps/bells1.ogg
+      params:
+        volume: 3
+  leaveCues:
+  - at: 0.1
+    sound:
+      path: /Audio/Effects/Footsteps/bells3.ogg
+      params:
+        volume: 2
+  - at: 0.5
+    sound:
+      path: /Audio/Magic/blink.ogg
+      params:
+        volume: -6
+  - at: 0.9
+    sound:
+      path: /Audio/Effects/Footsteps/bells5.ogg

@@ -509,6 +509,11 @@ binds:
 - function: OpenAdminMenu
   type: State
   key: F7
+# LuaM-start
+- function: ToggleAdminGhost
+  type: State
+  key: F12
+# LuaM-end
 - function: OpenDecalSpawnWindow
   type: State
   key: F8

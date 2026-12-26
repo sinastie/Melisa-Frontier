@@ -5,6 +5,11 @@
         <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
 
             <BoxContainer Orientation="Vertical" Margin="8">
+                <!-- LuaM-start -->
+                <Label Text="{Loc 'ui-options-admin-ghost-title'}"
+                       StyleClasses="LabelKeyText"/>
+                <CheckBox Name="AdminGhostKeyCheckBox" Text="{Loc 'ui-options-admin-ghost-key'}" />
+                <!-- LuaM-end -->
                 <Label Text="{Loc 'ui-options-admin-player-panel'}"
                        StyleClasses="LabelKeyText"/>
                 <ui:OptionDropDown Name="DropDownPlayerTabSymbolSetting" Title="{Loc 'ui-options-admin-player-tab-symbol-setting'}" />

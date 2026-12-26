@@ -177,6 +177,9 @@ public sealed class LuaMCVars
     public static readonly CVarDef<bool> MouseWheelZoom =
         CVarDef.Create("luam.mouse_wheel_zoom", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
+    public static readonly CVarDef<bool> AdminGhostKey =
+        CVarDef.Create("luam.admin_ghost_key", true, CVar.ARCHIVE | CVar.CLIENTONLY);
+
     public static readonly CVarDef<bool> GridGlue =
         CVarDef.Create("luam.grid_glue", true, CVar.SERVERONLY);
 

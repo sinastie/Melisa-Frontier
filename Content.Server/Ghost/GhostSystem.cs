@@ -44,6 +44,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Server.Preferences.Managers;
+using Content.Server._LuaM.HostVeil; // LuaM
 using Content.Server._LuaM.Maps; // LuaM
 
 namespace Content.Server.Ghost
@@ -80,6 +81,7 @@ namespace Content.Server.Ghost
         [Dependency] private IServerPreferencesManager _preferencesManager = default!;
         [Dependency] private GhostSpriteStateSystem _ghostState = default!;
         [Dependency] private GradualMapDeletionSystem _gradualMapDeletion = default!; // LuaM
+        [Dependency] private HostVeilSystem _hostVeil = default!; // LuaM
 
         private EntityQuery<GhostComponent> _ghostQuery;
         private EntityQuery<PhysicsComponent> _physicsQuery;
@@ -326,6 +328,8 @@ namespace Content.Server.Ghost
                             .Concat(GetRegularGhostWarps(entity));
             }
 
+            warps = warps.Where(warp => _hostVeil.CanSee(args.SenderSession, GetEntity(warp.Entity))); // LuaM
+
             var response = new GhostWarpsResponseEvent(warps.ToList());
             RaiseNetworkEvent(response, args.SenderSession.Channel);
         }
@@ -346,6 +350,9 @@ namespace Content.Server.Ghost
                 Log.Warning($"User {args.SenderSession.Name} tried to warp to an invalid entity id: {msg.Target}");
                 return;
             }
+
+            if (!_hostVeil.CanSee(args.SenderSession, target)) // LuaM
+                return; // LuaM
 
             // Frontier: check admin status when warping to admin-only warp points
             if (!_admin.IsAdmin(attached) &&
@@ -370,7 +377,8 @@ namespace Content.Server.Ghost
                 return;
             }
 
-            if (_followerSystem.GetMostGhostFollowed() is not {} target)
+            if (_followerSystem.GetMostGhostFollowed() is not {} target
+                || !_hostVeil.CanSee(args.SenderSession, target)) // LuaM
                 return;
 
             WarpTo(uid, target);

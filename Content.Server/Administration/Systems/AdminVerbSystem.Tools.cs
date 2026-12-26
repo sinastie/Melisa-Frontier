@@ -1,3 +1,4 @@
+using Content.Server._LuaM.AdminArrival; // LuaM
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -49,6 +50,7 @@ public sealed partial class AdminVerbSystem
     [Dependency] private HandsSystem _handsSystem = default!;
     [Dependency] private QuickDialogSystem _quickDialog = default!;
     [Dependency] private AdminTestArenaSystem _adminTestArenaSystem = default!;
+    [Dependency] private AdminArrivalSystem _arrival = default!; // LuaM
     [Dependency] private StationJobsSystem _stationJobsSystem = default!;
     [Dependency] private JointSystem _jointSystem = default!;
     [Dependency] private BatterySystem _batterySystem = default!;
@@ -325,6 +327,7 @@ public sealed partial class AdminVerbSystem
             Act = () =>
             {
                 var (mapUid, gridUid) = _adminTestArenaSystem.AssertArenaLoaded(player);
+                _arrival.Watch(player, args.Target); // LuaM
                 _transformSystem.SetCoordinates(args.Target, new EntityCoordinates(gridUid ?? mapUid, Vector2.One));
             },
             Impact = LogImpact.Medium,
