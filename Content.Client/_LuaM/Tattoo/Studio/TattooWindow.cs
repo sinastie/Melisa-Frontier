@@ -192,6 +192,7 @@ public sealed class TattooWindow : BaseWindow, IWindowPopoutExcluded
     protected override void FrameUpdate(FrameEventArgs args)
     {
         base.FrameUpdate(args);
+        _stage.Follow();
         _canvas.Work(args.DeltaSeconds);
         if (_canvas.Changed.Count > 0)
         {
@@ -384,7 +385,7 @@ public sealed class TattooWindow : BaseWindow, IWindowPopoutExcluded
 
     private TattooButton Act(string name, string? hint, Action change)
     {
-        var button = new TattooButton(Loc.GetString(name), hint == null ? null : Loc.GetString(hint)) { MinWidth = 86, MinHeight = 30 };
+        var button = new TattooButton(Loc.GetString(name), hint == null ? null : Loc.GetString(hint)) { MinWidth = 86, MinHeight = 30, Clip = false };
         button.OnPressed += _ => change();
         return button;
     }

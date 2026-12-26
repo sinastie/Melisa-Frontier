@@ -36,6 +36,7 @@ public sealed partial class TattooStage
     private Vector2 _from;
     private Vector2i _last;
     private bool _moved;
+    private bool _stirred;
     private bool _swapped;
     private float _waited;
     private float _rubbed;
@@ -46,6 +47,8 @@ public sealed partial class TattooStage
     public bool Contact { get; private set; }
     public float Rub { get; private set; }
     public bool Buzzing => _canvas.Working || _drag == TattooDrag.Paint && _canvas is { Painting: true, Tool: TattooTool.Brush };
+
+    private bool Over => UserInterfaceManager.CurrentlyHovered == this;
 
     private bool Reaching => _canvas.Stamp == null && (_canvas.Tool == TattooTool.Hand ||
         _input.IsKeyDown(Keyboard.Key.Control) || _input.IsKeyDown(Keyboard.Key.LSystem));
@@ -121,22 +124,31 @@ public sealed partial class TattooStage
     {
         base.MouseMove(args);
         _mouse = args.RelativePixelPosition;
+        _stirred = true;
         switch (_drag)
         {
-            case TattooDrag.None:
-                _canvas.Point(Reaching ? Dot(args.RelativePixelPosition) : null);
-                break;
             case TattooDrag.Pan:
                 _camera.Move(-args.Relative / _camera.Zoom);
-                break;
-            case TattooDrag.Haul:
-                Haul();
                 break;
             case TattooDrag.Paint when _canvas.Painting && Dot(args.RelativePixelPosition) is var dot && dot != _last:
                 Mark(_canvas.Drag(dot), Math.Max(Math.Abs(dot.X - _last.X), Math.Abs(dot.Y - _last.Y)));
                 _last = dot;
                 break;
         }
+    }
+
+    public void Follow()
+    {
+        var cursor = Over && !_canvas.Busy ? _blank : null;
+        if (CustomCursorShape != cursor)
+            CustomCursorShape = cursor;
+        if (!_stirred)
+            return;
+        _stirred = false;
+        if (_drag == TattooDrag.None)
+            _canvas.Point(Over && Reaching && _mouse is { } at ? Dot(at) : null);
+        else
+            Haul();
     }
 
     private void Haul()
@@ -152,20 +164,20 @@ public sealed partial class TattooStage
     {
         var drag = _drag;
         _drag = TattooDrag.None;
+        _stirred = true;
         Contact = false;
         if (drag == TattooDrag.Paint)
             _canvas.Lift();
-        else if (drag == TattooDrag.Haul)
-            _canvas.Release();
+        if (drag != TattooDrag.Haul)
+            return;
+        Haul();
+        _canvas.Release();
     }
 
     protected override void MouseExited()
     {
         base.MouseExited();
-        if (_drag != TattooDrag.None)
-            return;
-        _mouse = null;
-        _canvas.Point(null);
+        _stirred = true;
     }
 
     protected override void MouseWheel(GUIMouseWheelEventArgs args)
@@ -188,7 +200,7 @@ public sealed partial class TattooStage
         if (_swapped && !_camera.Flying)
         {
             _swapped = false;
-            Haul();
+            _stirred = true;
         }
         Brink(args.DeltaSeconds);
     }

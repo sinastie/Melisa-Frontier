@@ -41,7 +41,7 @@ public sealed partial class TattooStage : Control
         _doll = doll;
         RectClipContent = true;
         MouseFilter = MouseFilterMode.Stop;
-        CustomCursorShape = _blank ??= Blank();
+        _blank ??= Blank();
     }
 
     private int Step => _canvas.Grid / Pixels;

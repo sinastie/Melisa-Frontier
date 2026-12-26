@@ -33,12 +33,11 @@ public sealed partial class TattooStage
     {
         if (_canvas.Busy)
         {
-            var needle = _canvas.Needle is { } spot ? Spot((spot + new Vector2(0.5f, 0.5f)) * _canvas.Cell) : _mouse;
-            if (needle is { } at)
-                DrawMachine(handle, at, true);
+            if (_canvas.Needle is { } needle)
+                DrawMachine(handle, Spot((needle + new Vector2(0.5f, 0.5f)) * _canvas.Cell), true);
             return;
         }
-        if (_mouse is not { } mouse)
+        if (!Over || _mouse is not { } mouse)
             return;
         if (_canvas.Stamp != null)
         {

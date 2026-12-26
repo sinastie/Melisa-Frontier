@@ -66,6 +66,15 @@ public sealed class TattooButton : ContainerButton
         }
     }
 
+    public bool Clip
+    {
+        set
+        {
+            if (_label != null)
+                _label.ClipText = value;
+        }
+    }
+
     public HudIconKind Glyph
     {
         set
