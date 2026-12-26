@@ -4,7 +4,7 @@
 - type: pointOfInterest
   id: Hokkaido
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Командный корабль «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'Командный корабль «Хоккайдо»'
+  name: 'Командный корабль «Вербена»' # LuaM: 'MMC Hokkaido' > 'Командный корабль «Вербена»'
   minimumDistance: 2000
   maximumDistance: 8000
   spawnGroup: Required
@@ -30,7 +30,7 @@
 
 - type: gameMap
   id: Hokkaido
-  mapName: 'Командный корабль «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'Командный корабль «Хоккайдо»'
+  mapName: 'Командный корабль «Вербена»' # LuaM: 'MMC Hokkaido' > 'Командный корабль «Вербена»'
   mapPath: /Maps/_LuaM/POI/hokkaidoLuaM.yml # LuaM: /Maps/_Mono/POI/hokkaido.yml > /Maps/_LuaM/POI/hokkaidoLuaM.yml
   minPlayers: 0
   stations:
@@ -41,7 +41,7 @@
       stationProto: RecordsFrontierOutpostCargo
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Командный корабль «Хоккайдо»' # LuaM: 'MMC Hokkaido' > 'Командный корабль «Хоккайдо»'
+          mapNameTemplate: 'Командный корабль «Вербена»' # LuaM: 'MMC Hokkaido' > 'Командный корабль «Вербена»'
         - type: ExtraStationInformation
           icon: /Textures/_Mono/Interface/Misc/LateJoin/lathe.png
           stationSubtext: 'frontier-lobby-hokkaido-subtext'

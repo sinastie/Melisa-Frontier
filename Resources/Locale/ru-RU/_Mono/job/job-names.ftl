@@ -29,4 +29,4 @@ job-name-mmc-employee = Техник узла
 job-supervisors-mmc-highcomm = Координационному совету Мелисы
 
 job-supervisors-mmc-liason = координатору
-job-name-crocus-dockworker = Докер Цзянхуэй
+job-name-crocus-dockworker = Докер Заречья

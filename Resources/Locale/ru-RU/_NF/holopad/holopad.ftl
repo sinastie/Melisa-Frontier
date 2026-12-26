@@ -1,6 +1,6 @@
 ﻿# Mapping prototypes
 # General
-nf-holopad-general-laboratory = Аномальная Лаборатория
+nf-holopad-general-laboratory = Лаборатория искажений
 nf-holopad-general-bahama = Багамская Мама
 nf-holopad-general-courthouse-witness = Суд - Свидетель
 nf-holopad-general-courthouse-defendant = Суд - Ответчик
@@ -17,6 +17,6 @@ nf-holopad-general-medical-dispatch-doc = Госпиталь - Офис глав
 nf-holopad-general-nfsd-sheriff-office = Альянс - офис начальника экспедиции
 nf-holopad-general-nfsd-reception = Альянс - Приёмная
 nf-holopad-general-nfsd-lobby = Альянс - Лобби
-nf-holopad-general-edison-reception = Электростанция Эдисона - Приёмная
-nf-holopad-general-tinnia = Ресторан Тринньки
+nf-holopad-general-edison-reception = Электростанция «Дуга» - Приёмная
+nf-holopad-general-tinnia = Ресторан «Тёплый шлюз»
 nf-holopad-general-barrier-gate = Барьерные врата

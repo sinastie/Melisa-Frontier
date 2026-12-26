@@ -546,6 +546,7 @@ namespace Content.Client.Lobby.UI
             InitLoadoutEditor(); // LuaM
             InitTraitsEditor(); // LuaM
             InitHudStyle(); // LuaM
+            InitTattoo(); // LuaM
 
             Markings.OnMarkingAdded += OnMarkingChange;
             Markings.OnMarkingRemoved += OnMarkingChange;
@@ -1237,6 +1238,7 @@ namespace Content.Client.Lobby.UI
         /// </summary>
         public void SetProfile(HumanoidCharacterProfile? profile, int? slot)
         {
+            CloseTattoo(); // LuaM
             Profile = profile?.Clone();
             CharacterSlot = slot;
             IsDirty = false;
@@ -1756,6 +1758,7 @@ namespace Content.Client.Lobby.UI
         protected override void ExitedTree()
         {
             base.ExitedTree();
+            CloseTattoo(); // LuaM
             _entManager.DeleteEntity(PreviewDummy);
             PreviewDummy = EntityUid.Invalid;
 

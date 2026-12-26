@@ -179,7 +179,7 @@
 - type: entity
   parent: BaseCargoChute
   id: CargoChuteBaikal
-  name: Camelot cargo turn-in chute
+  name: Shard cargo turn-in chute # LuaM
   description: A machine with piping systems that lead into the bowels of the station, accepting export goods for trade deeds.
   components:
   - type: Dispenser
@@ -199,7 +199,7 @@
 
 - type: entity
   id: PaperWrittenDispenserCamelotRequesting
-  name: "Camelot cargo manifest"
+  name: "Shard cargo manifest" # LuaM
   parent: Paper
   components:
   - type: Paper
@@ -235,7 +235,7 @@
 
 - type: entity
   id: PaperWrittenDispenserHalcyonRequesting
-  name: "Halcyon cargo manifest"
+  name: "Initiative cargo manifest" # LuaM
   parent: Paper
   components:
   - type: Paper
@@ -249,7 +249,7 @@
 - type: entity
   parent: BaseCargoChute
   id: CargoChuteHideout
-  name: PDV helios cargo turn-in chute
+  name: Bulat cargo turn-in chute # LuaM
   description: A machine with piping systems that lead into the bowels of the station, accepting export goods for trade deeds.
   components:
   - type: Dispenser
@@ -271,7 +271,7 @@
 
 - type: entity
   id: PaperWrittenDispenserHeliosRequesting
-  name: "Helios cargo manifest"
+  name: "Bulat cargo manifest" # LuaM
   parent: Paper
   components:
   - type: Paper

@@ -262,8 +262,7 @@ public sealed class TraitsEditor : BoxContainer
         {
             StyleBoxOverride = new StyleBoxHud(
                 active ? HudPalette.OrangeDark : HudPalette.Panel,
-                active ? HudPalette.Orange : HudPalette.Border,
-                active ? HudPalette.Orange : null) ,
+                active ? HudPalette.Orange : HudPalette.Border),
         };
         button.AddChild(new BoxContainer
         {
@@ -470,14 +469,12 @@ public sealed class TraitsEditor : BoxContainer
             ? new StyleBoxHud(StyleBoxLamp.Mix(HudPalette.Bad, HudPalette.Panel, 0.08f), StyleBoxLamp.Mix(HudPalette.Bad, HudPalette.Border, 0.55f))
             : new StyleBoxHud(
                 selected ? HudPalette.OrangeDark : HudPalette.Panel,
-                selected ? HudPalette.Orange : HudPalette.Border,
-                selected ? HudPalette.Orange : null);
+                selected ? HudPalette.Orange : HudPalette.Border);
         var hover = blocked
             ? new StyleBoxHud(StyleBoxLamp.Mix(HudPalette.Bad, HudPalette.Panel, 0.14f), HudPalette.Bad)
             : new StyleBoxHud(
                 selected ? HudPalette.OrangeDark : HudPalette.PanelHover,
-                selected ? HudPalette.Orange : HudPalette.BorderBright,
-                selected ? HudPalette.Orange : null);
+                selected ? HudPalette.Orange : HudPalette.BorderBright);
         normal.SetContentMarginOverride(StyleBox.Margin.All, 3);
         hover.SetContentMarginOverride(StyleBox.Margin.All, 3);
 

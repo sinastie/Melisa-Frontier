@@ -1,5 +1,5 @@
 <Document>
-# Прослушка «Браво»
+# Прослушка «Тихий эфир»
 
 Удалённая база с оборудованием Картеля, средствами наблюдения и верфью.
 
@@ -11,7 +11,7 @@
 
 Объект размещается при начале смены. Ориентировочная область поиска — [bold]15–17 км от центра сектора[/bold].
 
-<GuideMap Map="/Maps/_LuaM/POI/lpbravoLuaM.yml" Name="Прослушка «Браво»"/>
+<GuideMap Map="/Maps/_LuaM/POI/lpbravoLuaM.yml" Name="Прослушка «Тихий эфир»"/>
 
 [textlink="Координаты и метки" link="ColossusOrientation"] · [textlink="Контрабанда" link="LuaMContraband"]
 </Document>

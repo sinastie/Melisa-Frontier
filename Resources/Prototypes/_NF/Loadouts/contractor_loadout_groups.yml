@@ -175,6 +175,86 @@
   - ContractorClothingUniformJumpsuitMilitaryChemistry
   - ContractorClothingUniformJumpsuitMilitaryVirology
   - ContractorClothingUniformJumpsuitMilitaryGenetics
+  # LuaM-start
+  - LuaMCasualClothingUniformJumpsuitYogaGymBraBlack
+  - LuaMCasualClothingUniformJumpsuitYogaGymBraBlackPants
+  - LuaMCasualClothingUniformJumpsuitLeggingsTopBlack
+  - LuaMCasualClothingUniformJumpsuitLeggingsShirtWhite
+  - LuaMCasualClothingUniformJumpsuitLeggingsShirtPink
+  - LuaMCasualClothingUniformJumpsuitLeggingsShirtGrey
+  - LuaMCasualClothingUniformJumpsuitLeggingsSweaterCream
+  - LuaMCasualClothingUniformJumpsuitLeggingsSweaterWine
+  - LuaMCasualClothingUniformJumpsuitLeggingsSweaterTeal
+  - LuaMCasualClothingUniformJumpskirtQipao
+  - LuaMCasualClothingUniformJumpskirtQipaoSlim
+  - LuaMCasualClothingUniformJumpskirtDressCheongsamBlue
+  - LuaMCasualClothingUniformJumpskirtDressCheongsamGreen
+  - LuaMCasualClothingUniformJumpskirtDressCheongsamPurple
+  - LuaMCasualClothingUniformJumpskirtDressCheongsamRed
+  - LuaMCasualClothingUniformJumpskirtDressCheongsamWhite
+  - LuaMCasualClothingUniformJumpsuitKimono
+  - LuaMCasualClothingUniformJumpskirtKimonoColor
+  - LuaMCasualClothingUniformJumpskirtDressSariRed
+  - LuaMCasualClothingUniformJumpskirtDressSariGreen
+  - LuaMCasualClothingUniformJumpskirtDressFlamenco
+  - LuaMCasualClothingUniformJumpskirtDressAsymmetric
+  - LuaMCasualClothingUniformJumpskirtDressBlueSundress
+  - LuaMCasualClothingUniformJumpskirtDressClub
+  - LuaMCasualClothingUniformJumpskirtDressFire
+  - LuaMCasualClothingUniformJumpskirtDressOrange
+  - LuaMCasualClothingUniformJumpskirtDressYellow
+  - LuaMCasualClothingUniformJumpskirtDressEvening
+  - LuaMCasualClothingUniformJumpskirtDressFluffy
+  - LuaMCasualClothingUniformJumpskirtDressGothic
+  - LuaMCasualClothingUniformJumpskirtDressLacyGown
+  - LuaMCasualClothingUniformJumpskirtDressLong
+  - LuaMCasualClothingUniformJumpskirtDressLongFlared
+  - LuaMCasualClothingUniformJumpskirtDressLongSleeve
+  - LuaMCasualClothingUniformJumpskirtDressMidi
+  - LuaMCasualClothingUniformJumpskirtDressOpenShoulder
+  - LuaMCasualClothingUniformJumpskirtDressPuffy
+  - LuaMCasualClothingUniformJumpskirtDressRedSwept
+  - LuaMCasualClothingUniformJumpskirtSailor
+  - LuaMCasualClothingUniformJumpskirtDressShort
+  - LuaMCasualClothingUniformJumpskirtPencilSkirtGymBra
+  - LuaMCasualClothingUniformJumpskirtDressSleeveless
+  - LuaMCasualClothingUniformJumpskirtDressStriped
+  - LuaMCasualClothingUniformJumpskirtDressSundress
+  - LuaMCasualClothingUniformJumpskirtDressSundressWhite
+  - LuaMCasualClothingUniformJumpskirtDressTea
+  - LuaMCasualClothingUniformJumpskirtDressVictorianBlack
+  - LuaMCasualClothingUniformJumpskirtDressVictorianRed
+  - LuaMCasualClothingUniformJumpsuitYogaGymBra
+  - LuaMCasualClothingUniformJumpsuitSailor
+  - LuaMCasualClothingUniformDressRed
+  - LuaMCasualClothingUniformMNKDressBlack
+  - LuaMCasualClothingUniformMNKGymBra
+  - LuaMCasualClothingUniformMNKOfficeSkirt
+  - LuaMCasualClothingUniformSkirtTurtle
+  - LuaMCasualClothingUniformSwimsuitBlue
+  - LuaMCasualClothingUniformJumpsuitCasualGreen
+  - LuaMCasualClothingUniformJumpskirtCasualGreen
+  - LuaMCasualClothingUniformJumpskirtOldDress
+  - LuaMCasualClothingUniformJumpsuitCossack
+  - LuaMCasualClothingUniformJumpsuitFamilyGuy
+  - LuaMCasualClothingUniformJumpsuitLoungewear
+  - LuaMCasualClothingUniformJumpsuitPyjamaSyndicateBlack
+  - LuaMCasualClothingUniformJumpsuitPyjamaSyndicatePink
+  - LuaMCasualClothingUniformJumpsuitPyjamaSyndicateRed
+  - LuaMCasualClothingUniformJumpsuitSecBlue
+  - LuaMCasualClothingCostumeArcDress
+  - LuaMCasualClothingUniformKendoHakama
+  - LuaMCasualUniformGeisha
+  - LuaMCasualUniformMaid
+  - LuaMCasualClothingUniformJumpskirtElegantMaid
+  - LuaMCasualClothingUniformJumpsuitGalaxyBlue
+  - LuaMCasualClothingUniformJumpsuitGalaxyRed
+  - LuaMCasualClothingUniformJumpsuitColorBrown
+  - LuaMCasualClothingUniformJumpsuitColorMaroon
+  - LuaMCasualClothingUniformJumpsuitColorLightBrown
+  - LuaMCasualClothingUniformJumpskirtColorBrown
+  - LuaMCasualClothingUniformJumpskirtColorMaroon
+  # LuaM-end
  # - ContractorClothingUniformJumpsuitMilitaryCMO # Temp removed for MOM. Will return if replaced.
   - ContractorClothingUniformJumpsuitMilitaryScientist
   - ContractorClothingUniformJumpsuitMilitaryResearchDirector
@@ -396,6 +476,19 @@
   - ContractorWetFloorSign
   - ContractorClothingOuterCoatExpensive
   - ContractorClothingOuterCoatSpaceAsshole
+  # LuaM-start
+  - LuaMCasualClothingOuterWinterColorBlack
+  - LuaMCasualClothingOuterWinterColorBlue
+  - LuaMCasualClothingOuterWinterColorBrown
+  - LuaMCasualClothingOuterWinterColorGray
+  - LuaMCasualClothingOuterWinterColorGreen
+  - LuaMCasualClothingOuterWinterColorLightBrown
+  - LuaMCasualClothingOuterWinterColorOrange
+  - LuaMCasualClothingOuterWinterColorPurple
+  - LuaMCasualClothingOuterWinterColorRed
+  - LuaMCasualClothingOuterWinterColorWhite
+  - LuaMCasualClothingOuterWinterColorYellow
+  # LuaM-end
 
 - type: loadoutGroup
   id: ContractorBelt
@@ -494,6 +587,11 @@
   - ContractorClothingShoesSkates
   - ContractorClothingShoesClownLarge
   - ContractorClothingShoesBling
+  # LuaM-start
+  - LuaMCasualClothingShoesBootsThigh
+  - LuaMCasualClothingShoesBootsMudThigh
+  - LuaMCasualClothingShoeSlippersLizard
+  # LuaM-end
   fallbacks:
   - ContractorClothingShoesColorBlack
 
@@ -583,6 +681,17 @@
   - ContractorClothingHeadHatTophat
   - ContractorClothingHeadHatUNSABeer
   - ContractorClothingHeadSanabi # Mono
+  # LuaM-start
+  - LuaMCasualClothingHeadHatBow
+  - LuaMCasualClothingHeadHatBowSmall
+  - LuaMCasualClothingHeadHatRibbon
+  - LuaMCasualClothingHeadHatHairflower
+  - LuaMCasualClothingHeadHatFlowerWreath
+  - LuaMCasualClothingHeadHatBeaverHat
+  - LuaMCasualClothingHead22TBeretBlackish
+  - LuaMCasualClothingHead22TBeretGreenish
+  - LuaMCasualClothingHead22TBeretWhiteish
+  # LuaM-end
 
 - type: loadoutGroup
   id: ContractorEars
@@ -635,6 +744,11 @@
   - ContractorClothingHandsGlovesBoxingYellow
   - ContractorClothingHandsGlovesCaptain
   - ContractorClothingHandsGlovesColorWhite
+  # LuaM-start
+  - LuaMCasualClothingHandsGlovesEvening
+  - LuaMCasualClothingHandsGlovesColorTeal
+  - LuaMCasualWristwatch
+  # LuaM-end
 
 - type: loadoutGroup
   id: ContractorNeck
@@ -704,6 +818,14 @@
   - ContractorClothingNeckMantleBH # Mono
   - ContractorClothingNeckCloakSanabi # Mono
   - ContractorClothingNeckUIOvercoat # Mono
+  # LuaM-start
+  - LuaMCasualClothingNeckScarfStripedLightBlue
+  - LuaMCasualClothingNeckScarfStripedOrange
+  - LuaMCasualClothingNeckScarfStripedPurple
+  - LuaMCasualClothingNeckScarfStripedRed
+  - LuaMCasualClothingNeckScarfStripedZebra
+  - LuaMCasualClothingNeckBellCollar
+  # LuaM-end
 
 - type: loadoutGroup
   id: ContractorPDA

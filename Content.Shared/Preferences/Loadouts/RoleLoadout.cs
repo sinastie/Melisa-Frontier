@@ -264,6 +264,7 @@ public sealed partial class RoleLoadout : IEquatable<RoleLoadout>
 
             var loadouts = new List<Loadout>();
             SelectedLoadouts[group] = loadouts;
+            loadouts.AddRange(KeptUnderwear(profile, group)); // LuaM
 
             // Frontier: apply fallbacks as default items for a role
             if (groupProto.Fallbacks.Count > 0)

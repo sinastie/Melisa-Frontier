@@ -1,7 +1,7 @@
 - type: pointOfInterest
   id: BlackMarket
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Бар "Веселый Роджер"' # нету файла локаля оставлю на будущее: Bar "Jolly Roger"
+  name: 'Бар «Пьяный штурман»' # нету файла локаля оставлю на будущее: Bar "Jolly Roger"
   minimumDistance: 6000
   maximumDistance: 8000
   spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueUSSP, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ]

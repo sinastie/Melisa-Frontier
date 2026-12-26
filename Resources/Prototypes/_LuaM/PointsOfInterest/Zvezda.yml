@@ -1,7 +1,7 @@
 - type: pointOfInterest
   id: ZvezdaLuaM
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Орбитальный Комплекс «Звезда»'
+  name: 'Орбитальный комплекс «Рассвет»'
   minimumDistance: 4000
   maximumDistance: 10000
   spawnGroup: Required
@@ -19,7 +19,7 @@
 
 - type: gameMap
   id: ZvezdaLuaM
-  mapName: 'Орбитальный Комплекс «Звезда»'
+  mapName: 'Орбитальный комплекс «Рассвет»'
   mapPath: /Maps/_LuaM/POI/Dungeons/ZvezdaLuaM.yml
   minPlayers: 0
   stations:
@@ -27,7 +27,7 @@
       stationProto: StandardFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Орбитальный Комплекс «Звезда»'
+          mapNameTemplate: 'Орбитальный комплекс «Рассвет»'
         - type: StationJobs
           availableJobs: {}
         - type: StationDeadDropHintExempt

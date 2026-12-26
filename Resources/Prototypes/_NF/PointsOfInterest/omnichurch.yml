@@ -11,7 +11,7 @@
 - type: pointOfInterest
   id: Omnichurch
   parent: [BasePOI, BaseRepairablePOI]
-  name: "Церковь" # LuaM: "Omnichurch Beacon" > "Церковь"
+  name: "Часовня «Свеча»" # LuaM: "Omnichurch Beacon" > "Часовня «Свеча»"
   minimumDistance: 4200
   maximumDistance: 6900
   gridPath: /Maps/_NF/POI/beacon.yml

@@ -65,7 +65,7 @@
 - type: ambientSpaceBiome
   id: BiomeClusterA
   parallax: LuaMZoneFieldGold # LuaM
-  name: INSO-357k
+  name: 'Скопление «Осыпь»' # LuaM: INSO-357k > Скопление «Осыпь»
   description: "Космическое кладбище обломков и дрейфующих астероидов." # LuaM translate
 
 - type: ambientSpaceBiome

@@ -1,4 +1,5 @@
 using System.Linq;
+using System.Numerics;
 using Content.Client._LuaM.UserInterface.Hud;
 using Robust.Client.Graphics;
 using Robust.Client.UserInterface;
@@ -43,7 +44,7 @@ public static class BotanyUiHelpers
     }
 
     /// <summary>
-    /// Adds a "name: amount" row with a colored marker on its right side.
+    /// Adds a "name: amount" row with a colored square mark.
     /// </summary>
     public static void AddEntry(Control container, string name, string amount, Color color)
     {
@@ -53,14 +54,9 @@ public static class BotanyUiHelpers
             Margin = new Thickness(0, 0, 0, 2),
         };
         var box = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Horizontal };
+        box.AddChild(new HudSquare { ColorOverride = color, SetSize = new Vector2(7, 7), Margin = new Thickness(5, 0, 2, 0) });
         box.AddChild(new Label { Text = $"{name}: ", StyleClasses = { "LuaMConsoleValue" }, Margin = new Thickness(4, 1, 0, 1) });
         box.AddChild(new Label { Text = amount, StyleClasses = { "LuaMConsoleCaption" }, HorizontalExpand = true });
-        box.AddChild(new PanelContainer
-        {
-            PanelOverride = new StyleBoxFlat { BackgroundColor = color },
-            SetWidth = 3,
-            VerticalExpand = true,
-        });
         row.AddChild(box);
         container.AddChild(row);
     }

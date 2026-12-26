@@ -10,7 +10,7 @@
 - type: pointOfInterest
   id: AutomatedTanker
   parent: BaseMobilePOI
-  name: 'Автоматический Секториальный Танкер' # LuaM: 'Automated Inter Sector Tanker' > 'Автоматический Секториальный Танкер'
+  name: 'Автономный танкер «Молчун»' # LuaM: 'Automated Inter Sector Tanker' > 'Автономный танкер «Молчун»'
   minimumDistance: 10000
   maximumDistance: 20000
   spawnGroup: Optional
@@ -23,7 +23,7 @@
 
 - type: gameMap
   id: AutomatedTanker
-  mapName: 'Автоматический Секториальный Танкер' # LuaM: 'Automated Inter Sector Tanker' > 'Автоматический Секториальный Танкер'
+  mapName: 'Автономный танкер «Молчун»' # LuaM: 'Automated Inter Sector Tanker' > 'Автономный танкер «Молчун»'
   mapPath: /Maps/_Mono/POI/Dungeons/ruin_tanker.yml
   minPlayers: 0
   stations:
@@ -34,7 +34,7 @@
       stationProto: StandardFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Автоматический Секториальный Танкер' # LuaM: 'Automated Inter Sector Tanker' > 'Автоматический Секториальный Танкер'
+          mapNameTemplate: 'Автономный танкер «Молчун»' # LuaM: 'Automated Inter Sector Tanker' > 'Автономный танкер «Молчун»'
         - type: StationJobs
           availableJobs: {}
         - type: StationDeadDropHintExempt

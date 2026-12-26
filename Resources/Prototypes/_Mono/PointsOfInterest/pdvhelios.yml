@@ -8,7 +8,7 @@
 - type: pointOfInterest
   id: HeliosFortress
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Командный корабль «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Гелиос»'
+  name: 'Командный корабль «Булат»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Булат»'
   minimumDistance: 13000 # LuaM: 22000 > 13000
   maximumDistance: 15000 # LuaM: 27000 > 15000
   spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoRogueUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraPdv > MonoChimeraTsfPdv
@@ -50,7 +50,7 @@
 
 - type: gameMap
   id: HeliosFortress
-  mapName: 'Командный корабль «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Гелиос»'
+  mapName: 'Командный корабль «Булат»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Булат»'
   mapPath: /Maps/_LuaM/POI/pdvheliosLuaM.yml # LuaM: /Maps/_Mono/POI/pdvhelios.yml > /Maps/_LuaM/POI/pdvheliosLuaM.yml 
   minPlayers: 0
   stations:
@@ -71,7 +71,7 @@
       #   - HideLabelAlways # hide all docked ships
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Командный корабль «Гелиос»' # LuaM: 'PDV Helio Fortress' > 'Командный корабль «Гелиос»'
+          mapNameTemplate: 'Командный корабль «Булат»' # LuaM: 'PDV Helio Fortress' > 'Командный корабль «Булат»'
         - type: ExtraStationInformation
           icon: /Textures/_NF/Interface/Pirate/piratelogo.png
           stationSubtext: 'frontier-lobby-pirate-subtext'
@@ -97,7 +97,7 @@
 - type: pointOfInterest
   id: HeliosFortressHyperwar
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Командный корабль «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Гелиос»'
+  name: 'Командный корабль «Булат»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Булат»'
   minimumDistance: 7500
   maximumDistance: 9500
   spawnGamePreset: [ MonoRogueTSFHyperwar ]
@@ -122,7 +122,7 @@
 
 - type: gameMap
   id: HeliosFortressHyperwar
-  mapName: 'Командный корабль «Гелиос»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Гелиос»'
+  mapName: 'Командный корабль «Булат»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Булат»'
   mapPath: /Maps/_Mono/POI/pdvhelios_hw.yml
   minPlayers: 0
   stations:
@@ -136,7 +136,7 @@
         - PdvStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Командный корабль «Гелиос»' # LuaM: 'PDV Helio Fortress' > 'Командный корабль «Гелиос»'
+          mapNameTemplate: 'Командный корабль «Булат»' # LuaM: 'PDV Helio Fortress' > 'Командный корабль «Булат»'
         - type: StationEventEligible
         - type: NpcFactionMember
           factions:

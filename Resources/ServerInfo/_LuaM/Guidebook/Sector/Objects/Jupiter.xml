@@ -1,5 +1,5 @@
 <Document>
-# Разрушенный Крейсер Юпитер
+# Разрушенный крейсер «Таран»
 
 Крупный разрушенный корабль с оставшимся оборудованием и опасными обитателями.
 
@@ -11,7 +11,7 @@
 
 Объект может быть выбран при начале смены; он встречается не в каждом секторе. Ориентировочная область поиска — [bold]15–17.5 км от центра сектора[/bold].
 
-<GuideMap Map="/Maps/_Mono/POI/Dungeons/derelictjupiter.yml" Name="Разрушенный Крейсер Юпитер"/>
+<GuideMap Map="/Maps/_Mono/POI/Dungeons/derelictjupiter.yml" Name="Разрушенный крейсер «Таран»"/>
 
 [textlink="Бой" link="ColossusCombat"] · [textlink="Ремонт корабля" link="ColossusShipRepair"]
 </Document>

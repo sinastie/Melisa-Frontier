@@ -8,7 +8,7 @@
 - type: pointOfInterest
   id: LPBravo
   parent: BasePOI
-  name: 'Прослушка «Браво»'
+  name: 'Прослушка «Тихий эфир»'
   minimumDistance: 15000
   maximumDistance: 17000
   spawnGroup: SyndicateFOB
@@ -29,7 +29,7 @@
 
 - type: gameMap
   id: LPBravo
-  mapName: 'Прослушка «Браво»'
+  mapName: 'Прослушка «Тихий эфир»'
   mapPath: /Maps/_LuaM/POI/lpbravoLuaM.yml
   minPlayers: 0
   stations:
@@ -40,7 +40,7 @@
       stationProto: StandardFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Прослушка «Браво»'
+          mapNameTemplate: 'Прослушка «Тихий эфир»'
         - type: StationJobs
           availableJobs: {}
         - type: StationDeadDropHintExempt

@@ -3,6 +3,7 @@ using System.Numerics;
 using Content.Client._LuaM.UserInterface.Hud;
 using Content.Client.Stylesheets;
 using Content.Client._Mono.MonoCoins;
+using Content.Client.Inventory;
 using Content.Client.Lobby.UI.Loadouts;
 using Content.Shared._NF.Bank;
 using Content.Shared.Clothing;
@@ -30,6 +31,7 @@ public sealed partial class LoadoutEditor : BoxContainer
     private const float MiniSize = 40;
 
     private static readonly string[] LeftSlotOrder = { "head", "eyes", "mask", "balaclava", "ears", "neck", "jumpsuit" };
+    private static readonly string[] UnderSlotOrder = { "bra", "pants", "socks" };
     private static readonly string[] RightSlotOrder = { "outerClothing", "suitstorage", "gloves", "belt", "back", "shoes", "id" };
 
     private static readonly Dictionary<string, string> SlotTextures = new()
@@ -37,7 +39,7 @@ public sealed partial class LoadoutEditor : BoxContainer
         { "head", "head" }, { "eyes", "glasses" }, { "mask", "mask" }, { "balaclava", "balaclava" },
         { "ears", "ears" }, { "neck", "neck" }, { "jumpsuit", "uniform" }, { "outerClothing", "suit" },
         { "suitstorage", "suit_storage" }, { "gloves", "gloves" }, { "belt", "belt" }, { "back", "back" },
-        { "shoes", "shoes" }, { "id", "id" },
+        { "shoes", "shoes" }, { "id", "id" }, { "bra", "bra" }, { "pants", "pants" }, { "socks", "socks" },
     };
 
     private static readonly List<LocId> WeaponOrder = new()
@@ -69,6 +71,7 @@ public sealed partial class LoadoutEditor : BoxContainer
     private (HumanoidCharacterProfile Profile, RoleLoadout Loadout, ICommonSession Session, IDependencyCollection Collection)? _context;
     private readonly List<ProtoId<LoadoutGroupPrototype>> _bagGroups = new();
     private readonly HashSet<ProtoId<LoadoutGroupPrototype>> _bagExpanded = new();
+    private readonly HashSet<string> _underGroups = new();
     private readonly Dictionary<string, Button> _roleButtons = new();
     private LoadoutSlotButton? _bagSlot;
     private string? _openKey;
@@ -80,6 +83,9 @@ public sealed partial class LoadoutEditor : BoxContainer
     public event Action<ProtoId<LoadoutGroupPrototype>, ProtoId<LoadoutPrototype>>? OnLoadoutPressed;
     public event Action<ProtoId<LoadoutGroupPrototype>, ProtoId<LoadoutPrototype>>? OnLoadoutUnpressed;
     public event Action<string>? OnNameChanged;
+    public event Action? OnUndressed;
+
+    private bool Undressed => _openKey != null && _underGroups.Contains(_openKey);
 
     public LoadoutEditor()
     {
@@ -97,7 +103,26 @@ public sealed partial class LoadoutEditor : BoxContainer
 
     public void SetPreview(EntityUid entity)
     {
+        if (Visible && Undressed)
+            Undress(entity);
+
         Preview.SetEntity(entity);
+    }
+
+    private void Undress(EntityUid entity)
+    {
+        var inventory = _entManager.System<ClientInventorySystem>();
+        if (!inventory.TryGetSlots(entity, out var slots))
+            return;
+
+        foreach (var slot in slots)
+        {
+            if (!UnderSlotOrder.Contains(slot.Name)
+                && inventory.TryUnequip(entity, slot.Name, out var item, silent: true, force: true, reparent: false))
+            {
+                _entManager.DeleteEntity(item.Value);
+            }
+        }
     }
 
     private void Rotate(Direction direction)
@@ -157,8 +182,7 @@ public sealed partial class LoadoutEditor : BoxContainer
         button.ModulateSelfOverride = Color.White;
         button.StyleBoxOverride = HudPalette.Box(
             active ? HudPalette.OrangeDark : HudPalette.Panel,
-            active ? HudPalette.Orange : HudPalette.Border,
-            active ? HudPalette.Orange : null);
+            active ? HudPalette.Orange : HudPalette.Border);
 
         if (button.ChildCount > 1 && button.GetChild(1) is BoxContainer { ChildCount: 2 } box && box.GetChild(1) is Label label)
             label.FontColorOverride = active ? HudPalette.Orange : HudPalette.Text;
@@ -184,10 +208,12 @@ public sealed partial class LoadoutEditor : BoxContainer
         ClosePicker();
         _groups.Clear();
         _bagGroups.Clear();
+        _underGroups.Clear();
         _bagSlot = null;
         LeftSlots.RemoveAllChildren();
         RightSlots.RemoveAllChildren();
         WeaponSlots.RemoveAllChildren();
+        UnderSlots.RemoveAllChildren();
 
         var categorizer = new LoadoutCategorizer(_proto, _entManager.System<LoadoutSystem>());
         var kinds = new List<(ProtoId<LoadoutGroupPrototype> Group, LoadoutGroupPrototype Proto, string Kind)>();
@@ -218,6 +244,18 @@ public sealed partial class LoadoutEditor : BoxContainer
         var miniAreas = new Dictionary<string, BoxContainer>();
         PlaceColumn(kinds, LeftSlotOrder, LeftSlots, miniAreas, true);
         PlaceColumn(kinds, RightSlotOrder, RightSlots, miniAreas, false);
+
+        foreach (var slotName in UnderSlotOrder)
+        {
+            foreach (var (group, groupProto, kind) in kinds)
+            {
+                if (kind != slotName)
+                    continue;
+
+                UnderSlots.AddChild(CreateSlot(group, GetTitle(groupProto, slotName), SlotTextures[slotName], 64));
+                _underGroups.Add(group);
+            }
+        }
 
         foreach (var (group, groupProto, kind) in kinds)
         {
@@ -250,7 +288,7 @@ public sealed partial class LoadoutEditor : BoxContainer
         if (_bagGroups.Count > 0)
         {
             _bagSlot = new LoadoutSlotButton(Loc.GetString("loadout-editor-bag"), "pocket");
-            _bagSlot.Button.OnPressed += _ => OpenPicker(BagKey);
+            _bagSlot.Button.OnPressed += _ => Pick(BagKey);
             RightSlots.AddChild(CreateRow(_bagSlot, false, out _));
         }
 
@@ -317,7 +355,7 @@ public sealed partial class LoadoutEditor : BoxContainer
     private LoadoutSlotButton CreateSlot(ProtoId<LoadoutGroupPrototype> group, string? title, string texture, float size)
     {
         var slot = new LoadoutSlotButton(title, texture, size);
-        slot.Button.OnPressed += _ => OpenPicker(group);
+        slot.Button.OnPressed += _ => Pick(group);
 
         if (title == null && _proto.TryIndex(group, out var groupProto))
             slot.ToolTip = Loc.GetString(groupProto.Name);
@@ -449,6 +487,14 @@ public sealed partial class LoadoutEditor : BoxContainer
         }
 
         Cost.Text = Loc.GetString("frontier-loadout-cost", ("cost", BankSystemExtensions.ToSpesoString(cost)));
+    }
+
+    private void Pick(string key)
+    {
+        var undressed = Undressed;
+        OpenPicker(key);
+        if (Undressed != undressed)
+            OnUndressed?.Invoke();
     }
 
     private void OpenPicker(string key)

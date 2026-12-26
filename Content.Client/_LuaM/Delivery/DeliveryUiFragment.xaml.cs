@@ -706,8 +706,8 @@ public sealed partial class DeliveryUiFragment : BoxContainer
             PanelOverride = new StyleBoxFlat
             {
                 BackgroundColor = CardColor,
-                BorderColor = AccentColor,
-                BorderThickness = new Thickness(3, 0, 0, 0),
+                BorderColor = AccentColor.WithAlpha(0.45f),
+                BorderThickness = new Thickness(1),
             },
         };
         panel.AddChild(box);

@@ -5,6 +5,6 @@ mmc-bounty-console-manifest-label = Поставить: [color=orange]{ $item }[
 mmc-bounty-console-label-button-text = Распечатать накладную
 mmc-bounty-console-skip-button-text = Отклонить
 mmc-bounty-console-flavor-left = Задания Координационного совета Мелисы.
-mmc-bounty-console-flavor-right = Командный корабль «Хоккайдо»
+mmc-bounty-console-flavor-right = Командный корабль «Вербена»
 mmc-bounty-manifest-header = [font size=14][bold]Производственное задание Мелисы[/bold] (ID#{ $id })[/font]
 mmc-bounty-manifest-list-start = Поставить:

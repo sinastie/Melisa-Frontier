@@ -7,4 +7,4 @@ guide-entry-luamlorecoloss = Централ
 guide-entry-luamloremmc = Мелиса
 guide-entry-luamloreussp = Остатки Коалиции
 guide-entry-luamloreviper = ЧВК «Вайпер»
-guide-entry-luamlorejupiter = Крах крейсера «Юпитер»
+guide-entry-luamlorejupiter = Крах крейсера «Таран»

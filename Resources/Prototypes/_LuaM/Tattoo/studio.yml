@@ -1,0 +1,49 @@
+- type: tattooStudio
+  id: Default
+  inks:
+  - '#17141a'
+  - '#26313f'
+  - '#4a4a50'
+  - '#5a1216'
+  - '#b3201f'
+  - '#1f5e3a'
+  - '#1d4e8c'
+  - '#7a4b1e'
+  - '#6b2e7a'
+  - '#e8e3d8'
+  parts:
+  - name: tattoo-part-all
+    layers: [ Head, Chest, RArm, LArm, RHand, LHand, RLeg, LLeg, RFoot, LFoot ]
+    wide: true
+  - name: tattoo-part-head
+    layers: [ Head ]
+  - name: tattoo-part-neck
+    layers: [ Head, Chest ]
+    rows: 9, 11
+  - name: tattoo-part-chest
+    layers: [ Chest ]
+    side: South
+  - name: tattoo-part-back
+    layers: [ Chest ]
+    side: North
+  - name: tattoo-part-belly
+    layers: [ Chest ]
+    side: South
+    rows: 16, 22
+    wide: true
+  - name: tattoo-part-left-arm
+    layers: [ LArm ]
+  - name: tattoo-part-right-arm
+    layers: [ RArm ]
+  - name: tattoo-part-left-hand
+    layers: [ LHand ]
+  - name: tattoo-part-right-hand
+    layers: [ RHand ]
+  - name: tattoo-part-left-leg
+    layers: [ LLeg ]
+  - name: tattoo-part-right-leg
+    layers: [ RLeg ]
+  - name: tattoo-part-left-foot
+    layers: [ LFoot ]
+  - name: tattoo-part-right-foot
+    layers: [ RFoot ]

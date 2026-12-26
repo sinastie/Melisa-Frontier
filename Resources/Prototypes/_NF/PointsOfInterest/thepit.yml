@@ -11,7 +11,7 @@
 - type: pointOfInterest
   id: ThePit
   parent: [BasePOI, BaseRepairablePOI]
-  name: "Бойцовская Яма" # LuaM: "The Pit" > "Бойцовская Яма"
+  name: "Арена «Искра»" # LuaM: "The Pit" > "Арена «Искра»"
   minimumDistance: 5200
   maximumDistance: 6200
   spawnGroup: Arena
@@ -23,7 +23,7 @@
 
 - type: gameMap
   id: ThePit
-  mapName: "Бойцовская Яма" # LuaM: "The Pit" > "Бойцовская Яма"
+  mapName: "Арена «Искра»" # LuaM: "The Pit" > "Арена «Искра»"
   mapPath: /Maps/_NF/POI/arena.yml
   minPlayers: 0
   stations:
@@ -34,4 +34,4 @@
       stationProto: DeadDropFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: "Бойцовская Яма" # LuaM: "The Pit" > "Бойцовская Яма"
+          mapNameTemplate: "Арена «Искра»" # LuaM: "The Pit" > "Арена «Искра»"

@@ -1,6 +1,6 @@
 <Document>
-# Крейсер «Арктурус»
-Крейсер Альянса без постоянного экипажа. Мест в лобби у него нет: люди экспедиции начинают смену на [textlink="«Халкионе»" link="LuaMHalicon"] и при надобности прилетают сюда сами.
+# Крейсер «Параграф»
+Крейсер Альянса без постоянного экипажа. Мест в лобби у него нет: люди экспедиции начинают смену на [textlink="«Инициативе»" link="LuaMHalicon"] и при надобности прилетают сюда сами.
 
 <GuideEntityCards>
 <GuideTexture Entity="ComputerShuttle" Powered="true" Caption="auto"/>
@@ -12,5 +12,5 @@
 Отдельной верфи на этой карте нет. За покупкой корабля отправляйтесь к подходящей верфи.
 
 [textlink="Должности Альянса" link="TSFMC_Entry"] · [textlink="Пилотирование" link="Piloting"]
-<GuideMap Map="/Maps/_LuaM/POI/ArcturusPOI.yml" Name="Арктурус"/>
+<GuideMap Map="/Maps/_LuaM/POI/ArcturusPOI.yml" Name="Параграф"/>
 </Document>

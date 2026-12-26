@@ -1,3 +1,4 @@
+using Content.Client._LuaM.Mapping.Assist; // LuaM
 using Content.Client.Actions;
 using Content.Client.Mapping;
 using Content.Client.Markers;
@@ -26,6 +27,7 @@ internal sealed partial class MappingClientSideSetupCommand : LocalizedCommands
             _lightManager.Enabled = false;
             shell.ExecuteCommand("showsubfloorforever");
             _entitySystemManager.GetEntitySystem<ActionsSystem>().LoadActionAssignments("/mapping_actions.yml", false);
+            _entitySystemManager.GetEntitySystem<MapAssistSystem>().SetOpen(true); // LuaM
         }
     }
 }

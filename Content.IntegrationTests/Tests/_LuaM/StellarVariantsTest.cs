@@ -23,9 +23,9 @@ public sealed class StellarVariantsTest
     private const BindingFlags PrivateInstance = BindingFlags.Instance | BindingFlags.NonPublic;
     private static readonly (string Id, string Name)[] Variants =
     {
-        ("StarKyphrus", "Кипрус"), ("TypeKStar", "Поллукс"), ("TypeGStar", "Центаври"),
-        ("TypeMStar", "Арктур"), ("TypeFStar", "Эридани"),
-        ("StarProteus", "Протеус"), ("BlackHoleG", "Гаргантюа"), ("BlackHoleB", "Тартар"), ("BlackHoleC", "Це-Кваринус")
+        ("StarKyphrus", "Несущая"), ("TypeKStar", "Отголосок"), ("TypeGStar", "Затишье"),
+        ("TypeMStar", "Камертон"), ("TypeFStar", "Позывной"),
+        ("StarProteus", "Горнило"), ("BlackHoleG", "Безмолвие"), ("BlackHoleB", "Обрыв"), ("BlackHoleC", "Немая")
     };
 
     [Test]
@@ -69,7 +69,7 @@ public sealed class StellarVariantsTest
             Assert.That(sector.StarSystem.Planets, Is.SameAs(planets));
             Assert.That(stars.SetStar((map.MapUid, sector), "BlackHoleB"), Is.True);
             Assert.That(sector.StarSystem.AsteroidBelt, Is.Null);
-            Assert.That(sector.StarSystem.Star.Name, Is.EqualTo("Тартар"));
+            Assert.That(sector.StarSystem.Star.Name, Is.EqualTo("Обрыв"));
             Assert.That(pair.Server.EntMan.Count<Content.Server.Shuttles.Components.FTLBeaconComponent>(), Is.EqualTo(count));
         });
         await pair.Client.WaitAssertion(() =>

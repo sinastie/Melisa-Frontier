@@ -1,0 +1,12 @@
+- files:
+  - click.ogg
+  - cloth.ogg
+  - drop.ogg
+  - machine.ogg
+  - needle.ogg
+  - paper.ogg
+  - spray.ogg
+  - wipe.ogg
+  license: "CC0-1.0"
+  copyright: "Synthesized for Technovoid by sinastie"
+  source: "https://github.com/sinastie/Melisa-Frontier"

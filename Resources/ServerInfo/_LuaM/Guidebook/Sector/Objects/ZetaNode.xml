@@ -1,5 +1,5 @@
 <Document>
-# Узел «Зета»
+# Узел «Эхо»
 
 Небольшой объект у центральной области сектора.
 
@@ -11,7 +11,7 @@
 
 Объект размещается при начале смены. Ориентировочная область поиска — [bold]0.5–0.75 км от центра сектора[/bold].
 
-<GuideMap Map="/Maps/_Mono/POI/zetanode.yml" Name="Узел «Зета»"/>
+<GuideMap Map="/Maps/_Mono/POI/zetanode.yml" Name="Узел «Эхо»"/>
 
 [textlink="Навигация" link="ColossusOrientation"]
 </Document>

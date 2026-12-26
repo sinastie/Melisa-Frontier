@@ -7,4 +7,4 @@ guide-entry-luamlorecoloss = Техновойд
 guide-entry-luamloremmc = ММС
 guide-entry-luamloreussp = СССП
 guide-entry-luamloreviper = ЧВК «Вайпер»
-guide-entry-luamlorejupiter = Крах крейсера «Юпитер»
+guide-entry-luamlorejupiter = Крах крейсера «Таран»

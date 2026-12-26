@@ -11,7 +11,7 @@
 - type: pointOfInterest
   id: USSPCamelot
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Станция «Камелот»' # LuaM: 'Camelot Station' > 'Станция «Камелот»'
+  name: 'Станция «Осколок»' # LuaM: 'Camelot Station' > 'Станция «Осколок»'
   minimumDistance: 10650
   maximumDistance: 12400
   spawnGamePreset: [ MonoRogueUSSP, MonoTSFUSSP ] # LuaM: only the admin modes about the Coalition, its roles are closed in the others
@@ -46,7 +46,7 @@
 
 - type: gameMap
   id: USSPCamelot
-  mapName: 'Станция «Камелот»' # LuaM: 'Freeport Camelot' > 'Станция «Камелот»'
+  mapName: 'Станция «Осколок»' # LuaM: 'Freeport Camelot' > 'Станция «Осколок»'
   mapPath: /Maps/_LuaM/POI/camelotLuaM.yml # LuaM: /Maps/_Mono/POI/camelot.yml > /Maps/_LuaM/POI/camelotLuaM.yml
   minPlayers: 0
   stations:
@@ -59,7 +59,7 @@
           description: "Ветхая станция, циклами собиравшаяся из того, что было под рукой. Стала опорной базой экспедиционного контингента Коалиции, отрезанного в Техновойде после её распада. Здесь же базируется ЧВК «Вайпер»." # LuaM: "A rickety old station that has been cobbled together over many many cycles..." > translated
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Станция «Камелот»' # LuaM: 'Freeport Camelot' > 'Станция «Камелот»'
+          mapNameTemplate: 'Станция «Осколок»' # LuaM: 'Freeport Camelot' > 'Станция «Осколок»'
         - type: ExtraStationInformation
           icon:
             sprite: _NF/Structures/Storage/Crates/secure_ammo.rsi

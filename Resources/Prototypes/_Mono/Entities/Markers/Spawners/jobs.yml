@@ -266,7 +266,7 @@
 - type: entity
   id: SpawnPointCrocusDockworker
   parent: SpawnPointJobBase
-  name: Jianghui Dockworker
+  name: Zarechye Dockworker # LuaM
   suffix: Crocus
   components:
   - type: SpawnPoint

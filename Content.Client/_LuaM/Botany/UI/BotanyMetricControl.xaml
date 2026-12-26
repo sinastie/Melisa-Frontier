@@ -1,11 +1,12 @@
 <PanelContainer xmlns="https://spacestation14.io"
+                xmlns:hud="clr-namespace:Content.Client._LuaM.UserInterface.Hud"
                 HorizontalExpand="True">
-    <BoxContainer Orientation="Horizontal">
-        <PanelContainer Name="Accent" SetWidth="3" VerticalExpand="True" />
-        <BoxContainer Orientation="Vertical" Margin="6 4" HorizontalExpand="True">
+    <BoxContainer Orientation="Vertical" Margin="6 4" HorizontalExpand="True">
+        <BoxContainer Orientation="Horizontal" SeparationOverride="6">
+            <hud:HudSquare Name="Accent" SetSize="7 7" />
             <Label Name="Title" StyleClasses="LuaMConsoleCaption" />
-            <Label Name="Value" StyleClasses="LuaMConsoleValue" />
-            <ProgressBar Name="Progress" MinValue="0" MaxValue="1" MinHeight="8" Margin="0 3 0 0" Visible="False" />
         </BoxContainer>
+        <Label Name="Value" StyleClasses="LuaMConsoleValue" />
+        <ProgressBar Name="Progress" MinValue="0" MaxValue="1" MinHeight="8" Margin="0 3 0 0" Visible="False" />
     </BoxContainer>
 </PanelContainer>

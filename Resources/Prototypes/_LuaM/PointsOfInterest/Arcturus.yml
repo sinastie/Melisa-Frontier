@@ -1,7 +1,7 @@
 - type: pointOfInterest
   id: TSFMCOutpost
   parent: [BaseMobilePOI, BaseRepairablePOI]
-  name: 'Крейсер Арктурус'
+  name: 'Крейсер «Параграф»'
   minimumDistance: 4500
   maximumDistance: 5500
   spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ]
@@ -23,7 +23,7 @@
 
 - type: gameMap
   id: TSFMCOutpost
-  mapName: 'Крейсер Арктурус'
+  mapName: 'Крейсер «Параграф»'
   mapPath: /Maps/_LuaM/POI/ArcturusPOI.yml
   minPlayers: 0
   stations:
@@ -31,7 +31,7 @@
       stationProto: SecurityFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Крейсер Арктурус'
+          mapNameTemplate: 'Крейсер «Параграф»'
         - type: ExtraStationInformation
           icon:
             sprite: _NF/Structures/Decoration/banner.rsi
@@ -49,4 +49,4 @@
           messageSet: Nfsd
       gridComponents:
       - type: VesselInfo
-        description: "Некогда главный аргумент Альянса против крейсера «Юпитер». В том бою он лишился всего вооружения, но после ремонта и некой модификации системы электропитания вернулся в строй. Постоянного экипажа на нём нет: людей Альянс держит на «Халкионе»."
+        description: "Некогда главный аргумент Альянса против крейсера «Таран». В том бою он лишился всего вооружения, но после ремонта и некой модификации системы электропитания вернулся в строй. Постоянного экипажа на нём нет: людей Альянс держит на «Халкионе»."

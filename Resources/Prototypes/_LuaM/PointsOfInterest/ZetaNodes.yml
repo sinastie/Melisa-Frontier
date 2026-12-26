@@ -2,11 +2,11 @@
 - type: pointOfInterest
   id: ZetaNode2
   parent: ZetaNode
-  name: 'Узел «Зета-2»'
+  name: 'Узел «Эхо-2»'
 
 - type: gameMap
   id: ZetaNode2
-  mapName: 'Узел «Зета-2»'
+  mapName: 'Узел «Эхо-2»'
   mapPath: /Maps/_Mono/POI/zetanode.yml
   minPlayers: 0
   stations:
@@ -14,18 +14,18 @@
       stationProto: RecordsFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Узел «Зета-2»'
+          mapNameTemplate: 'Узел «Эхо-2»'
         - type: StationDeadDrop
           maxDeadDrops: 2
 
 - type: pointOfInterest
   id: ZetaNode3
   parent: ZetaNode
-  name: 'Узел «Зета-3»'
+  name: 'Узел «Эхо-3»'
 
 - type: gameMap
   id: ZetaNode3
-  mapName: 'Узел «Зета-3»'
+  mapName: 'Узел «Эхо-3»'
   mapPath: /Maps/_Mono/POI/zetanode.yml
   minPlayers: 0
   stations:
@@ -33,6 +33,6 @@
       stationProto: RecordsFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Узел «Зета-3»'
+          mapNameTemplate: 'Узел «Эхо-3»'
         - type: StationDeadDrop
           maxDeadDrops: 2

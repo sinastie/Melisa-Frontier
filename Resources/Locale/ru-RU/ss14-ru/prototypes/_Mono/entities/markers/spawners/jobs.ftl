@@ -45,6 +45,6 @@ ent-SpawnPointMMCSecurity = спавнер агента Мелисы
 ent-SpawnPointMMCLiason = спавнер координатора Мелисы
     .desc = { ent-SpawnPointJobBase.desc }
     .suffix = { ent-SpawnPointJobBase.suffix }
-ent-SpawnPointCrocusDockworker = точка спавна докера Цзянхуэй
+ent-SpawnPointCrocusDockworker = точка спавна докера Заречья
     .desc = { ent-SpawnPointJobBase.desc }
     .suffix = Crocus

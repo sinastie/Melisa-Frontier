@@ -144,6 +144,9 @@
 - type: roleLoadout
   id: JobPDVTarkhan
   groups:
+  - MelisaBra # LuaM
+  - MelisaPants # LuaM
+  - MelisaSocks # LuaM
   - ContractorBoxSurvival
   - NFSpeciesSpecific
   - ContractorWallet

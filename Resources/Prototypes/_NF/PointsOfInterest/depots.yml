@@ -11,7 +11,7 @@
 - type: pointOfInterest
   id: CargoDepot
   parent: [BasePOI, BaseRepairablePOI]
-  name: Торговый Аванпост # LuaM: Cargo Depot > Торговый Аванпост
+  name: Грузовой причал # LuaM: Cargo Depot > Грузовой причал
   minimumDistance: 8000
   maximumDistance: 10000
   spawnGroup: CargoDepot
@@ -35,7 +35,7 @@
 - type: pointOfInterest
   id: CargoDepotAlt
   parent: [BasePOI, BaseRepairablePOI]
-  name: Торговый Аванпост # LuaM: Cargo Depot > Торговый Аванпост
+  name: Грузовой причал # LuaM: Cargo Depot > Грузовой причал
   minimumDistance: 8000
   maximumDistance: 10000
   spawnGroup: CargoDepot
@@ -44,7 +44,7 @@
 
 - type: gameMap
   id: CargoDepot
-  mapName: 'Торговый Аванпост' # Has a letter appended in PointOfInterestSystem # LuaM: 'Cargo Depot' > 'Торговый Аванпост'
+  mapName: 'Грузовой причал' # Has a letter appended in PointOfInterestSystem # LuaM: 'Cargo Depot' > 'Грузовой причал'
   mapPath: /Maps/_NF/POI/cargodepotalt.yml
   minPlayers: 0
   stations:
@@ -55,13 +55,13 @@
       stationProto: StandardFrontierOutpost
       components: &cargoStationComponents
         - type: StationNameSetup
-          mapNameTemplate: 'Торговый Аванпост' # Has a letter appended in PointOfInterestSystem # LuaM: 'Cargo Depot' > 'Торговый Аванпост'
+          mapNameTemplate: 'Грузовой причал' # Has a letter appended in PointOfInterestSystem # LuaM: 'Cargo Depot' > 'Грузовой причал'
         - type: TradeCrateDestination
           destinationProto: CargoA # Redefined in PointOfInterestSystem
 
 - type: gameMap
   id: CargoDepotAlt
-  mapName: 'Торговый Аванпост' # Has a letter appended in PointOfInterestSystem # LuaM: 'Cargo Depot' > 'Торговый Аванпост'
+  mapName: 'Грузовой причал' # Has a letter appended in PointOfInterestSystem # LuaM: 'Cargo Depot' > 'Грузовой причал'
   mapPath: /Maps/_NF/POI/cargodepotalt.yml
   minPlayers: 0
   stations:

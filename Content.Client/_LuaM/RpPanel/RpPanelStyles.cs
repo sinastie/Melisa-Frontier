@@ -14,9 +14,8 @@ public static class RpPanelStyles
     public const string Section = "RpPanelSection";
     public const string List = "RpPanelList";
     public const string IconFrame = "RpPanelIconFrame";
-    public const string Accent = "RpPanelAccent";
-    public const string AccentDanger = "RpPanelAccentDanger";
-    public const string AccentErp = "RpPanelAccentErp";
+    public const string IconDanger = "RpPanelIconDanger";
+    public const string IconErp = "RpPanelIconErp";
     public const string Category = "RpPanelCategory";
     public const string Option = "RpPanelOption";
     public const string Text = "RpPanelText";
@@ -93,12 +92,10 @@ public static class RpPanelStyles
                 .Prop(PanelContainer.StylePropertyPanel, Box(InputBg, ControlBorder)),
             Element<PanelContainer>().Class(IconFrame)
                 .Prop(PanelContainer.StylePropertyPanel, Box(InputBg, ControlBorder)),
-            Element<PanelContainer>().Class(Accent)
-                .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat { BackgroundColor = AccentColor }),
-            Element<PanelContainer>().Class(AccentDanger)
-                .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat { BackgroundColor = DangerColor }),
-            Element<PanelContainer>().Class(AccentErp)
-                .Prop(PanelContainer.StylePropertyPanel, new StyleBoxFlat { BackgroundColor = ErpColor }),
+            Element<PanelContainer>().Class(IconDanger)
+                .Prop(PanelContainer.StylePropertyPanel, Box(InputBg, DangerColor)),
+            Element<PanelContainer>().Class(IconErp)
+                .Prop(PanelContainer.StylePropertyPanel, Box(InputBg, ErpColor)),
 
             ContainerRule<ContainerButton>(Category, null, category),
             ContainerRule<ContainerButton>(Category, ContainerButton.StylePseudoClassHover,

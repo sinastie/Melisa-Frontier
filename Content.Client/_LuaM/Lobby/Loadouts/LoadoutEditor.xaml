@@ -52,6 +52,7 @@
                                 <Button Name="RotateLeft" Text="◀" StyleClasses="LuaMHudButton"/>
                                 <Button Name="RotateRight" Text="▶" StyleClasses="LuaMHudButton"/>
                             </BoxContainer>
+                            <BoxContainer Name="UnderSlots" Orientation="Horizontal" HorizontalAlignment="Center"/>
                         </BoxContainer>
                         <BoxContainer Name="RightSlots" Orientation="Vertical" VerticalAlignment="Center"/>
                     </BoxContainer>

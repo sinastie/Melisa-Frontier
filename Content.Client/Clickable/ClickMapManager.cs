@@ -63,6 +63,20 @@ namespace Content.Client.Clickable
             }
         }
 
+        // LuaM-start
+        public bool IsSolid(RSI rsi, RSI.StateId state, RsiDirection dir, Vector2i pos)
+        {
+            if (!_rsiMaps.TryGetValue(rsi, out var rsiData) || !rsiData.Offsets.TryGetValue(state, out var stateDat) || stateDat.Length == 0)
+                return false;
+
+            var dirDat = stateDat[Math.Min((int) dir, stateDat.Length - 1)];
+            if (dirDat.Length == 0 || pos.X < 0 || pos.Y < 0 || pos.X >= rsi.Size.X || pos.Y >= rsi.Size.Y)
+                return false;
+
+            return rsiData.ClickMap.IsOccluded(pos + dirDat[0]);
+        }
+        // LuaM-end
+
         public bool IsOccluding(Texture texture, Vector2i pos)
         {
             if (!_textureMaps.TryGetValue(texture, out var clickMap))
@@ -213,5 +227,7 @@ namespace Content.Client.Clickable
         public bool IsOccluding(Texture texture, Vector2i pos);
 
         public bool IsOccluding(RSI rsi, RSI.StateId state, RsiDirection dir, int frame, Vector2i pos);
+
+        public bool IsSolid(RSI rsi, RSI.StateId state, RsiDirection dir, Vector2i pos); // LuaM
     }
 }

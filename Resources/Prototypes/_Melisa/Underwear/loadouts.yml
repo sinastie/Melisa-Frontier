@@ -834,4 +834,15 @@
   - MelisaLoadoutClothingThighWhite
   - MelisaLoadoutClothingUnderSocksBee
   - MelisaLoadoutClothingUnderSocksCoder
+  # LuaM-start
+  - LuaMCasualClothingSocksLeggingsBlack
+  - LuaMCasualClothingSocksLeggingsGraphite
+  - LuaMCasualClothingSocksLeggingsWhite
+  - LuaMCasualClothingSocksLeggingsNavy
+  - LuaMCasualClothingSocksLeggingsWine
+  - LuaMCasualClothingSocksLeggingsOlive
+  - LuaMCasualClothingSocksLeggingsPink
+  - LuaMCasualClothingSocksLeggingsLilac
+  - LuaMCasualClothingUnderSocksMurder
+  # LuaM-end
 

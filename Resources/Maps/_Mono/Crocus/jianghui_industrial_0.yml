@@ -13724,7 +13724,7 @@ entities:
       pos: -0.5,53.5
       parent: 1
     - type: WarpPoint
-      location: Jianghui Underground
+      location: Подземелья Заречья
 - proto: WeaponRevolverInspector
   entities:
   - uid: 42333

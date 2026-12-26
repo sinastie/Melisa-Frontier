@@ -183,7 +183,7 @@ public static class LobbyHudStyles
         {
             BackgroundColor = HudPalette.FgFaint,
             BorderColor = HudPalette.Fg,
-            BorderThickness = new Thickness(2, 0, 0, 0),
+            BorderThickness = new Thickness(1),
             ContentMarginLeftOverride = 8, ContentMarginTopOverride = 3, ContentMarginBottomOverride = 3,
         };
 

@@ -40,7 +40,7 @@ public sealed class WGPlanetTimepieceHud : PanelContainer
         MouseFilter = Control.MouseFilterMode.Stop;
         DefaultCursorShape = CursorShape.Move;
 
-        var panel = HudPalette.Box(HudPalette.Panel.WithAlpha(0.92f), HudPalette.Border, HudPalette.Fg);
+        var panel = HudPalette.Box(HudPalette.Panel.WithAlpha(0.92f), HudPalette.Border);
         panel.SetContentMarginOverride(StyleBox.Margin.Horizontal, 10);
         panel.SetContentMarginOverride(StyleBox.Margin.Vertical, 6);
         PanelOverride = panel;

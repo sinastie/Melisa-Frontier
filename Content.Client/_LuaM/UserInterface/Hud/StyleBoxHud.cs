@@ -14,12 +14,10 @@ public sealed class StyleBoxHud : StyleBox
     public Color BorderColor { get; set; } = HudPalette.Border;
     public Color InnerColor { get; set; } = HudPalette.LineDim;
     public Color HeaderColor { get; set; } = HudPalette.PanelRaised;
-    public Color? AccentColor { get; set; }
     public Color? TopAccentColor { get; set; }
     public Color? BracketColor { get; set; }
     public float BorderThickness { get; set; } = 1;
     public float HeaderHeight { get; set; }
-    public float AccentWidth { get; set; } = 2;
     public bool Double { get; set; }
 
     public float Chamfer { get; set; }
@@ -37,11 +35,10 @@ public sealed class StyleBoxHud : StyleBox
         SetContentMarginOverride(Margin.All, 6);
     }
 
-    public StyleBoxHud(Color background, Color border, Color? accent = null) : this()
+    public StyleBoxHud(Color background, Color border) : this()
     {
         BackgroundColor = background;
         BorderColor = border;
-        AccentColor = accent;
     }
 
     public static StyleBoxHud Window(Color? background = null, Color? frame = null, float padding = 10)
@@ -97,13 +94,6 @@ public sealed class StyleBoxHud : StyleBox
             AddPolygon(head, hc, 0, cutBottom: false);
             handle.DrawPrimitives(DrawPrimitiveTopology.TriangleList, _tris, Flat(HeaderColor));
             handle.DrawRect(new UIBox2(head.Left, head.Bottom - 1, head.Right, head.Bottom), InnerColor);
-        }
-
-        if (AccentColor is { } accent)
-        {
-            var top = HeaderHeight > 0 ? box.Top + MathF.Round(HeaderInset * uiScale) : box.Top + t;
-            var bottom = HeaderHeight > 0 ? box.Top + MathF.Round(HeaderHeight * uiScale) - 1 : box.Bottom - t;
-            handle.DrawRect(new UIBox2(box.Left + t, top, box.Left + t + AccentWidth * uiScale, bottom), accent);
         }
 
         if (TopAccentColor is { } topAccent)

@@ -5,7 +5,7 @@
   suffix: POI, USSP
   components:
   - type: FaxMachine
-    name: "USSP Station Camelot"
+    name: 'Станция «Осколок»' # LuaM: USSP Station Camelot > Станция «Осколок»
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -13,7 +13,7 @@
   suffix: POI, USSP Commisar
   components:
   - type: FaxMachine
-    name: "USSP Station Camelot Commisar"
+    name: 'Станция «Осколок», комиссар' # LuaM: USSP Station Camelot Commisar > Станция «Осколок», комиссар
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -21,4 +21,4 @@
   suffix: POI, PDV Jupiter
   components:
   - type: FaxMachine
-    name: "Разрушенный Крейсер Юпитер" # LuaM: "PDV Jupiter-Class Carrier" > "Разрушенный Крейсер Юпитер"
+    name: 'Разрушенный крейсер «Таран»' # LuaM: Разрушенный Крейсер Юпитер > Разрушенный крейсер «Таран»

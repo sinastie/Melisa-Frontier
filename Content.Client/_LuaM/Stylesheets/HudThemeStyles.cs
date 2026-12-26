@@ -213,7 +213,7 @@ public static class HudThemeStyles
             new StyleProperty(StripeBack.StylePropertyBackground, new StyleBoxGrid { Step = 0 }),
         }));
 
-        var nanoHeading = new StyleBoxHudHeader { Inset = 0, Chamfer = 0, AccentColor = HudPalette.Advisory };
+        var nanoHeading = new StyleBoxHudHeader { Inset = 0, Chamfer = 0 };
         nanoHeading.SetContentMarginOverride(StyleBox.Margin.Left, 10);
         nanoHeading.SetContentMarginOverride(StyleBox.Margin.Vertical, 3);
         rules.Add(new StyleRule(new SelectorChild(
@@ -294,11 +294,12 @@ public static class HudThemeStyles
 
             var row = pseudo switch
             {
-                ContainerButton.StylePseudoClassHover => new StyleBoxFlat { BackgroundColor = HudPalette.PanelHover, BorderColor = HudPalette.FgDim, BorderThickness = new Thickness(2, 0, 0, 0) },
-                ContainerButton.StylePseudoClassPressed => new StyleBoxFlat { BackgroundColor = HudPalette.FgFaint, BorderColor = HudPalette.Fg, BorderThickness = new Thickness(2, 0, 0, 0) },
+                ContainerButton.StylePseudoClassHover => new StyleBoxFlat { BackgroundColor = HudPalette.PanelHover, BorderColor = HudPalette.FgDim, BorderThickness = new Thickness(1) },
+                ContainerButton.StylePseudoClassPressed => new StyleBoxFlat { BackgroundColor = HudPalette.FgFaint, BorderColor = HudPalette.Fg, BorderThickness = new Thickness(1) },
                 ContainerButton.StylePseudoClassDisabled => new StyleBoxFlat { BackgroundColor = HudPalette.Background },
                 _ => new StyleBoxFlat { BackgroundColor = HudPalette.PanelRaised },
             };
+            row.SetContentMarginOverride(StyleBox.Margin.All, 0);
             row.ContentMarginLeftOverride = 10;
             rules.Add(Element<ContainerButton>().Class(ListContainer.StyleClassListContainerButton).Pseudo(pseudo)
                 .Prop(ContainerButton.StylePropertyStyleBox, row)
@@ -306,11 +307,12 @@ public static class HudThemeStyles
 
             var context = pseudo switch
             {
-                ContainerButton.StylePseudoClassHover => new StyleBoxFlat { BackgroundColor = HudPalette.FgFaint, BorderColor = HudPalette.Fg, BorderThickness = new Thickness(2, 0, 0, 0) },
+                ContainerButton.StylePseudoClassHover => new StyleBoxFlat { BackgroundColor = HudPalette.FgFaint, BorderColor = HudPalette.Fg, BorderThickness = new Thickness(1) },
                 ContainerButton.StylePseudoClassPressed => new StyleBoxFlat { BackgroundColor = HudPalette.FgDim },
                 ContainerButton.StylePseudoClassDisabled => new StyleBoxFlat { BackgroundColor = HudPalette.Background },
                 _ => new StyleBoxFlat { BackgroundColor = HudPalette.Panel },
             };
+            context.SetContentMarginOverride(StyleBox.Margin.All, 0);
             rules.Add(Element<ContextMenuElement>().Class(ContextMenuElement.StyleClassContextMenuButton).Pseudo(pseudo)
                 .Prop(ContainerButton.StylePropertyStyleBox, context)
                 .Prop(Control.StylePropertyModulateSelf, Color.White));
@@ -361,8 +363,8 @@ public static class HudThemeStyles
         {
             var row = pseudo switch
             {
-                ContainerButton.StylePseudoClassHover => new StyleBoxFlat { BackgroundColor = HudPalette.PanelHover, BorderColor = HudPalette.FgDim, BorderThickness = new Thickness(2, 0, 0, 0) },
-                ContainerButton.StylePseudoClassPressed => new StyleBoxFlat { BackgroundColor = HudPalette.FgFaint, BorderColor = HudPalette.Fg, BorderThickness = new Thickness(2, 0, 0, 0) },
+                ContainerButton.StylePseudoClassHover => new StyleBoxFlat { BackgroundColor = HudPalette.PanelHover, BorderColor = HudPalette.FgDim, BorderThickness = new Thickness(1) },
+                ContainerButton.StylePseudoClassPressed => new StyleBoxFlat { BackgroundColor = HudPalette.FgFaint, BorderColor = HudPalette.Fg, BorderThickness = new Thickness(1) },
                 ContainerButton.StylePseudoClassDisabled => new StyleBoxFlat { BackgroundColor = HudPalette.Background },
                 _ => new StyleBoxFlat { BackgroundColor = HudPalette.Panel, BorderColor = HudPalette.LineDim, BorderThickness = new Thickness(0, 0, 0, 1) },
             };
@@ -500,7 +502,7 @@ public static class HudThemeStyles
         {
             BackgroundColor = HudPalette.FgFaint,
             BorderColor = HudPalette.Fg,
-            BorderThickness = new Thickness(2, 0, 0, 0),
+            BorderThickness = new Thickness(1),
         };
         itemSelected.SetContentMarginOverride(StyleBox.Margin.Vertical, 2);
         itemSelected.SetContentMarginOverride(StyleBox.Margin.Horizontal, 4);
@@ -530,8 +532,8 @@ public static class HudThemeStyles
             {
                 BackgroundColor = HudPalette.FgFaint,
                 BorderColor = HudPalette.Fg,
-                BorderThickness = new Thickness(2, 0, 0, 0),
-                ContentMarginLeftOverride = 4,
+                BorderThickness = new Thickness(1),
+                ContentMarginLeftOverride = 4, ContentMarginTopOverride = 0, ContentMarginRightOverride = 0, ContentMarginBottomOverride = 0,
             }),
         }));
 

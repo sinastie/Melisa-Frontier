@@ -40,5 +40,5 @@
 <GuideNote Tone="warning" Text="[bold]Крыша над панелью полностью прекращает генерацию.[/bold] Закрывающие солнце конструкции также влияют на отдачу. Номинальные 20 обычных панелей — до 30 кВт, но потребление корабля нужно сравнивать с текущей выработкой, а не с суммой максимумов."/>
 
 
-[textlink="ТЭГ" link="ColossusTEG"] · [textlink="Электростанция Эдисона" link="ColossusEdison"] · [textlink="Ремонт корабля" link="ColossusShipRepair"].
+[textlink="ТЭГ" link="ColossusTEG"] · [textlink="Электростанция «Дуга»" link="ColossusEdison"] · [textlink="Ремонт корабля" link="ColossusShipRepair"].
 </Document>

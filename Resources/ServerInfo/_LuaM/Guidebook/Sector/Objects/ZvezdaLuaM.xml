@@ -1,5 +1,5 @@
 <Document>
-# Орбитальный Комплекс «Звезда»
+# Орбитальный комплекс «Рассвет»
 
 Комплекс с исследовательским и техническим оборудованием.
 
@@ -11,7 +11,7 @@
 
 Объект размещается при начале смены. Ориентировочная область поиска — [bold]4–10 км от центра сектора[/bold].
 
-<GuideMap Map="/Maps/_LuaM/POI/Dungeons/ZvezdaLuaM.yml" Name="Орбитальный Комплекс «Звезда»"/>
+<GuideMap Map="/Maps/_LuaM/POI/Dungeons/ZvezdaLuaM.yml" Name="Орбитальный комплекс «Рассвет»"/>
 
 [textlink="Исследования" link="IndustryResearch"] · [textlink="Артефакты" link="ColossusArtifacts"]
 </Document>

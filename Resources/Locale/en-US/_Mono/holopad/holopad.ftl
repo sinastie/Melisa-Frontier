@@ -1,4 +1,4 @@
-holopad-ussp-baikal = USSP Station Camelot
+holopad-ussp-baikal = USSP Station Shard
 holopad-ussp-commissar = USSP Commissar
-holopad-pdv-jupiter = PDV Jupiter-Class Carrier
-holopad-vg = Camelot - Viper Group
+holopad-pdv-jupiter = Wrecked Cruiser Ram
+holopad-vg = Shard - Viper Group

@@ -20,8 +20,7 @@ public sealed partial class CharacterPickerButton
         var hovered = DrawMode == DrawModeEnum.Hover;
         StyleBoxOverride = new StyleBoxHud(
             pressed ? HudPalette.OrangeDark : hovered ? HudPalette.PanelHover : HudPalette.Panel,
-            pressed ? HudPalette.Orange : hovered ? HudPalette.BorderBright : HudPalette.Border,
-            pressed ? HudPalette.Orange : null)
+            pressed ? HudPalette.Orange : hovered ? HudPalette.BorderBright : HudPalette.Border)
         {
         };
 

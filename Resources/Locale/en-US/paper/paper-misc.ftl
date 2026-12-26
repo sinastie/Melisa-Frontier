@@ -75,7 +75,7 @@ book-text-cargo-instructions =
 
       To use the cargo chute machines, insert one of the requested materials for a port's specific dispenser with your hands, and the reward will be deposited on top of the machine.
 
-      Manifests can be bought at the vendors for trade materials (located on CC, cargo depots, and Camelot).
+      Manifests can be bought at the vendors for trade materials (located on CC, cargo depots, and Shard).
 
       This paper will automatically disintegrate after 2 minutes.
 

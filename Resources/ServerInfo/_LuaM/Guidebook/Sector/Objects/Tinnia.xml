@@ -1,5 +1,5 @@
 <Document>
-# Ресторан Тиннии
+# Ресторан «Тёплый шлюз»
 
 Место отдыха и снабжения с кухонным, барным и сервисным оборудованием.
 
@@ -11,7 +11,7 @@
 
 Объект размещается при начале смены. Ориентировочная область поиска — [bold]3.4–5.8 км от центра сектора[/bold].
 
-<GuideMap Map="/Maps/_LuaM/POI/TiniaLuaM.yml" Name="Ресторан Тиннии"/>
+<GuideMap Map="/Maps/_LuaM/POI/TiniaLuaM.yml" Name="Ресторан «Тёплый шлюз»"/>
 
 [textlink="Еда" link="FoodRecipes"] · [textlink="Напитки" link="Drinks"]
 </Document>

@@ -242,6 +242,9 @@
 - type: roleLoadout
   id: JobStationRepresentative
   groups:
+  - MelisaBra # LuaM
+  - MelisaPants # LuaM
+  - MelisaSocks # LuaM
 #  - StationRepHead
 #  - StationRepNeck
 #  - StationRepJumpsuit
@@ -274,6 +277,9 @@
 - type: roleLoadout
   id: JobSecurityGuard
   groups:
+  - MelisaBra # LuaM
+  - MelisaPants # LuaM
+  - MelisaSocks # LuaM
   # Mono Start
   - MonoSecurityGuardOuterClothing
   - MonoSecurityGuardBelt
@@ -401,6 +407,9 @@
 - type: roleLoadout
   id: JobPrisoner
   groups:
+  - MelisaBra # LuaM
+  - MelisaPants # LuaM
+  - MelisaSocks # LuaM
   #  - PrisonerHead
   #  - PrisonerNeck
   - PrisonerJumpsuit

@@ -5,6 +5,7 @@ using Content.Shared.Preferences;
 using Content.Shared.Preferences.Loadouts;
 using Content.Shared.Roles;
 using Robust.Client.UserInterface.Controls;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.Lobby.UI;
 
@@ -31,14 +32,18 @@ public sealed partial class HumanoidProfileEditor
         _loadoutEditor.OnLoadoutPressed += (group, loadout) =>
         {
             _loadoutRole?.AddLoadout(group, loadout, _prototypeManager);
+            ShareUnderwear(group);
             ApplyLoadoutChange();
         };
 
         _loadoutEditor.OnLoadoutUnpressed += (group, loadout) =>
         {
             _loadoutRole?.RemoveLoadout(group, loadout, _prototypeManager);
+            ShareUnderwear(group);
             ApplyLoadoutChange();
         };
+
+        _loadoutEditor.OnUndressed += ReloadPreview;
 
         _loadoutEditor.OnNameChanged += name =>
         {
@@ -143,6 +148,27 @@ public sealed partial class HumanoidProfileEditor
         JobOverride = job;
         if (reload)
             ReloadPreview();
+    }
+
+    private void ShareUnderwear(ProtoId<LoadoutGroupPrototype> group)
+    {
+        if (_loadoutRole == null || Profile == null || !RoleLoadout.Underwear.Contains(group))
+            return;
+
+        var worn = _loadoutRole.SelectedLoadouts[group];
+        foreach (var other in Profile.Loadouts.Values)
+        {
+            if (other.Role == _loadoutRole.Role
+                || !_prototypeManager.TryIndex(other.Role, out var role)
+                || !role.Groups.Contains(group))
+            {
+                continue;
+            }
+
+            var copy = other.Clone();
+            copy.SelectedLoadouts[group] = new List<Loadout>(worn);
+            Profile = Profile.WithLoadout(copy);
+        }
     }
 
     private void ApplyLoadoutChange()

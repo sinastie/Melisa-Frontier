@@ -25,7 +25,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Colonial Outpost STC"
+    name: 'Централ, диспетчерская' # LuaM: Colonial Outpost STC > Централ, диспетчерская
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -34,7 +34,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Colonial Outpost SR"
+    name: 'Централ, управляющий порта' # LuaM: Colonial Outpost SR > Централ, управляющий порта
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -43,7 +43,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Colonial Outpost Guard"
+    name: 'Централ, портовая стража' # LuaM: Colonial Outpost Guard > Централ, портовая стража
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -52,7 +52,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Colonial Outpost Reception"
+    name: 'Централ, приёмная' # LuaM: Colonial Outpost Reception > Централ, приёмная
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineCaptain]
@@ -61,7 +61,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Colonial Outpost Administration"
+    name: 'Централ, администрация' # LuaM: Colonial Outpost Administration > Централ, администрация
 
 # POI
 - type: entity
@@ -71,7 +71,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Omnichurch Beacon"
+    name: 'Часовня «Свеча»' # LuaM: Omnichurch Beacon > Часовня «Свеча»
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineSyndie, FaxMachineShipAntag]
@@ -80,7 +80,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Listening Point: Bravo"
+    name: 'Прослушка «Тихий эфир»' # LuaM: Listening Point: Bravo > Прослушка «Тихий эфир»
   #- type: ApcPowerReceiver # Mono - comment out
   #  powerDisabled: true #starts off
 
@@ -100,7 +100,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "The North Pole"
+    name: 'Ледяная станция «Полюс»' # LuaM: The North Pole > Ледяная станция «Полюс»
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -109,7 +109,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Tinnia's Rest"
+    name: 'Ресторан «Тёплый шлюз»' # LuaM: Tinnia's Rest > Ресторан «Тёплый шлюз»
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -118,7 +118,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Trade Outpost"
+    name: Грузовой причал # LuaM: Trade Outpost > Грузовой причал
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -127,7 +127,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Trade Outpost STC"
+    name: 'Грузовой причал, диспетчерская' # LuaM: Trade Outpost STC > Грузовой причал, диспетчерская
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -136,7 +136,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Trade Mall STC"
+    name: 'Рынок «Перекрёсток», диспетчерская' # LuaM: Trade Mall STC > Рынок «Перекрёсток», диспетчерская
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -145,7 +145,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Trade Mall TSFMC Post"
+    name: 'Рынок «Перекрёсток», пост Альянса' # LuaM: Trade Mall TSFMC Post > Рынок «Перекрёсток», пост Альянса
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -154,7 +154,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Anomalous Lab"
+    name: Лаборатория искажений # LuaM: Anomalous Lab > Лаборатория искажений
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -163,7 +163,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "The Pit"
+    name: 'Арена «Искра»' # LuaM: The Pit > Арена «Искра»
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -172,7 +172,7 @@
  #  #categories: [ HideSpawnMenu ] # Mono - comment out # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Casey's Casino"
+    name: 'Казино «Чёт и нечет»' # LuaM: Casey's Casino > Казино «Чёт и нечет»
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -190,7 +190,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Phaethon Imperial Hideout"
+    name: 'Командный корабль «Булат»' # LuaM: Phaethon Imperial Hideout > Командный корабль «Булат»
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -199,7 +199,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "TSFMC Outpost Colonel"
+    name: '«Инициатива», начальник экспедиции' # LuaM: TSFMC Outpost Colonel > «Инициатива», начальник экспедиции
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -208,7 +208,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "TSFMC Outpost Lawyer"
+    name: '«Инициатива», юрист' # LuaM: TSFMC Outpost Lawyer > «Инициатива», юрист
 
 - type: entity
   parent: FaxMachineBase
@@ -226,7 +226,7 @@
    #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Edison Power Plant"
+    name: 'Электростанция «Дуга»' # LuaM: Edison Power Plant > Электростанция «Дуга»
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -235,7 +235,7 @@
    #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: "Medical Dispatch"
+    name: 'Медицинский центр «Тихая гавань»' # LuaM: Medical Dispatch > Медицинский центр «Тихая гавань»
 
 # Events
 - type: entity

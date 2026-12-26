@@ -1,6 +1,6 @@
 <Document>
 # Остатки экспедиционных сил Коалиции
-Коалиция распалась, её люди теперь среди [textlink="вольных" link="Caelestinus"]. Роли контингента закрыты. Он выходит только в особых режимах, которые запускает администрация, и тогда его база - [textlink="станция «Камелот»" link="LuaMCamelot"].
+Коалиция распалась, её люди теперь среди [textlink="вольных" link="Caelestinus"]. Роли контингента закрыты. Он выходит только в особых режимах, которые запускает администрация, и тогда его база - [textlink="станция «Осколок»" link="LuaMCamelot"].
 
 ## Должности в особых режимах
 - [bold]Комиссар Коалиции[/bold] - 1 - руководит контингентом и поддерживает порядок среди подчинённых.
@@ -11,7 +11,7 @@
 
 <GuideEntityCards><GuideTexture Entity="WeaponRifleAK502" Caption="auto"/><GuideTexture Entity="ClothingOuterHardsuitUsspL27" Caption="auto"/></GuideEntityCards>
 
-[textlink="Оборудование Камелота" link="LuaMCamelot"] · [textlink="Правила сервера" link="LuaMRuleset"]
+[textlink="Оборудование Осколка" link="LuaMCamelot"] · [textlink="Правила сервера" link="LuaMRuleset"]
 
 [textlink="Служба и снабжение" link="USSP_SoP"] · [textlink="История Коалиции" link="LuaMLoreUSSP"]
 </Document>

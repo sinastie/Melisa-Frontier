@@ -101,6 +101,17 @@
                             </BoxContainer>
                         </BoxContainer>
                         </PanelContainer>
+                        <!-- LuaM-start -->
+                        <PanelContainer Name="TattooPanel" StyleClasses="LuaMHudWindow">
+                        <BoxContainer Orientation="Vertical">
+                            <hud:HudHeader Id="TAT-04" Title="{Loc 'tattoo-title'}" />
+                            <BoxContainer Orientation="Horizontal" Margin="0 6 0 0" SeparationOverride="12">
+                                <Button Name="TattooOpen" Text="{Loc 'tattoo-open'}" VerticalAlignment="Center" />
+                                <RichTextLabel Name="TattooNote" HorizontalExpand="True" VerticalAlignment="Center" />
+                            </BoxContainer>
+                        </BoxContainer>
+                        </PanelContainer>
+                        <!-- LuaM-end -->
                     </BoxContainer>
                 </ScrollContainer>
             </BoxContainer>

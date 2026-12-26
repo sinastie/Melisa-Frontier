@@ -1,5 +1,5 @@
 <Document>
-# Древняя Буровая Станция
+# Заброшенная буровая «Глубина»
 
 Заброшенная станция с добывающим оборудованием. В её помещениях встречаются ксеносы.
 
@@ -11,7 +11,7 @@
 
 Объект размещается при начале смены. Ориентировочная область поиска — [bold]5.5–9.5 км от центра сектора[/bold].
 
-<GuideMap Map="/Maps/_Mono/POI/derelictdrillsite.yml" Name="Древняя Буровая Станция"/>
+<GuideMap Map="/Maps/_Mono/POI/derelictdrillsite.yml" Name="Заброшенная буровая «Глубина»"/>
 
 [textlink="Добыча руды" link="ColossusMining"] · [textlink="Лазерный бур" link="ColossusLaserDrill"]
 </Document>

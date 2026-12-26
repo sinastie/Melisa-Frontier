@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._LuaM.Tattoo; // LuaM
 using Content.Client.DisplacementMap; // LuaM
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;
@@ -18,6 +19,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private MarkingManager _markingManager = default!;
     [Dependency] private DisplacementMapSystem _displacement = default!; // LuaM
+    [Dependency] private TattooSystem _tattoos = default!; // LuaM
     [Dependency] private SpriteSystem _sprite = default!;
 
     public override void Initialize()
@@ -38,6 +40,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         ApplyMarkingSet(component, sprite);
 
         sprite.Comp[_sprite.LayerMapReserve(sprite.AsNullable(), HumanoidVisualLayers.Eyes)].Color = component.EyeColor;
+        _tattoos.Redraw((sprite, component, sprite)); // LuaM
     }
 
     private static bool IsHidden(HumanoidAppearanceComponent humanoid, HumanoidVisualLayers layer)
@@ -248,6 +251,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
         var height = profile.Appearance.Height <= 0.005f ? 1.0f : profile.Appearance.Height;
         _sprite.SetScale((uid, sprite), new Vector2(width, height) * GetBaseScale(uid)); // LuaM
 
+        _tattoos.SetInk(uid, profile.Appearance.Tattoo); // LuaM
         UpdateSprite(humanoid, (uid, sprite));
     }
 
@@ -490,5 +494,7 @@ public sealed partial class HumanoidAppearanceSystem : SharedHumanoidAppearanceS
                     ApplyMarking(markingPrototype, marking.MarkingColors, marking.Visible, ent, (ent.Owner, sprite));
             }
         }
+
+        _tattoos.Redraw((ent, ent, sprite)); // LuaM
     }
 }

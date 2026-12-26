@@ -62,6 +62,9 @@
 - type: roleLoadout
   id: JobDeliveryCourier
   groups:
+  - MelisaBra
+  - MelisaPants
+  - MelisaSocks
   - CourierHead
   - CourierNeck
   - CourierJumpsuit

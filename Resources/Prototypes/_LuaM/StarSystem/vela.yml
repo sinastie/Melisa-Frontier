@@ -4,7 +4,7 @@
 
 - type: starType
   id: StarPulsar
-  name: Вела
+  name: Маяк
   shader: VelaPulsar
   solarMass: 0.62
   visualScale: 1.4

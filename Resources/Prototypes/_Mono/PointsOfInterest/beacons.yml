@@ -1,7 +1,7 @@
 - type: pointOfInterest
   id: BeaconClusterA
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Астероидное скопление INSO-357k' # LuaM: 'INSO-357k Asteroid Cluster' > 'Астероидное скопление INSO-357k'
+  name: 'Астероидное скопление «Осыпь»' # LuaM: '«Осыпь» Asteroid Cluster' > 'Астероидное скопление «Осыпь»'
   minimumDistance: 0
   maximumDistance: 100
   posX: 5056
@@ -24,7 +24,7 @@
 
 - type: gameMap
   id: BeaconClusterA
-  mapName: 'Астероидное скопление INSO-357k' # LuaM: 'INSO-357k Asteroid Cluster' > 'Астероидное скопление INSO-357k'
+  mapName: 'Астероидное скопление «Осыпь»' # LuaM: '«Осыпь» Asteroid Cluster' > 'Астероидное скопление «Осыпь»'
   mapPath: /Maps/_Mono/POI/beaconstation_a.yml
   minPlayers: 0
   stations:
@@ -35,12 +35,12 @@
       stationProto: RecordsFrontierOutpost
       components:
       - type: StationNameSetup
-        mapNameTemplate: 'Астероидное скопление INSO-357k' # LuaM: 'INSO-357k Asteroid Cluster' > 'Астероидное скопление INSO-357k'
+        mapNameTemplate: 'Астероидное скопление «Осыпь»' # LuaM: '«Осыпь» Asteroid Cluster' > 'Астероидное скопление «Осыпь»'
 
 - type: pointOfInterest
   id: BeaconWilds
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Астероидное скопление LINEAR-21' # LuaM: 'LINEAR-21 Asteroid Cluster' > 'Астероидное скопление LINEAR-21'
+  name: 'Астероидное скопление «Жила»' # LuaM: '«Жила» Asteroid Cluster' > 'Астероидное скопление «Жила»'
   minimumDistance: 0
   maximumDistance: 100
   posX: 9088
@@ -63,7 +63,7 @@
 
 - type: gameMap
   id: BeaconWilds
-  mapName: 'Астероидное скопление LINEAR-21' # LuaM: 'LINEAR-21 Asteroid Cluster' > 'Астероидное скопление LINEAR-21'
+  mapName: 'Астероидное скопление «Жила»' # LuaM: '«Жила» Asteroid Cluster' > 'Астероидное скопление «Жила»'
   mapPath: /Maps/_Mono/POI/beaconstation_wilds.yml
   minPlayers: 0
   stations:
@@ -74,7 +74,7 @@
       stationProto: RecordsFrontierOutpost
       components:
       - type: StationNameSetup
-        mapNameTemplate: 'Астероидное скопление LINEAR-21' # LuaM: 'LINEAR-21 Asteroid Cluster' > 'Астероидное скопление LINEAR-21'
+        mapNameTemplate: 'Астероидное скопление «Жила»' # LuaM: '«Жила» Asteroid Cluster' > 'Астероидное скопление «Жила»'
 
 - type: gameMap
   id: EmptyFrontierBeacon

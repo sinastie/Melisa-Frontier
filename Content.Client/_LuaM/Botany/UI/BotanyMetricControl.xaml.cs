@@ -12,12 +12,11 @@ namespace Content.Client._LuaM.Botany.UI;
 [GenerateTypedNameReferences]
 public sealed partial class BotanyMetricControl : PanelContainer
 {
-    private readonly StyleBoxFlat _accentStyle = new();
     private readonly StyleBoxFlat _progressStyle = new();
     private Color _accentColor = Color.White;
 
     /// <summary>
-    /// Color of the side stripe and the progress bar.
+    /// Color of the square mark and the progress bar.
     /// </summary>
     public Color AccentColor
     {
@@ -25,7 +24,7 @@ public sealed partial class BotanyMetricControl : PanelContainer
         set
         {
             _accentColor = value;
-            _accentStyle.BackgroundColor = value;
+            Accent.ColorOverride = value;
             _progressStyle.BackgroundColor = value;
         }
     }
@@ -34,7 +33,6 @@ public sealed partial class BotanyMetricControl : PanelContainer
     {
         RobustXamlLoader.Load(this);
         PanelOverride = new StyleBoxFlat { BackgroundColor = HudPalette.PanelRaised };
-        Accent.PanelOverride = _accentStyle;
         Progress.ForegroundStyleBoxOverride = _progressStyle;
         Progress.BackgroundStyleBoxOverride = new StyleBoxFlat { BackgroundColor = HudPalette.Background };
         AccentColor = _accentColor;

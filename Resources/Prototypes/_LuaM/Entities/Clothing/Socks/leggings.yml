@@ -1,0 +1,207 @@
+- type: entity
+  parent: ClothingSocksBaseButcherable
+  id: LuaMClothingSocksLeggingsBlack
+  name: black leggings
+  description: Tight black leggings. Fine on their own or under a skirt.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    layers:
+    - state: icon
+      color: "#3f3f47"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3f3f47"
+      right:
+      - state: inhand-right
+        color: "#3f3f47"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    clothingVisuals:
+      socks:
+      - state: equipped-SOCKS
+        color: "#3f3f47"
+
+- type: entity
+  parent: ClothingSocksBaseButcherable
+  id: LuaMClothingSocksLeggingsGraphite
+  name: graphite leggings
+  description: Tight graphite leggings. Fine on their own or under a skirt.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    layers:
+    - state: icon
+      color: "#5b6470"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#5b6470"
+      right:
+      - state: inhand-right
+        color: "#5b6470"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    clothingVisuals:
+      socks:
+      - state: equipped-SOCKS
+        color: "#5b6470"
+
+- type: entity
+  parent: ClothingSocksBaseButcherable
+  id: LuaMClothingSocksLeggingsWhite
+  name: white leggings
+  description: Tight white leggings. Fine on their own or under a skirt.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    layers:
+    - state: icon
+      color: "#f4f4f4"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#f4f4f4"
+      right:
+      - state: inhand-right
+        color: "#f4f4f4"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    clothingVisuals:
+      socks:
+      - state: equipped-SOCKS
+        color: "#f4f4f4"
+
+- type: entity
+  parent: ClothingSocksBaseButcherable
+  id: LuaMClothingSocksLeggingsNavy
+  name: navy leggings
+  description: Tight navy leggings. Fine on their own or under a skirt.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    layers:
+    - state: icon
+      color: "#34476e"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#34476e"
+      right:
+      - state: inhand-right
+        color: "#34476e"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    clothingVisuals:
+      socks:
+      - state: equipped-SOCKS
+        color: "#34476e"
+
+- type: entity
+  parent: ClothingSocksBaseButcherable
+  id: LuaMClothingSocksLeggingsWine
+  name: wine leggings
+  description: Tight wine leggings. Fine on their own or under a skirt.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    layers:
+    - state: icon
+      color: "#7a2f40"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#7a2f40"
+      right:
+      - state: inhand-right
+        color: "#7a2f40"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    clothingVisuals:
+      socks:
+      - state: equipped-SOCKS
+        color: "#7a2f40"
+
+- type: entity
+  parent: ClothingSocksBaseButcherable
+  id: LuaMClothingSocksLeggingsOlive
+  name: olive leggings
+  description: Tight olive leggings. Fine on their own or under a skirt.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    layers:
+    - state: icon
+      color: "#5f6b45"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#5f6b45"
+      right:
+      - state: inhand-right
+        color: "#5f6b45"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    clothingVisuals:
+      socks:
+      - state: equipped-SOCKS
+        color: "#5f6b45"
+
+- type: entity
+  parent: ClothingSocksBaseButcherable
+  id: LuaMClothingSocksLeggingsPink
+  name: pink leggings
+  description: Tight pink leggings. Fine on their own or under a skirt.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    layers:
+    - state: icon
+      color: "#d995a8"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#d995a8"
+      right:
+      - state: inhand-right
+        color: "#d995a8"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    clothingVisuals:
+      socks:
+      - state: equipped-SOCKS
+        color: "#d995a8"
+
+- type: entity
+  parent: ClothingSocksBaseButcherable
+  id: LuaMClothingSocksLeggingsLilac
+  name: lilac leggings
+  description: Tight lilac leggings. Fine on their own or under a skirt.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    layers:
+    - state: icon
+      color: "#9a86c4"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#9a86c4"
+      right:
+      - state: inhand-right
+        color: "#9a86c4"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Socks/leggings.rsi
+    clothingVisuals:
+      socks:
+      - state: equipped-SOCKS
+        color: "#9a86c4"

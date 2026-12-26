@@ -1,6 +1,7 @@
 using System.IO;
 using System.Linq;
 using System.Numerics;
+using Content.Shared._LuaM.Tattoo; // LuaM
 using Content.Shared.CCVar;
 using Content.Shared.Corvax.TTS; // Corvax-TTS
 using Content.Shared.Decals;
@@ -43,6 +44,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
     [Dependency] private ISerializationManager _serManager = default!;
     [Dependency] private MarkingManager _markingManager = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
+    [Dependency] private SharedTattooSystem _tattoos = default!; // LuaM
 
     public static readonly ProtoId<SpeciesPrototype> DefaultSpecies = "Human";
 
@@ -196,6 +198,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
             _appearance.SetData(target, ScaleVisuals.Scale, new Vector2(sourceHumanoid.Width, sourceHumanoid.Height), appearance);
         }
 
+        _tattoos.SetInk(target, _tattoos.GetInk(source)); // LuaM
         Dirty(target, targetHumanoid);
     }
 
@@ -491,6 +494,7 @@ public abstract partial class SharedHumanoidAppearanceSystem : EntitySystem
             _appearance.SetData(uid, ScaleVisuals.Scale, new Vector2(profile.Appearance.Width, profile.Appearance.Height), appearance);
         }
 
+        _tattoos.SetInk(uid, profile.Appearance.Tattoo); // LuaM
         RaiseLocalEvent(uid, new ProfileLoadFinishedEvent()); // Shitmed Change
         Dirty(uid, humanoid);
     }

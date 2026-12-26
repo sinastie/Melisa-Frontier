@@ -49,21 +49,21 @@
   components:
   - type: Paper
     content: |2
-      [color=#1b67a5]█▄ █ ▀█▀    [head=3]Grifty's Script[/head]
-      █ ▀█     █       Grifty's Gas and Grub
+      [color=#1b67a5]█▄ █ ▀█▀    [head=3]Памятка оператора[/head]
+      █ ▀█     █       Заправка «Последняя капля»
 
-      [bold]ATTENTION STORE ASSOCIATE! FOLLOW THIS SCRIPT[/bold]
+      [bold]ВНИМАНИЕ, СМЕНА! ГОВОРИМ СТРОГО ПО ПАМЯТКЕ[/bold]
 
-      Greeting our guests:
-      "Hi there! Welcome to Grifty's! Can I interest you in our Gas n' Grub deal? Get a free box of donkpockets with every full tank of plasma!"
+      Встречаем гостя:
+      "Добро пожаловать на «Последнюю каплю»! Возьмёте «Бак и перекус»? К полному баку плазмы коробка донк-покетов бесплатно!"
 
-      For every transaction, ensure you follow the Grifty Guide! Add a 5% implied Grift Fee. Do not mention the Grift Fee.
+      К каждому чеку добавляем 5% сбора за тишину. Про сбор гостю не говорим.
 
-      If the customer complains about the Grift Fee, say:
-      "We here at Grifty's are committed to your grift experience. Have a nice day!"
+      Если гость заметил сбор и недоволен:
+      "Мы ценим каждую каплю вашего доверия. Хорошего полёта!"
 
-      Do not respond to additional complaints. If the guest becomes belligerent, say:
-      "I'm sorry your experience has been suboptimal. Let me get our customer service resolver to help you with your needs."
+      На остальные жалобы не отвечаем. Если гость начинает буянить:
+      "Жаль, что вам у нас не понравилось. Сейчас позову коллегу, он поможет разобраться."
 
       Retrieve the Customer Service Resolver. Resolve your problem.
 

@@ -11,7 +11,7 @@
 - type: pointOfInterest
   id: Edison
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Электростанция Эдисона' # LuaM: 'Edison Power Plant' > 'Электростанция Эдисона'
+  name: 'Электростанция «Дуга»' # LuaM: 'Edison Power Plant' > 'Электростанция «Дуга»'
   minimumDistance: 5650
   maximumDistance: 7400
   spawnGroup: Required
@@ -25,7 +25,7 @@
 
 - type: gameMap
   id: Edison
-  mapName: 'Электростанция Эдисона' # LuaM: 'Edison Power Plant' > 'Электростанция Эдисона'
+  mapName: 'Электростанция «Дуга»' # LuaM: 'Edison Power Plant' > 'Электростанция «Дуга»'
   mapPath: /Maps/_NF/POI/edison.yml
   minPlayers: 0
   stations:
@@ -36,7 +36,7 @@
       stationProto: RecordsFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Электростанция Эдисона' # LuaM: 'Edison Power Plant' > 'Электростанция Эдисона'
+          mapNameTemplate: 'Электростанция «Дуга»' # LuaM: 'Edison Power Plant' > 'Электростанция «Дуга»'
         # - type: StationJobs
           # availableJobs:
             # # Pilot: [ 0, 0 ]

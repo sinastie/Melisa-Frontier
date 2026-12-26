@@ -62,7 +62,7 @@
   parent: NFClothingBackpack
   id: ClothingBackpackPDV
   name: vanguard tactical backpack
-  description: A tactical backpack developed for the dynast troops of Helios.
+  description: A tactical backpack developed for the dynast troops of Bulat. # LuaM
   components:
   - type: Sprite
     sprite: _Mono/Clothing/Back/Backpacks/pdv.rsi
@@ -71,7 +71,7 @@
   parent: NFClothingDuffel
   id: ClothingBackpackDuffelPDV
   name: vanguard tactical duffel
-  description: A tactical duffel bag developed for the dynast troops of Helios.
+  description: A tactical duffel bag developed for the dynast troops of Bulat. # LuaM
   components:
   - type: Sprite
     sprite: _Mono/Clothing/Back/Duffels/pdv.rsi
@@ -80,7 +80,7 @@
   parent: ClothingBackpackSatchel
   id: ClothingBackpackSatchelPDV
   name: vanguard tactical satchel
-  description: A tactical satchel developed for the dynast troops of Helios.
+  description: A tactical satchel developed for the dynast troops of Bulat. # LuaM
   components:
   - type: Sprite
     sprite: _Mono/Clothing/Back/Satchels/pdv.rsi

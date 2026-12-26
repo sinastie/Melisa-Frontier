@@ -1,7 +1,7 @@
 - type: pointOfInterest
   id: ZetaNode
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Узел «Зета»' # LuaM: 'Zeta Node' > 'Узел «Зета»'
+  name: 'Узел «Эхо»' # LuaM: 'Zeta Node' > 'Узел «Эхо»'
   minimumDistance: 500
   maximumDistance: 750
   spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraTsf/MonoChimeraPdv > MonoChimeraTsfPdv
@@ -20,7 +20,7 @@
 
 - type: gameMap
   id: ZetaNode
-  mapName: 'Узел «Зета»' # LuaM: 'Zeta Node' > 'Узел «Зета»'
+  mapName: 'Узел «Эхо»' # LuaM: 'Zeta Node' > 'Узел «Эхо»'
   mapPath: /Maps/_Mono/POI/zetanode.yml
   minPlayers: 0
   stations:
@@ -28,6 +28,6 @@
       stationProto: RecordsFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Узел «Зета»' # LuaM: 'Zeta Node' > 'Узел «Зета»'
+          mapNameTemplate: 'Узел «Эхо»' # LuaM: 'Zeta Node' > 'Узел «Эхо»'
         - type: StationDeadDrop
           maxDeadDrops: 2

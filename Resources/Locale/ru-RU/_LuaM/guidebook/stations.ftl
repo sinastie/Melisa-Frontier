@@ -1,10 +1,10 @@
 guide-entry-luam-stations = Станции и события сектора
 guide-entry-luam-colossus-central = Централ
 guide-entry-luam-medical = Медицинский Центр
-guide-entry-luam-camelot = Камелот
-guide-entry-luam-halicon = Халкион
-guide-entry-luam-arcturus = Арктурус
-guide-entry-luam-trade-mall = Торговый Центр
-guide-entry-luam-bravo = Прослушка «Браво»
+guide-entry-luam-camelot = «Осколок»
+guide-entry-luam-halicon = «Инициатива»
+guide-entry-luam-arcturus = «Параграф»
+guide-entry-luam-trade-mall = Вольный рынок «Перекрёсток»
+guide-entry-luam-bravo = Прослушка «Тихий эфир»
 guide-entry-luam-monolith-wreck = Крупный обломок Монолита
 guide-entry-luam-game-modes = Режимы и события смены

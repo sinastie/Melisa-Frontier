@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._LuaM.Tattoo; // LuaM
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;
@@ -38,6 +39,9 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
     [DataField]
     public float Width { get; set; } = 1.0f;
 
+    [DataField]
+    public string Tattoo { get; set; } = string.Empty; // LuaM
+
     public HumanoidCharacterAppearance(string hairStyleId,
         Color hairColor,
         string facialHairStyleId,
@@ -46,7 +50,8 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
         Color skinColor,
         List<Marking> markings,
         float height = 1.0f,
-        float width = 1.0f)
+        float width = 1.0f,
+        string tattoo = "") // LuaM: + tattoo
     {
         HairStyleId = hairStyleId;
         HairColor = ClampColor(hairColor);
@@ -57,58 +62,66 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
         Markings = markings;
         Height = height <= 0.005f ? 1.0f : height;
         Width = width <= 0.005f ? 1.0f : width;
+        Tattoo = tattoo; // LuaM
     }
 
     public HumanoidCharacterAppearance(HumanoidCharacterAppearance other) :
-        this(other.HairStyleId, other.HairColor, other.FacialHairStyleId, other.FacialHairColor, other.EyeColor, other.SkinColor, new(other.Markings), other.Height, other.Width)
+        this(other.HairStyleId, other.HairColor, other.FacialHairStyleId, other.FacialHairColor, other.EyeColor, other.SkinColor, new(other.Markings), other.Height, other.Width, other.Tattoo) // LuaM: + Tattoo
     {
 
     }
 
     public HumanoidCharacterAppearance WithHairStyleName(string newName)
     {
-        return new(newName, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, Height, Width);
+        return new(newName, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, Height, Width, Tattoo); // LuaM: + Tattoo
     }
 
     public HumanoidCharacterAppearance WithHairColor(Color newColor)
     {
-        return new(HairStyleId, newColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, Height, Width);
+        return new(HairStyleId, newColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, Height, Width, Tattoo); // LuaM: + Tattoo
     }
 
     public HumanoidCharacterAppearance WithFacialHairStyleName(string newName)
     {
-        return new(HairStyleId, HairColor, newName, FacialHairColor, EyeColor, SkinColor, Markings, Height, Width);
+        return new(HairStyleId, HairColor, newName, FacialHairColor, EyeColor, SkinColor, Markings, Height, Width, Tattoo); // LuaM: + Tattoo
     }
 
     public HumanoidCharacterAppearance WithFacialHairColor(Color newColor)
     {
-        return new(HairStyleId, HairColor, FacialHairStyleId, newColor, EyeColor, SkinColor, Markings, Height, Width);
+        return new(HairStyleId, HairColor, FacialHairStyleId, newColor, EyeColor, SkinColor, Markings, Height, Width, Tattoo); // LuaM: + Tattoo
     }
 
     public HumanoidCharacterAppearance WithEyeColor(Color newColor)
     {
-        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, newColor, SkinColor, Markings, Height, Width);
+        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, newColor, SkinColor, Markings, Height, Width, Tattoo); // LuaM: + Tattoo
     }
 
     public HumanoidCharacterAppearance WithSkinColor(Color newColor)
     {
-        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, newColor, Markings, Height, Width);
+        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, newColor, Markings, Height, Width, Tattoo); // LuaM: + Tattoo
     }
 
     public HumanoidCharacterAppearance WithMarkings(List<Marking> newMarkings)
     {
-        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, newMarkings, Height, Width);
+        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, newMarkings, Height, Width, Tattoo); // LuaM: + Tattoo
     }
 
     public HumanoidCharacterAppearance WithHeight(float newHeight)
     {
-        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, newHeight, Width);
+        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, newHeight, Width, Tattoo); // LuaM: + Tattoo
     }
 
     public HumanoidCharacterAppearance WithWidth(float newWidth)
     {
-        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, Height, newWidth);
+        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, Height, newWidth, Tattoo); // LuaM: + Tattoo
     }
+
+    // LuaM-start
+    public HumanoidCharacterAppearance WithTattoo(string newTattoo)
+    {
+        return new(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, Height, Width, newTattoo);
+    }
+    // LuaM-end
 
     public static HumanoidCharacterAppearance DefaultWithSpecies(string species)
     {
@@ -278,7 +291,8 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
             skinColor,
             markingSet.GetForwardEnumerator().ToList(),
             height, // LuaM
-            width); // LuaM
+            width, // LuaM
+            proto.TryIndex(TattooRulesPrototype.Default, out var tattooRules) ? TattooCode.Clean(appearance.Tattoo, tattooRules.Limits) : string.Empty); // LuaM
     }
 
     // LuaM-start
@@ -310,6 +324,7 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
         if (!Markings.SequenceEqual(other.Markings)) return false;
         if (!Height.Equals(other.Height)) return false;
         if (!Width.Equals(other.Width)) return false;
+        if (Tattoo != other.Tattoo) return false; // LuaM
         return true;
     }
 
@@ -325,7 +340,8 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
                SkinColor.Equals(other.SkinColor) &&
                Markings.SequenceEqual(other.Markings) &&
                Height.Equals(other.Height) &&
-               Width.Equals(other.Width);
+               Width.Equals(other.Width) &&
+               Tattoo == other.Tattoo; // LuaM
     }
 
     public override bool Equals(object? obj)
@@ -335,7 +351,7 @@ public sealed partial class HumanoidCharacterAppearance : ICharacterAppearance, 
 
     public override int GetHashCode()
     {
-        return HashCode.Combine(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, HashCode.Combine(Height, Width));
+        return HashCode.Combine(HairStyleId, HairColor, FacialHairStyleId, FacialHairColor, EyeColor, SkinColor, Markings, HashCode.Combine(Height, Width, Tattoo)); // LuaM: + Tattoo
     }
 
     public HumanoidCharacterAppearance Clone()

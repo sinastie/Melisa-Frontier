@@ -1,6 +1,6 @@
 ﻿# Mapping prototypes
 # General
-nf-holopad-general-laboratory = Anomalous Laboratory
+nf-holopad-general-laboratory = Distortion Laboratory
 nf-holopad-general-bahama = Bahama Mama's
 nf-holopad-general-courthouse-witness = Courthouse - Witness Stand
 nf-holopad-general-courthouse-defendant = Courthouse - Defendant's Stand
@@ -15,5 +15,5 @@ nf-holopad-general-medical-dispatch-doc = Medical Dispatch - DoC's Office
 nf-holopad-general-nfsd-sheriff-office = TSFMC-FOB - Colonel's Office
 nf-holopad-general-nfsd-reception = TSFMC-FOB - Reception
 nf-holopad-general-nfsd-lobby = TSFMC-FOB - Main Lobby
-nf-holopad-general-edison-reception = Edison Power Plant - Reception
-nf-holopad-general-tinnia = Tinnia's Rest
+nf-holopad-general-edison-reception = Arc Power Plant - Reception
+nf-holopad-general-tinnia = Warm Airlock Restaurant

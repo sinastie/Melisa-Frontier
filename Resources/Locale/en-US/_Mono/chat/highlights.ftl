@@ -1,5 +1,5 @@
 # Examples for job highlights "-dummy" is the job key.
-# highlights-dummy  = "PDV", "Jupiter", Chimera, "CC", Camelot
+# highlights-dummy  = "PDV", "Ram", Chimera, "CC", "Shard"
 
 # highlights-spacer =
 # highlights-pilot =
@@ -13,20 +13,20 @@ highlights-janitor = "Jani", "Janitor", "CC", "Colossus"
 highlights-mail-carrier = "Mail man", "Mail carrier", "Mail"
 highlights-cyborg = "borg", "cyborg", "robot", "CC"
 
-highlights-pdv-grand-vizier = "Grand", "Vizier", "GD", Jupiter, Helios, PDV
-highlights-pdv-asvaran = Asvaran, Jupiter, Helios, PDV
-highlights-pdv-denasvar = Denasvar, Jupiter, Helios, PDV
-highlights-pdv-spasaka = Spasaka, Jupiter, Helios, PDV
-highlights-pdv-rahkshan = Rahkshan, Jupiter, Helios, PDV
-highlights-pdv-cyborg = "borg", "cyborg", "robot"," Jupiter, Helios, PDV
+highlights-pdv-grand-vizier = "Grand", "Vizier", "GD", "Ram", Bulat, PDV
+highlights-pdv-asvaran = Asvaran, "Ram", Bulat, PDV
+highlights-pdv-denasvar = Denasvar, "Ram", Bulat, PDV
+highlights-pdv-spasaka = Spasaka, "Ram", Bulat, PDV
+highlights-pdv-rahkshan = Rahkshan, "Ram", Bulat, PDV
+highlights-pdv-cyborg = "borg", "cyborg", "robot", "Ram", Bulat, PDV
 
 highlights-director-of-care = "DoC", "Director", "Rescue", "MD"
 highlights-emergency-responder = "EMT", "Emergency", "Responder", "Medic", "Doc", "Doctor", "Rescue", "MD"
 
-highlights-tsfmc-colonel = Colonel, Halcyon, TSF, TSFMC
-highlights-tsfmc-captain = Captain, "Cap", Halcyon, TSF, TSFMC
-highlights-tsfmc-fireteam-leader = "FTL", "Leader", "SL", Halcyon, TSF, TSFMC
-highlights-tsfmc-corpsman = Corpsman, Medical, Surgery, "Medic", "Doc", Halcyon, TSF, TSFMC
-highlights-tsfmc-marine = Marine, Halcyon, TSF, TSFMC
-highlights-tsfmc-engineer = Engineer, "Engi", Halcyon, TSF, TSFMC
-highlights-tsfmc-cyborg = "borg", "cyborg", "robot", Halcyon, TSF, TSFMC
+highlights-tsfmc-colonel = Colonel, "Initiative", TSF, TSFMC
+highlights-tsfmc-captain = Captain, "Cap", "Initiative", TSF, TSFMC
+highlights-tsfmc-fireteam-leader = "FTL", "Leader", "SL", "Initiative", TSF, TSFMC
+highlights-tsfmc-corpsman = Corpsman, Medical, Surgery, "Medic", "Doc", "Initiative", TSF, TSFMC
+highlights-tsfmc-marine = Marine, "Initiative", TSF, TSFMC
+highlights-tsfmc-engineer = Engineer, "Engi", "Initiative", TSF, TSFMC
+highlights-tsfmc-cyborg = "borg", "cyborg", "robot", "Initiative", TSF, TSFMC

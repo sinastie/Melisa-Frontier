@@ -19,7 +19,7 @@
   order: 30
   slots: [ jumpsuit ]
   match: [ Color ]
-  exclude: [ Scrubs ]
+  exclude: [ Scrubs, Kimono ]
 
 - type: loadoutCategory
   id: JumpsuitPunk
@@ -29,11 +29,18 @@
   match: [ Random, Punk ]
 
 - type: loadoutCategory
+  id: JumpsuitSport
+  name: loadout-category-jumpsuit-sport
+  order: 37
+  slots: [ jumpsuit ]
+  match: [ Leggings, Yoga, Swimsuit, GymBra ]
+
+- type: loadoutCategory
   id: JumpsuitDress
   name: loadout-category-jumpsuit-dress
   order: 40
   slots: [ jumpsuit ]
-  match: [ Dress, Striped, Janimaid, Performer ]
+  match: [ Dress, Striped, Janimaid, Performer, Qipao, Skirt, Sailor ]
   exclude: [ Formal ]
 
 - type: loadoutCategory
@@ -41,14 +48,14 @@
   name: loadout-category-jumpsuit-casual
   order: 50
   slots: [ jumpsuit ]
-  match: [ Casual, Hawai, Tshirt, Flannel, Overalls, Shorts, Safari, Jeans, Cargos, Warm, Kilt ]
+  match: [ Casual, Hawai, Tshirt, Flannel, Overalls, Shorts, Safari, Jeans, Cargos, Warm, Kilt, Loungewear, Pyjama, SecBlue, FamilyGuy ]
 
 - type: loadoutCategory
   id: JumpsuitCostume
   name: loadout-category-costume
   order: 55
   slots: [ jumpsuit ]
-  match: [ Costume, Clown, Mime, Jester, Gladiator, Kimono, Pirate, DameDane, Ancient, Jabroni, Monastic, Robe, Rainbow ]
+  match: [ Costume, Clown, Mime, Jester, Gladiator, Kimono, Pirate, DameDane, Ancient, Jabroni, Monastic, Robe, Rainbow, Maid, Geisha, Hakama, Cossack, Galaxy ]
 
 - type: loadoutCategory
   id: HeadHelmet
@@ -561,3 +568,53 @@
   name: loadout-category-dept-service
   order: 560
   match: [ Bartender, Bar, Chef, Hydroponics, Hydro, Botany, Botanist, Plant, Janitor, Jani, Chaplain, Curator, Librarian, Reporter, Journalist, Lawyer, Musician, Valet, Clown, Mime, Service, Performer ]
+
+- type: loadoutCategory
+  id: BraShirt
+  name: loadout-category-bra-shirt
+  order: 100
+  slots: [ bra ]
+  match: [ Tshirt ]
+
+- type: loadoutCategory
+  id: BraTop
+  name: loadout-category-bra-top
+  order: 90
+  slots: [ bra ]
+  match: [ Bra ]
+  exclude: [ Tshirt ]
+
+- type: loadoutCategory
+  id: PantsWoman
+  name: loadout-category-pants-woman
+  order: 90
+  slots: [ pants ]
+  match: [ Woman ]
+
+- type: loadoutCategory
+  id: PantsMan
+  name: loadout-category-pants-man
+  order: 100
+  slots: [ pants ]
+  match: [ Man ]
+
+- type: loadoutCategory
+  id: SocksLeggings
+  name: loadout-category-socks-leggings
+  order: 90
+  slots: [ socks ]
+  match: [ Leggings ]
+
+- type: loadoutCategory
+  id: SocksShort
+  name: loadout-category-socks-short
+  order: 110
+  slots: [ socks ]
+  match: [ Knee, Norm, Short ]
+
+- type: loadoutCategory
+  id: SocksStockings
+  name: loadout-category-socks-stockings
+  order: 120
+  slots: [ socks ]
+  match: [ ~stockings, Thigh, Pantyhose, Fishnet, UnderSocks ]

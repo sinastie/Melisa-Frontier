@@ -35,6 +35,13 @@ public enum HudIconKind : byte
     ShieldLogo,
     Signal,
     Swap,
+    Move,
+    Brush,
+    Eraser,
+    Fill,
+    Picker,
+    Sound,
+    Muted,
 }
 
 public sealed class HudIcon : Control
@@ -264,7 +271,49 @@ public sealed class HudIcon : Control
                 Line(new Vector2(10.5f, 12), new Vector2(6.5f, 16));
                 Line(new Vector2(6.5f, 16), new Vector2(10.5f, 20));
                 break;
+            case HudIconKind.Move:
+                Line(new Vector2(12, 3), new Vector2(12, 21));
+                Line(new Vector2(3, 12), new Vector2(21, 12));
+                Path(new Vector2(9, 6), new Vector2(12, 3), new Vector2(15, 6));
+                Path(new Vector2(9, 18), new Vector2(12, 21), new Vector2(15, 18));
+                Path(new Vector2(6, 9), new Vector2(3, 12), new Vector2(6, 15));
+                Path(new Vector2(18, 9), new Vector2(21, 12), new Vector2(18, 15));
+                break;
+            case HudIconKind.Brush:
+                Path(new Vector2(4, 20), new Vector2(9, 19), new Vector2(20, 8), new Vector2(16, 4), new Vector2(5, 15), new Vector2(4, 20));
+                Line(new Vector2(14, 6), new Vector2(18, 10));
+                break;
+            case HudIconKind.Eraser:
+                Line(new Vector2(8, 20), new Vector2(20, 20));
+                Path(new Vector2(4, 14), new Vector2(13, 5), new Vector2(19, 11), new Vector2(10, 20), new Vector2(8, 20), new Vector2(4, 14));
+                break;
+            case HudIconKind.Fill:
+                Path(new Vector2(4, 12), new Vector2(11, 5), new Vector2(18, 12), new Vector2(11, 19), new Vector2(4, 12));
+                Path(new Vector2(20, 14.5f), new Vector2(21.4f, 18), new Vector2(20, 20), new Vector2(18.6f, 18), new Vector2(20, 14.5f));
+                break;
+            case HudIconKind.Picker:
+                Path(new Vector2(4, 20), new Vector2(5, 16), new Vector2(13, 8), new Vector2(16, 11), new Vector2(8, 19), new Vector2(4, 20));
+                Line(new Vector2(12, 7), new Vector2(17, 12));
+                Path(new Vector2(15, 6), new Vector2(18, 3), new Vector2(21, 6), new Vector2(18, 9));
+                break;
+            case HudIconKind.Sound:
+            case HudIconKind.Muted:
+                Path(new Vector2(4, 9), new Vector2(4, 15), new Vector2(8, 15), new Vector2(13, 19), new Vector2(13, 5), new Vector2(8, 9), new Vector2(4, 9));
+                if (Kind == HudIconKind.Sound)
+                {
+                    Arc(new Vector2(14, 12), 5f, -50, 50);
+                    break;
+                }
+                Line(new Vector2(16.5f, 9), new Vector2(21.5f, 15));
+                Line(new Vector2(21.5f, 9), new Vector2(16.5f, 15));
+                break;
         }
+    }
+
+    private void Path(params Vector2[] points)
+    {
+        for (var i = 1; i < points.Length; i++)
+            Line(points[i - 1], points[i]);
     }
 
     private static float Deg(float degrees) => degrees * MathF.PI / 180f;

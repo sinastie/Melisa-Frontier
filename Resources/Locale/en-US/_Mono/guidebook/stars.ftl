@@ -1,3 +1,3 @@
 guide-entry-stars = Star System
 
-guide-entry-kyphrus = Kyphrus
+guide-entry-kyphrus = Carrier

@@ -11,7 +11,7 @@
 - type: pointOfInterest
   id: Tinnia
   parent: [BasePOI, BaseRepairablePOI]
-  name: "Ресторан Тиннии" # LuaM: "Tinnia's Rest" > "Ресторан Тиннии"
+  name: "Ресторан «Тёплый шлюз»" # LuaM: "Tinnia's Rest" > "Ресторан «Тёплый шлюз»"
   minimumDistance: 3400
   maximumDistance: 5800
   spawnGroup: RestStop
@@ -24,7 +24,7 @@
 
 - type: gameMap
   id: Tinnia
-  mapName: "Tinnia's Rest"
+  mapName: 'Ресторан «Тёплый шлюз»' # LuaM: Tinnia's Rest > Ресторан «Тёплый шлюз»
   mapPath: /Maps/_LuaM/POI/TiniaLuaM.yml #LuaM: /Maps/_NF/POI/tinnia.yml > /Maps/_LuaM/POI/TiniaLuaM.yml
   minPlayers: 0
   stations:
@@ -35,4 +35,4 @@
       stationProto: DeadDropFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: "Tinnia's Rest"
+          mapNameTemplate: 'Ресторан «Тёплый шлюз»' # LuaM: Tinnia's Rest > Ресторан «Тёплый шлюз»

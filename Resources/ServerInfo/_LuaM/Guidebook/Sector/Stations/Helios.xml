@@ -1,5 +1,5 @@
 <Document>
-# Командный корабль «Гелиос»
+# Командный корабль «Булат»
 
 Экспедиционный командный корабль [textlink="Дамасского протектората" link="PDV_Entry"]. Здесь появляются комендант, командир штурмовой группы, штурмовики, полевой медик, пехотинцы и киборги обеспечения. Штат и обязанности - на странице фракции.
 
@@ -20,5 +20,5 @@
 
 [textlink="Верфи и предпросмотр кораблей" link="ColossusCatalogueShipyards"] · [textlink="Управление орудиями" link="WeaponsSystems"] · [textlink="Исследования" link="IndustryResearch"]
 
-<GuideMap Map="/Maps/_LuaM/POI/pdvheliosLuaM.yml" Name="Командный корабль «Гелиос»"/>
+<GuideMap Map="/Maps/_LuaM/POI/pdvheliosLuaM.yml" Name="Командный корабль «Булат»"/>
 </Document>

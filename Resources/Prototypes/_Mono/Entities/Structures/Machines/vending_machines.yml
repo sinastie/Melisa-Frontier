@@ -176,7 +176,7 @@
 - type: entity
   parent: [VendingMachineAstroVend, BaseStructureDisableAnchoring]
   id: VendingMachineTraderBaikal
-  name: Camelot Trade Goods Vendor
+  name: Shard Trade Goods Vendor # LuaM
   description: Sells various trade goods.
   suffix: POI
   components:
@@ -244,7 +244,7 @@
   parent: VendingMachineAstroVend
   id: VendingMachineMieyoAutomated
   name: MMC automated vending machine
-  description: Sells various MMC products, and sends 80% of the profits back to Hokkaido.
+  description: Sells various MMC products, and sends 80% of the profits back to Verbena. # LuaM
   components:
   - type: VendingMachine
     pack: MieyoAutomatedTrader

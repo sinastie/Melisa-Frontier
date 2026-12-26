@@ -1,7 +1,7 @@
 - type: pointOfInterest
   id: TradeMall
   parent: [BasePOI, BaseRepairablePOI]
-  name: Торговый Центр
+  name: Вольный рынок «Перекрёсток»
   minimumDistance: 3500
   maximumDistance: 6500
   spawnGroup: MarketStation
@@ -24,7 +24,7 @@
 
 - type: gameMap
   id: TradeMall
-  mapName: 'Торговый Центр'
+  mapName: 'Вольный рынок «Перекрёсток»'
   mapPath: /Maps/_LuaM/POI/TradeMallLuaM.yml
   minPlayers: 0
   stations:
@@ -37,7 +37,7 @@
         - type: StationCargoOrderDatabase
           capacity: 60
         - type: StationNameSetup
-          mapNameTemplate: 'Торговый Центр'
+          mapNameTemplate: 'Вольный рынок «Перекрёсток»'
         - type: StationDeadDrop
           maxDeadDrops: 2
         - type: TradeCrateDestination

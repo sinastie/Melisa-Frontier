@@ -1,6 +1,6 @@
 <Document>
 # ЧВК «Вайпер»
-Viper Group - частная военная компания, работающая по контрактам. Роли компании сейчас закрыты, в особых режимах её люди начинают на [textlink="станции «Камелот»" link="LuaMCamelot"] рядом с контингентом Коалиции. Для компании установлены собственные верфь, производственный станок и консоль оперативного управления.
+Viper Group - частная военная компания, работающая по контрактам. Роли компании сейчас закрыты, в особых режимах её люди начинают на [textlink="станции «Осколок»" link="LuaMCamelot"] рядом с контингентом Коалиции. Для компании установлены собственные верфь, производственный станок и консоль оперативного управления.
 
 <GuideEntityCards><GuideTexture Entity="CompanyLogoViperGroup" Caption="auto"/><GuideTexture Entity="ComputerShipyardViper" Powered="true" Caption="auto"/></GuideEntityCards>
 
@@ -16,5 +16,5 @@ Viper Group - частная военная компания, работающа
 
 Число обозначает общий штат, а не оставшиеся свободные места.
 
-[textlink="Коалиция на Камелоте" link="USSP_Entry"] · [textlink="Правила сервера" link="LuaMRuleset"]
+[textlink="Коалиция на Осколке" link="USSP_Entry"] · [textlink="Правила сервера" link="LuaMRuleset"]
 </Document>

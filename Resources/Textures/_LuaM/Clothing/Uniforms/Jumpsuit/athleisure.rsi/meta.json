@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "license": "CC-BY-SA-3.0",
+  "copyright": "Yoga pants from World Server at commit https://github.com/GeneriedJenelle/The-World-Server-Redux/commit/af40bc8515d560aeff3d397a5f33f556accbb890, sports bra top from Aurorastation at commit https://github.com/Aurorastation/Aurora.3/commit/dcc7a7923de9b9f58832f0f73bc20d9b1fdd84b7, modified by Skubman. Split into layers, leggings, t-shirt and sweater drawn by sinastie",
+  "size": {
+    "x": 32,
+    "y": 32
+  },
+  "states": [
+    {
+      "name": "icon-top"
+    },
+    {
+      "name": "equipped-top",
+      "directions": 4
+    },
+    {
+      "name": "icon-yoga"
+    },
+    {
+      "name": "equipped-yoga",
+      "directions": 4
+    },
+    {
+      "name": "icon-leggings"
+    },
+    {
+      "name": "equipped-leggings",
+      "directions": 4
+    },
+    {
+      "name": "icon-shirt"
+    },
+    {
+      "name": "equipped-shirt",
+      "directions": 4
+    },
+    {
+      "name": "icon-sweater"
+    },
+    {
+      "name": "equipped-sweater",
+      "directions": 4
+    },
+    {
+      "name": "inhand-left",
+      "directions": 4
+    },
+    {
+      "name": "inhand-right",
+      "directions": 4
+    }
+  ]
+}

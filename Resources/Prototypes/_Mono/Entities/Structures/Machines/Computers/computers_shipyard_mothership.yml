@@ -35,7 +35,7 @@
   id: TSFNChengduComputer
   parent: BaseCarrierComputer
   name: TSFN chengdu internal hangar console
-  description: Lighter shipyard using the Chengdu's internal hangars, doesn't have access to the full roster of TSFMC ships.
+  description: Lighter shipyard using the Regulation's internal hangars, doesn't have access to the full roster of TSFMC ships. # LuaM
   components:
   - type: ShipyardListing
     shuttles:
@@ -49,7 +49,7 @@
   id: JupiterCarrierComputer
   parent: BaseCarrierComputer
   name: jupiter shipyard console
-  description: Lighter shipyard using the Jupiter's internal hangars, doesn't have access to the full roster of Phaethon Dynasty ships.
+  description: Lighter shipyard using the Ram's internal hangars, doesn't have access to the full roster of Phaethon Dynasty ships. # LuaM
   components:
   - type: ShipyardListing
     shuttles:

@@ -7,7 +7,6 @@ public sealed class StyleBoxHudHeader : StyleBox
 {
     public Color BackgroundColor { get; set; } = HudPalette.PanelRaised;
     public Color LineColor { get; set; } = HudPalette.LineDim;
-    public Color? AccentColor { get; set; }
     public float Inset { get; set; } = 3;
     public float Chamfer { get; set; } = 6;
 
@@ -37,8 +36,5 @@ public sealed class StyleBoxHudHeader : StyleBox
 
         var px = MathF.Max(1, MathF.Round(uiScale));
         handle.DrawRect(new UIBox2(l, b - px, r, b), LineColor);
-
-        if (AccentColor is { } accent)
-            handle.DrawRect(new UIBox2(l, t, l + 2 * px, b - px), accent);
     }
 }

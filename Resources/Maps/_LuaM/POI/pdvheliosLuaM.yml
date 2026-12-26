@@ -42145,7 +42145,7 @@ entities:
     paused: true
     components:
     - type: MetaData
-      name: paper (PDV Helios manifest)
+      name: paper (PDV Bulat manifest)
     - type: Transform
       parent: 2
     - type: Paper
@@ -42213,7 +42213,7 @@ entities:
         solution@food: !type:ContainerSlot
           ent: 6
     - type: Label
-      currentLabel: PDV Helios manifest
+      currentLabel: PDV Bulat manifest
     - type: NameModifier
       baseName: paper
   - uid: 7
@@ -42339,7 +42339,7 @@ entities:
   - uid: 13
     components:
     - type: MetaData
-      name: paper (PDV Helios manifest)
+      name: paper (PDV Bulat manifest)
     - type: Transform
       parent: 2
     - type: Paper
@@ -42383,7 +42383,7 @@ entities:
     - type: Physics
       canCollide: False
     - type: Label
-      currentLabel: PDV Helios manifest
+      currentLabel: PDV Bulat manifest
     - type: NameModifier
       baseName: paper
 - proto: PDVLathe

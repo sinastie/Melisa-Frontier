@@ -2,7 +2,7 @@
 # (WGPlanetCityPrototype "gameMap") and is in no map pool.
 - type: gameMap
   id: CrocusJianghuiIndustrial
-  mapName: Jianghui Industrial
+  mapName: Промзона Заречье # LuaM: Jianghui Industrial > Промзона Заречье
   minPlayers: 0
   maxPlayers: 650 # Mango
   mapPath: /Maps/_Mono/Crocus/jianghui_industrial_1.yml
@@ -11,7 +11,7 @@
       stationProto: RecordsFrontierOutpost
       components:
       - type: StationNameSetup
-        mapNameTemplate: "Jianghui Industrial"
+        mapNameTemplate: Промзона Заречье # LuaM: Jianghui Industrial > Промзона Заречье
       - type: StationJobs
         availableJobs:
           CrocusDockworker: [ 0, 12 ]

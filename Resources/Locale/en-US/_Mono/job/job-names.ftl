@@ -33,4 +33,4 @@ job-supervisors-mmc-highcomm = the Mieyo Corporate Board
 job-supervisors-mmc-liason = the Corporate Liason
 
 # MARK: CROCUS
-job-name-crocus-dockworker = Jianghui Dockworker
+job-name-crocus-dockworker = Zarechye Dockworker

@@ -1,0 +1,7 @@
+- type: tattooRules
+  id: Default
+  limits:
+    grid: 128
+    inks: 15
+    cells: 28000
+    bytes: 24000

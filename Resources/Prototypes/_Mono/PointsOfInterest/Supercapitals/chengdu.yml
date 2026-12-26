@@ -7,7 +7,7 @@
 - type: pointOfInterest
   id: Chengdu
   parent: [BaseMobilePOI, BaseRepairablePOI]
-  name: 'TSFN «Чэнду»' # LuaM: 'TSFN Chengdu' > 'TSFN «Чэнду»'
+  name: 'Крейсер АЛ «Регламент»' # LuaM: 'TSFN Chengdu' > 'Крейсер АЛ «Регламент»'
   minimumDistance: 4500
   maximumDistance: 5500
   spawnGamePreset: [ MonoRogueTSFHyperwar ]
@@ -23,7 +23,7 @@
 
 - type: gameMap
   id: Chengdu
-  mapName: 'TSFN «Чэнду»' # LuaM: 'TSFN Chengdu' > 'TSFN «Чэнду»'
+  mapName: 'Крейсер АЛ «Регламент»' # LuaM: 'TSFN Chengdu' > 'Крейсер АЛ «Регламент»'
   mapPath: /Maps/_Mono/Supercapitals/chengdu.yml
   minPlayers: 0
   stations:
@@ -34,7 +34,7 @@
         description: "Тяжёлого вооружения на борту хватит, чтобы расколоть планету." # LuaM: translated
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'TSFN «Чэнду»' # LuaM: 'TSFN Chengdu' > 'TSFN «Чэнду»'
+          mapNameTemplate: 'Крейсер АЛ «Регламент»' # LuaM: 'TSFN Chengdu' > 'Крейсер АЛ «Регламент»'
         - type: ExtraStationInformation
           icon:
             sprite: _NF/Structures/Decoration/banner.rsi

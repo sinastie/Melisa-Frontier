@@ -1,0 +1,267 @@
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformJumpsuitYogaGymBraBlack
+  name: black gym bra and black yoga pants
+  description: A black gym bra and black yoga pants. Easy to move in.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    layers:
+    - state: icon-yoga
+      color: "#3f3f47"
+    - state: icon-top
+      color: "#3f3f47"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3f3f47"
+      right:
+      - state: inhand-right
+        color: "#3f3f47"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-yoga
+        color: "#3f3f47"
+      - state: equipped-top
+        color: "#3f3f47"
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformJumpsuitYogaGymBraBlackPants
+  name: white gym bra and black yoga pants
+  description: A white gym bra and black yoga pants.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    layers:
+    - state: icon-yoga
+      color: "#3f3f47"
+    - state: icon-top
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3f3f47"
+      right:
+      - state: inhand-right
+        color: "#3f3f47"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-yoga
+        color: "#3f3f47"
+      - state: equipped-top
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformJumpsuitLeggingsTopBlack
+  name: black gym bra and black leggings
+  description: A black gym bra and tight black leggings.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    layers:
+    - state: icon-leggings
+      color: "#3f3f47"
+    - state: icon-top
+      color: "#3f3f47"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3f3f47"
+      right:
+      - state: inhand-right
+        color: "#3f3f47"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-leggings
+        color: "#3f3f47"
+      - state: equipped-top
+        color: "#3f3f47"
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformJumpsuitLeggingsShirtWhite
+  name: white t-shirt and black leggings
+  description: A plain white t-shirt and black leggings.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    layers:
+    - state: icon-leggings
+      color: "#3f3f47"
+    - state: icon-shirt
+      color: "#f4f4f4"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3f3f47"
+      right:
+      - state: inhand-right
+        color: "#3f3f47"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-leggings
+        color: "#3f3f47"
+      - state: equipped-shirt
+        color: "#f4f4f4"
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformJumpsuitLeggingsShirtPink
+  name: pink t-shirt and black leggings
+  description: A soft pink t-shirt and black leggings.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    layers:
+    - state: icon-leggings
+      color: "#3f3f47"
+    - state: icon-shirt
+      color: "#e6a3b5"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3f3f47"
+      right:
+      - state: inhand-right
+        color: "#3f3f47"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-leggings
+        color: "#3f3f47"
+      - state: equipped-shirt
+        color: "#e6a3b5"
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformJumpsuitLeggingsShirtGrey
+  name: grey t-shirt and graphite leggings
+  description: A grey t-shirt and graphite leggings.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    layers:
+    - state: icon-leggings
+      color: "#5b6470"
+    - state: icon-shirt
+      color: "#9aa3ad"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#5b6470"
+      right:
+      - state: inhand-right
+        color: "#5b6470"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-leggings
+        color: "#5b6470"
+      - state: equipped-shirt
+        color: "#9aa3ad"
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformJumpsuitLeggingsSweaterCream
+  name: cream sweater and black leggings
+  description: A long cream sweater and black leggings.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    layers:
+    - state: icon-leggings
+      color: "#3f3f47"
+    - state: icon-sweater
+      color: "#efe2c8"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3f3f47"
+      right:
+      - state: inhand-right
+        color: "#3f3f47"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-leggings
+        color: "#3f3f47"
+      - state: equipped-sweater
+        color: "#efe2c8"
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformJumpsuitLeggingsSweaterWine
+  name: wine sweater and black leggings
+  description: A long wine-red sweater and black leggings.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    layers:
+    - state: icon-leggings
+      color: "#3f3f47"
+    - state: icon-sweater
+      color: "#8c3346"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3f3f47"
+      right:
+      - state: inhand-right
+        color: "#3f3f47"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-leggings
+        color: "#3f3f47"
+      - state: equipped-sweater
+        color: "#8c3346"
+
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformJumpsuitLeggingsSweaterTeal
+  name: teal sweater and black leggings
+  description: A long teal sweater and black leggings.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    layers:
+    - state: icon-leggings
+      color: "#3f3f47"
+    - state: icon-sweater
+      color: "#4f8f8a"
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        color: "#3f3f47"
+      right:
+      - state: inhand-right
+        color: "#3f3f47"
+  - type: Clothing
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/athleisure.rsi
+    clothingVisuals:
+      jumpsuit:
+      - state: equipped-leggings
+        color: "#3f3f47"
+      - state: equipped-sweater
+        color: "#4f8f8a"

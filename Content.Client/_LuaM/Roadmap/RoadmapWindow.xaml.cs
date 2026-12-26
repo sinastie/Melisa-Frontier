@@ -201,11 +201,7 @@ public sealed partial class RoadmapWindow : BaseWindow
             box.AddChild(desc);
         }
 
-        var style = new StyleBoxHud(HudPalette.PanelRaised, HudPalette.LineDim, color)
-        {
-            Chamfer = 6,
-            AccentWidth = 2,
-        };
+        var style = new StyleBoxHud(HudPalette.PanelRaised, StyleBoxLamp.Mix(color, HudPalette.LineDim, 0.35f)) { Chamfer = 6 };
         style.SetContentMarginOverride(StyleBox.Margin.Left, 12);
         style.SetContentMarginOverride(StyleBox.Margin.Right, 8);
         style.SetContentMarginOverride(StyleBox.Margin.Vertical, 7);

@@ -1,0 +1,704 @@
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitYogaGymBraBlack
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitYogaGymBraBlack
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitYogaGymBraBlackPants
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitYogaGymBraBlackPants
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitLeggingsTopBlack
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitLeggingsTopBlack
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitLeggingsShirtWhite
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitLeggingsShirtWhite
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitLeggingsShirtPink
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitLeggingsShirtPink
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitLeggingsShirtGrey
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitLeggingsShirtGrey
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitLeggingsSweaterCream
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitLeggingsSweaterCream
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitLeggingsSweaterWine
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitLeggingsSweaterWine
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitLeggingsSweaterTeal
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitLeggingsSweaterTeal
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtQipao
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtQipao
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtQipaoSlim
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtQipaoSlim
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressCheongsamBlue
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressCheongsamBlue
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressCheongsamGreen
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressCheongsamGreen
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressCheongsamPurple
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressCheongsamPurple
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressCheongsamRed
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressCheongsamRed
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressCheongsamWhite
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressCheongsamWhite
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitKimono
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitKimono
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtKimonoColor
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtKimonoColor
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressSariRed
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressSariRed
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressSariGreen
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressSariGreen
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressFlamenco
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressFlamenco
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressAsymmetric
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressAsymmetric
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressBlueSundress
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressBlueSundress
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressClub
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressClub
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressFire
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressFire
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressOrange
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressOrange
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressYellow
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressYellow
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressEvening
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressEvening
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressFluffy
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressFluffy
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressGothic
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressGothic
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressLacyGown
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressLacyGown
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressLong
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressLong
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressLongFlared
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressLongFlared
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressLongSleeve
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressLongSleeve
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressMidi
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressMidi
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressOpenShoulder
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressOpenShoulder
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressPuffy
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressPuffy
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressRedSwept
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressRedSwept
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtSailor
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtSailor
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressShort
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressShort
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtPencilSkirtGymBra
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtPencilSkirtGymBra
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressSleeveless
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressSleeveless
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressStriped
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressStriped
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressSundress
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressSundress
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressSundressWhite
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressSundressWhite
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressTea
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressTea
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressVictorianBlack
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressVictorianBlack
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtDressVictorianRed
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpskirtDressVictorianRed
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitYogaGymBra
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitYogaGymBra
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitSailor
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformJumpsuitSailor
+
+- type: loadout
+  id: LuaMCasualClothingUniformDressRed
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformDressRed
+
+- type: loadout
+  id: LuaMCasualClothingUniformMNKDressBlack
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformMNKDressBlack
+
+- type: loadout
+  id: LuaMCasualClothingUniformMNKGymBra
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformMNKGymBra
+
+- type: loadout
+  id: LuaMCasualClothingUniformMNKOfficeSkirt
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformMNKOfficeSkirt
+
+- type: loadout
+  id: LuaMCasualClothingUniformSkirtTurtle
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformSkirtTurtle
+
+- type: loadout
+  id: LuaMCasualClothingUniformSwimsuitBlue
+  price: 100
+  equipment:
+    jumpsuit: LuaMClothingUniformSwimsuitBlue
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitCasualGreen
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCasualGreen
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtCasualGreen
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtCasualGreen
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtOldDress
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtOldDress
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitCossack
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitCossack
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitFamilyGuy
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitFamilyGuy
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitLoungewear
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLoungewear
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitPyjamaSyndicateBlack
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPyjamaSyndicateBlack
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitPyjamaSyndicatePink
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPyjamaSyndicatePink
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitPyjamaSyndicateRed
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitPyjamaSyndicateRed
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitSecBlue
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitSecBlue
+
+- type: loadout
+  id: LuaMCasualClothingCostumeArcDress
+  price: 100
+  equipment:
+    jumpsuit: ClothingCostumeArcDress
+
+- type: loadout
+  id: LuaMCasualClothingUniformKendoHakama
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformKendoHakama
+
+- type: loadout
+  id: LuaMCasualUniformGeisha
+  price: 100
+  equipment:
+    jumpsuit: UniformGeisha
+
+- type: loadout
+  id: LuaMCasualUniformMaid
+  price: 100
+  equipment:
+    jumpsuit: UniformMaid
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtElegantMaid
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtElegantMaid
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitGalaxyBlue
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitGalaxyBlue
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitGalaxyRed
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitGalaxyRed
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitColorBrown
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorBrown
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitColorMaroon
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorMaroon
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpsuitColorLightBrown
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitColorLightBrown
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtColorBrown
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorBrown
+
+- type: loadout
+  id: LuaMCasualClothingUniformJumpskirtColorMaroon
+  price: 100
+  equipment:
+    jumpsuit: ClothingUniformJumpskirtColorMaroon
+
+- type: loadout
+  id: LuaMCasualClothingOuterWinterColorBlack
+  price: 100
+  equipment:
+    outerClothing: ClothingOuterWinterColorBlack
+
+- type: loadout
+  id: LuaMCasualClothingOuterWinterColorBlue
+  price: 100
+  equipment:
+    outerClothing: ClothingOuterWinterColorBlue
+
+- type: loadout
+  id: LuaMCasualClothingOuterWinterColorBrown
+  price: 100
+  equipment:
+    outerClothing: ClothingOuterWinterColorBrown
+
+- type: loadout
+  id: LuaMCasualClothingOuterWinterColorGray
+  price: 100
+  equipment:
+    outerClothing: ClothingOuterWinterColorGray
+
+- type: loadout
+  id: LuaMCasualClothingOuterWinterColorGreen
+  price: 100
+  equipment:
+    outerClothing: ClothingOuterWinterColorGreen
+
+- type: loadout
+  id: LuaMCasualClothingOuterWinterColorLightBrown
+  price: 100
+  equipment:
+    outerClothing: ClothingOuterWinterColorLightBrown
+
+- type: loadout
+  id: LuaMCasualClothingOuterWinterColorOrange
+  price: 100
+  equipment:
+    outerClothing: ClothingOuterWinterColorOrange
+
+- type: loadout
+  id: LuaMCasualClothingOuterWinterColorPurple
+  price: 100
+  equipment:
+    outerClothing: ClothingOuterWinterColorPurple
+
+- type: loadout
+  id: LuaMCasualClothingOuterWinterColorRed
+  price: 100
+  equipment:
+    outerClothing: ClothingOuterWinterColorRed
+
+- type: loadout
+  id: LuaMCasualClothingOuterWinterColorWhite
+  price: 100
+  equipment:
+    outerClothing: ClothingOuterWinterColorWhite
+
+- type: loadout
+  id: LuaMCasualClothingOuterWinterColorYellow
+  price: 100
+  equipment:
+    outerClothing: ClothingOuterWinterColorYellow
+
+- type: loadout
+  id: LuaMCasualClothingShoesBootsThigh
+  price: 100
+  equipment:
+    shoes: LuaMClothingShoesBootsThigh
+
+- type: loadout
+  id: LuaMCasualClothingShoesBootsMudThigh
+  price: 100
+  equipment:
+    shoes: LuaMClothingShoesBootsMudThigh
+
+- type: loadout
+  id: LuaMCasualClothingShoeSlippersLizard
+  price: 100
+  equipment:
+    shoes: ClothingShoeSlippersLizard
+
+- type: loadout
+  id: LuaMCasualClothingNeckScarfStripedLightBlue
+  price: 100
+  equipment:
+    neck: ClothingNeckScarfStripedLightBlue
+
+- type: loadout
+  id: LuaMCasualClothingNeckScarfStripedOrange
+  price: 100
+  equipment:
+    neck: ClothingNeckScarfStripedOrange
+
+- type: loadout
+  id: LuaMCasualClothingNeckScarfStripedPurple
+  price: 100
+  equipment:
+    neck: ClothingNeckScarfStripedPurple
+
+- type: loadout
+  id: LuaMCasualClothingNeckScarfStripedRed
+  price: 100
+  equipment:
+    neck: ClothingNeckScarfStripedRed
+
+- type: loadout
+  id: LuaMCasualClothingNeckScarfStripedZebra
+  price: 100
+  equipment:
+    neck: ClothingNeckScarfStripedZebra
+
+- type: loadout
+  id: LuaMCasualClothingNeckBellCollar
+  price: 100
+  equipment:
+    neck: LuaMClothingNeckBellCollar
+
+- type: loadout
+  id: LuaMCasualClothingHandsGlovesEvening
+  price: 100
+  equipment:
+    gloves: LuaMClothingHandsGlovesEvening
+
+- type: loadout
+  id: LuaMCasualClothingHandsGlovesColorTeal
+  price: 100
+  equipment:
+    gloves: ClothingHandsGlovesColorTeal
+
+- type: loadout
+  id: LuaMCasualWristwatch
+  price: 100
+  equipment:
+    gloves: Wristwatch
+
+- type: loadout
+  id: LuaMCasualClothingHeadHatBow
+  price: 100
+  equipment:
+    head: LuaMClothingHeadHatBow
+
+- type: loadout
+  id: LuaMCasualClothingHeadHatBowSmall
+  price: 100
+  equipment:
+    head: LuaMClothingHeadHatBowSmall
+
+- type: loadout
+  id: LuaMCasualClothingHeadHatRibbon
+  price: 100
+  equipment:
+    head: LuaMClothingHeadHatRibbon
+
+- type: loadout
+  id: LuaMCasualClothingHeadHatHairflower
+  price: 100
+  equipment:
+    head: ClothingHeadHatHairflower
+
+- type: loadout
+  id: LuaMCasualClothingHeadHatFlowerWreath
+  price: 100
+  equipment:
+    head: ClothingHeadHatFlowerWreath
+
+- type: loadout
+  id: LuaMCasualClothingHeadHatBeaverHat
+  price: 100
+  equipment:
+    head: ClothingHeadHatBeaverHat
+
+- type: loadout
+  id: LuaMCasualClothingHead22TBeretBlackish
+  price: 100
+  equipment:
+    head: ClothingHead22TBeretBlackish
+
+- type: loadout
+  id: LuaMCasualClothingHead22TBeretGreenish
+  price: 100
+  equipment:
+    head: ClothingHead22TBeretGreenish
+
+- type: loadout
+  id: LuaMCasualClothingHead22TBeretWhiteish
+  price: 100
+  equipment:
+    head: ClothingHead22TBeretWhiteish
+
+- type: loadout
+  id: LuaMCasualClothingSocksLeggingsBlack
+  equipment:
+    socks: LuaMClothingSocksLeggingsBlack
+
+- type: loadout
+  id: LuaMCasualClothingSocksLeggingsGraphite
+  equipment:
+    socks: LuaMClothingSocksLeggingsGraphite
+
+- type: loadout
+  id: LuaMCasualClothingSocksLeggingsWhite
+  equipment:
+    socks: LuaMClothingSocksLeggingsWhite
+
+- type: loadout
+  id: LuaMCasualClothingSocksLeggingsNavy
+  equipment:
+    socks: LuaMClothingSocksLeggingsNavy
+
+- type: loadout
+  id: LuaMCasualClothingSocksLeggingsWine
+  equipment:
+    socks: LuaMClothingSocksLeggingsWine
+
+- type: loadout
+  id: LuaMCasualClothingSocksLeggingsOlive
+  equipment:
+    socks: LuaMClothingSocksLeggingsOlive
+
+- type: loadout
+  id: LuaMCasualClothingSocksLeggingsPink
+  equipment:
+    socks: LuaMClothingSocksLeggingsPink
+
+- type: loadout
+  id: LuaMCasualClothingSocksLeggingsLilac
+  equipment:
+    socks: LuaMClothingSocksLeggingsLilac
+
+- type: loadout
+  id: LuaMCasualClothingUnderSocksMurder
+  equipment:
+    socks: ClothingUnderSocksMurder

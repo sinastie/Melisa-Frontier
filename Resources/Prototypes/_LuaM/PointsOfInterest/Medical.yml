@@ -1,7 +1,7 @@
 - type: pointOfInterest
   id: Medical
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Медицинский Центр'
+  name: 'Медицинский центр «Тихая гавань»'
   minimumDistance: 1650
   maximumDistance: 2700
   spawnGroup: Required
@@ -22,7 +22,7 @@
 
 - type: gameMap
   id: Medical
-  mapName: 'Медицинский Центр'
+  mapName: 'Медицинский центр «Тихая гавань»'
   mapPath: /Maps/_LuaM/POI/MedicalLuaM.yml
   minPlayers: 0
   stations:
@@ -34,7 +34,7 @@
       - type: CyberpsychosisBlocker # no cyberpsychosis on the station
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Медицинский Центр'
+          mapNameTemplate: 'Медицинский центр «Тихая гавань»'
         - type: ExtraStationInformation
           icon:
             sprite: _NF/Markers/jobs.rsi

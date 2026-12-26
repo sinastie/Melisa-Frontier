@@ -23798,7 +23798,7 @@ entities:
       pos: 4.5,-0.5
       parent: 1
     - type: WarpPoint
-      location: Sevastopol Data Storage Center
+      location: Память Занаса
 - proto: WaterTankHighCapacity
   entities:
   - uid: 3554

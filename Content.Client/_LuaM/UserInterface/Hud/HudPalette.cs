@@ -33,8 +33,8 @@ public static class HudPalette
     public static readonly Color Sage = FgFaint;
     public static readonly Color SageBright = FgDim;
 
-    public static StyleBoxHud Box(Color background, Color border, Color? accent = null, float chamfer = 0)
+    public static StyleBoxHud Box(Color background, Color border, float chamfer = 0)
     {
-        return new StyleBoxHud(background, border, accent) { Chamfer = chamfer };
+        return new StyleBoxHud(background, border) { Chamfer = chamfer };
     }
 }

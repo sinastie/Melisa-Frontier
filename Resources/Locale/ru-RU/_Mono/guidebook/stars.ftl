@@ -1,2 +1,2 @@
 guide-entry-stars = Звёздная система
-guide-entry-kyphrus = Кифрус
+guide-entry-kyphrus = Несущая

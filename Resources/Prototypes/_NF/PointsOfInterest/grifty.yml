@@ -11,7 +11,7 @@
 - type: pointOfInterest
   id: Grifty
   parent: [BasePOI, BaseRepairablePOI]
-  name: "Заправка Грифти" # LuaM: "Grifty's Gas n Grub" > "Заправка Грифти"
+  name: "Заправка «Последняя капля»" # LuaM: "Grifty's Gas n Grub" > "Заправка «Последняя капля»"
   minimumDistance: 6250
   maximumDistance: 8600
   spawnGroup: Scrapyard
@@ -24,7 +24,7 @@
 
 - type: gameMap
   id: Grifty
-  mapName: "Grifty's Gas n Grub"
+  mapName: 'Заправка «Последняя капля»' # LuaM: Grifty's Gas n Grub > Заправка «Последняя капля»
   mapPath: /Maps/_NF/POI/grifty.yml
   minPlayers: 0
   stations:
@@ -35,4 +35,4 @@
       stationProto: DeadDropRecordsFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: "Grifty's Gas n Grub"
+          mapNameTemplate: 'Заправка «Последняя капля»' # LuaM: Grifty's Gas n Grub > Заправка «Последняя капля»

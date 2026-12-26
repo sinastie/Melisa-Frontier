@@ -7,7 +7,7 @@
 - type: pointOfInterest
   id: Jupiter_HW
   parent: [BaseMobilePOI, BaseRepairablePOI]
-  name: 'Крейсер AN-474 «Юпитер»' # LuaM: 'PDV Jupiter Class Carrier' > 'Крейсер AN-474 «Юпитер»'
+  name: 'Крейсер ДМ-474 «Таран»' # LuaM: 'PDV Jupiter Class Carrier' > 'Крейсер ДМ-474 «Таран»'
   minimumDistance: 12000
   maximumDistance: 15000
   spawnGamePreset: [ MonoRogueTSFHyperwar ]
@@ -25,7 +25,7 @@
 
 - type: gameMap
   id: Jupiter_HW
-  mapName: 'Крейсер AN-474 «Юпитер»' # LuaM: 'PDV Jupiter' > 'Крейсер AN-474 «Юпитер»'
+  mapName: 'Крейсер ДМ-474 «Таран»' # LuaM: 'PDV Jupiter' > 'Крейсер ДМ-474 «Таран»'
   mapPath: /Maps/_Mono/Supercapitals/jupiter_hw.yml
   minPlayers: 0
   stations:
@@ -36,7 +36,7 @@
       stationProto: RecordsFrontierOutpostCargo
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Крейсер AN-474 «Юпитер»' # LuaM: 'PDV Jupiter Class Carrier' > 'Крейсер AN-474 «Юпитер»'
+          mapNameTemplate: 'Крейсер ДМ-474 «Таран»' # LuaM: 'PDV Jupiter Class Carrier' > 'Крейсер ДМ-474 «Таран»'
         - type: ExtraStationInformation
           icon: /Textures/_NF/Interface/Pirate/piratelogo.png
           stationSubtext: 'frontier-lobby-jupiter-subtext'

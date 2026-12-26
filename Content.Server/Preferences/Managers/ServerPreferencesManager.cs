@@ -117,6 +117,8 @@ namespace Content.Server.Preferences.Managers
                     profile = humanoid
                         .WithBankBalance(HumanoidCharacterProfile.DefaultBalance)
                         .WithPersistentData([], [], []); // Mono
+
+                profile = KeepTattoo(session, curPrefs, slot, (HumanoidCharacterProfile) profile); // LuaM
             }
 
             var profiles = new Dictionary<int, ICharacterProfile>(curPrefs.Characters)
@@ -128,7 +130,10 @@ namespace Content.Server.Preferences.Managers
             prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor);
 
             if (ShouldStorePrefs(session.Channel.AuthType))
+            {
                 await _db.SaveCharacterSlotAsync(userId, profile, slot);
+                await SaveTattoo(userId, curPrefs, slot, profile); // LuaM
+            }
         }
 
         private async void HandleDeleteCharacterMessage(MsgDeleteCharacter message)
@@ -180,6 +185,8 @@ namespace Content.Server.Preferences.Managers
                 {
                     await _db.SaveCharacterSlotAsync(userId, null, slot);
                 }
+
+                await SaveTattoo(userId, curPrefs, slot, null); // LuaM
             }
         }
 
@@ -298,7 +305,7 @@ namespace Content.Server.Preferences.Managers
                 return await _db.InitPrefsAsync(userId, HumanoidCharacterProfile.Random(), cancel);
             }
 
-            return prefs;
+            return await WithTattoos(userId, prefs); // LuaM
         }
 
         // LuaM-start
@@ -311,6 +318,8 @@ namespace Content.Server.Preferences.Managers
 
             var previous = data.Prefs;
             var prefs = await _db.GetPlayerPreferencesAsync(session.UserId, cancel);
+            if (prefs != null)
+                prefs = await WithTattoos(session.UserId, prefs);
             if (prefs == null || cancel.IsCancellationRequested ||
                 !_cachedPlayerPrefs.TryGetValue(session.UserId, out var current) || current != data ||
                 !ReferenceEquals(data.Prefs, previous) ||

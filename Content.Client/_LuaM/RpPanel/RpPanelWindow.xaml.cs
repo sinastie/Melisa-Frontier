@@ -683,19 +683,11 @@ public sealed partial class RpPanelWindow : DefaultWindow
             SeparationOverride = 8,
             MouseFilter = MouseFilterMode.Ignore,
         };
-        content.AddChild(new PanelContainer
-        {
-            MinWidth = 3,
-            VerticalExpand = true,
-            StyleClasses = { erp ? RpPanelStyles.AccentErp : harmful ? RpPanelStyles.AccentDanger : RpPanelStyles.Accent },
-            MouseFilter = MouseFilterMode.Ignore,
-        });
-
         var iconFrame = new PanelContainer
         {
             SetSize = new Vector2(40, 40),
             VerticalAlignment = VAlignment.Center,
-            StyleClasses = { RpPanelStyles.IconFrame },
+            StyleClasses = { erp ? RpPanelStyles.IconErp : harmful ? RpPanelStyles.IconDanger : RpPanelStyles.IconFrame },
             MouseFilter = MouseFilterMode.Ignore,
         };
         iconFrame.AddChild(new TextureRect

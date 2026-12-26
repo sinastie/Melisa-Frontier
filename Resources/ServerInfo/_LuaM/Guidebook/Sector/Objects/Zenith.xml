@@ -1,5 +1,5 @@
 <Document>
-# АСЗ СК-395 «Зенит»
+# АСЗ СК-395 «Часовой»
 
 Корабль из группы стартовых объектов с вооружением и корабельными системами.
 
@@ -11,7 +11,7 @@
 
 Объект может быть выбран при начале смены; он встречается не в каждом секторе. Ориентировочная область поиска — [bold]20–25 км от центра сектора[/bold].
 
-<GuideMap Map="/Maps/_Mono/POI/Dungeons/zenith_poi.yml" Name="АСЗ СК-395 «Зенит»"/>
+<GuideMap Map="/Maps/_Mono/POI/Dungeons/zenith_poi.yml" Name="АСЗ СК-395 «Часовой»"/>
 
 [textlink="Событийные корабли АСЗ" link="ColossusEventADSFleet"] · [textlink="Предтечи и АСЗ" link="ColossusPrecursors"]
 </Document>

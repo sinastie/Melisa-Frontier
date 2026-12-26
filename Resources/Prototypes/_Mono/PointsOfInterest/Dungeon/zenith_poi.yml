@@ -10,7 +10,7 @@
 - type: pointOfInterest
   id: Zenith
   parent: BaseMobilePOI
-  name: 'АСЗ СК-395 «Зенит»' # LuaM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Зенит»'
+  name: 'АСЗ СК-395 «Часовой»' # LuaM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Часовой»'
   minimumDistance: 20000
   maximumDistance: 25000
   spawnGroup: Optional
@@ -22,7 +22,7 @@
 
 - type: gameMap
   id: Zenith
-  mapName: 'АСЗ СК-395 «Зенит»' # LuaM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Зенит»'
+  mapName: 'АСЗ СК-395 «Часовой»' # LuaM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Часовой»'
   mapPath: /Maps/_Mono/POI/Dungeons/zenith_poi.yml
   minPlayers: 0
   stations:
@@ -33,7 +33,7 @@
       stationProto: StandardFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'АСЗ СК-395 «Зенит»' # LuaM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Зенит»'
+          mapNameTemplate: 'АСЗ СК-395 «Часовой»' # LuaM: 'ADS Zenith CK-395' > 'АСЗ СК-395 «Часовой»'
         - type: StationJobs
           availableJobs: {}
         - type: StationDeadDropHintExempt

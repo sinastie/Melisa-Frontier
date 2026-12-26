@@ -4,7 +4,7 @@
 
 - type: starType
   id: StarProteus
-  name: Протеус
+  name: Горнило
   shader: ProteusStar
   solarMass: 0.26
   color: '#FF7A0A'

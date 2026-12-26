@@ -4,7 +4,7 @@
 
 - type: starType
   id: StarPulsarRentgen
-  name: Даедалус
+  name: Метроном
   shader: RentgenPulsar
   solarMass: 0.62
   visualScale: 1.4

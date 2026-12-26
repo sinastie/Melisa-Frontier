@@ -1,0 +1,94 @@
+- type: tattooPattern
+  id: Solid
+  order: 0
+  rows:
+  - '#'
+
+- type: tattooPattern
+  id: Dots
+  order: 1
+  rows:
+  - '#...'
+  - '..+.'
+  - '..#.'
+  - '+...'
+
+- type: tattooPattern
+  id: Bands
+  order: 2
+  rows:
+  - '#'
+  - '#'
+  - '#'
+  - '.'
+  - '.'
+  - '+'
+  - '.'
+
+- type: tattooPattern
+  id: Scales
+  order: 3
+  rows:
+  - '...#..'
+  - '..#+#.'
+  - '.#+.+#'
+  - '#+...+'
+
+- type: tattooPattern
+  id: Hex
+  order: 4
+  rows:
+  - '..##....'
+  - '..##....'
+  - '.#..#...'
+  - '#....###'
+  - '#....###'
+  - '.#..#...'
+
+- type: tattooPattern
+  id: Chain
+  order: 5
+  rows:
+  - '.##.'
+  - '#..#'
+  - '#..#'
+  - '.##.'
+
+- type: tattooPattern
+  id: Tri
+  order: 6
+  rows:
+  - '#.......'
+  - '##.....#'
+  - '###...##'
+  - '####.###'
+  - '........'
+
+- type: tattooPattern
+  id: Waves
+  order: 7
+  rows:
+  - '..##....'
+  - '.#..#...'
+  - '#....#..'
+  - '......##'
+
+- type: tattooPattern
+  id: Brick
+  order: 8
+  rows:
+  - '########'
+  - '#.......'
+  - '#.......'
+  - '########'
+  - '....#...'
+  - '....#...'
+
+- type: tattooPattern
+  id: Net
+  order: 9
+  rows:
+  - '#...'
+  - '.#.#'
+  - '..#.'
+  - '.#.#'

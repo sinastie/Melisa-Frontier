@@ -1,5 +1,5 @@
 <Document>
-# Лаборатория Аномалий
+# Лаборатория искажений
 
 Исследовательский объект с оборудованием РНД.
 
@@ -11,7 +11,7 @@
 
 Объект размещается при начале смены. Ориентировочная область поиска — [bold]7–10.8 км от центра сектора[/bold].
 
-<GuideMap Map="/Maps/_Mono/POI/anomalouslab.yml" Name="Лаборатория Аномалий"/>
+<GuideMap Map="/Maps/_Mono/POI/anomalouslab.yml" Name="Лаборатория искажений"/>
 
 [textlink="Артефакты" link="ColossusArtifacts"] · [textlink="Аномалии" link="ColossusAnomalies"]
 </Document>
