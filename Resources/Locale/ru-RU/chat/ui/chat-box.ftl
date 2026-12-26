@@ -1,6 +1,8 @@
-hud-chatbox-info = { $talk-key } чтобы говорить, { $cycle-key } для переключения каналов.
+# LuaM
+hud-chatbox-info = { $talk-key } чтобы говорить, { $cycle-key } меняет канал.
 hud-chatbox-info-talk = { $talk-key } чтобы говорить.
-hud-chatbox-info-cycle = Нажмите здесь чтобы говорить, { $cycle-key } для переключения каналов.
+# LuaM
+hud-chatbox-info-cycle = Нажмите, чтобы говорить. { $cycle-key } меняет канал.
 hud-chatbox-info-unbound = Нажмите здесь чтобы говорить.
 hud-chatbox-select-name-prefixed = { $prefix } { $name }
 hud-chatbox-select-channel-Admin = Админ

@@ -206,8 +206,8 @@
                     </PanelContainer>
                 </BoxContainer>
 
-                <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalAlignment="Bottom" SeparationOverride="12">
-                    <BoxContainer Orientation="Vertical" SeparationOverride="0">
+                <BoxContainer Name="BottomBar" Orientation="Horizontal" HorizontalExpand="True" VerticalAlignment="Bottom" SeparationOverride="12">
+                    <BoxContainer Name="SectionsPanel" Orientation="Vertical" SeparationOverride="0">
                         <PanelContainer HorizontalAlignment="Left">
                             <PanelContainer.PanelOverride>
                                 <hud:StyleBoxTrapezoid BackgroundColor="#8D9CA7" BorderColor="#BCCAD4" CutTopRight="12" CutTopLeft="4"
@@ -258,7 +258,7 @@
                         </PanelContainer>
                     </BoxContainer>
 
-                    <BoxContainer Orientation="Horizontal" VerticalAlignment="Bottom" SeparationOverride="8">
+                    <WrapContainer Name="MediaRow" HorizontalAlignment="Left" VerticalAlignment="Bottom" SeparationOverride="8" CrossSeparationOverride="8">
                         <info:DevInfoBanner Name="DevInfoBanner" VerticalExpand="False" />
                         <PanelContainer>
                             <PanelContainer.PanelOverride>
@@ -276,7 +276,7 @@
                                                  Stretch="KeepAspectCentered"
                                                  HorizontalAlignment="Center" VerticalAlignment="Center" />
                                 </Button>
-                                <RichTextLabel Name="LobbySong" Access="Public" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4 0" />
+                                <RichTextLabel Name="LobbySong" Access="Public" MaxWidth="260" HorizontalAlignment="Center" VerticalAlignment="Center" Margin="4 0" />
                                 <Button Name="NextSongButton" Access="Public" StyleClasses="LuaMTechnovoidNav" Text="&gt;" MinSize="26 26"
                                         ToolTip="{Loc 'ui-lobby-song-next'}" />
                             </BoxContainer>
@@ -293,11 +293,11 @@
                                 <Button Name="NextBackgroundButton" Access="Public" StyleClasses="LuaMTechnovoidNav" Text="&gt;" MinSize="26 26" />
                             </BoxContainer>
                         </PanelContainer>
-                    </BoxContainer>
+                    </WrapContainer>
 
                     <Control HorizontalExpand="True" />
 
-                    <PanelContainer VerticalAlignment="Bottom" MinWidth="390">
+                    <PanelContainer Name="ConnectPanel" VerticalAlignment="Bottom" MinWidth="390">
                         <PanelContainer.PanelOverride>
                             <hud:StyleBoxTrapezoid BackgroundColor="#11171DE6" BorderColor="#394B58E6" InnerColor="#1F2B3494"
                                                    TopHighlightColor="#5A7587B0" CutTopLeft="16" CutBottomRight="8" Double="True"

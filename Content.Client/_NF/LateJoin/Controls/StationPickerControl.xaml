@@ -59,9 +59,9 @@
                               VerticalExpand="True"
                               HorizontalExpand="True"
                               Margin="20">
-                    <Label Name="StationName"
+                    <RichTextLabel Name="StationName"
                            HorizontalExpand="True"
-                           StyleClasses="FancyWindowTitle"/>
+                           StyleClasses="FancyWindowTitle"/> <!-- LuaM -->
                     <RichTextLabel Name="StationDescription"/>
                 </BoxContainer>
                         </PanelContainer>

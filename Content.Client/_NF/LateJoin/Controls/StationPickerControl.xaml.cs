@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Client._LuaM.UserInterface.Hud; // LuaM
 using Content.Client._NF.LateJoin.Interfaces;
 using Content.Client._NF.LateJoin.ListItems;
 using Content.Client.Lobby;
@@ -61,7 +62,7 @@ public sealed partial class StationPickerControl : PickerControl
             }
         }
 
-        StationName.Text = _lastSelectedStation?.StationName ?? "";
+        StationName.SetMessage(_lastSelectedStation?.StationName ?? "", HudPalette.Fg); // LuaM
         StationDescription.Text = _lastSelectedStation?.StationDescription ?? "";
     }
 

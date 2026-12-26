@@ -141,6 +141,8 @@ public static class HudThemeStyles
         rules.Add(Element<Label>().Class("FancyWindowTitle")
             .Prop(Label.StylePropertyFont, LobbyHudStyles.UiFont(res, 13))
             .Prop(Label.StylePropertyFontColor, HudPalette.Fg));
+        rules.Add(Element<RichTextLabel>().Class("FancyWindowTitle")
+            .Prop(Label.StylePropertyFont, LobbyHudStyles.UiFont(res, 13)));
         foreach (var cls in new[] { DefaultWindow.StyleClassWindowTitle, WindowTitleClass })
         {
             rules.Add(Element<Label>().Class(cls)

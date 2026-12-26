@@ -38,6 +38,9 @@ public sealed partial class LobbyGui
     private const float TerminalMaxShare = 0.34f;
     private const float RoundRowMin = 84;
     private const float RoundRowMax = 156;
+    private const float BarGap = 12;
+    private const float MediaGap = 8;
+    private const float TerminalBottom = 74;
 
     private void HideBannerDuplicates()
     {
@@ -72,6 +75,7 @@ public sealed partial class LobbyGui
             _fitTimer = 0.5f;
             _fitWidth = Width;
             FitTerminal();
+            FitBottomBar();
         }
 
         UpdateDeployStatus();
@@ -99,6 +103,28 @@ public sealed partial class LobbyGui
         {
             NewsBox.SetHeight = height;
         }
+    }
+
+    private void FitBottomBar()
+    {
+        var room = BottomBar.Width - SectionsPanel.DesiredSize.X - BarGap;
+        if (!DefaultState.Visible || room <= 0)
+            return;
+
+        var media = 0f;
+        foreach (var child in MediaRow.Children)
+        {
+            if (child.Visible)
+                media += child.DesiredSize.X + MediaGap;
+        }
+
+        ConnectPanel.Visible = media + BarGap * 2 + ConnectPanel.MinWidth <= room;
+        if (MathF.Abs(MediaRow.MaxWidth - room) > 1)
+            MediaRow.MaxWidth = room;
+
+        var bottom = MathF.Max(TerminalBottom, MediaRow.DesiredSize.Y + BarGap);
+        if (MathF.Abs(RightSide.Margin.Bottom - bottom) > 1)
+            RightSide.Margin = new Thickness(0, 0, 0, bottom);
     }
 
     private HudStatus? _deployStatus;

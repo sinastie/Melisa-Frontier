@@ -2,8 +2,8 @@
                 Access="Public"
                 Margin="0 2 0 2"
                 MaxWidth="360"
-                SetHeight="80"
-                HorizontalExpand="True">
+                MinHeight="80"
+                HorizontalExpand="True"> <!-- LuaM: MinHeight -->
 
     <Button Name="StationButton"
             Access="Public"
@@ -22,9 +22,9 @@
 
             <BoxContainer Orientation="Vertical" Margin="5 0 0 0" VerticalAlignment="Center">
 
-                <Label Name="StationName"
+                <RichTextLabel Name="StationName"
                     HorizontalExpand="True"
-                    StyleClasses="FancyWindowTitle"/>
+                    StyleClasses="FancyWindowTitle"/> <!-- LuaM -->
 
                 <RichTextLabel Name="StationSubtext"/>
             </BoxContainer>
