@@ -2,15 +2,11 @@ using System.Numerics;
 using Content.Client._LuaM.Tattoo.Canvas;
 using Content.Client._LuaM.UserInterface.Hud;
 using Robust.Client.Graphics;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
-using Color = Robust.Shared.Maths.Color;
 
 namespace Content.Client._LuaM.Tattoo.Studio;
 
 public sealed partial class TattooStage
 {
-    private const int CursorSide = 32;
     private const float Shiver = 1.2f;
     private const float Leaning = MathF.PI / 4f;
 
@@ -18,16 +14,8 @@ public sealed partial class TattooStage
     private static readonly Color Steel = Color.FromHex("#8A969B");
     private static readonly Color Chalk = Color.FromHex("#E8E3D8");
 
-    private static ICursor? _blank;
-
     private readonly Random _random = new();
     private readonly List<Vector2> _tris = new();
-
-    private static ICursor Blank()
-    {
-        using var image = new Image<Rgba32>(CursorSide, CursorSide);
-        return IoCManager.Resolve<IClyde>().CreateCursor(image, Vector2i.Zero);
-    }
 
     private void DrawTool(DrawingHandleScreen handle)
     {
@@ -45,10 +33,7 @@ public sealed partial class TattooStage
                 handle.DrawRect(DotBox(mark.Dot.X, mark.Dot.Y), mark.Shut ? HudPalette.Bad.WithAlpha(0.25f) : _canvas.Ink.WithAlpha(mark.Speck.Tone * 0.85f));
         }
         else if (Reaching || _canvas.Held)
-        {
-            DrawHand(handle, mouse);
             return;
-        }
         else if (_canvas.Tool is TattooTool.Brush or TattooTool.Eraser)
             DrawBrush(handle, Dot(mouse));
 
@@ -117,31 +102,6 @@ public sealed partial class TattooStage
         Slab(handle, at, -1f, -18f, 2f, 18f, HudPalette.Cream, Leaning);
         Slab(handle, at, -5f, -27f, 10f, 10f, HudPalette.Background, Leaning);
         Slab(handle, at, -4f, -26f, 8f, 8f, HudPalette.Fg, Leaning);
-    }
-
-    private void DrawHand(DrawingHandleScreen handle, Vector2 at)
-    {
-        if (_drag == TattooDrag.Haul)
-        {
-            Finger(-7f, -7f, 4f, 6f);
-            Finger(-3f, -8f, 4f, 7f);
-            Finger(1f, -7f, 4f, 6f);
-            Finger(5f, -5f, 3f, 5f);
-            Finger(-7f, -3f, 15f, 11f);
-            return;
-        }
-        Finger(-7f, -13f, 4f, 12f);
-        Finger(-3f, -16f, 4f, 15f);
-        Finger(1f, -14f, 4f, 13f);
-        Finger(5f, -11f, 4f, 10f);
-        Finger(-11f, -3f, 5f, 8f);
-        Finger(-7f, -3f, 16f, 13f);
-
-        void Finger(float x, float y, float width, float height)
-        {
-            Slab(handle, at, x, y, width, height, HudPalette.Background);
-            Slab(handle, at, x + 1f, y + 1f, width - 2f, height - 2f, HudPalette.Cream);
-        }
     }
 
     private void Slab(DrawingHandleScreen handle, Vector2 at, float x, float y, float width, float height, Color color, float lean = 0f)

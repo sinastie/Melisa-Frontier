@@ -139,9 +139,9 @@ public sealed partial class TattooStage
 
     public void Follow()
     {
-        var cursor = Over && !_canvas.Busy ? _blank : null;
-        if (CustomCursorShape != cursor)
-            CustomCursorShape = cursor;
+        var shape = _canvas.Held ? CursorShape.Move : Over && Reaching && !_canvas.Busy ? CursorShape.Hand : CursorShape.Arrow;
+        if (DefaultCursorShape != shape)
+            DefaultCursorShape = shape;
         if (!_stirred)
             return;
         _stirred = false;
