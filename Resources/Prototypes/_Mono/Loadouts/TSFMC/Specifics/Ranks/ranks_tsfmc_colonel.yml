@@ -7,7 +7,7 @@
 
 - type: loadout
   id: TsfmcRankO6
-  name: Начальник экспедиции # LuaM: TSFMC O-6 (COL) > Начальник экспедиции
+  name: Регент # LuaM: TSFMC O-6 (COL) > Регент
   components:
   - type: ChatRank
     rank: tsf-o6

@@ -31,6 +31,7 @@
   roles:
   - MMCLiason
   - MMCSecurity
+  - MMCResearcher # LuaM
   - MMCEmployee
   primary: false
 

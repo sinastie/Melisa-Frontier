@@ -42,7 +42,7 @@ public sealed class GuidebookImplantTests
                 "Max-Tac mantis blades are researched and printed by the TSF.");
             Assert.That(implants.SelectMany(e => e.Offers).Any(o => o.Method == "fabricator"), Is.True);
             Assert.That(implants.Single(e => e.PrototypeId == "MindShieldImplant").Offers
-                .Any(o => o.SourceId == "role:DeliveryCourier"), Is.True, "A real civilian lobby role supplies this implant.");
+                .Any(o => o.SourceId == "role:Deputy"), Is.True, "A real lobby role supplies this implant.");
             foreach (var entry in implants)
                 TestContext.Out.WriteLine("IMPLANT " + entry.PrototypeId + " | " + string.Join("; ", entry.Offers.Select(o => o.SourceName).Distinct()));
             Assert.That(entities.EntityCount, Is.EqualTo(before));

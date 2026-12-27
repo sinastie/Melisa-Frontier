@@ -10,5 +10,5 @@ ent-ClothingEyesBallisticGogglesOrange = оранжевые баллистиче
     .desc = Баллистические очки с оранжевыми линзами и чипом сканирования состояния.
 ent-ClothingEyesBallisticGlassesOrange = оранжевые баллистические очки-линзы
     .desc = Баллистические очки с оранжевыми линзами и чипом сканирования состояния.
-ent-ClothingEyesTSFOfficerGlasses = очки начальника экспедиции
+ent-ClothingEyesTSFOfficerGlasses = очки регента
     .desc = Высокотехнологичный головной дисплей для руководства экспедиции Альянса.

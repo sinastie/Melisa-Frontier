@@ -34325,60 +34325,20 @@ entities:
     - type: Transform
       pos: 42.5,14.5
       parent: 1
-  - uid: 5087
-    components:
-    - type: Transform
-      pos: 40.5,14.5
-      parent: 1
-  - uid: 5088
-    components:
-    - type: Transform
-      pos: 40.5,13.5
-      parent: 1
   - uid: 5089
     components:
     - type: Transform
       pos: 37.5,3.5
-      parent: 1
-  - uid: 5090
-    components:
-    - type: Transform
-      pos: 37.5,2.5
       parent: 1
   - uid: 5091
     components:
     - type: Transform
       pos: 40.5,2.5
       parent: 1
-  - uid: 5092
-    components:
-    - type: Transform
-      pos: 40.5,3.5
-      parent: 1
-  - uid: 5093
-    components:
-    - type: Transform
-      pos: 19.5,5.5
-      parent: 1
-  - uid: 5094
-    components:
-    - type: Transform
-      pos: 20.5,11.5
-      parent: 1
-  - uid: 5095
-    components:
-    - type: Transform
-      pos: -40.5,12.5
-      parent: 1
   - uid: 5096
     components:
     - type: Transform
       pos: -29.5,13.5
-      parent: 1
-  - uid: 5097
-    components:
-    - type: Transform
-      pos: -38.5,17.5
       parent: 1
   - uid: 5098
     components:
@@ -34411,6 +34371,48 @@ entities:
     components:
     - type: Transform
       pos: -4.5,3.5
+      parent: 1
+- proto: SpawnPointMMCResearcher
+  entities:
+  - uid: 5087
+    components:
+    - type: Transform
+      pos: 40.5,14.5
+      parent: 1
+  - uid: 5088
+    components:
+    - type: Transform
+      pos: 40.5,13.5
+      parent: 1
+  - uid: 5090
+    components:
+    - type: Transform
+      pos: 37.5,2.5
+      parent: 1
+  - uid: 5092
+    components:
+    - type: Transform
+      pos: 40.5,3.5
+      parent: 1
+  - uid: 5093
+    components:
+    - type: Transform
+      pos: 19.5,5.5
+      parent: 1
+  - uid: 5094
+    components:
+    - type: Transform
+      pos: 20.5,11.5
+      parent: 1
+  - uid: 5095
+    components:
+    - type: Transform
+      pos: -40.5,12.5
+      parent: 1
+  - uid: 5097
+    components:
+    - type: Transform
+      pos: -38.5,17.5
       parent: 1
 - proto: SpawnPointMMCSecurity
   entities:

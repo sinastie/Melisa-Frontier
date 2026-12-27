@@ -23,4 +23,4 @@ ent-AirlockMieyoGlassLockedSecurity = { ent-AirlockMieyoGlass }
     .suffix = Агенты Мелисы, Закрыт
 ent-AirlockMieyoGlassLockedLiason = { ent-AirlockMieyoGlass }
     .desc = { ent-AirlockMieyoGlass.desc }
-    .suffix = Координатор Мелисы, Закрыт
+    .suffix = Куратор Мелисы, Закрыт

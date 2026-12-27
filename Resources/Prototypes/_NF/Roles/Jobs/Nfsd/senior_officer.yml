@@ -24,7 +24,7 @@
   access:
   - Armory
   - Sergeant
-  - Bailiff
+  # - Bailiff # LuaM: the commander keeps it
   # - Medical # LuaM: the Colossus medbay
   - Chemistry
   - TsfmcEngineering
@@ -60,3 +60,4 @@
 #    - ShipVoucherNfsdSergeant # Mono
     - RadioHandheldNF # Mono
     - BookTSFSOP
+    - AppraisalTool # LuaM

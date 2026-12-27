@@ -53,7 +53,7 @@
             PirateFirstMate: [ -1, -1]
             PDVDenasvar: [ -1, -1] #Mono
             Pirate: [ -1, -1]
-            PDVInfiltrator: [ -1, -1] # Mono]
+            # LuaM: PDVInfiltrator: [ -1, -1], the role is closed
             TsfBorg: [ -1, -1 ]
             PdvBorg: [ -1, -1 ]
             # Prisoner: [ -1, -1] # Mono

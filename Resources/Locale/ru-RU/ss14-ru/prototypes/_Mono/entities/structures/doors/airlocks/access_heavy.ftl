@@ -12,4 +12,4 @@ ent-AirlockHeavyMieyoLocked = { ent-AirlockHeavyCommand }
     .suffix = Агенты Мелисы, Закрыт
 ent-AirlockHeavyMieyoLiasonLocked = { ent-AirlockHeavyMieyoLocked }
     .desc = { ent-AirlockHeavyMieyoLocked.desc }
-    .suffix = Координатор Мелисы, Закрыт
+    .suffix = Куратор Мелисы, Закрыт

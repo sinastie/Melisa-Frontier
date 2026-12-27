@@ -50,7 +50,8 @@
           availableJobs:
             MMCLiason: [ 1, 1 ]
             MMCSecurity: [ 2, 2 ] # LuaM: 5 > 2
-            MMCEmployee: [ 5, 5 ] # LuaM: -1 > 5
+            MMCResearcher: [ 4, 4 ] # LuaM
+            MMCEmployee: [ 3, 3 ] # LuaM: -1 > 3
           tags:
           - MieyoLiason
         - type: StationDeadDropHintExempt

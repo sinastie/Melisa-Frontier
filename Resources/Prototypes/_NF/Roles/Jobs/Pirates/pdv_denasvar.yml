@@ -20,10 +20,10 @@
   playTimeTracker: JobPDVDenasvar
   requirements:
     - !type:OverallPlaytimeRequirement
-      time: 72000 # 20 hours # mono
+      time: 36000 # LuaM: 72000 > 36000, 10 hours, the main soldiers of the faction
     - !type:RoleTimeRequirement
       role: JobPirate
-      time: 36000 # 10 hours
+      time: 14400 # LuaM: 36000 > 14400, 4 hours
     - !type:TraitsRequirement # The trait doesn't do anything if you're PDV anyways, but this is 1 step closer to letting it actually give you points
       inverted: true
       traits:
@@ -41,7 +41,7 @@
   setPreference: true
   access:
   - Pirate
-  - PDVCommand
+  # - PDVCommand # LuaM: the squad commander keeps it
   - Mercenary
   accessGroups:
   - GeneralAccess
@@ -72,7 +72,7 @@
 - type: startingGear
   id: PDVDenasvarGear
   equipment:
-    ears: ClothingHeadsetAltVanguardCommand
+    ears: ClothingHeadsetAltFreelancer # LuaM: ClothingHeadsetAltVanguardCommand > ClothingHeadsetAltFreelancer
     #belt: ClothingBeltUtility
     pocket1: BasePirateUplinkPirateCrew
     #pocket2: AppraisalTool

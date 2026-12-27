@@ -1,4 +1,4 @@
-ent-RubberStampSr = штамп управляющего порта
+ent-RubberStampSr = штамп смотрящего Централа
     .desc = { ent-RubberStampHop.desc }
 ent-RubberStampPsychologist = штамп психолога
     .suffix = НЕ МАППИТЬ

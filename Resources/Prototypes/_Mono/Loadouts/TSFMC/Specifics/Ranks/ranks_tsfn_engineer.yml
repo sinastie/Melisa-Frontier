@@ -1,6 +1,6 @@
 - type: loadout
   id: TsfnEngineerRankW1
-  name: Бортинженер # LuaM: TSFN W1 (WO) > Бортинженер
+  name: Техник # LuaM: TSFN W1 (WO) > Техник
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnEngineerWO
@@ -19,7 +19,7 @@
 
 - type: loadout
   id: TsfnEngineerRankW2
-  name: Старший бортинженер # LuaM: TSFN W2 (CWO2) > Старший бортинженер
+  name: Старший техник # LuaM: TSFN W2 (CWO2) > Старший техник
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfnEngineerCWO2

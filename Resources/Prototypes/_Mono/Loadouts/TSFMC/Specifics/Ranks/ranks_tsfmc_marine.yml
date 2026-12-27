@@ -7,7 +7,7 @@
 
 - type: loadout
   id: TsfmcRankE2
-  name: Изыскатель 3 разряда # LuaM: TSFMC E-2 (PFC) > Изыскатель 3 разряда
+  name: Солдат 3 разряда # LuaM: TSFMC E-2 (PFC) > Солдат 3 разряда
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfmcMarinePfc
@@ -17,7 +17,7 @@
 
 - type: loadout
   id: TsfmcRankE3
-  name: Изыскатель 2 разряда # LuaM: TSFMC E-3 (LCPL) > Изыскатель 2 разряда
+  name: Солдат 2 разряда # LuaM: TSFMC E-3 (LCPL) > Солдат 2 разряда
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfmcMarineLCpl
@@ -27,7 +27,7 @@
 
 - type: loadout
   id: TsfmcRankE4
-  name: Изыскатель 1 разряда # LuaM: TSFMC E-4 (CPL) > Изыскатель 1 разряда
+  name: Солдат 1 разряда # LuaM: TSFMC E-4 (CPL) > Солдат 1 разряда
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfmcMarineCpl
@@ -37,7 +37,7 @@
 
 - type: loadout
   id: TsfmcRankE5Timelock20Hr
-  name: Ведущий изыскатель # LuaM: TSFMC E-5 (SGT) > Ведущий изыскатель
+  name: Ведущий солдат # LuaM: TSFMC E-5 (SGT) > Ведущий солдат
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfmcMarineSgt

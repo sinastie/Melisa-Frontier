@@ -1,6 +1,6 @@
 ent-UndeterminedVoidsuitEngineer = селектор инженерного скафандра
     .desc = Маленький пульт, использующий блюспейс-технологию для доставки выбранного скафандра.
-ent-UndeterminedVoidsuitHeadOfSecurity = селектор скафандра управляющего порта
+ent-UndeterminedVoidsuitHeadOfSecurity = селектор скафандра смотрящего Централа
     .desc = { ent-UndeterminedVoidsuitEngineer.desc }
 ent-UndeterminedVoidsuitParamedic = селектор пустотного скафандра парамедика
     .desc = { ent-UndeterminedVoidsuitEngineer.desc }

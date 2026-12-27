@@ -1,0 +1,148 @@
+- type: job
+  id: MMCResearcher
+  name: job-name-mmc-researcher
+  description: job-description-mmc-researcher
+  playTimeTracker: JobMMCResearcher
+  requirements:
+  - !type:OverallPlaytimeRequirement
+    time: 14400
+  - !type:TraitsRequirement
+    inverted: true
+    traits:
+    - Heretic
+    - FederationWanted
+  startingGear: MMCResearcherGear
+  alwaysUseSpawner: true
+  hideConsoleVisibility: true
+  icon: "JobIconMMCResearcher"
+  supervisors: job-supervisors-mmc-liason
+  assignedCompany: MMC
+  canBeAntag: false
+  weight: 20
+  displayWeight: 20
+  accessGroups:
+  - GeneralAccess
+  access:
+  - Mieyo
+  guides:
+  - ColossusMMCRoles
+  special:
+  - !type:AddImplantSpecial
+    implants: [ MieyoTrackingImplant ]
+  - !type:AddComponentSpecial
+    components:
+    - type: NpcFactionMember
+      factions:
+      - MMC
+    - type: ChatRank
+      rank: mmc-researcher
+
+- type: startingGear
+  id: MMCResearcherGear
+  storage:
+    back:
+    - RadioHandheldNF
+    - NodeScanner
+    - AnomalyScanner
+
+- type: playTimeTracker
+  id: JobMMCResearcher
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconMMCResearcher
+  icon:
+    sprite: /Textures/_LuaM/Interface/Misc/job_icons.rsi
+    state: mmc_researcher
+  jobName: job-name-mmc-researcher
+
+- type: loadout
+  id: MieyoResearcherPDA
+  equipment:
+    id: MieyoResearcherPDA
+
+- type: loadoutGroup
+  id: MieyoResearcherPDA
+  name: loadout-group-contractor-id
+  hidden: true
+  loadouts:
+  - MieyoResearcherPDA
+  fallbacks:
+  - MieyoResearcherPDA
+
+- type: loadoutGroup
+  id: MMCResearcherOuterClothing
+  name: loadout-group-contractor-outerclothing
+  minLimit: 0
+  loadouts:
+  - RegularLabCoat
+  - ScienceLabCoat
+  subgroups:
+  - MMCOuterClothing
+
+- type: roleLoadout
+  id: JobMMCResearcher
+  groups:
+  - MelisaBra
+  - MelisaPants
+  - MelisaSocks
+  - MMCMercenaryHead
+  - MercenaryNeck
+  - MMCEmployeeJumpsuit
+  - MMCMercenaryGloves
+  - MMCEmployeeBackpack
+  - MMCResearcherOuterClothing
+  - MMCEmployeeShoes
+  - MMCMercenaryFace
+  - MMCMercenaryGlasses
+  - MMCEmployeeBelt
+  - MMCEmployeeEars
+  - MercenaryBalaclava
+  - ContractorEncryptionKey
+  - ContractorBoxSurvival
+  - MieyoResearcherPDA
+  - ContractorWallet
+  - ContractorCartridge
+  - ContractorImplanter
+  - ContractorUtility
+  - ContractorFun
+  - ContractorTrinkets
+  - ContractorBureaucracy
+  - NFSpeciesSpecific
+  - ContractorArmorPlates
+  - MieyoSidearm
+  - MieyoSidearmAmmo
+
+- type: entity
+  parent: MieyoEmployeeIDCard
+  id: MieyoResearcherIDCard
+  name: MMC field researcher ID card
+  components:
+  - type: PresetIdCard
+    job: MMCResearcher
+  - type: Sprite
+    sprite: _Mono/Objects/Misc/id_cards.rsi
+    layers:
+    - state: mieyobase
+    - sprite: Objects/Misc/id_cards.rsi
+      state: idscientist
+
+- type: entity
+  parent: MieyoEmployeePDA
+  id: MieyoResearcherPDA
+  name: MMC field researcher PDA
+  components:
+  - type: Pda
+    id: MieyoResearcherIDCard
+
+- type: entity
+  id: SpawnPointMMCResearcher
+  parent: SpawnPointJobBase
+  name: MMC field researcher
+  components:
+  - type: SpawnPoint
+    job_id: MMCResearcher
+  - type: Sprite
+    sprite: _NF/Markers/jobs.rsi
+    layers:
+    - state: green

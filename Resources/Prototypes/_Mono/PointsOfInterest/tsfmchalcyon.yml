@@ -78,8 +78,8 @@
             Sheriff: [ 1, 1 ]
             Bailiff: [1, 1 ]
             # TsfMarsoc: [ 1, 1 ] # LuaM # Commented by LuaM: the MARSOC role is disabled
-            SeniorOfficer: [ 3, 3 ] # Mono
-            Brigmedic: [ 2, 2 ] # Mono
+            SeniorOfficer: [ 1, 1 ] # LuaM: 3 > 1
+            Brigmedic: [ 3, 3 ] # LuaM: 2 > 3
             Deputy: [ -1, -1 ] # Mono
             TsfEngineer: [ 2, 2 ]
             TsfBorg: [ 2, 2 ]
@@ -151,7 +151,7 @@
             Sheriff: [ 1, 1 ]
             # TsfMarsoc: [ 3, 3 ] # Commented by LuaM: the MARSOC role is disabled
             Bailiff: [ 3, 3 ]
-            SeniorOfficer: [ 6, 6 ] # Mono
+            SeniorOfficer: [ 1, 1 ] # LuaM: 6 > 1
             Brigmedic: [ 4, 4 ] # Mono
             Deputy: [ -1, -1 ] # Mono
             TsfEngineer: [ 4, 4 ]

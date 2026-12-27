@@ -1,7 +1,7 @@
 <Document>
 # Командный корабль «Вербена»
 
-Командный корабль и рабочий узел [textlink="Мелисы" link="LuaMLoreMMC"]: исследования, производство компонентов, приём заявок и снабжение экипажа. Здесь появляются координатор, агенты и техники узла.
+Командный корабль и рабочий узел [textlink="Мелисы" link="LuaMLoreMMC"]: исследования, производство компонентов, приём заявок и снабжение экипажа. Здесь появляются куратор, агенты, полевые сотрудники и техники.
 
 <GuideEntityCards><GuideTexture Entity="ComputerCargoBounty" Powered="true" Caption="auto"/><GuideTexture Entity="ComputerResearchAndDevelopment" Powered="true" Caption="auto"/></GuideEntityCards>
 

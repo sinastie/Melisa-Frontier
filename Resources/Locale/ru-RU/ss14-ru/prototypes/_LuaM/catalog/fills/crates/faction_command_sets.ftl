@@ -1,6 +1,6 @@
-﻿ent-CrateTsfColonelSetFilled = Набор начальника экспедиции
-    .desc = Личное снаряжение начальника экспедиции из резервов флагмана.
+﻿ent-CrateTsfColonelSetFilled = Набор регента
+    .desc = Личное снаряжение регента из резервов флагмана.
     .suffix = Заполненный
-ent-CratePdvCommanderSetFilled = Набор коменданта
-    .desc = Личное снаряжение коменданта Дамаса.
+ent-CratePdvCommanderSetFilled = Набор капитана
+    .desc = Личное снаряжение капитана Дамаса.
     .suffix = Заполненный

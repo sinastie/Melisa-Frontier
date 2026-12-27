@@ -1,4 +1,4 @@
-department-Frontier-description = Работа на аванпосте.
+department-Frontier-description = Держите Централ: порядок, интересы и слово хаба, с которым считаются все.
 department-Antag-description = Гангстерская жизнь.
 department-NF-description = Сделайте свой вклад в помощь сектору и его обитателям.
 department-NFAntag-description = Подрывайте работу корпораций в секторе и будьте помехой для общества.

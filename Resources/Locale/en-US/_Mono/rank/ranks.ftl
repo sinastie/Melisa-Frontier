@@ -85,6 +85,7 @@ vg-commander = Commander
 
 ### MMC ranks
 mmc-employee = Employee
+mmc-researcher = Field Researcher
 mmc-security = Corporate Security
 mmc-asset-security = Asset Security
 mmc-asset-security-senior = Senior Asset Security

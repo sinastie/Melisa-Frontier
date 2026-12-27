@@ -24,7 +24,7 @@
   weight: 20
   displayWeight: 20
   assignedCompany: PDV
-  setPreference: true
+  setPreference: false # LuaM: the role is closed
   access:
   - Pirate
   - Mercenary

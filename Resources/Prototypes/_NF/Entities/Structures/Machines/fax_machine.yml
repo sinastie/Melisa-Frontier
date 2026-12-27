@@ -34,7 +34,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: 'Централ, управляющий порта' # LuaM: Colonial Outpost SR > Централ, управляющий порта
+    name: 'Централ, смотрящий Централа' # LuaM: Colonial Outpost SR > Централ, смотрящий Централа
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -199,7 +199,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: '«Инициатива», начальник экспедиции' # LuaM: TSFMC Outpost Colonel > «Инициатива», начальник экспедиции
+    name: '«Инициатива», регент' # LuaM: TSFMC Outpost Colonel > «Инициатива», регент
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]

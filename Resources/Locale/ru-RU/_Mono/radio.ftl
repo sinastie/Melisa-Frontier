@@ -6,4 +6,4 @@ chat-radio-remnants = Предтеч
 chat-radio-monolithic = Монолит
 chat-radio-viper = Вайпер
 chat-radio-mieyo = Мелиса
-chat-radio-mieyo-command = Координаторы Мелисы
+chat-radio-mieyo-command = Кураторы Мелисы

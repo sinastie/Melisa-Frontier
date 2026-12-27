@@ -1,13 +1,13 @@
 - type: loadout
   id: TsfmcRankE4FTL
-  name: Изыскатель 1 разряда # LuaM: TSFMC E-4 (CPL) > Изыскатель 1 разряда
+  name: Солдат 1 разряда # LuaM: TSFMC E-4 (CPL) > Солдат 1 разряда
   components:
   - type: ChatRank
     rank: tsf-e4
 
 - type: loadout
   id: TsfmcRankE5FTL
-  name: Ведущий изыскатель # LuaM: TSFMC E-5 (SGT) > Ведущий изыскатель
+  name: Ведущий солдат # LuaM: TSFMC E-5 (SGT) > Ведущий солдат
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfmcFTLSgt
@@ -17,7 +17,7 @@
 
 - type: loadout
   id: TsfmcRankE6FTL
-  name: Старший изыскатель # LuaM: TSFMC E-6 (SSGT) > Старший изыскатель
+  name: Экспедитор # LuaM: TSFMC E-6 (SSGT) > Экспедитор
   effects:
   - !type:GroupLoadoutEffect
     proto: TsfmcFTLSSgt

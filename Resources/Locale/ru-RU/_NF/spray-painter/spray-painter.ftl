@@ -15,8 +15,8 @@ spray-painter-style-locker-nfsd-copper = Альянс (бронза)
 spray-painter-style-locker-nfsd-silver = Альянс (серебро)
 spray-painter-style-locker-nfsd-brigmedic = Альянс (врач)
 spray-painter-style-locker-nfsd-gold = Альянс (золото)
-spray-painter-style-locker-nfsd-sheriff = Альянс (начальник экспедиции)
-spray-painter-style-locker-station-representative = Управляющий порта
+spray-painter-style-locker-nfsd-sheriff = Альянс (регент)
+spray-painter-style-locker-station-representative = Смотрящий Централа
 spray-painter-style-locker-fsb = FSB
 
 spray-painter-style-closet-internals = аварийный (универсальные)

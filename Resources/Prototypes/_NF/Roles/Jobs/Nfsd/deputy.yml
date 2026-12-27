@@ -13,7 +13,7 @@
       - FederationWanted # LuaM
   startingGear: DeputyGear
   icon: JobIconDeputy
-  supervisors: job-supervisors-sergeant
+  supervisors: job-supervisors-bailiff # LuaM: job-supervisors-sergeant > job-supervisors-bailiff
   weight: 130
   displayWeight: 40
   assignedCompany: TSF

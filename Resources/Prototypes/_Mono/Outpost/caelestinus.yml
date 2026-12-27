@@ -15,6 +15,11 @@
         readOnly: true # mono
       - type: Company # LuaM: faction outpost
         companyName: Colonial
+      - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
+        radius: 500
+        color: "#37946e"
+        fillAlpha: 0.15
+        outlineAlpha: 0.35
       - type: StationCargoOrderDatabase
         capacity: 240 # has to be large to compensate for playerbase
       - type: TradeCrateDestination
@@ -24,7 +29,7 @@
       - type: CyberpsychosisBlocker # LuaM: no cyberpsychosis on the station
       - type: NebulaWeatherExclusion # LuaM: no hazardous nebulae near the station
       - type: VesselInfo
-        description: "Это одно из самых цивилизованных мест в секторе. Здесь безопасно. Почти." # LuaM: "The closest thing to civilization in this sector. You almost feel safe." > "Это одно из самых цивилизованных мест в секторе. Здесь безопасно. Почти."
+        description: "Единственный безопасный хаб Техновойда. Порядок здесь держит сам Централ, и с ним приходится считаться всем." # LuaM: "The closest thing to civilization in this sector. You almost feel safe." > translated
       components:
         - type: StationNameSetup
           mapNameTemplate: '«Централ»' # LuaM: 'Caelestinus Central' > '«Централ»'
@@ -47,8 +52,8 @@
             StationRepresentative: [ 1, 1 ]
             #StationTrafficController: [ 2, 2 ]
             SecurityGuard: [ 6, 6 ] # LuaM: 3, 3 > 6, 6
-            CCServiceWorker: [ 2, 2 ] # LuaM: returned after the upstream removal
-            DeliveryCourier: [ 4, 4 ] # LuaM
+            # CCServiceWorker: [ 2, 2 ] # LuaM: the role is closed
+            # DeliveryCourier: [ 4, 4 ] # LuaM: the role is closed
             #NFJanitor: [ 2, 2 ]
             #MailCarrier: [ 2, 2 ]
             # DirectorOfCare: [ 1, 1 ] # Commented by LuaM

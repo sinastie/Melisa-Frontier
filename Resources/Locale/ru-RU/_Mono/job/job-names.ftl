@@ -9,7 +9,7 @@ job-name-ussp-rifleman = Стрелок Коалиции
 job-name-md-medic = Парамедик
 
 # MARK: ТСФ
-job-name-tsf-engineer = Бортинженер
+job-name-tsf-engineer = Техник
 job-name-tsf-borg = Киборг экспедиции
 job-name-tsf-civilian = Подрядчик Альянса
 
@@ -23,10 +23,11 @@ job-name-vg-infanteer = Пехотинец «Viper Group»
 job-name-vg-lieutenant = Лейтенант «Viper Group»
 job-name-vg-commander = Командир «Viper Group»
 
-job-name-mmc-liason = Координатор
+job-name-mmc-liason = Куратор
 job-name-mmc-security = Агент
-job-name-mmc-employee = Техник узла
+job-name-mmc-employee = Техник
+job-name-mmc-researcher = Полевой сотрудник
 job-supervisors-mmc-highcomm = Координационному совету Мелисы
 
-job-supervisors-mmc-liason = координатору
+job-supervisors-mmc-liason = куратору
 job-name-crocus-dockworker = Докер Заречья

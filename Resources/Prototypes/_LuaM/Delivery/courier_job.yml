@@ -20,6 +20,7 @@
   weight: 60
   displayWeight: 10
   assignedCompany: Colonial
+  setPreference: false # LuaM: the role is closed
   canBeAntag: false
   access:
   - Maintenance

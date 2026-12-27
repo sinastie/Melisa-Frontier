@@ -46,7 +46,7 @@
           availableJobs:
             Sheriff: [ 0, 1 ]
             Bailiff: [ 0, 1 ]
-            SeniorOfficer: [ 0, 2 ]
+            SeniorOfficer: [ 0, 1 ] # LuaM: 2 > 1
             Brigmedic: [ 0, 2 ]
             Deputy: [ 0, -1 ]
             TsfEngineer: [ 0, 2 ]
