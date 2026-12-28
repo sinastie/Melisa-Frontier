@@ -26,7 +26,7 @@ public sealed partial class PointOfInterestPrototype : IPrototype, IInheritingPr
     ///     The name of this point of interest
     /// </summary>
     [DataField(required: true)]
-    public string Name { get; private set; } = "";
+    public string Name { get; internal set; } = ""; // LuaM: private > internal
 
     /// <summary>
     ///     Should we set the warppoint name based on the grid name.

@@ -30,7 +30,7 @@ namespace Content.Shared.Roles
         ///     The name of this job as displayed to players.
         /// </summary>
         [DataField("name")]
-        public string Name { get; private set; } = string.Empty;
+        public string Name { get; internal set; } = string.Empty; // LuaM: private > internal
 
         [ViewVariables(VVAccess.ReadOnly)]
         public string LocalizedName => Loc.GetString(Name);

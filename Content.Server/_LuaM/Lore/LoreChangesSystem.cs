@@ -90,6 +90,39 @@ public sealed partial class LoreChangesSystem : EntitySystem
         return true;
     }
 
+    public void Retitle(LoreChangeKind kind, string from, string to, string author)
+    {
+        var change = _changes.Find(c => c.Done && c.To == from);
+        if (change == null)
+        {
+            if (_changes.Count >= LoreChange.MaxChanges)
+            {
+                UpdateViewers();
+                return;
+            }
+
+            change = new LoreChange
+            {
+                Id = _changes.Count == 0 ? 1 : _changes.Max(c => c.Id) + 1,
+                Kind = kind,
+                From = from,
+                Done = true,
+            };
+            _changes.Add(change);
+        }
+        else if (change.From == to)
+        {
+            Delete(change.Id);
+            return;
+        }
+
+        change.To = to;
+        change.Author = author;
+        change.Updated = DateTime.UtcNow;
+
+        Persist();
+    }
+
     public bool Delete(int id)
     {
         if (_changes.RemoveAll(c => c.Id == id) == 0)

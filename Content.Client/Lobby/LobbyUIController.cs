@@ -126,6 +126,8 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         return null;
     }
 
+    public void RefreshRoleNames() => OnRequirementsUpdated(); // LuaM
+
     private void OnRequirementsUpdated()
     {
         if (_profileEditor != null)

@@ -2,7 +2,9 @@ using System.Linq;
 using Content.Server.Administration;
 using Content.Server.Administration.Managers;
 using Content.Server.EUI;
+using Content.Server._LuaM.Names;
 using Content.Shared._LuaM.Lore;
+using Content.Shared._LuaM.Names;
 using Content.Shared.Administration;
 using Content.Shared.Eui;
 
@@ -14,12 +16,16 @@ public sealed partial class LoreChangesEui : BaseEui
     [Dependency] private IEntityManager _entities = default!;
 
     private readonly LoreChangesSystem _changes;
+    private readonly GameNameSystem _names;
+    private readonly bool _openNames;
     private string _error = string.Empty;
 
-    public LoreChangesEui()
+    public LoreChangesEui(bool openNames = false)
     {
         IoCManager.InjectDependencies(this);
         _changes = _entities.System<LoreChangesSystem>();
+        _names = _entities.System<GameNameSystem>();
+        _openNames = openNames;
     }
 
     public override void Opened()
@@ -43,6 +49,8 @@ public sealed partial class LoreChangesEui : BaseEui
         {
             Changes = _changes.Changes.ToList(),
             CanEdit = CanEdit(),
+            OpenNames = _openNames,
+            Names = CanRename() ? _names.GetNames().ToList() : null,
             Error = _error,
         };
 
@@ -54,7 +62,18 @@ public sealed partial class LoreChangesEui : BaseEui
     {
         base.HandleMessage(msg);
 
-        if (IsShutDown || !CanEdit())
+        if (IsShutDown)
+            return;
+
+        if (msg is GameNameSaveMessage name)
+        {
+            if (CanRename())
+                Rename(name);
+
+            return;
+        }
+
+        if (!CanEdit())
             return;
 
         switch (msg)
@@ -80,6 +99,21 @@ public sealed partial class LoreChangesEui : BaseEui
     private bool CanEdit()
     {
         return _admin.HasAdminFlag(Player, AdminFlags.Admin);
+    }
+
+    private bool CanRename()
+    {
+        return _admin.HasAdminFlag(Player, AdminFlags.Host);
+    }
+
+    private void Rename(GameNameSaveMessage message)
+    {
+        var name = Clean(message.Name).Replace("[", string.Empty).Replace("]", string.Empty);
+        if (name.Length <= GameNameChange.MaxLength && _names.Rename(message.Kind, message.Id, name, Player.Name))
+            return;
+
+        _error = "game-names-error-invalid";
+        StateDirty();
     }
 
     private void Save(LoreChangesSaveMessage save)

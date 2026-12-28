@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Names;
 using Content.Shared.Eui;
 using Robust.Shared.Serialization;
 
@@ -34,6 +35,8 @@ public sealed class LoreChangesEuiState : EuiStateBase
 {
     public List<LoreChange> Changes = new();
     public bool CanEdit;
+    public bool OpenNames;
+    public List<GameNameInfo>? Names;
     public string Error = string.Empty;
 }
 

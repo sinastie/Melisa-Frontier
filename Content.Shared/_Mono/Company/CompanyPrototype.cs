@@ -20,7 +20,7 @@ public sealed partial class CompanyPrototype : IPrototype
     /// The name of the company.
     /// </summary>
     [DataField(required: true)]
-    public string Name { get; private set; } = default!;
+    public string Name { get; internal set; } = default!; // LuaM: private > internal
 
     /// <summary>
     /// The description of the company.

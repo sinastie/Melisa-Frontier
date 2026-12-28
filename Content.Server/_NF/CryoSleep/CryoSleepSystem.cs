@@ -6,6 +6,8 @@ using Content.Server.Interaction;
 using Content.Server.Mind;
 using Content.Server.Popups;
 using Content.Server._NF.Shipyard.Systems;
+using Content.Server._LuaM.Names; // LuaM
+using Content.Shared._LuaM.Names; // LuaM
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Roles.Jobs;
 using Content.Server.Station.Components;
@@ -72,6 +74,7 @@ public sealed partial class CryoSleepSystem : SharedCryoSleepSystem
     [Dependency] private StationJobsSystem _stationJobs = default!;
     [Dependency] private StationSystem _station = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
+    [Dependency] private GameNameSystem _gameNames = default!; // LuaM
 
     private readonly Dictionary<NetUserId, StoredBody?> _storedBodies = new();
     private readonly Dictionary<EntityUid, uint> _expiryTokens = new(); // LuaM
@@ -419,6 +422,11 @@ public sealed partial class CryoSleepSystem : SharedCryoSleepSystem
                 ("x", Math.Round(mapPos.Position.X)),
                 ("y", Math.Round(mapPos.Position.Y)));
         }
+
+        // LuaM-start
+        if (jobTitle != null)
+            jobTitle = _gameNames.GetOriginal(GameNameKind.Job, jobTitle);
+        // LuaM-end
 
         // Check if character is a pirate, and if so, use Freelancer radio instead of Common
         bool isPirate = false;

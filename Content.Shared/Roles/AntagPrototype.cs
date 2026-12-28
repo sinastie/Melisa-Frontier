@@ -21,7 +21,7 @@ public sealed partial class AntagPrototype : IPrototype
     ///     The name of this antag as displayed to players.
     /// </summary>
     [DataField("name")]
-    public string Name { get; private set; } = "";
+    public string Name { get; internal set; } = ""; // LuaM: private > internal
 
     /// <summary>
     ///     The antag's objective, shown in a tooltip in the antag preference menu or as a ghost role description.

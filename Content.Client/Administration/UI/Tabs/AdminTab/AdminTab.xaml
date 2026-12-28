@@ -18,6 +18,7 @@
             <cc:CommandButton Command="faxui" Text="{Loc admin-player-actions-window-admin-fax}"/>
             <cc:CommandButton Command="timetransferpanel" Text="{Loc admin-player-actions-window-time-transfer}"/>
             <cc:CommandButton Command="lore" Text="{Loc admin-player-actions-window-lore}"/> <!-- LuaM -->
+            <cc:CommandButton Command="gamenames" Text="{Loc admin-player-actions-window-changes}"/> <!-- LuaM -->
         </GridContainer>
     </BoxContainer>
 </Control>

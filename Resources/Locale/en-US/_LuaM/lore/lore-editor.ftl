@@ -27,3 +27,4 @@ lore-kind-place = Place
 lore-kind-character = Character
 lore-kind-technology = Technology
 lore-kind-idea = Idea
+admin-player-actions-window-changes = Changes

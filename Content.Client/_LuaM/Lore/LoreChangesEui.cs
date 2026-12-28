@@ -1,5 +1,6 @@
 using Content.Client.Eui;
 using Content.Shared._LuaM.Lore;
+using Content.Shared._LuaM.Names;
 using Content.Shared.Eui;
 
 namespace Content.Client._LuaM.Lore;
@@ -21,6 +22,7 @@ public sealed class LoreChangesEui : BaseEui
             Note = note,
         });
         _window.OnDone += (id, done) => SendMessage(new LoreChangesDoneMessage { Id = id, Done = done });
+        _window.OnRename += (kind, id, name) => SendMessage(new GameNameSaveMessage { Kind = kind, Id = id, Name = name });
         _window.OnDelete += id => SendMessage(new LoreChangesDeleteMessage { Id = id });
     }
 

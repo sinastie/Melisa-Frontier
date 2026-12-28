@@ -13,7 +13,7 @@ public sealed partial class StationNameSetupComponent : Component
     /// If there's a name generator this should follow it's required format.
     /// </summary>
     [DataField("mapNameTemplate", required: true)]
-    public string StationNameTemplate { get; private set; } = default!;
+    public string StationNameTemplate { get; internal set; } = default!; // LuaM: private > internal
 
     /// <summary>
     /// Name generator to use for the station, if any.
