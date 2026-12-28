@@ -18,6 +18,16 @@ lore-editor-info = Последняя правка: { $author }, { $time }
 lore-editor-count = Показано { $shown } из { $total }
 lore-editor-error-invalid = Нужно название до 120 символов, а текст не длиннее 40 000 символов.
 lore-editor-error-full = Хранилище лора заполнено, удали лишние блоки.
+lore-editor-tab-players = Для игроков
+lore-editor-tab-dev = Для разработки
+lore-editor-shown = Показывать игрокам
+lore-editor-player-placeholder = Коротко и по делу: кто это, чего хочет, основные принципы.
+lore-editor-hint-players = Этот текст видят игроки.
+lore-editor-hint-dev = Полная сводка. Её видят только админы.
+lore-editor-visible = Игроки видят эту запись
+lore-editor-hidden-section = Игроки не видят: раздел выключен
+lore-editor-hidden-block = Игроки не видят: запись выключена
+lore-editor-hidden-empty = Игроки не видят: текст для игроков пустой
 lore-viewer-empty = Выбери раздел и запись слева.
 ui-escape-lore = Лор мира
 

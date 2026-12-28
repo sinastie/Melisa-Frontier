@@ -2,7 +2,9 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Content.Server._LuaM.Sections;
 using Content.Shared._LuaM.Lore;
+using Content.Shared._LuaM.Sections;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Utility;
 
@@ -11,6 +13,7 @@ namespace Content.Server._LuaM.Lore;
 public sealed partial class LoreChangesSystem : EntitySystem
 {
     [Dependency] private IResourceManager _resources = default!;
+    [Dependency] private PlayerSectionsSystem _sections = default!;
 
     private static readonly ResPath FilePath = new("/lore_changes.json");
     private static readonly ResPath BackupPath = new("/lore_changes.json.bak");
@@ -31,7 +34,22 @@ public sealed partial class LoreChangesSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        _sections.OnChanged += UpdateViewers;
         Reload();
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _sections.OnChanged -= UpdateViewers;
+    }
+
+    public List<LoreChange> GetPlayerChanges()
+    {
+        return _changes
+            .Where(c => _sections.IsShown(PlayerSections.Of(c.Kind)) &&
+                        _sections.IsShown(c.Done ? PlayerSections.ChangesDone : PlayerSections.ChangesQueue))
+            .ToList();
     }
 
     public void Reload()
@@ -92,7 +110,7 @@ public sealed partial class LoreChangesSystem : EntitySystem
 
     public void Retitle(LoreChangeKind kind, string from, string to, string author)
     {
-        var change = _changes.Find(c => c.Done && c.To == from);
+        var change = _changes.Find(c => c.Done && c.Kind == kind && c.To == from);
         if (change == null)
         {
             if (_changes.Count >= LoreChange.MaxChanges)

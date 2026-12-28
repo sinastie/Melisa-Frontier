@@ -12,12 +12,14 @@ public sealed class LoreEditorEui : BaseEui
     {
         _window = new LoreEditorWindow();
         _window.OnClose += () => SendMessage(new CloseEuiMessage());
-        _window.OnSave += (id, kind, title, text) => SendMessage(new LoreEditorSaveMessage
+        _window.OnSave += (id, kind, title, text, playerText, hidden) => SendMessage(new LoreEditorSaveMessage
         {
             Id = id,
             Kind = kind,
             Title = title,
             Text = text,
+            PlayerText = playerText,
+            Hidden = hidden,
         });
         _window.OnDelete += id => SendMessage(new LoreEditorDeleteMessage { Id = id });
     }

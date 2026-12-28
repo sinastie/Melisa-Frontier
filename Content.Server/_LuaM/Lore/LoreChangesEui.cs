@@ -45,10 +45,11 @@ public sealed partial class LoreChangesEui : BaseEui
 
     public override EuiStateBase GetNewState()
     {
+        var canEdit = CanEdit();
         var state = new LoreChangesEuiState
         {
-            Changes = _changes.Changes.ToList(),
-            CanEdit = CanEdit(),
+            Changes = canEdit ? _changes.Changes.ToList() : _changes.GetPlayerChanges(),
+            CanEdit = canEdit,
             OpenNames = _openNames,
             Names = CanRename() ? _names.GetNames().ToList() : null,
             Error = _error,

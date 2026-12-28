@@ -1,5 +1,6 @@
 <roadmap:RoadmapWindow xmlns="https://spacestation14.io"
                        xmlns:roadmap="clr-namespace:Content.Client._LuaM.Roadmap"
+                       xmlns:sections="clr-namespace:Content.Client._LuaM.Sections"
                        xmlns:hud="clr-namespace:Content.Client._LuaM.UserInterface.Hud"
                        MouseFilter="Stop"
                        MinSize="720 420"
@@ -8,12 +9,20 @@
         <BoxContainer Orientation="Vertical" SeparationOverride="10">
             <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                 <hud:HudHeader Name="Header" Id="MAP-01" />
+                <Button Name="EditButton" StyleClasses="LuaMHudButton" ToggleMode="True" MinHeight="26" VerticalAlignment="Center" Visible="False" />
                 <Button Name="CloseButton" StyleClasses="LuaMHudIcon" SetSize="26 26" VerticalAlignment="Center">
                     <hud:HudIcon Kind="Close" SetSize="14 14" />
                 </Button>
             </BoxContainer>
             <BoxContainer Name="Columns" Orientation="Horizontal" SeparationOverride="12"
                           HorizontalExpand="True" VerticalExpand="True" Margin="0 0 0 2" />
+            <BoxContainer Name="Footer" Orientation="Vertical" SeparationOverride="8" Visible="False">
+                <sections:PlayerSectionToggles Name="Sections" ButtonClass="LuaMHudPrio1" />
+                <BoxContainer Orientation="Horizontal" SeparationOverride="12">
+                <RichTextLabel Name="HintLabel" StyleClasses="LuaMHudBody" HorizontalExpand="True" VerticalAlignment="Center" />
+                <Button Name="ResetButton" StyleClasses="LuaMHudButton" VerticalAlignment="Center" />
+                </BoxContainer>
+            </BoxContainer>
         </BoxContainer>
     </PanelContainer>
 </roadmap:RoadmapWindow>

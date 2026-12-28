@@ -26,6 +26,8 @@ public sealed class LoreBlock
     public LoreBlockKind Kind;
     public string Title = string.Empty;
     public string Text = string.Empty;
+    public string? PlayerText;
+    public bool Hidden;
     public string Author = string.Empty;
     public DateTime Updated;
 }
@@ -47,6 +49,8 @@ public sealed class LoreEditorSaveMessage : EuiMessageBase
     public LoreBlockKind Kind;
     public string Title = string.Empty;
     public string Text = string.Empty;
+    public string PlayerText = string.Empty;
+    public bool Hidden;
 }
 
 [Serializable, NetSerializable]

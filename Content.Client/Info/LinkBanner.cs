@@ -27,7 +27,7 @@ namespace Content.Client.Info
             _cfg = IoCManager.Resolve<IConfigurationManager>();
 
             var rulesButton = new Button() {Text = Loc.GetString("server-info-rules-button")};
-            rulesButton.OnPressed += args => new RulesAndInfoWindow().Open();
+            rulesButton.OnPressed += args => UserInterfaceManager.GetUIController<Content.Client._LuaM.RulesEditor.RulesTextUIController>().OpenWindow(); // LuaM
             buttons.AddChild(rulesButton);
 
             AddInfoButton("server-info-discord-button", CCVars.InfoLinksDiscord);

@@ -102,9 +102,6 @@ public sealed partial class InfoUIController : UIController, IOnStateExited<Game
 
     public void OpenWindow()
     {
-        if (_infoWindow == null || _infoWindow.Disposed)
-            _infoWindow = UIManager.CreateWindow<RulesAndInfoWindow>();
-
-        _infoWindow?.OpenCentered();
+        UIManager.GetUIController<Content.Client._LuaM.RulesEditor.RulesTextUIController>().OpenWindow(); // LuaM
     }
 }

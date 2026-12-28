@@ -1,9 +1,12 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
                       xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
+                      xmlns:sections="clr-namespace:Content.Client._LuaM.Sections"
                       Title="{Loc 'lore-editor-window-title'}"
                       MinSize="820 560"
                       SetSize="1000 700">
-    <BoxContainer Orientation="Horizontal" Margin="8" SeparationOverride="8">
+    <BoxContainer Orientation="Vertical" Margin="8" SeparationOverride="8">
+    <sections:PlayerSectionToggles Name="Sections" />
+    <BoxContainer Orientation="Horizontal" VerticalExpand="True" SeparationOverride="8">
         <BoxContainer Orientation="Vertical" MinWidth="290" SeparationOverride="4">
             <LineEdit Name="SearchInput" PlaceHolder="{Loc 'lore-editor-search'}" />
             <OptionButton Name="KindFilter" />
@@ -16,8 +19,15 @@
                 <OptionButton Name="KindSelector" MinWidth="160" />
                 <LineEdit Name="TitleEdit" HorizontalExpand="True" PlaceHolder="{Loc 'lore-editor-title-placeholder'}" />
             </BoxContainer>
+            <WrapContainer SeparationOverride="4" CrossSeparationOverride="4">
+                <Button Name="PlayerTab" Text="{Loc 'lore-editor-tab-players'}" ToggleMode="True" />
+                <Button Name="DevTab" Text="{Loc 'lore-editor-tab-dev'}" ToggleMode="True" />
+                <CheckBox Name="ShownCheck" Text="{Loc 'lore-editor-shown'}" Margin="12 0 0 0" />
+            </WrapContainer>
+            <Label Name="TabHintLabel" StyleClasses="LabelSubText" />
             <PanelContainer StyleClasses="BackgroundDark" VerticalExpand="True">
-                <TextEdit Name="TextInput" VerticalExpand="True" HorizontalExpand="True" Margin="4" />
+                <TextEdit Name="PlayerInput" VerticalExpand="True" HorizontalExpand="True" Margin="4" />
+                <TextEdit Name="TextInput" VerticalExpand="True" HorizontalExpand="True" Margin="4" Visible="False" />
             </PanelContainer>
             <Label Name="InfoLabel" StyleClasses="LabelSubText" />
             <BoxContainer Orientation="Horizontal" SeparationOverride="6">
@@ -38,5 +48,6 @@
             </PanelContainer>
             <Label Name="ReadInfoLabel" StyleClasses="LabelSubText" />
         </BoxContainer>
+    </BoxContainer>
     </BoxContainer>
 </controls:FancyWindow>

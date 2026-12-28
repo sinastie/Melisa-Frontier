@@ -31,6 +31,8 @@ public enum HudIconKind : byte
     Group,
     Eye,
     ChevronRight,
+    ChevronUp,
+    ChevronDown,
     Monitor,
     ShieldLogo,
     Signal,
@@ -241,6 +243,14 @@ public sealed class HudIcon : Control
             case HudIconKind.ChevronRight:
                 Line(new Vector2(9, 6), new Vector2(15.5f, 12), 2.2f);
                 Line(new Vector2(15.5f, 12), new Vector2(9, 18), 2.2f);
+                break;
+            case HudIconKind.ChevronUp:
+                Line(new Vector2(6, 15), new Vector2(12, 8.5f), 2.2f);
+                Line(new Vector2(12, 8.5f), new Vector2(18, 15), 2.2f);
+                break;
+            case HudIconKind.ChevronDown:
+                Line(new Vector2(6, 9), new Vector2(12, 15.5f), 2.2f);
+                Line(new Vector2(12, 15.5f), new Vector2(18, 9), 2.2f);
                 break;
             case HudIconKind.Monitor:
                 Box(new Vector2(3.5f, 4.5f), new Vector2(20.5f, 15.8f));

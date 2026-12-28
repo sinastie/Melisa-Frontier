@@ -2,7 +2,9 @@ using System.IO;
 using System.Linq;
 using System.Text.Json;
 using System.Text.Json.Serialization;
+using Content.Server._LuaM.Sections;
 using Content.Shared._LuaM.Lore;
+using Content.Shared._LuaM.Sections;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Utility;
 
@@ -11,6 +13,7 @@ namespace Content.Server._LuaM.Lore;
 public sealed partial class LoreSystem : EntitySystem
 {
     [Dependency] private IResourceManager _resources = default!;
+    [Dependency] private PlayerSectionsSystem _sections = default!;
 
     private static readonly ResPath FilePath = new("/lore.json");
     private static readonly ResPath BackupPath = new("/lore.json.bak");
@@ -34,6 +37,30 @@ public sealed partial class LoreSystem : EntitySystem
 
         if (!TryLoad(FilePath) && !TryLoad(BackupPath))
             TryLoadSeed();
+
+        _sections.OnChanged += UpdateEditors;
+    }
+
+    public override void Shutdown()
+    {
+        base.Shutdown();
+        _sections.OnChanged -= UpdateEditors;
+    }
+
+    public List<LoreBlock> GetPlayerBlocks()
+    {
+        return _blocks
+            .Where(b => !b.Hidden && !string.IsNullOrWhiteSpace(b.PlayerText) && _sections.IsShown(PlayerSections.Of(b.Kind)))
+            .Select(b => new LoreBlock
+            {
+                Id = b.Id,
+                Kind = b.Kind,
+                Title = b.Title,
+                Text = b.PlayerText!,
+                Author = b.Author,
+                Updated = b.Updated,
+            })
+            .ToList();
     }
 
     public void AddEditor(LoreEditorEui editor)
@@ -46,7 +73,7 @@ public sealed partial class LoreSystem : EntitySystem
         _editors.Remove(editor);
     }
 
-    public LoreBlock? Save(int id, LoreBlockKind kind, string title, string text, string author)
+    public LoreBlock? Save(int id, LoreBlockKind kind, string title, string text, string playerText, bool hidden, string author)
     {
         var block = id == 0 ? null : _blocks.Find(b => b.Id == id);
         if (id != 0 && block == null)
@@ -55,7 +82,8 @@ public sealed partial class LoreSystem : EntitySystem
         if (block == null && _blocks.Count >= LoreBlock.MaxBlocks)
             return null;
 
-        var total = title.Length + text.Length + _blocks.Where(b => b != block).Sum(b => b.Title.Length + b.Text.Length);
+        var total = title.Length + text.Length + playerText.Length +
+                    _blocks.Where(b => b != block).Sum(b => b.Title.Length + b.Text.Length + (b.PlayerText?.Length ?? 0));
         if (total > LoreBlock.MaxTotalLength)
             return null;
 
@@ -68,6 +96,8 @@ public sealed partial class LoreSystem : EntitySystem
         block.Kind = kind;
         block.Title = title;
         block.Text = text;
+        block.PlayerText = playerText;
+        block.Hidden = hidden;
         block.Author = author;
         block.Updated = DateTime.UtcNow;
 
@@ -96,7 +126,11 @@ public sealed partial class LoreSystem : EntitySystem
         }
 
         data.WriteAllText(FilePath, JsonSerializer.Serialize(_blocks, JsonOptions));
+        UpdateEditors();
+    }
 
+    private void UpdateEditors()
+    {
         foreach (var editor in _editors)
         {
             editor.StateDirty();
@@ -127,6 +161,11 @@ public sealed partial class LoreSystem : EntitySystem
             var blocks = JsonSerializer.Deserialize<List<LoreBlock>>(json, JsonOptions);
             if (blocks == null || blocks.Count == 0)
                 return false;
+
+            foreach (var block in blocks)
+            {
+                block.PlayerText ??= block.Text;
+            }
 
             _blocks.Clear();
             _blocks.AddRange(blocks);

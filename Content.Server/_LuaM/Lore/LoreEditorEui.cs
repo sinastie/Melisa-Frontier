@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server.Administration;
 using Content.Server.Administration.Managers;
 using Content.Server.EUI;
 using Content.Shared._LuaM.Lore;
@@ -27,6 +28,7 @@ public sealed partial class LoreEditorEui : BaseEui
     public override void Opened()
     {
         base.Opened();
+        _admin.OnPermsChanged += OnPermsChanged;
         _lore.AddEditor(this);
         StateDirty();
     }
@@ -34,15 +36,17 @@ public sealed partial class LoreEditorEui : BaseEui
     public override void Closed()
     {
         base.Closed();
+        _admin.OnPermsChanged -= OnPermsChanged;
         _lore.RemoveEditor(this);
     }
 
     public override EuiStateBase GetNewState()
     {
+        var canEdit = CanEdit();
         var state = new LoreEditorEuiState
         {
-            Blocks = _lore.Blocks.ToList(),
-            CanEdit = CanEdit(),
+            Blocks = canEdit ? _lore.Blocks.ToList() : _lore.GetPlayerBlocks(),
+            CanEdit = canEdit,
             InitialFilter = _initialFilter,
             Saved = _saved,
             Error = _error,
@@ -72,6 +76,12 @@ public sealed partial class LoreEditorEui : BaseEui
         }
     }
 
+    private void OnPermsChanged(AdminPermsChangedEventArgs args)
+    {
+        if (args.Player == Player)
+            StateDirty();
+    }
+
     private bool CanEdit()
     {
         return _admin.HasAdminFlag(Player, AdminFlags.Admin);
@@ -81,16 +91,17 @@ public sealed partial class LoreEditorEui : BaseEui
     {
         var title = save.Title.Trim();
         var text = save.Text.TrimEnd();
+        var playerText = save.PlayerText.TrimEnd();
 
         if (!Enum.IsDefined(save.Kind) || title.Length == 0 || title.Length > LoreBlock.MaxTitleLength ||
-            text.Length > LoreBlock.MaxTextLength)
+            text.Length > LoreBlock.MaxTextLength || playerText.Length > LoreBlock.MaxTextLength)
         {
             _error = "lore-editor-error-invalid";
             StateDirty();
             return;
         }
 
-        var block = _lore.Save(save.Id, save.Kind, title, text, Player.Name);
+        var block = _lore.Save(save.Id, save.Kind, title, text, playerText, save.Hidden, Player.Name);
         if (block == null)
         {
             _error = "lore-editor-error-full";

@@ -279,6 +279,8 @@ public static class LobbyHudStyles
             Element<Label>().Class(Mono)
                 .Prop(Label.StylePropertyFont, MonoFont(resCache, 11))
                 .Prop(Label.StylePropertyFontColor, HudPalette.Text),
+            Element<TextEdit>().Class(Mono)
+                .Prop("font", MonoFont(resCache, 13)),
             Element<Label>().Class(MonoDim)
                 .Prop(Label.StylePropertyFont, MonoFont(resCache, 11))
                 .Prop(Label.StylePropertyFontColor, HudPalette.TextDim),

@@ -1,5 +1,7 @@
+using Content.Client._LuaM.RestartNotice;
 using Content.Client._LuaM.RoundEnd;
 using Content.Client.Gameplay;
+using Content.Client.Lobby;
 using Content.Client.UserInterface.Systems.Gameplay;
 using Content.Shared._LuaM.Salvage;
 using Robust.Client.Player;
@@ -13,7 +15,8 @@ namespace Content.Client._LuaM.HUD;
 /// Puts <see cref="ShiftInfoPanel"/> on the gameplay screen and feeds it the round end countdown
 /// and the expedition of the map the player is on.
 /// </summary>
-public sealed partial class ShiftInfoUIController : UIController, IOnStateEntered<GameplayState>, IOnStateExited<GameplayState>
+public sealed partial class ShiftInfoUIController : UIController, IOnStateEntered<GameplayState>, IOnStateExited<GameplayState>,
+    IOnStateEntered<LobbyState>, IOnStateExited<LobbyState>
 {
     [Dependency] private IEntityManager _entMan = default!;
     [Dependency] private IPlayerManager _player = default!;
@@ -21,6 +24,7 @@ public sealed partial class ShiftInfoUIController : UIController, IOnStateEntere
 
     private ShiftInfoPanel? _panel;
     private bool _active;
+    private bool _lobby;
 
     public override void Initialize()
     {
@@ -41,6 +45,19 @@ public sealed partial class ShiftInfoUIController : UIController, IOnStateEntere
         _active = false;
         if (_panel != null)
             _panel.Visible = false;
+    }
+
+    public void OnStateEntered(LobbyState state)
+    {
+        OnScreenLoad();
+        _active = true;
+        _lobby = true;
+    }
+
+    public void OnStateExited(LobbyState state)
+    {
+        _active = false;
+        _lobby = false;
     }
 
     private void OnScreenLoad()
@@ -71,7 +88,8 @@ public sealed partial class ShiftInfoUIController : UIController, IOnStateEntere
         var curTime = _timing.CurTime;
         var roundEnd = _entMan.System<RoundEndCountdownSystem>().RoundEndTime;
 
-        _panel.UpdateRoundEnd(roundEnd - curTime);
+        _panel.UpdateRestart(_entMan.System<RestartNoticeSystem>().Left);
+        _panel.UpdateRoundEnd(_lobby ? null : roundEnd - curTime);
         _panel.UpdateExpedition(GetExpedition(), curTime);
         _panel.Visible = _panel.HasContent;
     }

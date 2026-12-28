@@ -35,6 +35,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         IoCManager.InjectDependencies(this);
         _sawmill = Logger.GetSawmill("Guidebook");
         InitializeLayout(); // LuaM: restore client geometry and keep navigation independent of row lengths.
+        InitializeSections(); // LuaM
 
         Tree.OnSelectedItemChanged += OnSelectionChanged;
         // LuaM-start: one home handler for the lifetime of the window.
@@ -53,6 +54,9 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
 
     public void HandleClick(string link)
     {
+        if (_hiddenGuides.Contains(link)) // LuaM
+            return;
+
         if (!_entries.TryGetValue(link, out var entry))
         {
             // LuaM-start: role/item help starts with a limited dictionary, but its links may lead to any guide.
@@ -129,6 +133,10 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
 
     private void ShowGuide(GuideEntry entry)
     {
+        if (_hiddenGuides.Contains(entry.Id)) // LuaM
+            return;
+
+        ShowSectionToggle(entry); // LuaM
         Scroll.SetScrollValue(default);
         Placeholder.Visible = false;
         EntryContainer.Visible = true;
@@ -139,7 +147,8 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
 
         SearchContainer.Visible = entry.FilterEnabled;
 
-        if (!_parsingMan.TryAddMarkup(EntryContainer, file.ReadToEnd()))
+        var text = entry.RuleEntry ? UserInterfaceManager.GetUIController<Content.Client._LuaM.RulesEditor.RulesTextUIController>().GetMarkup(entry.Id) : file.ReadToEnd(); // LuaM
+        if (!_parsingMan.TryAddMarkup(EntryContainer, text)) // LuaM
         {
             // The guidebook will automatically display the in-guidebook error if it fails
 
@@ -264,6 +273,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         }
         // LuaM-end
 
+        CollectHiddenGuides(); // LuaM
         HashSet<ProtoId<GuideEntryPrototype>> addedEntries = new();
 
         var parent = forcedRoot == null ? null : AddEntry(forcedRoot.Value, null, addedEntries);
@@ -293,9 +303,12 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
         if (entry.RuleEntry && !_serverRules.Contains(entry.Id)) // LuaM
             return null;
 
+        if (_hiddenGuides.Contains(id)) // LuaM
+            return null;
+
         var item = Tree.AddItem(parent);
         item.Metadata = entry;
-        var name = Loc.GetString(entry.Name);
+        var name = GetSectionName(entry); // LuaM
         item.Label.Text = name;
         item.Label.ToolTip = name; // LuaM: long rows remain readable without forcing the sidebar wider.
 

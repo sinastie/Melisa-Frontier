@@ -31,7 +31,8 @@ public sealed partial class RulesControl : BoxContainer, ILinkClickHandler
 
     public void HandleClick(string link)
     {
-        SetGuide(link);
+        if (Texts.CanOpen(link)) // LuaM
+            SetGuide(link);
     }
 
     private void SetGuide(ProtoId<GuideEntryPrototype>? entry = null, bool addToPrior = true)
@@ -41,7 +42,7 @@ public sealed partial class RulesControl : BoxContainer, ILinkClickHandler
 
         Scroll.SetScrollValue(default);
         RulesContainer.Children.Clear();
-        if (!_parsingMan.TryAddMarkup(RulesContainer, entry.Value))
+        if (!_parsingMan.TryAddMarkup(RulesContainer, Texts.GetMarkup(entry.Value))) // LuaM
             return;
 
         if (addToPrior && _currentEntry != null)

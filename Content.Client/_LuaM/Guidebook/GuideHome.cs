@@ -1,6 +1,7 @@
 /* LuaM - AGPLv3. See AGPLv3.txt. */
 using System.Diagnostics.CodeAnalysis;
 using System.Numerics;
+using Content.Client._LuaM.Sections;
 using Content.Client.Guidebook.Richtext;
 using Content.Client.Guidebook.RichText;
 using Content.Client.UserInterface.ControlExtensions;
@@ -35,6 +36,7 @@ public sealed class GuideHome : GridContainer, IDocumentTag
                 HorizontalExpand = true,
                 MinHeight = 76,
                 Margin = new Thickness(3),
+                Visible = PlayerSectionsSystem.CanSeeGuide(id),
             };
             button.Label.Orphan();
             button.Label.HorizontalExpand = true;

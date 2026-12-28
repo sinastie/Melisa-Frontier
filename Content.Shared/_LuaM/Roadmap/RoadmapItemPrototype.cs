@@ -1,4 +1,5 @@
 using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
 
 namespace Content.Shared._LuaM.Roadmap;
 
@@ -27,6 +28,7 @@ public sealed partial class RoadmapItemPrototype : IPrototype
     public int Order;
 }
 
+[Serializable, NetSerializable]
 public enum RoadmapStage : byte
 {
     Near,

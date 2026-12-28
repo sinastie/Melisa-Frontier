@@ -25,6 +25,8 @@ public sealed partial class LobbyState
         Lobby.NextSongButton.OnPressed += OnNextSong;
         Lobby.PauseSongButton.OnPressed += OnPauseSong;
 
+        InitializeSections();
+
         _backgrounds.Clear();
         foreach (var proto in _prototype.EnumeratePrototypes<AnimatedLobbyBackgroundPrototype>())
         {
@@ -49,6 +51,7 @@ public sealed partial class LobbyState
         Lobby.NextSongButton.OnPressed -= OnNextSong;
         Lobby.PauseSongButton.OnPressed -= OnPauseSong;
         Lobby.Background.SetStatic(null);
+        ShutdownSections();
     }
 
     private void SetStaticLobbyBackground(string? path)

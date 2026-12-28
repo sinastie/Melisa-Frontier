@@ -18,6 +18,16 @@ lore-editor-info = Last edit: { $author }, { $time }
 lore-editor-count = Showing { $shown } of { $total }
 lore-editor-error-invalid = The title must be up to 120 characters and the text up to 40,000 characters.
 lore-editor-error-full = Lore storage is full, delete some blocks.
+lore-editor-tab-players = For players
+lore-editor-tab-dev = For development
+lore-editor-shown = Show to players
+lore-editor-player-placeholder = Short and to the point: who they are, what they want, core principles.
+lore-editor-hint-players = Players see this text.
+lore-editor-hint-dev = The full brief. Only admins see it.
+lore-editor-visible = Players see this entry
+lore-editor-hidden-section = Players do not see it: the section is off
+lore-editor-hidden-block = Players do not see it: the entry is off
+lore-editor-hidden-empty = Players do not see it: the player text is empty
 lore-viewer-empty = Select a section and entry on the left.
 ui-escape-lore = World lore
 

@@ -1,4 +1,5 @@
 using System.Runtime.InteropServices;
+using Content.Server._LuaM.RestartNotice;
 using Robust.Server;
 using Robust.Shared.Asynchronous;
 
@@ -8,6 +9,7 @@ public sealed partial class GracefulStopSystem : EntitySystem
 {
     [Dependency] private IBaseServer _server = default!;
     [Dependency] private ITaskManager _tasks = default!;
+    [Dependency] private RestartNoticeSystem _notice = default!;
 
     private PosixSignalRegistration? _term;
 
@@ -30,6 +32,6 @@ public sealed partial class GracefulStopSystem : EntitySystem
     private void OnTerm(PosixSignalContext context)
     {
         context.Cancel = true;
-        _tasks.RunOnMainThread(() => _server.Shutdown(Loc.GetString("server-graceful-stop")));
+        _tasks.RunOnMainThread(() => _server.Shutdown(Loc.GetString(_notice.Left == null ? "server-graceful-stop" : "restart-notice-shutdown")));
     }
 }

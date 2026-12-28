@@ -224,25 +224,25 @@
                                                        ContentMarginTopOverride="8" ContentMarginBottomOverride="8" />
                             </PanelContainer.PanelOverride>
                             <BoxContainer Orientation="Horizontal" SeparationOverride="8" VerticalAlignment="Center">
-                                <Button Name="WorldButton" StyleClasses="LuaMTechnovoidNav" MinSize="128 42">
+                                <Button Name="WorldButton" Access="Public" StyleClasses="LuaMTechnovoidNav" MinSize="128 42">
                                     <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <hud:HudIcon Kind="Globe" SetSize="20 20" IconColor="#C5D3DE" />
                                         <Label Text="{Loc 'lobby-hud-nav-world'}" StyleClasses="LuaMHudTab" FontColorOverride="#D5E1EA" VAlign="Center" />
                                     </BoxContainer>
                                 </Button>
-                                <Button Name="FactionsButton" StyleClasses="LuaMTechnovoidNav" MinSize="148 42">
+                                <Button Name="FactionsButton" Access="Public" StyleClasses="LuaMTechnovoidNav" MinSize="148 42">
                                     <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <hud:HudIcon Kind="Group" SetSize="20 20" IconColor="#C5D3DE" />
                                         <Label Text="{Loc 'lobby-hud-nav-factions'}" StyleClasses="LuaMHudTab" FontColorOverride="#D5E1EA" VAlign="Center" />
                                     </BoxContainer>
                                 </Button>
-                                <Button Name="RoadmapButton" StyleClasses="LuaMTechnovoidNav" MinSize="132 42">
+                                <Button Name="RoadmapButton" Access="Public" StyleClasses="LuaMTechnovoidNav" MinSize="132 42">
                                     <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <hud:HudIcon Kind="Rules" SetSize="20 20" IconColor="#C5D3DE" />
                                         <Label Text="{Loc 'lobby-hud-nav-archive'}" StyleClasses="LuaMHudTab" FontColorOverride="#D5E1EA" VAlign="Center" />
                                     </BoxContainer>
                                 </Button>
-                                <Button Name="ChangesButton" StyleClasses="LuaMTechnovoidNav" MinSize="156 42">
+                                <Button Name="ChangesButton" Access="Public" StyleClasses="LuaMTechnovoidNav" MinSize="156 42">
                                     <BoxContainer Orientation="Horizontal" SeparationOverride="10" HorizontalAlignment="Center" VerticalAlignment="Center">
                                         <hud:HudIcon Kind="Swap" SetSize="20 20" IconColor="#C5D3DE" />
                                         <Label Text="{Loc 'lobby-hud-nav-changes'}" StyleClasses="LuaMHudTab" FontColorOverride="#D5E1EA" VAlign="Center" />

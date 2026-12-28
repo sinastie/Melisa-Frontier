@@ -1,6 +1,7 @@
 /* LuaCorp - AGPLv3. See AGPLv3.txt. */
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Client._LuaM.Sections;
 using Content.Client.Guidebook.Richtext;
 using Content.Client.Guidebook.RichText;
 using Content.Client.Guidebook.Controls;
@@ -246,7 +247,7 @@ public sealed class GuideHub : BoxContainer, IDocumentTag
         var cards = new GuideEntityCards { ItemWidth = 246, Frame = false, Margin = new Thickness(0, 0, 0, 8) };
         var index = 0;
         var selected = args.GetValueOrDefault("Entries")?.Split(',').Select(s => s.Trim()).ToHashSet();
-        var entries = guide.Children.Where(id => selected == null || selected.Contains(id)).ToArray();
+        var entries = guide.Children.Where(id => (selected == null || selected.Contains(id)) && PlayerSectionsSystem.CanSeeGuide(id)).ToArray();
         var lobbyIcons = root == "Factions";
         if (lobbyIcons && !entries.All(id => LobbyJobs.ContainsKey(id))) return false;
         var illustrated = entries.All(id => Icons.ContainsKey(id));

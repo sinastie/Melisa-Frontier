@@ -25,6 +25,7 @@ public sealed class ShiftInfoPanel : PanelContainer
     /// </summary>
     private static readonly TimeSpan UrgentTime = TimeSpan.FromMinutes(1);
 
+    private readonly Label _restartLabel;
     private readonly BoxContainer _roundEndBox;
     private readonly Label _roundEndLabel;
 
@@ -52,6 +53,7 @@ public sealed class ShiftInfoPanel : PanelContainer
 
         var root = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical };
 
+        _restartLabel = new Label { HorizontalAlignment = HAlignment.Center, Visible = false };
         _roundEndLabel = new Label { HorizontalAlignment = HAlignment.Center };
         _roundEndBox = new BoxContainer { Orientation = BoxContainer.LayoutOrientation.Vertical, Visible = false };
         _roundEndBox.AddChild(_roundEndLabel);
@@ -79,6 +81,7 @@ public sealed class ShiftInfoPanel : PanelContainer
         _expeditionBox.AddChild(_rewardLabel);
         _expeditionBox.AddChild(_completedLabel);
 
+        root.AddChild(_restartLabel);
         root.AddChild(_roundEndBox);
         root.AddChild(_expeditionBox);
         AddChild(root);
@@ -87,7 +90,19 @@ public sealed class ShiftInfoPanel : PanelContainer
     /// <summary>
     /// Whether any section has something to show.
     /// </summary>
-    public bool HasContent => _roundEndBox.Visible || _expeditionBox.Visible;
+    public bool HasContent => _restartLabel.Visible || _roundEndBox.Visible || _expeditionBox.Visible;
+
+    public void UpdateRestart(TimeSpan? remaining)
+    {
+        _restartLabel.Visible = remaining != null;
+        if (remaining is not { } left)
+            return;
+
+        SetText(_restartLabel, left > TimeSpan.Zero
+            ? Loc.GetString("restart-notice-panel", ("time", FormatTime(left)))
+            : Loc.GetString("restart-notice-panel-now"));
+        _restartLabel.FontColorOverride = left < UrgentTime ? UrgentColor : TimeColor;
+    }
 
     public void UpdateRoundEnd(TimeSpan? remaining)
     {
