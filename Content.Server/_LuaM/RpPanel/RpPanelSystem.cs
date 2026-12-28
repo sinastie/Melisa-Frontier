@@ -123,7 +123,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         if (_catalog.TryGetInteraction(args.Interaction, out var interaction) && interaction.Hidden)
             return;
 
-        var mood = Enum.IsDefined(args.Mood) ? args.Mood : RpErpMood.Passionate;
+        var mood = Enum.IsDefined(args.Mood) ? args.Mood : RpErpMood.Auto;
         ProcessInteraction(args.Actor, target.Value, args.Interaction, args.PrivateMode, args.Dominance, mood, GetEntity(args.Spot));
     }
 
@@ -231,6 +231,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         var privateFilter = privateMode ? Filter.Entities(user, target) : null;
         var dominance = Math.Clamp(dominanceOverride ?? GetErpDominance(user), -100, 100);
         var mood = moodOverride ?? GetErpMood(user);
+        var feel = RpErpFeel.Create(dominance, mood, GetCurrentArousal(user));
 
         if (interaction.Erp && !HasConsent(user, target))
         {
@@ -239,7 +240,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         }
 
         if (interaction.Climax)
-            return TryClimax(user, target, privateFilter, dominance, mood);
+            return TryClimax(user, target, privateFilter, feel);
 
         if (!CanRunInteraction(user, target, interaction.Range, out var userPanel))
             return false;
@@ -254,33 +255,23 @@ public sealed partial class RpPanelSystem : EntitySystem
                 new RpSpotAction(spot.Value, interactionId, privateMode, dominance, mood, _timing.CurTime + SpotTime)))
             return false;
 
-        var userArousal = GetCurrentArousal(user);
-        var message = PickPhrase(interaction.GetSet(self), user, target, interaction.Erp, dominance, mood, userArousal, scene);
+        var message = PickPhrase(interaction.GetSet(self), user, target, interaction.Erp ? feel : null, scene);
         if (message == null)
         {
             Popup(user, "rp-panel-target-unavailable");
             return false;
         }
 
+        if (interaction.Erp)
+            message = Dress(message, (user, userPanel), self, feel);
+
         RunInteraction(user, target, userPanel, interaction.Sound, message, privateMode);
 
         if (interaction.Strip != null)
             Strip(user, target, interaction.Strip);
 
-        var moanChance = interaction.MoanChance;
-        if (interaction.Erp && moanChance > 0f)
-        {
-            var targetArousal = GetCurrentArousal(target);
-            var arousalFactor = 0.6f + 0.85f * (targetArousal / RpArousalComponent.Max);
-            var moodFactor = mood is RpErpMood.Passionate or RpErpMood.Rough ? 1.15f : 0.9f;
-            moanChance = Math.Clamp(moanChance * arousalFactor * moodFactor, 0f, 0.95f);
-        }
-
-        if (moanChance > 0f && _random.Prob(moanChance))
-            Moan(target, privateFilter);
-
         if (interaction.Erp)
-            AddArousal(user, target, privateFilter, dominance, mood);
+            ApplyErp(user, target, interaction.MoanChance, feel, privateFilter);
 
         return true;
     }

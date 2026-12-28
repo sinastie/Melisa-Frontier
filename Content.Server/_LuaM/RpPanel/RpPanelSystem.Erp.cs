@@ -39,19 +39,18 @@ public sealed partial class RpPanelSystem
         _audio.PlayPvs(GetMoanSound(entity.Owner), entity.Owner);
     }
 
-    private void Moan(EntityUid uid, Filter? privateFilter)
+    private void Moan(EntityUid uid, string lines, Filter? privateFilter)
     {
-        if (privateFilter == null)
-        {
-            _chat.TryEmoteWithChat(uid, MoanEmote);
-            return;
-        }
-
         if (!_actionBlocker.CanEmote(uid))
             return;
 
-        SendEmote(uid, Loc.GetString("chat-emote-msg-moan"), privateFilter);
-        PlaySound(uid, GetMoanSound(uid), privateFilter);
+        var feel = GetErpFeel(uid);
+        SendEmote(uid, PickLine($"{lines}-{Slug(feel.Level)}-{Slug(feel.Mood)}", uid), privateFilter);
+
+        if (privateFilter == null)
+            _chat.TryEmoteWithoutChat(uid, MoanEmote);
+        else
+            PlaySound(uid, GetMoanSound(uid), privateFilter);
     }
 
     private SoundSpecifier GetMoanSound(EntityUid uid)

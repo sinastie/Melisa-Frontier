@@ -1,5 +1,6 @@
 <DefaultWindow xmlns="https://spacestation14.io"
                xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+               xmlns:rp="clr-namespace:Content.Client._LuaM.RpPanel"
                x:Class="Content.Client._LuaM.RpPanel.RpPanelWindow"
                HeaderClass="DS14MenuHeader"
                TitleClass="DS14MenuTitle"
@@ -82,28 +83,7 @@
 
                     <BoxContainer Orientation="Horizontal" SeparationOverride="8">
                         <Label Text="{Loc rp-panel-mood-label}" StyleClasses="RpPanelMuted" MinWidth="90" VerticalAlignment="Center"/>
-                        <WrapContainer LayoutAxis="Horizontal" SeparationOverride="4" CrossSeparationOverride="4" HorizontalExpand="True">
-                            <Button Name="MoodTenderButton"
-                                    StyleClasses="RpPanelButtonErp"
-                                    ToggleMode="True"
-                                    Text="{Loc rp-panel-mood-tender}"
-                                    ToolTip="{Loc rp-panel-mood-tender-tooltip}"/>
-                            <Button Name="MoodPlayfulButton"
-                                    StyleClasses="RpPanelButtonErp"
-                                    ToggleMode="True"
-                                    Text="{Loc rp-panel-mood-playful}"
-                                    ToolTip="{Loc rp-panel-mood-playful-tooltip}"/>
-                            <Button Name="MoodPassionateButton"
-                                    StyleClasses="RpPanelButtonErp"
-                                    ToggleMode="True"
-                                    Text="{Loc rp-panel-mood-passionate}"
-                                    ToolTip="{Loc rp-panel-mood-passionate-tooltip}"/>
-                            <Button Name="MoodRoughButton"
-                                    StyleClasses="RpPanelButtonErp"
-                                    ToggleMode="True"
-                                    Text="{Loc rp-panel-mood-rough}"
-                                    ToolTip="{Loc rp-panel-mood-rough-tooltip}"/>
-                        </WrapContainer>
+                        <rp:RpMoodBar Name="MoodBar" HorizontalExpand="True"/>
                     </BoxContainer>
 
                     <BoxContainer Orientation="Horizontal" SeparationOverride="8">

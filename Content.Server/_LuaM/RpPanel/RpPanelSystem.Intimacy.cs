@@ -18,7 +18,7 @@ public sealed partial class RpPanelSystem
     private const float ArousalTargetGain = 10f;
     private const float ArousalUserGain = 5f;
     private const float ArousalSelfGain = 8f;
-    private const float ClimaxReady = 60f;
+    private const float BaseHeat = 0.45f;
     private const string IntimacyIcon = "/Textures/_LuaM/Interface/RpPanel/heart_icon.png";
     private const string UndressInteraction = "Undress";
     private const string UndressSelfInteraction = "UndressSelf";
@@ -101,10 +101,15 @@ public sealed partial class RpPanelSystem
     private RpErpMood GetErpMood(EntityUid uid)
     {
         if (!TryComp<ActorComponent>(uid, out var actor))
-            return RpErpMood.Passionate;
+            return RpErpMood.Auto;
 
-        var raw = _netCfg.GetClientCVar(actor.PlayerSession.Channel, LuaMCVars.RpErpMood);
-        return Enum.IsDefined((RpErpMood) raw) ? (RpErpMood) raw : RpErpMood.Passionate;
+        var mood = (RpErpMood) _netCfg.GetClientCVar(actor.PlayerSession.Channel, LuaMCVars.RpErpMood);
+        return Enum.IsDefined(mood) ? mood : RpErpMood.Auto;
+    }
+
+    private RpErpFeel GetErpFeel(EntityUid uid)
+    {
+        return RpErpFeel.Create(GetErpDominance(uid), GetErpMood(uid), GetCurrentArousal(uid));
     }
 
     private float GetCurrentArousal(EntityUid uid)
@@ -124,58 +129,68 @@ public sealed partial class RpPanelSystem
         Dirty(uid, arousal);
     }
 
-    private void AddArousal(EntityUid user, EntityUid target, Filter? privateFilter, int dominance, RpErpMood mood)
+    private void ApplyErp(EntityUid user, EntityUid target, float heat, RpErpFeel feel, Filter? privateFilter)
     {
-        var moodScale = mood is RpErpMood.Passionate or RpErpMood.Rough ? 1.2f : 0.9f;
-        if (user == target)
-        {
-            AddArousal(user, ArousalSelfGain * moodScale, privateFilter);
-            return;
-        }
+        var self = user == target;
+        var chemistry = self ? 1f : feel.GetChemistry(GetErpFeel(target));
+        var gain = (BaseHeat + heat) * chemistry * (feel.Mood is RpErpMood.Passionate or RpErpMood.Rough ? 1.15f : 0.9f);
+        var warmth = 0.6f + 0.85f * GetCurrentArousal(target) / RpArousalComponent.Max;
 
-        var targetScale = dominance >= 35 ? 1.2f : dominance <= -35 ? 0.9f : 1f;
-        var userScale = dominance <= -35 ? 1.35f : 1f;
-        AddArousal(target, ArousalTargetGain * moodScale * targetScale, privateFilter);
-        AddArousal(user, ArousalUserGain * moodScale * userScale, privateFilter);
+        var reacted = AddArousal(target, (self ? ArousalSelfGain : ArousalTargetGain) * gain, privateFilter);
+        if (!reacted && _random.Prob(Math.Clamp(heat * warmth * chemistry, 0f, 0.95f)))
+            Moan(target, "rp-erp-moan", privateFilter);
+
+        if (!self)
+            AddArousal(user, ArousalUserGain * gain, privateFilter, false);
     }
 
-    private void AddArousal(EntityUid uid, float amount, Filter? privateFilter)
+    private bool AddArousal(EntityUid uid, float amount, Filter? privateFilter, bool react = true)
     {
         var arousal = EnsureComp<RpArousalComponent>(uid);
         var now = _timing.CurTime;
         if (now < arousal.RestUntil)
-            return;
+            return false;
 
-        arousal.Value = Math.Min(RpArousalComponent.Max, arousal.GetValue(now) + amount);
+        var before = arousal.GetValue(now);
+        arousal.Value = Math.Min(RpArousalComponent.Max, before + amount);
         arousal.Updated = now;
         Dirty(uid, arousal);
 
         if (arousal.Value >= RpArousalComponent.Max)
-            Climax((uid, arousal), privateFilter, GetErpDominance(uid), GetErpMood(uid));
+        {
+            Climax((uid, arousal), privateFilter, GetErpFeel(uid));
+            return true;
+        }
+
+        if (!react || RpArousalComponent.GetLevel(arousal.Value) == RpArousalComponent.GetLevel(before))
+            return false;
+
+        Moan(uid, "rp-erp-react", privateFilter);
+        return true;
     }
 
     private bool IsClimaxReady(EntityUid uid)
     {
-        return TryComp<RpArousalComponent>(uid, out var arousal) && arousal.GetValue(_timing.CurTime) >= ClimaxReady;
+        return TryComp<RpArousalComponent>(uid, out var arousal) && arousal.GetValue(_timing.CurTime) >= RpArousalComponent.Edge;
     }
 
-    private bool TryClimax(EntityUid user, EntityUid target, Filter? privateFilter, int dominance, RpErpMood mood)
+    private bool TryClimax(EntityUid user, EntityUid target, Filter? privateFilter, RpErpFeel feel)
     {
         if (!CanRunInteraction(user, target, 1f, out var userPanel))
             return false;
 
-        if (!TryComp<RpArousalComponent>(user, out var arousal) || arousal.GetValue(_timing.CurTime) < ClimaxReady)
+        if (!TryComp<RpArousalComponent>(user, out var arousal) || arousal.GetValue(_timing.CurTime) < RpArousalComponent.Edge)
         {
             Popup(user, "rp-panel-climax-not-ready");
             return false;
         }
 
         userPanel.LastInteraction = _timing.CurTime;
-        Climax((user, arousal), privateFilter, dominance, mood);
+        Climax((user, arousal), privateFilter, feel);
         return true;
     }
 
-    private void Climax(Entity<RpArousalComponent> ent, Filter? privateFilter, int dominance, RpErpMood mood)
+    private void Climax(Entity<RpArousalComponent> ent, Filter? privateFilter, RpErpFeel feel)
     {
         var now = _timing.CurTime;
         ent.Comp.Value = 0f;
@@ -184,7 +199,7 @@ public sealed partial class RpPanelSystem
         Dirty(ent);
 
         var set = IsFemale(ent) ? RpPhraseDatasets.ClimaxFemale : RpPhraseDatasets.ClimaxMale;
-        if (PickPhrase(set, ent, null, true, dominance, mood, RpArousalComponent.Max) is { } message)
+        if (PickPhrase(set, ent, null, feel) is { } message)
             SendEmote(ent, message, privateFilter);
 
         PlaySound(ent, GetMoanSound(ent), privateFilter);

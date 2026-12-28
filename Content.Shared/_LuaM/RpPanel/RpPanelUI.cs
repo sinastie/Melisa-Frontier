@@ -16,6 +16,7 @@ public enum RpErpMood : byte
     Playful = 1,
     Passionate = 2,
     Rough = 3,
+    Auto = 4,
 }
 
 [Serializable, NetSerializable]

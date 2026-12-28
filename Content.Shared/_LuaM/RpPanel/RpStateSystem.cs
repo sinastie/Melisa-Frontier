@@ -30,8 +30,6 @@ public sealed partial class RpStateSystem : EntitySystem
     private const float OnBedRange = 0.7f;
     private const float OnTableRange = 0.8f;
     private const float ClickRange = 0.3f;
-    private const float ArousedLevel = 30f;
-    private const float EdgeLevel = 60f;
     private const RpState Poses = RpState.Standing | RpState.Sitting | RpState.Lying | RpState.OnFloor |
                                   RpState.OnBed | RpState.OnTable | RpState.Carried;
 
@@ -226,10 +224,10 @@ public sealed partial class RpStateSystem : EntitySystem
         if (!TryComp<RpArousalComponent>(uid, out var arousal))
             return RpState.None;
 
-        return arousal.GetValue(_timing.CurTime) switch
+        return RpArousalComponent.GetLevel(arousal.GetValue(_timing.CurTime)) switch
         {
-            >= EdgeLevel => RpState.Aroused | RpState.Edge,
-            >= ArousedLevel => RpState.Aroused,
+            RpErpLevel.High => RpState.Aroused | RpState.Edge,
+            RpErpLevel.Mid => RpState.Aroused,
             _ => RpState.None,
         };
     }

@@ -44,7 +44,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private const float SectorOuter = Radius - 15f;
     private const float SectorMiddle = (SectorInner + SectorOuter) / 2f;
     private const float SectorGap = 2f;
-    private const float StatusSpace = 44f;
+    private const float StatusSpace = 80f;
     private const float ArcStep = MathF.Tau / 96f;
 
     private static readonly Vector2 Middle = new(Edge + Radius, Edge + Radius);
@@ -73,6 +73,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private readonly StyleBoxFlat _statusStyle;
     private readonly Label _statusLabel;
     private readonly Button _statusButton;
+    private readonly RpMoodBar _moods;
 
     private readonly List<RpWheelItem> _items = new();
     private readonly List<Vector2> _points = new();
@@ -97,6 +98,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     public event Action? OnStopConsent;
 
     public EntityUid? Spot { get; set; }
+    public RpErpMood Mood => _moods.Mood;
     public RpWheelLayout Layout { get; }
     public IReadOnlyList<RpWheelItem> Items => _items;
     public Vector2 NormalPoint => Middle - new Vector2(0f, (CoreRadius + CapHeight) / 2f);
@@ -159,12 +161,23 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         {
             PanelOverride = _statusStyle,
             HorizontalAlignment = HAlignment.Center,
-            VerticalAlignment = VAlignment.Bottom,
             MouseFilter = MouseFilterMode.Stop,
             Visible = false,
         };
         _status.AddChild(row);
-        AddChild(_status);
+        _moods = new RpMoodBar { HorizontalAlignment = HAlignment.Center, MouseFilter = MouseFilterMode.Stop, Visible = false };
+
+        var under = new BoxContainer
+        {
+            Orientation = BoxContainer.LayoutOrientation.Vertical,
+            SeparationOverride = 4,
+            HorizontalAlignment = HAlignment.Center,
+            VerticalAlignment = VAlignment.Top,
+            Margin = new Thickness(0f, (Edge + Radius) * 2f, 0f, 0f),
+        };
+        under.AddChild(_status);
+        under.AddChild(_moods);
+        AddChild(under);
     }
 
     public void OpenAt(Vector2 screenPosition)
@@ -510,26 +523,41 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
 
     private void UpdateStatus(bool enabled, TimeSpan now)
     {
-        _status.Visible = _intimate && (!Self || !enabled || !_targetErp);
-        if (!_status.Visible)
+        _status.Visible = _intimate;
+        _moods.Visible = _intimate && enabled && _targetErp;
+        if (!_intimate)
             return;
+
+        var level = GetArousal(_user);
+        _moods.ShowLevel(_cfg.GetCVar(LuaMCVars.RpErpDominance), level);
 
         var left = _consentUntil > now ? _consentUntil - now : TimeSpan.Zero;
         _statusLabel.Text = !enabled ? Loc.GetString("rp-wheel-erp-off")
             : !_targetErp ? Loc.GetString(Self ? "rp-wheel-erp-age" : "rp-panel-empty-erp-target")
+            : Self ? Loc.GetString("rp-wheel-level-self", ("user", Stage(level)))
             : _consent switch
             {
                 RpConsentStatus.Waiting => Loc.GetString("rp-consent-status-waiting", ("seconds", (int) Math.Ceiling(left.TotalSeconds))),
                 RpConsentStatus.Refused => Loc.GetString("rp-consent-status-refused", ("time", left.ToString(@"m\:ss"))),
-                RpConsentStatus.Granted => Loc.GetString("rp-consent-status-granted"),
+                RpConsentStatus.Granted => Loc.GetString("rp-wheel-level-both", ("user", Stage(level)), ("target", Stage(GetArousal(_target)))),
                 _ => Loc.GetString("rp-consent-status-none"),
             };
         _statusStyle.BorderColor = RpPanelStyles.ErpHeaderBorder;
 
-        _statusButton.Visible = !enabled || _targetErp && _consent == RpConsentStatus.Granted;
+        _statusButton.Visible = !enabled || !Self && _targetErp && _consent == RpConsentStatus.Granted;
         _statusButton.Text = Loc.GetString(enabled ? "rp-consent-stop" : "rp-wheel-erp-enable");
         _statusButton.RemoveStyleClass(enabled ? RpPanelStyles.ButtonErp : DeadSpaceAHelpStyles.ProfileControlDanger);
         _statusButton.AddStyleClass(enabled ? DeadSpaceAHelpStyles.ProfileControlDanger : RpPanelStyles.ButtonErp);
+    }
+
+    private float GetArousal(EntityUid uid)
+    {
+        return _entManager.TryGetComponent<RpArousalComponent>(uid, out var arousal) ? arousal.GetValue(_timing.CurTime) : 0f;
+    }
+
+    private static string Stage(float value)
+    {
+        return RpPanelWindow.GetStage(value).ToLowerInvariant();
     }
 
     private bool IsAdult(EntityUid uid)

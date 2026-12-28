@@ -72,7 +72,6 @@ public sealed partial class RpPanelWindow : DefaultWindow
     private bool _intimate;
     private RpConsentStatus _consent;
     private TimeSpan _consentUntil;
-    private RpErpMood _mood = RpErpMood.Passionate;
     private RpCustomEmoteWindow? _editor;
 
     public event Action<string, bool, int, RpErpMood>? OnSendEmote;
@@ -130,14 +129,6 @@ public sealed partial class RpPanelWindow : DefaultWindow
         UpdateDominanceLabel(savedDominance);
         DominanceSlider.OnValueChanged += range => UpdateDominanceLabel((int) MathF.Round(range.Value));
         DominanceSlider.OnReleased += slider => SaveDominance((int) MathF.Round(slider.Value));
-
-        var savedMood = _cfg.GetCVar(LuaMCVars.RpErpMood);
-        var initialMood = Enum.IsDefined((RpErpMood) savedMood) ? (RpErpMood) savedMood : RpErpMood.Passionate;
-        SetMood(initialMood, false);
-        MoodTenderButton.OnPressed += _ => SetMood(RpErpMood.Tender, true);
-        MoodPlayfulButton.OnPressed += _ => SetMood(RpErpMood.Playful, true);
-        MoodPassionateButton.OnPressed += _ => SetMood(RpErpMood.Passionate, true);
-        MoodRoughButton.OnPressed += _ => SetMood(RpErpMood.Rough, true);
 
         UpdateSelfArousalLabel(0f, 0);
         SelfArousalSlider.OnValueChanged += range =>
@@ -302,6 +293,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
             }
         }
 
+        MoodBar.ShowLevel((int) MathF.Round(DominanceSlider.Value), selfValue);
         TargetArousalRow.Visible = user != target;
         var targetValue = GetArousal(target, now);
         TargetArousalBar.Value = targetValue;
@@ -337,21 +329,6 @@ public sealed partial class RpPanelWindow : DefaultWindow
                 : $"{tier} ({clamped}%)";
     }
 
-    private void SetMood(RpErpMood mood, bool save)
-    {
-        _mood = mood;
-        MoodTenderButton.Pressed = mood == RpErpMood.Tender;
-        MoodPlayfulButton.Pressed = mood == RpErpMood.Playful;
-        MoodPassionateButton.Pressed = mood == RpErpMood.Passionate;
-        MoodRoughButton.Pressed = mood == RpErpMood.Rough;
-
-        if (!save || _cfg.GetCVar(LuaMCVars.RpErpMood) == (int) mood)
-            return;
-
-        _cfg.SetCVar(LuaMCVars.RpErpMood, (int) mood);
-        _cfg.SaveToFile();
-    }
-
     private void UpdateSelfArousalLabel(float value, int restSeconds)
     {
         SelfArousalValueLabel.Text = restSeconds > 0
@@ -359,16 +336,15 @@ public sealed partial class RpPanelWindow : DefaultWindow
             : FormatArousalStage(value);
     }
 
+    public static string GetStage(float value)
+    {
+        return Loc.GetString($"rp-panel-arousal-stage-{RpArousalComponent.GetLevel(value).ToString().ToLowerInvariant()}");
+    }
+
     private static string FormatArousalStage(float value)
     {
         var percent = Math.Clamp((int) MathF.Round(value), 0, 100);
-        var stageKey = percent switch
-        {
-            >= 65 => "rp-panel-arousal-stage-high",
-            >= 30 => "rp-panel-arousal-stage-mid",
-            _ => "rp-panel-arousal-stage-low",
-        };
-        return $"{Loc.GetString(stageKey)} ({percent}%)";
+        return $"{GetStage(value)} ({percent}%)";
     }
 
     private float GetArousal(EntityUid uid, TimeSpan now)
@@ -626,7 +602,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
             interaction.Name,
             interaction.Kind,
             _sprite.Frame0(interaction.Icon),
-            () => OnSendEmote?.Invoke(interaction.ID, PrivateModeToggle.Pressed, (int) MathF.Round(DominanceSlider.Value), _mood),
+            () => OnSendEmote?.Invoke(interaction.ID, PrivateModeToggle.Pressed, (int) MathF.Round(DominanceSlider.Value), MoodBar.Mood),
             _favorites.Contains(interaction.ID),
             () => ToggleFavorite(interaction.ID),
             null,

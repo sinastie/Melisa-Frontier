@@ -29,6 +29,18 @@ public sealed partial class RpPhraseEditorTab : Control
     private static readonly SpriteSpecifier ClimaxIcon =
         new SpriteSpecifier.Texture(new ResPath("/Textures/_LuaM/Interface/RpPanel/heart_icon.png"));
 
+    private static readonly (RpTone Tone, string Name)[] ToneNames =
+    {
+        (RpTone.Tender, "rp-panel-mood-tender"),
+        (RpTone.Playful, "rp-panel-mood-playful"),
+        (RpTone.Passionate, "rp-panel-mood-passionate"),
+        (RpTone.Rough, "rp-panel-mood-rough"),
+        (RpTone.Lead, "rp-panel-dominance-dominant"),
+        (RpTone.Yield, "rp-panel-dominance-submissive"),
+        (RpTone.Calm, "rp-panel-arousal-stage-low"),
+        (RpTone.Hot, "rp-panel-arousal-stage-high"),
+    };
+
     private readonly List<Entry> _entries = new();
     private readonly List<PhraseRow> _rows = new();
     private readonly Dictionary<string, List<RpPhrase>> _defaults = new();
@@ -231,6 +243,7 @@ public sealed partial class RpPhraseEditorTab : Control
         OtherButton.Pressed = !_self;
         SelfButton.Pressed = _self;
         TargetHeader.Visible = !_self;
+        ToneHeader.Visible = _entry.Erp;
         HintLabel.Text = Loc.GetString(_self ? "rp-phrase-editor-hint-self" : "rp-phrase-editor-hint");
 
         _saved = GetPhrases(dataset);
@@ -255,7 +268,9 @@ public sealed partial class RpPhraseEditorTab : Control
         row.TargetState = phrase.TargetState;
         UpdateCondition(row);
         row.TargetSex.Visible = !_self;
+        row.Tone.Visible = _entry?.Erp == true;
         UpdateSex(row);
+        UpdateTone(row);
         row.UserSex.OnPressed += _ =>
         {
             row.User = NextSex(row.User);
@@ -269,7 +284,11 @@ public sealed partial class RpPhraseEditorTab : Control
             UpdateState();
         };
         row.Edit.IsValid = s => s.Length <= RpPhraseDatasets.MaxLength;
-        row.Edit.OnTextChanged += _ => UpdateState();
+        row.Edit.OnTextChanged += _ =>
+        {
+            UpdateTone(row);
+            UpdateState();
+        };
         row.Edit.OnTextEntered += _ =>
         {
             var index = _rows.IndexOf(row);
@@ -308,6 +327,14 @@ public sealed partial class RpPhraseEditorTab : Control
 
         row.Number.FontColorOverride = RpPanelStyles.WaitColor;
         row.Number.ToolTip = Loc.GetString("rp-phrase-editor-condition", ("states", string.Join("; ", parts)));
+    }
+
+    private void UpdateTone(PhraseRow row)
+    {
+        var tone = _entMan.System<RpToneSystem>().Read(row.Edit.Text);
+        var parts = ToneNames.Where(name => tone.HasFlag(name.Tone)).Select(name => Loc.GetString(name.Name).ToLowerInvariant()).ToList();
+        row.Tone.Text = parts.Count > 0 ? string.Join(", ", parts) : Loc.GetString("rp-phrase-editor-tone-any");
+        row.Tone.ToolTip = Loc.GetString("rp-phrase-editor-tone-tooltip", ("tone", row.Tone.Text));
     }
 
     private static RpPhraseSex NextSex(RpPhraseSex sex)
@@ -448,6 +475,7 @@ public sealed partial class RpPhraseEditorTab : Control
         public readonly Button UserSex = new() { SetWidth = 36, ToolTip = Loc.GetString("rp-phrase-editor-user-tooltip") };
         public readonly Button TargetSex = new() { SetWidth = 36, ToolTip = Loc.GetString("rp-phrase-editor-target-tooltip") };
         public readonly LineEdit Edit = new() { HorizontalExpand = true };
+        public readonly Label Tone = new() { SetWidth = 170, ClipText = true, MouseFilter = MouseFilterMode.Pass, StyleClasses = { StyleBase.StyleClassLabelSubText } };
         public readonly Button Remove = new()
         {
             Text = "×",
@@ -468,6 +496,7 @@ public sealed partial class RpPhraseEditorTab : Control
             AddChild(UserSex);
             AddChild(TargetSex);
             AddChild(Edit);
+            AddChild(Tone);
             AddChild(Remove);
         }
     }

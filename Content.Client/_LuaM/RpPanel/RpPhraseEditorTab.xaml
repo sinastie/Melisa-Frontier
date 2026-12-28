@@ -30,7 +30,9 @@
                     <Control MinWidth="24"/>
                     <Label Text="{Loc rp-phrase-editor-user}" SetWidth="36" Align="Center" StyleClasses="LabelSubText"/>
                     <Label Name="TargetHeader" Text="{Loc rp-phrase-editor-target}" SetWidth="36" Align="Center" StyleClasses="LabelSubText"/>
-                    <Label Text="{Loc rp-phrase-editor-phrase}" StyleClasses="LabelSubText"/>
+                    <Label Text="{Loc rp-phrase-editor-phrase}" HorizontalExpand="True" StyleClasses="LabelSubText"/>
+                    <Label Name="ToneHeader" Text="{Loc rp-phrase-editor-tone}" SetWidth="170" StyleClasses="LabelSubText"/>
+                    <Control MinWidth="30"/>
                 </BoxContainer>
                 <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
                     <BoxContainer Name="PhraseContainer" Orientation="Vertical" SeparationOverride="3"/>

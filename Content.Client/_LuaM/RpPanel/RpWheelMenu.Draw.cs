@@ -11,6 +11,13 @@ public sealed partial class RpWheelMenu
     private const int BigTick = 18;
     private const float Top = -MathF.PI / 2f;
 
+    private static readonly (float From, float To, Color Color)[] Levels =
+    {
+        (0f, RpArousalComponent.Warm, RpPanelStyles.ErpHeaderBorder),
+        (RpArousalComponent.Warm, RpArousalComponent.Edge, RpPanelStyles.ErpHoverBorder),
+        (RpArousalComponent.Edge, RpArousalComponent.Max, RpPanelStyles.ErpColor),
+    };
+
     private Color Accent => _intimate ? RpPanelStyles.ErpColor : HudPalette.Fg;
     private Color AccentDark => _intimate ? RpPanelStyles.ErpHoverBg.WithAlpha(1f) : HudPalette.FgFaint;
     private Color AccentLine => _intimate ? RpPanelStyles.ErpHeaderBorder : HudPalette.FgDim;
@@ -27,6 +34,13 @@ public sealed partial class RpWheelMenu
 
         DrawCore(handle);
         DrawTimers(handle);
+
+        if (!_intimate || !Self && _consent != RpConsentStatus.Granted)
+            return;
+
+        var level = GetArousal(_user);
+        DrawLevel(handle, level, 1f);
+        DrawLevel(handle, Self ? level : GetArousal(_target), -1f);
     }
 
     private void DrawRim(DrawingHandleScreen handle)
@@ -133,6 +147,23 @@ public sealed partial class RpWheelMenu
 
         if (hint.Length > 0)
             Caption(handle, _smallFont, hint, Middle.X, y, Accent);
+    }
+
+    private void DrawLevel(DrawingHandleScreen handle, float value, float side)
+    {
+        foreach (var (from, to, color) in Levels)
+        {
+            Arc(from, to, RpPanelStyles.ErpBorder);
+            if (value > from + 1f)
+                Arc(from, MathF.Min(value, to), color);
+        }
+
+        void Arc(float from, float to, Color color)
+        {
+            var start = -Top + side * MathF.PI * from / RpArousalComponent.Max;
+            var end = -Top + side * MathF.PI * to / RpArousalComponent.Max;
+            Ring(handle, Radius + 2f, Radius + 7f, MathF.Min(start, end), MathF.Max(start, end), SectorGap, color);
+        }
     }
 
     private void DrawTimers(DrawingHandleScreen handle)

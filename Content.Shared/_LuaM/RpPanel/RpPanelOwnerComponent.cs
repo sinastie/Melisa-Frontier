@@ -14,6 +14,12 @@ public sealed partial class RpPanelOwnerComponent : Component
 
     public RpSpotAction? SpotAction;
 
+    public RpErpMood? LastMood;
+
+    public TimeSpan LastErp;
+
+    public readonly List<string> Recent = new();
+
     public readonly Dictionary<EntityUid, NetUserId> Consents = new();
 
     public readonly Dictionary<EntityUid, TimeSpan> Refusals = new();
