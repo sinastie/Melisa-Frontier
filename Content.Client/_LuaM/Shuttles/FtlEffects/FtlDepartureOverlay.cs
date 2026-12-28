@@ -6,6 +6,7 @@
  */
 
 using System.Numerics;
+using Content.Client._LuaM.Graphics;
 using Content.Shared._LuaM.Shuttles.FtlEffects;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
@@ -89,6 +90,7 @@ public sealed partial class FtlDepartureOverlay : Overlay
             return;
 
         var handle = args.WorldHandle;
+        var artPixel = PixelArt.Size(args.Viewport);
         foreach (var (uid, bounds, intensity, phase, burst, matrix) in _visible)
         {
             var shader = _shaders[uid];
@@ -103,6 +105,8 @@ public sealed partial class FtlDepartureOverlay : Overlay
             shader.SetParameter("intensity", intensity);
             shader.SetParameter("phase", phase);
             shader.SetParameter("burst", burst);
+            shader.SetParameter("artPixel", 1f);
+            shader.SetParameter("artCells", new Vector2(bounds.Width / 2f, bounds.Height) / artPixel);
             handle.SetTransform(matrix);
             handle.UseShader(shader);
             _quad[0] = new DrawVertexUV2D(bounds.BottomLeft, new Vector2(-1f, 0f));

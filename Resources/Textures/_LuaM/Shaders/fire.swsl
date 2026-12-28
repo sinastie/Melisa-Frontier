@@ -3,6 +3,8 @@ blend_mode add;
 
 uniform highp float time;
 
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl"
+
 // -- Насколько свечение тайла выходит за его край, в долях тайла. Должно совпадать с FireOverlay.Spread
 const highp float Spread = 0.3;
 // -- Запас яркости вспышки при загорании. Должно совпадать с FireOverlay.FlareBoost
@@ -55,9 +57,9 @@ void fragment() {
     MODULATE = vec4(1.0);
 
     // LuaM-start: use continuous grid coordinates, including in overlapping tile margins.
-    highp vec2 d = UV2 * (1.0 + 2.0 * Spread) - (0.5 + Spread);
+    highp vec2 p = artSnap(UV);
+    highp vec2 d = UV2 * (1.0 + 2.0 * Spread) - (0.5 + Spread) + p - UV;
     highp float k = fireKernel(d.x) * fireKernel(d.y);
-    highp vec2 p = UV;
     highp float drift = fireNoise(p * 1.35 - vec2(0.0, time * 0.65)) - 0.5;
     highp vec2 flow = p + vec2(drift * 0.22, -time * 0.54);
     highp float glow = fireFbm(flow * vec2(2.85, 1.65));
@@ -65,6 +67,7 @@ void fragment() {
     highp float hot = smoothstep(0.46, 0.88, glow * 0.78 + ripple * 0.22);
     highp float flicker = 0.94 + 0.06 * sin(time * 5.2 + drift * 9.0);
     highp float i = clamp((0.23 + 0.64 * glow + 0.16 * ripple + 0.21 * hot) * strength * flicker, 0.0, 1.0);
+    i = artStep(i, 7.0, p);
     // LuaM-end
 
     highp vec3 col = fireRamp(i);

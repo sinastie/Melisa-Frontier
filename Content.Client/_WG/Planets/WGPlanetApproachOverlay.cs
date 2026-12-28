@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Client._FarHorizons.StarSystem;
+using Content.Client._LuaM.Graphics; // LuaM
 using Content.Client.Parallax;
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
@@ -83,6 +84,7 @@ public sealed class WGPlanetApproachOverlay : Overlay
         _shader.SetParameter("parallaxCenter", _planet.Position);
         _shader.SetParameter("viewportMin", _planet.Position - offset - bounds.Size / 2f);
         _shader.SetParameter("viewportSize", bounds.Size);
+        _shader.SetParameter("artPixel", PixelArt.Size(args.Viewport)); // LuaM
 
         handle.UseShader(_shader);
         handle.DrawRect(bounds, Color.White);

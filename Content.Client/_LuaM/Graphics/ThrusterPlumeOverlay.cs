@@ -20,10 +20,12 @@ namespace Content.Client._LuaM.Graphics;
 // -- синие — синий, красные — красный, без ручной настройки цвета у каждого прототипа
 public sealed partial class ThrusterPlumeOverlay : Overlay
 {
-    private const int TextureSize = 32;
+    private const int TextureSize = 16;
+    private const float Steps = 6f;
     private const float IgniteRate = 9f;
     private const float FadeRate = 4.5f;
     private static readonly ProtoId<ShaderPrototype> Additive = "LuaMAdditive";
+    private static readonly float[] Dither = { 0f, 8f, 2f, 10f, 12f, 4f, 14f, 6f, 3f, 11f, 1f, 9f, 15f, 7f, 13f, 5f };
     private static readonly Color Fallback = Color.FromHex("#ff8a3a");
 
     [Dependency] private IClyde _clyde = default!;
@@ -66,13 +68,15 @@ public sealed partial class ThrusterPlumeOverlay : Overlay
                 var u = (x + 0.5f) / TextureSize * 2f - 1f;
                 var v = (y + 0.5f) / TextureSize * 2f - 1f;
                 var alpha = MathF.Exp(-(u * u + v * v) * 3.5f) * MathF.Max(0f, 1f - (u * u + v * v));
+                var threshold = (Dither[y % 4 * 4 + x % 4] + 0.5f) / 16f;
+                alpha = MathF.Floor(alpha * Steps + threshold) / Steps;
                 pixels[y * TextureSize + x] = new Rgba32(255, 255, 255, (byte) (alpha * 255f));
             }
         }
 
         var parameters = new TextureLoadParameters
         {
-            SampleParameters = new TextureSampleParameters { Filter = true, WrapMode = TextureWrapMode.None },
+            SampleParameters = new TextureSampleParameters { Filter = false, WrapMode = TextureWrapMode.None },
             Srgb = false,
         };
         return _clyde.LoadTextureFromImage(image, "luam-thruster-plume", parameters);

@@ -1,0 +1,44 @@
+// LuaCorp - This file is licensed under AGPLv3.
+// Copyright (c) 2026 LuaCorp Contributors. See AGPLv3.txt.
+
+// Size of one art pixel in the same units as the offset. Zero keeps the smooth picture.
+uniform highp float artPixel;
+
+const highp float ArtTones = 11.0;
+const highp float ArtLayers = 9.0;
+const highp float ArtMix = 0.7;
+
+highp vec2 artSnap(highp vec2 offset) {
+    if (artPixel <= 0.0) {
+        return offset;
+    }
+    return (floor(offset / artPixel) + 0.5) * artPixel;
+}
+
+highp float artPair(highp vec2 cell) {
+    return fract(cell.x * 0.5 + cell.y * cell.y * 0.75);
+}
+
+// Ordered 4x4 threshold, centred on zero.
+highp float artThreshold(highp vec2 cell) {
+    highp vec2 inside = mod(cell, 4.0);
+    return artPair(mod(inside, 2.0)) + artPair(floor(inside * 0.5)) * 0.25 - 0.46875;
+}
+
+highp float artStep(highp float value, highp float steps, highp vec2 offset) {
+    if (artPixel <= 0.0) {
+        return value;
+    }
+    highp float shift = 0.5 + artThreshold(floor(offset / artPixel)) * ArtMix;
+    return clamp(floor(clamp(value, 0.0, 1.0) * steps + shift) / steps, 0.0, 1.0);
+}
+
+highp vec4 artTone(highp vec4 color, highp vec2 offset) {
+    if (artPixel <= 0.0) {
+        return color;
+    }
+    highp float shift = 0.5 + artThreshold(floor(offset / artPixel)) * ArtMix;
+    highp vec3 tone = sqrt(clamp(color.rgb, 0.0, 1.0));
+    tone = clamp(floor(tone * ArtTones + shift) / ArtTones, 0.0, 1.0);
+    return vec4(tone * tone, artStep(color.a, ArtLayers, offset));
+}

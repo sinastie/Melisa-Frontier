@@ -27,7 +27,8 @@ public sealed partial class SpeedStreaksOverlay : Overlay
     private const float StreakTime = 0.09f;
     private const float MaxLength = 6f;
     private const float FadeRate = 2.5f;
-    private const int TextureHeight = 16;
+    private const float Pixel = 1f / EyeManager.PixelsPerMeter;
+    private const float TailSteps = 5f;
     private static readonly ProtoId<ShaderPrototype> Unshaded = "unshaded";
     private static readonly Color StreakColor = Color.FromHex("#cfe3ff");
 
@@ -68,23 +69,19 @@ public sealed partial class SpeedStreaksOverlay : Overlay
 
     private OwnedTexture CreateLineTexture()
     {
-        using var image = new Image<Rgba32>(Configuration.Default, 16, TextureHeight);
+        using var image = new Image<Rgba32>(Configuration.Default, 16, 1);
         var pixels = image.GetPixelSpan();
-        for (var y = 0; y < TextureHeight; y++)
+        for (var x = 0; x < 16; x++)
         {
-            var v = (y + 0.5f) / TextureHeight * 2f - 1f;
-            for (var x = 0; x < 16; x++)
-            {
-                // -- Голова штриха яркая, хвост гаснет: читается направление движения
-                var u = (x + 0.5f) / 16f;
-                var alpha = MathF.Max(0f, 1f - v * v) * MathF.Pow(u, 1.5f);
-                pixels[y * 16 + x] = new Rgba32(255, 255, 255, (byte) (alpha * 255f));
-            }
+            // -- Голова штриха яркая, хвост гаснет: читается направление движения
+            var u = (x + 0.5f) / 16f;
+            var alpha = MathF.Round(MathF.Pow(u, 1.5f) * TailSteps) / TailSteps;
+            pixels[x] = new Rgba32(255, 255, 255, (byte) (alpha * 255f));
         }
 
         var parameters = new TextureLoadParameters
         {
-            SampleParameters = new TextureSampleParameters { Filter = true, WrapMode = TextureWrapMode.None },
+            SampleParameters = new TextureSampleParameters { Filter = false, WrapMode = TextureWrapMode.None },
             Srgb = false,
         };
         return _clyde.LoadTextureFromImage(image, "luam-speed-streak", parameters);
@@ -132,7 +129,7 @@ public sealed partial class SpeedStreaksOverlay : Overlay
             var startX = anchor.X + MathF.Ceiling((bounds.Left - length - anchor.X) / Cell) * Cell;
             var startY = anchor.Y + MathF.Ceiling((bounds.Bottom - length - anchor.Y) / Cell) * Cell;
             var color = StreakColor.WithAlpha(_strength * mote.Brightness * 0.36f);
-            var width = 0.03f + mote.Depth * 0.03f;
+            var width = mote.Depth < 0.5f ? Pixel : Pixel * 2f;
 
             for (var x = startX; x <= bounds.Right + length; x += Cell)
             {

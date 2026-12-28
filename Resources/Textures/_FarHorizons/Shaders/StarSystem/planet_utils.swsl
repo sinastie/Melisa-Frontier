@@ -77,7 +77,7 @@ void calculatePlanetParallax(
 ) {
     highp vec2 pixelWorldPos = viewportMin + (uv * viewportSize);
     highp vec2 parallaxedPos = planetPos + (parallaxCenter - planetPos) * (1.0 - parallaxFactor);
-    offset = pixelWorldPos - parallaxedPos;
+    offset = artSnap(pixelWorldPos - parallaxedPos); // LuaM
     dist = length(offset);
     coreRadius = planetRadius * planetaryRadiusFactor;
 }

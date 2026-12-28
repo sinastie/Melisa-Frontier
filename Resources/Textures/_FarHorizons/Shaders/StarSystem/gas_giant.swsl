@@ -1,6 +1,7 @@
 light_mode unshaded;
 
 #include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl" // LuaM
 #include "/Textures/_FarHorizons/Shaders/StarSystem/planet_rings.swsl"
 #include "/Textures/_FarHorizons/Shaders/StarSystem/planet_utils.swsl" // Majority of uniforms come from here
 
@@ -147,5 +148,5 @@ void fragment() {
         discard;
     }
 
-    COLOR = finalComposite;
+    COLOR = artTone(finalComposite, offset); // LuaM
 }

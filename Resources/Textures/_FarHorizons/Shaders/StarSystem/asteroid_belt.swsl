@@ -1,6 +1,7 @@
 light_mode unshaded;
 
 #include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl" // LuaM
 
 // LuaM-start: distant debris disks share the star's parallax and FOV mask.
 const highp float g_MinVariance = 0.0;
@@ -93,7 +94,7 @@ void fragment() {
         }
     }
     highp vec2 center = asteroidBeltPos + (parallaxCenter - asteroidBeltPos) * (1.0 - parallaxFactor);
-    highp vec2 offset = pixelWorldPos - center;
+    highp vec2 offset = artSnap(pixelWorldPos - center);
     highp float c = cos(rotationAngle);
     highp float s = sin(rotationAngle);
     highp vec2 rawOffset = vec2(offset.x * c + offset.y * s,
@@ -224,6 +225,6 @@ void fragment() {
     if (protostarGlowStrength > 0.0) {
         result = protostarOver(gas, vec4(proteusLinear(finalColor), finalAlpha));
     }
-    COLOR = vec4(result.rgb, result.a * coreVisibility);
+    COLOR = artTone(vec4(result.rgb, result.a * coreVisibility), offset);
     // LuaM-end
 }

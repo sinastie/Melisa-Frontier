@@ -5,29 +5,28 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_blue.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_blue_wisps.png"
     slowness: 0.992
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
     scrolling: "0.002, 0.001"
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_blue.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -37,29 +36,28 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_teal.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_teal_wisps.png"
     slowness: 0.992
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
     scrolling: "0.002, 0.001"
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_teal.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -69,29 +67,28 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_green.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_green_wisps.png"
     slowness: 0.992
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
     scrolling: "0.002, 0.001"
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_green.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -101,29 +98,28 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_gold.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_gold_wisps.png"
     slowness: 0.992
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
     scrolling: "0.002, 0.001"
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_gold.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -133,29 +129,28 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_red.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_red_wisps.png"
     slowness: 0.992
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
     scrolling: "0.002, 0.001"
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_red.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -165,29 +160,28 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_violet.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_violet_wisps.png"
     slowness: 0.992
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
     scrolling: "0.002, 0.001"
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_violet.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -197,29 +191,28 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_orange.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_orange_wisps.png"
     slowness: 0.992
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
     scrolling: "0.002, 0.001"
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/nebula_orange.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -229,22 +222,21 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/space_inner.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/space_inner.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -254,29 +246,28 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/space_middle.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/rocks_sparse.png"
     slowness: 0.994
-    scale: 0.5, 0.5
-    shader: LuaMZoneRocks
+    scale: 1, 1
+    shader: LuaMZonePixel
     scrolling: "0.002, -0.001"
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/space_middle.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -286,22 +277,21 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/space_outer.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/space_outer.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -311,22 +301,21 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/space_deep.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/space_deep.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -336,36 +325,35 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/field_gold.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/field_gold_far.png"
     slowness: 0.993
-    scale: 0.5, 0.5
-    shader: LuaMZoneRocks
+    scale: 1, 1
+    shader: LuaMZonePixel
     scrolling: "0.003, 0.0015"
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/field_gold_near.png"
     slowness: 0.988
-    scale: 0.5, 0.5
-    shader: LuaMZoneRocks
+    scale: 1, 1
+    shader: LuaMZonePixel
     scrolling: "-0.005, 0.003"
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/field_gold.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false
 
 - type: parallax
@@ -375,34 +363,33 @@
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/field_ice.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/star_tile.png"
     slowness: 0.9975
-    scale: 48, 48
-    bake: LuaMZoneStars
-    shader: LuaMZoneStarsBaked
+    scale: 1, 1
+    shader: LuaMZonePixel
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/field_ice_far.png"
     slowness: 0.993
-    scale: 0.5, 0.5
-    shader: LuaMZoneRocks
+    scale: 1, 1
+    shader: LuaMZonePixel
     scrolling: "0.003, 0.0015"
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/field_ice_near.png"
     slowness: 0.988
-    scale: 0.5, 0.5
-    shader: LuaMZoneRocks
+    scale: 1, 1
+    shader: LuaMZonePixel
     scrolling: "-0.005, 0.003"
   layersLQ:
   - texture:
       !type:ImageParallaxTextureSource
       path: "/Textures/_LuaM/Parallaxes/Zones/field_ice.png"
     slowness: 0.998
-    scale: 1, 1
-    shader: LuaMZoneBackdrop
+    scale: 2, 2
+    shader: LuaMZonePixel
   layersLQUseHQ: false

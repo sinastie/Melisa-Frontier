@@ -109,11 +109,6 @@ public sealed partial class ParallaxOverlay : Overlay
             // Size of the texture in world units.
             var size = (tex.Size / (float) EyeManager.PixelsPerMeter) * layer.Config.Scale;
 
-            // LuaM-start
-            if (layer.Config.Bake is { } bake)
-                tex = _entManager.System<ParallaxBakeSystem>().GetTexture(worldHandle, bake, tex, size.X);
-            // LuaM-end
-
             // The "home" position is the effective origin of this layer.
             // Parallax shifting is relative to the home, and shifts away from the home and towards the Eye centre.
             // The effects of this are such that a slowness of 1 anchors the layer to the centre of the screen, while a slowness of 0 anchors the layer to the world.

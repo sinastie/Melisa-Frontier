@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._LuaM.Graphics; // LuaM
 using Content.Client.Parallax;
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
@@ -102,6 +103,7 @@ public sealed class StarOverlay : Overlay
             _shaderInstance.SetParameter("fovDepth", args.Viewport.FovRenderTarget.Texture);
         // LuaM-end
 
+        _shaderInstance.SetParameter("artPixel", PixelArt.Size(args.Viewport)); // LuaM
         PrepareRefractionShader(args); // LuaM
         handle.UseShader(_shaderInstance);
         handle.DrawRect(viewportBounds, Color.White);

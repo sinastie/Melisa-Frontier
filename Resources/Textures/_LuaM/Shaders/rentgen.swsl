@@ -3,6 +3,7 @@
 light_mode unshaded;
 
 #include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl"
 #include "/Textures/_FarHorizons/Shaders/StarSystem/planet_rings.swsl"
 const highp float g_MinVariance = 0.0;
 #include "/Shaders/Internal/shadow_cast_shared.swsl"
@@ -41,7 +42,8 @@ void fragment() {
         }
     }
     highp vec2 center = starWorldPos + (parallaxCenter - starWorldPos) * (1.0 - parallaxFactor);
-    highp vec2 p = (worldPos - center) / max(starRadius * solarRadiusFactor, 0.001);
+    highp vec2 offset = artSnap(worldPos - center);
+    highp vec2 p = offset / max(starRadius * solarRadiusFactor, 0.001);
     highp float r = length(p);
     if (r > 1.44) {
         discard;
@@ -89,5 +91,5 @@ void fragment() {
         highp vec3 core = mix(vec3(0.47, 0.53, 0.97), vec3(1.0, 0.935, 1.0), heat);
         result = compositeOver(result, vec4(core, 1.0 - smoothstep(0.125, 0.136, r)));
     }
-    COLOR = result;
+    COLOR = artTone(result, offset);
 }

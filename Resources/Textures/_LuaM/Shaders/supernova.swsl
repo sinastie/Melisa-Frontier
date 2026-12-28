@@ -5,6 +5,7 @@
 light_mode unshaded;
 
 #include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl"
 #include "/Textures/_FarHorizons/Shaders/StarSystem/planet_rings.swsl"
 const highp float g_MinVariance = 0.0;
 #include "/Shaders/Internal/shadow_cast_shared.swsl"
@@ -41,7 +42,7 @@ void fragment() {
     }
     highp vec2 center = starWorldPos + (parallaxCenter - starWorldPos) * (1.0 - parallaxFactor);
     highp float radius = max(starRadius * solarRadiusFactor, 0.001);
-    highp vec2 offset = viewportMin + UV * viewportSize - center;
+    highp vec2 offset = artSnap(viewportMin + UV * viewportSize - center);
     highp vec2 p = offset / radius;
     highp float r = length(p);
     highp float pixelWidth = 0.006;
@@ -50,6 +51,9 @@ void fragment() {
     pixelWidth = max(length(fwidth(p)), 0.001);
 #endif
 #endif
+    if (artPixel > 0.0) {
+        pixelWidth = artPixel / radius;
+    }
 
     // One 36 s cycle shared by the world and navigation views. The star survives each pulse.
     highp float t = mod(TIME, 36.0);
@@ -142,6 +146,7 @@ void fragment() {
     highp float illumination = novaBand(delta + 0.075, 0.14) * activeWave;
 
     // Refract only the background under the moving pressure front.
+    highp vec4 background = vec4(0.0);
     highp vec4 composite = vec4(0.0);
     if (hasBackground && t >= 4.9 && trail > 0.001) {
         highp vec2 screenUv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE;
@@ -149,7 +154,7 @@ void fragment() {
         highp vec2 shift = axis / max(length(axis), 0.001) * SCREEN_PIXEL_SIZE * 3.5 * trail * releasePhase;
         highp vec2 room = min(screenUv, vec2(1.0) - screenUv) / SCREEN_PIXEL_SIZE;
         highp float fade = smoothstep(0.5, 5.0, min(room.x, room.y));
-        composite = vec4(zTextureSpec(SCREEN_TEXTURE, screenUv - shift * fade).rgb, 1.0);
+        background = vec4(zTextureSpec(SCREEN_TEXTURE, screenUv - shift * fade).rgb, 1.0);
     }
 
     // Linear RGB. Ionized blue cavity surrounded by cooling ejecta.
@@ -241,5 +246,5 @@ void fragment() {
     composite = compositeOver(composite, vec4(hot, min(1.0, flare * (launch + ejection * 0.35)) * intensity));
     // Draw the shell last so its ignition remains visible through the corona.
     composite = compositeOver(composite, vec4(mix(mix(edgeColor, mix(ice, lemon, warmthAtRadius), foam), hot, max(scattering * 0.79, launch * 0.64)), crest * intensity * (0.28 + 0.72 * foam)));
-    COLOR = composite;
+    COLOR = compositeOver(background, artTone(composite, offset));
 }

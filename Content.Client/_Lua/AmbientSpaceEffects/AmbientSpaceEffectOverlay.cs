@@ -4,6 +4,7 @@
 
 using System.Numerics;
 using Content.Client.Parallax;
+using Content.Client._LuaM.Graphics; // LuaM
 using Content.Client._LuaM.Nebula; // LuaM
 using Content.Client._Lua.Shuttles; // LuaM
 using Content.Shared._Lua.AmbientSpaceEffects;
@@ -66,6 +67,7 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
         var time = (float) _timing.CurTime.TotalSeconds;
         var drawn = false;
         NebulaShapeTextures.Trim(); // LuaM
+        var artPixel = PixelArt.Size(args.Viewport); // LuaM
         var zoom = args.Viewport.Eye?.Zoom.X ?? 1f;
         // -- Мелкие прожилки видны только вблизи: на дальнем зуме они мерцают и только тратят время видеокарты
         var detailMix = Quality > 1 ? Math.Clamp((2.5f - zoom) / 1.5f, 0f, 1f) : 0f;
@@ -97,6 +99,7 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
                 world.SetParameter("nebula_kind", (float) NebulaRadarDraw.WeatherKind(field));
                 world.SetParameter("nebula_kind2", (float) NebulaRadarDraw.WeatherKind(field, 1));
                 world.SetParameter("field_radius", radius);
+                world.SetParameter("artPixel", artPixel);
                 world.SetParameter("eye_offset", eyePos - fieldPos);
                 world.SetParameter("seed_shift", new Vector2((field.Seed & 0xFF) * 0.37f, (field.Seed >> 8 & 0xFF) * 0.29f));
                 world.SetParameter("opacity", opacityMul * (field.HasWeather ? 1f : 0.85f));
@@ -134,6 +137,7 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
             shader.SetParameter("detail_mix", detailMix);
             shader.SetParameter("nebula_shape", field.Shape.ShaderParameter()); // LuaM
             // LuaM-start
+            shader.SetParameter("artPixel", artPixel);
             var formed = field.Form > 0;
             shader.SetParameter("shaped", formed ? 1f : 0f);
             shader.SetParameter("shape_tex", formed ? NebulaShapeTextures.Get(NebulaShapeTextures.Form(field)) : Texture.White);

@@ -11,6 +11,8 @@ uniform highp vec2 seed_shift;
 uniform highp float opacity;
 uniform highp float detail;
 
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl"
+
 const highp float ZONE = 0.3;
 
 highp float hash(highp vec2 c) {
@@ -142,13 +144,13 @@ highp float puff(highp vec2 p, highp vec2 drift, highp float t) {
 }
 
 void fragment() {
-    highp vec2 shape = texture2D(shape_tex, UV).rg;
+    highp vec2 w = artSnap((UV - vec2(0.5)) * 2.0 * field_radius);
+    highp vec2 shape = texture2D(shape_tex, w / (2.0 * field_radius) + vec2(0.5)).rg;
     highp float zone = shape.x;
     highp float halo = shape.y;
     if (max(zone, halo) < 0.004) {
         COLOR = vec4(0.0);
     } else {
-        highp vec2 w = (UV - vec2(0.5)) * 2.0 * field_radius;
         highp float t = TIME * 0.02;
 
         highp float fog = min(halo * 1.8, 1.0);
@@ -202,6 +204,6 @@ void fragment() {
         }
 
         col += light;
-        COLOR = vec4(col, clamp(alpha, 0.0, 0.55));
+        COLOR = artTone(vec4(col, clamp(alpha, 0.0, 0.55)), w);
     }
 }

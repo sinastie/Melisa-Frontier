@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._LuaM.Graphics; // LuaM
 using Content.Client.Parallax;
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
@@ -58,8 +59,10 @@ public sealed class PlanetOverlay : Overlay
         var handle = args.WorldHandle;
         var viewportBounds = args.WorldAABB;
         var parallaxCenter = args.Viewport.Eye?.Position.Position ?? viewportBounds.Center;
+        var artPixel = PixelArt.Size(args.Viewport); // LuaM
         foreach (var (_, shader) in _shaders)
         {
+            shader.SetParameter("artPixel", artPixel); // LuaM
             shader.SetParameter("viewportMin", viewportBounds.BottomLeft);
             shader.SetParameter("viewportSize", viewportBounds.Size);
             shader.SetParameter("parallaxCenter", parallaxCenter);

@@ -1,6 +1,8 @@
 light_mode unshaded;
 
 #include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
+// LuaM: draw on the grid of the sprites.
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl"
 // LuaM: distance filtering for rotating dust.
 #include "/Textures/_LuaM/Shaders/orbital_dust.swsl"
 #include "/Textures/_FarHorizons/Shaders/StarSystem/planet_rings.swsl"
@@ -33,6 +35,11 @@ highp vec4 renderStarRingPass(highp vec2 offset, highp float coreRadius, highp v
     // LuaM-start: warm translucent dust with a narrow division and diffused edges.
     highp vec3 pos = transformToWorld3DRingSpace(offset, coreRadius, axialPitch, rotationAngle, perspectiveStrength);
     highp float footprint = dustFootprint(pos.xy / coreRadius);
+    if (artPixel > 0.0) {
+        highp vec3 besideX = transformToWorld3DRingSpace(offset + vec2(artPixel, 0.0), coreRadius, axialPitch, rotationAngle, perspectiveStrength);
+        highp vec3 besideY = transformToWorld3DRingSpace(offset + vec2(0.0, artPixel), coreRadius, axialPitch, rotationAngle, perspectiveStrength);
+        footprint = max(length(besideX.xy - pos.xy), length(besideY.xy - pos.xy)) / coreRadius;
+    }
     highp float t = (length(pos.xy) / coreRadius - ringsRadiusInner) / (ringsRadiusOuter - ringsRadiusInner);
     if (t <= 0.0 || t >= 1.0 || (pos.z >= 0.0) != foreground) {
         return vec4(0.0);
@@ -47,6 +54,9 @@ highp vec4 renderStarRingPass(highp vec2 offset, highp float coreRadius, highp v
     fine = 1.0 - smoothstep(0.7, 2.8, fwidth(phase) * 3.4);
 #endif
 #endif
+    if (artPixel > 0.0) {
+        fine = 1.0 - smoothstep(0.7, 2.8, footprint / (ringsRadiusOuter - ringsRadiusInner) * ringsBandFrequency * 21.4);
+    }
     highp float bands = 0.56 + 0.16 * sin(phase) + dust * 0.32;
     bands += fine * (0.13 * sin(phase * 3.4 + dust) + 0.09 * sin(phase * 1.8));
     highp vec3 tint = mix(vec3(1.0, 0.72, 0.46), vec3(0.58, 0.34, 0.2), t);
@@ -194,7 +204,7 @@ void fragment() {
     highp vec2 parallaxedPos = starWorldPos + (parallaxCenter - starWorldPos) * (1.0 - parallaxFactor);
 
     highp vec2 pixelWorldPos = viewportMin + (UV * viewportSize);
-    highp vec2 offset = pixelWorldPos - parallaxedPos;
+    highp vec2 offset = artSnap(pixelWorldPos - parallaxedPos); // LuaM
     highp float dist = length(offset);
 
     highp float coreRadius = starRadius * solarRadiusFactor;
@@ -216,6 +226,8 @@ void fragment() {
         // The dust opacity alone attenuates the arches behind the near side.
         composite = compositeOver(composite, renderStarRingPass(offset, coreRadius, ringLight, true));
     }
+
+    composite = artTone(composite, offset); // LuaM
 
     if (composite.a <= 0.001) {
         discard;

@@ -6,6 +6,9 @@ uniform highp vec2 rightPixels;
 uniform highp float intensity;
 uniform highp float phase;
 uniform highp float burst;
+uniform highp vec2 artCells;
+
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl"
 
 highp float sparkLane(highp vec2 p, highp float radius, highp float density, highp float offset) {
     return (p.x / max(radius, 0.04) + 1.0) * density + offset;
@@ -23,7 +26,7 @@ highp float sparks(highp vec2 p, highp float lane, highp float laneWidth, highp 
 }
 
 void fragment() {
-    highp vec2 p = UV;
+    highp vec2 p = (floor(UV * artCells) + 0.5) / artCells;
     highp float radius = sqrt(max(1.0 - p.y * p.y, 0.0));
     highp float shell = length(p);
     highp float inside = 1.0 - smoothstep(0.93, 1.02, shell);
@@ -47,15 +50,10 @@ void fragment() {
 
     highp float laneA = sparkLane(p, radius, 31.0, 0.0);
     highp float laneB = sparkLane(p, radius * 0.92, 53.0, 19.3);
-#ifdef HAS_DFDX
-    highp float widthA = fwidth(laneA);
-    highp float widthB = fwidth(laneB);
-    highp float rowHeight = fwidth(p.y);
-#else
-    highp float widthA = 0.2;
-    highp float widthB = 0.2;
-    highp float rowHeight = 0.0;
-#endif
+    highp float laneStep = 1.0 / (artCells.x * max(radius, 0.04));
+    highp float widthA = 31.0 * laneStep;
+    highp float widthB = 57.6 * laneStep;
+    highp float rowHeight = 1.0 / artCells.y;
     highp float particles = sparks(p, laneA, widthA, rowHeight, 0.0)
         + sparks(p, laneB, widthB, rowHeight, 19.3) * 0.32;
     highp vec2 focus = vec2(p.x * 18.0, (p.y - 0.91) * 34.0);
@@ -63,5 +61,6 @@ void fragment() {
     highp float caustics = pow(max(0.0, sin(shell * 34.0 + phase * 10.0 + turbulence * 0.5)), 12.0)
         * pow(max(0.0, sin(p.x * 11.0 + p.y * 7.0 - phase * 2.0)), 2.0) * 0.025;
     highp float light = particles * intensity + flash + caustics;
+    light = artStep(light * 0.5, 10.0, p * artCells) * 2.0;
     COLOR = vec4(scene.rgb + vec3(light), envelope * 0.97);
 }

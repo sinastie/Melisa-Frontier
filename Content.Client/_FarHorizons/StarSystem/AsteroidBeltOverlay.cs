@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Client._LuaM.Graphics; // LuaM
 using Content.Client.Parallax;
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._FarHorizons.StarSystem.Helpers;
@@ -70,6 +71,7 @@ public sealed class AsteroidBeltOverlay : Overlay
         _shaderInstance.SetParameter("useFov", useFov);
         if (useFov)
             _shaderInstance.SetParameter("fovDepth", args.Viewport.FovRenderTarget.Texture);
+        _shaderInstance.SetParameter("artPixel", PixelArt.Size(args.Viewport));
         // LuaM-end
         handle.UseShader(_shaderInstance);
         handle.DrawRect(viewportBounds, Color.White);

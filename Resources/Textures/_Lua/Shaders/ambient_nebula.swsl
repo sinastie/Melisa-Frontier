@@ -15,6 +15,7 @@ uniform highp float detail_mix;
 uniform highp vec4 nebula_shape; // LuaM
 uniform sampler2D shape_tex; // LuaM
 uniform highp float shaped; // LuaM
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl" // LuaM
 
 const highp float NOISE_PERIOD = 8.0;
 
@@ -78,12 +79,13 @@ highp vec2 shapeLocal(highp vec2 p) {
 // LuaM-end
 
 void fragment() {
-    highp vec2 p = (UV - vec2(0.5)) * 2.0;
+    highp vec2 artOffset = artSnap((UV - vec2(0.5)) * 2.0 * field_radius); // LuaM
+    highp vec2 p = artOffset / field_radius; // LuaM
     highp float dist = length(p);
     highp vec2 sp = shapeLocal(p); // LuaM
     dist = max(dist, length(sp)); // LuaM
     // LuaM-start
-    highp float formRadial = 1.0 - smoothstep(0.0, 0.6, texture2D(shape_tex, UV).r) * 0.5;
+    highp float formRadial = 1.0 - smoothstep(0.0, 0.6, texture2D(shape_tex, p * 0.5 + vec2(0.5)).r) * 0.5;
     if (shaped > 0.5)
         dist = formRadial;
     // LuaM-end
@@ -140,6 +142,6 @@ void fragment() {
             rgb = mix(rgb, min(rgb * (0.7 + billow * 0.6) + vec3(vein * 0.2), vec3(1.0)), detail_mix);
         }
 
-        COLOR = vec4(rgb, alpha);
+        COLOR = artTone(vec4(rgb, alpha), artOffset); // LuaM
     }
 }

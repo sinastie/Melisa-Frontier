@@ -75,6 +75,7 @@ public sealed partial class FireOverlay : Overlay
         var world = args.WorldHandle;
         var drawn = 0;
         _fire.SetParameter("time", (float) (now % TimePeriod));
+        _fire.SetParameter("artPixel", PixelArt.Size(args.Viewport));
         world.UseShader(_fire);
         foreach (var grid in _grids)
         {

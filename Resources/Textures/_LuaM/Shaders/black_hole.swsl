@@ -5,6 +5,7 @@
 light_mode unshaded;
 
 #include "/Textures/_FarHorizons/Shaders/shader_utils.swsl"
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl"
 // LuaM: distance filtering for rotating dust.
 #include "/Textures/_LuaM/Shaders/orbital_dust.swsl"
 #include "/Textures/_FarHorizons/Shaders/StarSystem/planet_rings.swsl"
@@ -52,7 +53,7 @@ void fragment() {
     }
     highp vec2 center = starWorldPos + (parallaxCenter - starWorldPos) * (1.0 - parallaxFactor);
     highp float radius = max(starRadius * solarRadiusFactor, 0.001);
-    highp vec2 offset = viewportMin + UV * viewportSize - center;
+    highp vec2 offset = artSnap(viewportMin + UV * viewportSize - center);
     highp vec2 p = offset / radius;
     highp float r = length(p);
     if (r > effectRadius) {
@@ -63,6 +64,9 @@ void fragment() {
 #else
     highp float pixelWidth = 0.006;
 #endif
+    if (artPixel > 0.0) {
+        pixelWidth = artPixel / radius;
+    }
     highp float cosR = cos(rotationAngle);
     highp float sinR = sin(rotationAngle);
     highp vec2 disk = vec2(p.x * cosR + p.y * sinR, -p.x * sinR + p.y * cosR);
@@ -73,6 +77,7 @@ void fragment() {
     highp float bend = lensStrength * lensEnvelope / (r * r + 0.55);
     highp vec2 displacement = offset * bend;
     highp vec2 displacementPixels = worldToScreenX * displacement.x + worldToScreenY * displacement.y;
+    highp vec4 background = vec4(0.0);
     highp vec4 composite = vec4(0.0);
     if (hasBackground) {
         highp vec2 safeMin = SCREEN_PIXEL_SIZE * 0.5;
@@ -86,7 +91,7 @@ void fragment() {
         highp float edgeFade = smoothstep(0.0, 1.0, min(
             edgeRoom.x / max(shift.x * 1.5, 0.001),
             edgeRoom.y / max(shift.y * 1.5, 0.001)));
-        composite = vec4(zTextureSpec(SCREEN_TEXTURE,
+        background = vec4(zTextureSpec(SCREEN_TEXTURE,
             clamp(screenUv + sampleShift * edgeFade, safeMin, safeMax)).rgb, 1.0);
     }
 
@@ -135,6 +140,11 @@ void fragment() {
     highp float nearSide = 1.0 - smoothstep(-1.45, 1.45, plane.y);
     highp float orbit = length(plane);
     highp float footprint = dustFootprint(plane);
+    if (artPixel > 0.0) {
+        highp vec3 besideX = transformToWorld3DRingSpace(offset + vec2(artPixel, 0.0), radius, 1.57079633 - tilt, rotationAngle, 0.045);
+        highp vec3 besideY = transformToWorld3DRingSpace(offset + vec2(0.0, artPixel), radius, 1.57079633 - tilt, rotationAngle, 0.045);
+        footprint = max(length(besideX.xy - projected.xy), length(besideY.xy - projected.xy)) / radius;
+    }
     highp float shoulder = exp(-3.2 * (x - 1.48) * (x - 1.48));
     highp float fade = 1.0 - smoothstep(1.55, effectRadius, r);
     if (orbit > 1.10 && orbit < 4.65) {
@@ -161,5 +171,5 @@ void fragment() {
         composite = compositeOver(composite, vec4(pearl, specks * feather * exposed * fade));
     }
 
-    COLOR = composite;
+    COLOR = compositeOver(background, artTone(composite, offset));
 }
