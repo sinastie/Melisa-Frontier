@@ -87,6 +87,7 @@ public sealed partial class ChatUIController : UIController
         {SharedChatSystem.EmotesPrefix, ChatSelectChannel.Emotes},
         {SharedChatSystem.EmotesAltPrefix, ChatSelectChannel.Emotes},
         {SharedChatSystem.AdminPrefix, ChatSelectChannel.Admin},
+        {SharedChatSystem.MapperPrefix, ChatSelectChannel.Mapper}, // LuaM
         {SharedChatSystem.RadioCommonPrefix, ChatSelectChannel.Radio},
         {SharedChatSystem.DeadPrefix, ChatSelectChannel.Dead},
         {SharedChatSystem.CollectiveMindPrefix, ChatSelectChannel.CollectiveMind}
@@ -101,6 +102,7 @@ public sealed partial class ChatUIController : UIController
         {ChatSelectChannel.OOC, SharedChatSystem.OOCPrefix},
         {ChatSelectChannel.Emotes, SharedChatSystem.EmotesPrefix},
         {ChatSelectChannel.Admin, SharedChatSystem.AdminPrefix},
+        {ChatSelectChannel.Mapper, SharedChatSystem.MapperPrefix}, // LuaM
         {ChatSelectChannel.Radio, SharedChatSystem.RadioCommonPrefix},
         {ChatSelectChannel.Dead, SharedChatSystem.DeadPrefix},
         {ChatSelectChannel.CollectiveMind, SharedChatSystem.CollectiveMindPrefix} // Goobstation - Starlight collective mind port
@@ -642,6 +644,14 @@ public sealed partial class ChatUIController : UIController
             FilterableChannels |= ChatChannel.CollectiveMind; // Goobstation - Starlight collective mind port
             CanSendChannels |= ChatSelectChannel.Admin;
         }
+
+        // LuaM-start
+        if (_admin.HasFlag(AdminFlags.Mapping))
+        {
+            FilterableChannels |= ChatChannel.Mapper;
+            CanSendChannels |= ChatSelectChannel.Mapper;
+        }
+        // LuaM-end
 
         // collective mind
         if (_collectiveMind != null && _collectiveMind.IsCollectiveMind)

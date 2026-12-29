@@ -3,6 +3,7 @@
 // See AGPLv3.txt for details.
 
 using System.Numerics;
+using Content.Client._LuaM.Nebula; // LuaM
 using Content.Shared._Lua.SpaceHazards;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -67,6 +68,9 @@ public sealed class NebulaWeatherOverlay : Overlay
             case NebulaWeatherKind.Veil:
                 DrawVeil(handle, size, time, intensity);
                 break;
+            case NebulaWeatherKind.Interference: // LuaM
+                InterferenceScreen.Draw(handle, size, time); // LuaM
+                break; // LuaM
         }
     }
 

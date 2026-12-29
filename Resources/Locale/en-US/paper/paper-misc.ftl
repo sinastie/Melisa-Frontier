@@ -90,120 +90,120 @@ book-text-cargo-outage = Dear User,
 
       Further details are being refined. We appreciate your patience.
 
-      $10 have been retracted from your account for a convenience fee.
+      10 kJ have been retracted from your account for a convenience fee.
 
       This paper will automatically disintegrate after 2 minutes.
 
 
 book-text-cargo-zvezda-tradecrates = MANIFEST
       AT THIS CHUTE (PER CRATE):
-      - SUPPLIES : $3000
-      - MED. SUPPLIES : $5000
-      - CHEM. SUPPLIES : $2000
-      - VOL. CHEM. SUPPLIES : $6000
-      - FIS. FUEL : $18000
-      - SCRAP : $3000
-      - COMPONENTS : $5000
-      - AMMO : $10000
-      - WEAPON COMPS : $6000
-      - FERTILIZER : $5000
-      - SHIP COMPS : $6000
+      - SUPPLIES : 3000 kJ
+      - MED. SUPPLIES : 5000 kJ
+      - CHEM. SUPPLIES : 2000 kJ
+      - VOL. CHEM. SUPPLIES : 6000 kJ
+      - FIS. FUEL : 18000 kJ
+      - SCRAP : 3000 kJ
+      - COMPONENTS : 5000 kJ
+      - AMMO : 10000 kJ
+      - WEAPON COMPS : 6000 kJ
+      - FERTILIZER : 5000 kJ
+      - SHIP COMPS : 6000 kJ
 
       This paper will automatically disintegrate after 2 minutes.
 
 
 book-text-cargo-depot-tradecrates = MANIFEST
       AT THIS CHUTE (PER CRATE):
-      - SUPPLIES : $3000
-      - MED. SUPPLIES : $5000
-      - CHEM. SUPPLIES : $2000
-      - VOL. CHEM. SUPPLIES : $6000
-      - FIS. FUEL : $24000
-      - SCRAP : $3000
-      - COMPONENTS : $8000
+      - SUPPLIES : 3000 kJ
+      - MED. SUPPLIES : 5000 kJ
+      - CHEM. SUPPLIES : 2000 kJ
+      - VOL. CHEM. SUPPLIES : 6000 kJ
+      - FIS. FUEL : 24000 kJ
+      - SCRAP : 3000 kJ
+      - COMPONENTS : 8000 kJ
 
       This paper will automatically disintegrate after 2 minutes.
 
 
 book-text-cargo-depot-tradecrates-alt = MANIFEST
       AT THIS CHUTE (PER CRATE):
-      - AMMO : $10000
-      - WEAPON PARTS : $8000
-      - LUXURIES : $18000
-      - FERTILIZER : $5000
-      - FIS. FUEL : $24000
-      - SCRAP : $3000
-      - SHIP COMPONENTS : $8000
+      - AMMO : 10000 kJ
+      - WEAPON PARTS : 8000 kJ
+      - LUXURIES : 18000 kJ
+      - FERTILIZER : 5000 kJ
+      - FIS. FUEL : 24000 kJ
+      - SCRAP : 3000 kJ
+      - SHIP COMPONENTS : 8000 kJ
 
       This paper will automatically disintegrate after 2 minutes.
 
 
 book-text-cargo-depot-trademall = MANIFEST
       AT THIS CHUTE (PER CRATE):
-      - AMMO : $7000
-      - SUPPLIES : $6000
-      - MED. SUPPLIES : $2500
-      - CHEM. SUPPLIES : $5000
-      - VOL. CHEM. SUPPLIES : $6000
-      - FUS. FUEL : $12000
-      - SCRAP : $4000
-      - COMPONENTS : $4000
-      - FERTILIZER : $4500
-      - FABRIC : $5000
-      - METALS : $5000
+      - AMMO : 7000 kJ
+      - SUPPLIES : 6000 kJ
+      - MED. SUPPLIES : 2500 kJ
+      - CHEM. SUPPLIES : 5000 kJ
+      - VOL. CHEM. SUPPLIES : 6000 kJ
+      - FUS. FUEL : 12000 kJ
+      - SCRAP : 4000 kJ
+      - COMPONENTS : 4000 kJ
+      - FERTILIZER : 4500 kJ
+      - FABRIC : 5000 kJ
+      - METALS : 5000 kJ
 
       This paper will automatically disintegrate after 2 minutes.
 
 
 book-text-cargo-depot-camelot = MANIFEST
       AT THIS CHUTE (PER CRATE):
-      - AMMO : $8000
-      - SUPPLIES : $2500
-      - MED. SUPPLIES : $4500
-      - WEAPON PARTS : $10000
-      - LUXURIES : $14000
-      - EQUIPMENT : $3500
-      - FUS. FUEL : $12000
-      - SHIP COMPONENTS : $6000
-      - FERTILIZER : $7000
-      - FABRIC : $4000
-      - METALS : $3500
+      - AMMO : 8000 kJ
+      - SUPPLIES : 2500 kJ
+      - MED. SUPPLIES : 4500 kJ
+      - WEAPON PARTS : 10000 kJ
+      - LUXURIES : 14000 kJ
+      - EQUIPMENT : 3500 kJ
+      - FUS. FUEL : 12000 kJ
+      - SHIP COMPONENTS : 6000 kJ
+      - FERTILIZER : 7000 kJ
+      - FABRIC : 4000 kJ
+      - METALS : 3500 kJ
 
       This paper will automatically disintegrate after 2 minutes.
 
 
 book-text-cargo-depot-halcyon = MANIFEST
       AT THIS CHUTE (PER CRATE):
-      - AMMO : $12000
-      - SUPPLIES : $2500
-      - MED. SUPPLIES : $3500
-      - CHEM. SUPPLIES : $4500
-      - VOL. CHEM. SUPPLIES : $8000
-      - WEAPON PARTS : $9000
-      - EQUIPMENT : $3000
-      - FUS. FUEL : $12000
-      - SHIP COMPONENTS : $6000
-      - FERTILIZER : $7000
-      - FABRIC : $2500
-      - METALS : $5000
+      - AMMO : 12000 kJ
+      - SUPPLIES : 2500 kJ
+      - MED. SUPPLIES : 3500 kJ
+      - CHEM. SUPPLIES : 4500 kJ
+      - VOL. CHEM. SUPPLIES : 8000 kJ
+      - WEAPON PARTS : 9000 kJ
+      - EQUIPMENT : 3000 kJ
+      - FUS. FUEL : 12000 kJ
+      - SHIP COMPONENTS : 6000 kJ
+      - FERTILIZER : 7000 kJ
+      - FABRIC : 2500 kJ
+      - METALS : 5000 kJ
 
       This paper will automatically disintegrate after 2 minutes.
 
 
 book-text-cargo-depot-helios = MANIFEST
       AT THIS CHUTE (PER CRATE):
-      - AMMO : $14000
-      - SUPPLIES : $5000
-      - MED. SUPPLIES : $2500
-      - CHEM. SUPPLIES : $6000
-      - VOL. CHEM. SUPPLIES : $6000
-      - WEAPON PARTS : $12000
-      - SCRAP : $6000
-      - EQUIPMENT : $4500
-      - FUS. FUEL : $14000
-      - COMPONENTS : $5000
-      - SHIP COMPONENTS : $6000
-      - FABRIC : $2500
-      - METALS : $4000
+      - AMMO : 14000 kJ
+      - SUPPLIES : 5000 kJ
+      - MED. SUPPLIES : 2500 kJ
+      - CHEM. SUPPLIES : 6000 kJ
+      - VOL. CHEM. SUPPLIES : 6000 kJ
+      - WEAPON PARTS : 12000 kJ
+      - SCRAP : 6000 kJ
+      - EQUIPMENT : 4500 kJ
+      - FUS. FUEL : 14000 kJ
+      - COMPONENTS : 5000 kJ
+      - SHIP COMPONENTS : 6000 kJ
+      - FABRIC : 2500 kJ
+      - METALS : 4000 kJ
 
       This paper will automatically disintegrate after 2 minutes.

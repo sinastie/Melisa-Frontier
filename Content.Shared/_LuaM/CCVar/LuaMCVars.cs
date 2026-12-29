@@ -194,4 +194,46 @@ public sealed class LuaMCVars
 
     public static readonly CVarDef<int> GridKeepCopies =
         CVarDef.Create("luam.grid_keep_copies", 20, CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> UnstableLight =
+        CVarDef.Create("luam.unstable_light", true, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> UnstableLightLitMin =
+        CVarDef.Create("luam.unstable_light_lit_min", 8f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> UnstableLightLitMax =
+        CVarDef.Create("luam.unstable_light_lit_max", 16f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> UnstableLightDarkMin =
+        CVarDef.Create("luam.unstable_light_dark_min", 4f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> UnstableLightDarkMax =
+        CVarDef.Create("luam.unstable_light_dark_max", 9f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> UnstableLightSecondsPerUnit =
+        CVarDef.Create("luam.unstable_light_seconds_per_unit", 3f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> InterferenceClouds =
+        CVarDef.Create("luam.interference_clouds", true, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> InterferenceIntervalMin =
+        CVarDef.Create("luam.interference_interval_min", 4f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> InterferenceIntervalMax =
+        CVarDef.Create("luam.interference_interval_max", 9f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> InterferenceCooldown =
+        CVarDef.Create("luam.interference_cooldown", 35f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> InterferenceStayMin =
+        CVarDef.Create("luam.interference_stay_min", 1.5f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> InterferenceStayMax =
+        CVarDef.Create("luam.interference_stay_max", 3f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> InterferenceDrain =
+        CVarDef.Create("luam.interference_drain", 0.25f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> InterferenceFloor =
+        CVarDef.Create("luam.interference_floor", 0.3f, CVar.SERVERONLY);
 }

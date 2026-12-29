@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Server._LuaM.Mapping; // LuaM
 using Content.Server._LuaM.Sandbox; // LuaM
 using Content.Server.GameTicking;
 using Content.Shared.Access;
@@ -32,6 +33,7 @@ namespace Content.Server.Sandbox
         [Dependency] private GameTicker _ticker = default!;
         [Dependency] private SharedHandsSystem _handsSystem = default!;
         [Dependency] private EraserGuardSystem _eraserGuard = default!; // LuaM
+        [Dependency] private MapperGuardSystem _mapperGuard = default!; // LuaM
 
         private bool _isSandboxEnabled;
 
@@ -70,7 +72,7 @@ namespace Content.Server.Sandbox
 
                 if (_conGroupController.CanAdminPlace(player))
                 {
-                    return _eraserGuard.Allow(placement); // LuaM
+                    return _mapperGuard.Allow(placement) && _eraserGuard.Allow(placement); // LuaM
                 }
 
                 return false;

@@ -18,7 +18,7 @@
   name: bank ATM
   id: ComputerBankATMDeposit
   parent: ComputerBankATMBase
-  description: Used to deposit and withdraw funds from a personal bank account. 5% deposit fee.
+  description: Turns energy cells into a balance on your account and back. A tenth of the charge burns off, another 5% goes to the sector. Put big cells on the pad next to it. # LuaM
   abstract: true
   components:
   # LuaM-start: contextual guidebook route.
@@ -36,6 +36,10 @@
       whitelist:
         components:
           - Cash
+    # LuaM-start
+    loss: 0.1
+    pad: LuaMEnergyPad
+    # LuaM-end
     taxAccounts:
       Frontier: 0.02
       Nfsd: 0.02
@@ -55,6 +59,7 @@
   abstract: true
   components:
   - type: BankATM
+    loss: 0 # LuaM
     taxAccounts:
       Frontier: 0
       Nfsd: 0

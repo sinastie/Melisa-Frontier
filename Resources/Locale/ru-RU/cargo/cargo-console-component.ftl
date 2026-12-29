@@ -46,19 +46,19 @@ cargo-no-shuttle = Грузовой шаттл не найден!
 cargo-shuttle-console-organics = На шаттле обнаружены органические формы жизни
 cargo-telepad-delay-upgrade = Откат телепортации
 cargo-console-menu-account-name-format = [bold][color={$color}]{$name}[/color][/bold] [font="Monospace"]\[{$code}\][/font]
-cargo-console-menu-points-amount = ${$amount}
+cargo-console-menu-points-amount = {$amount} кДж
 cargo-console-menu-tab-title-orders = Заказы
 cargo-console-menu-tab-title-funds = Переводы
-cargo-console-menu-account-action-transfer-limit = [bold]Лимит перевода:[/bold] ${$limit}
+cargo-console-menu-account-action-transfer-limit = [bold]Лимит перевода:[/bold] {$limit} кДж
 cargo-console-menu-account-action-transfer-limit-unlimited-notifier = [color=gold](Неограничен)[/color]
 cargo-console-menu-account-action-select = [bold]Действие со счётом:[/bold]
-cargo-console-menu-account-action-amount = [bold]Сумма:[/bold] $
+cargo-console-menu-account-action-amount = [bold]Сумма, кДж:[/bold]
 cargo-console-menu-account-action-button = Перевести
 cargo-console-menu-toggle-account-lock-button = Переключить лимит перевода
-cargo-console-menu-account-action-option-withdraw = Снять наличные
+cargo-console-menu-account-action-option-withdraw = Снять ячейками
 cargo-console-menu-account-action-option-transfer = Перевести средства на {$code}
-cargo-console-fund-withdraw-broadcast = [bold]{$name} снял(а) {$amount} кредитов со счёта {$name1} [{$code1}][/bold]
-cargo-console-fund-transfer-broadcast = [bold]{$name} перевёл(а) {$amount} кредитов со счёта {$name1} [{$code1}] на счёт {$name2} [{$code2}][/bold]
+cargo-console-fund-withdraw-broadcast = [bold]{$name} снял(а) {$amount} кДж со счёта {$name1} [{$code1}][/bold]
+cargo-console-fund-transfer-broadcast = [bold]{$name} перевёл(а) {$amount} кДж со счёта {$name1} [{$code1}] на счёт {$name2} [{$code2}][/bold]
 cargo-console-fund-transfer-user-unknown = Неизвестный
 cargo-console-paper-reason-default = Не указана
 cargo-console-paper-approver-default = Самостоятельно
@@ -79,9 +79,9 @@ cargo-funding-alloc-console-label-save-fail = [bold]Распределение �
 cargo-acquisition-slip-body = [head=3]Детали заказа[/head]
     {"[bold]Продукт:[/bold]"} {$product}
     {"[bold]Описание:[/bold]"} {$description}
-    {"[bold]Цена за единицу:[/bold"}] ${$unit}
+    {"[bold]Цена за единицу:[/bold"}] {$unit} кДж
     {"[bold]Количество:[/bold]"} {$amount}
-    {"[bold]Стоимость:[/bold]"} ${$cost}
+    {"[bold]Стоимость:[/bold]"} {$cost} кДж
     {"[head=3]Детали покупки[/head]"}
     {"[bold]Заказчик:[/bold]"} {$orderer}
     {"[bold]Причина:[/bold]"} {$reason}

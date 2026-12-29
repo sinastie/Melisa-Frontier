@@ -70,7 +70,7 @@ namespace Content.Client.Administration.Managers
         /// <returns>true if the player is an admin, false otherwise.</returns>
         bool IsAdmin(bool includeDeAdmin = false)
         {
-            return GetAdminData(includeDeAdmin) != null;
+            return GetAdminData(includeDeAdmin) is { MapperOnly: false }; // LuaM: MapperOnly
         }
     }
 }

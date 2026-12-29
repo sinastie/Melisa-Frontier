@@ -102,7 +102,7 @@ public sealed class AmbientSpaceEffectOverlay : Overlay
                 world.SetParameter("artPixel", artPixel);
                 world.SetParameter("eye_offset", eyePos - fieldPos);
                 world.SetParameter("seed_shift", new Vector2((field.Seed & 0xFF) * 0.37f, (field.Seed >> 8 & 0xFF) * 0.29f));
-                world.SetParameter("opacity", opacityMul * (field.HasWeather ? 1f : 0.85f));
+                world.SetParameter("opacity", opacityMul * field.Opacity * (field.HasWeather ? 1f : 0.85f));
                 world.SetParameter("detail", Quality > 1 ? 1f : 0f);
                 handle.UseShader(world);
                 handle.SetTransform(Matrix3x2.Identity);

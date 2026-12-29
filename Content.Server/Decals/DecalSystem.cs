@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using System.Threading.Tasks;
+using Content.Server._LuaM.Mapping; // LuaM
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Shared.Administration;
@@ -34,6 +35,7 @@ namespace Content.Server.Decals
         [Dependency] private IConfigurationManager _conf = default!;
         [Dependency] private IGameTiming _timing = default!;
         [Dependency] private IAdminLogManager _adminLogger = default!;
+        [Dependency] private MapperGuardSystem _mapperGuard = default!; // LuaM
         [Dependency] private SharedMapSystem _mapSystem = default!;
         [Dependency] private SharedTransformSystem _transform = default!;
         [Dependency] private TurfSystem _turf = default!;
@@ -224,7 +226,7 @@ namespace Content.Server.Decals
                 return;
 
             // bad
-            if (!_adminManager.HasAdminFlag(session, AdminFlags.Spawn))
+            if (_adminManager.GetAdminData(session)?.CanAdminPlace() != true || !_mapperGuard.Allow(session, ev.Coordinates)) // LuaM
                 return;
 
             var coordinates = GetCoordinates(ev.Coordinates);
@@ -253,7 +255,7 @@ namespace Content.Server.Decals
                 return;
 
             // bad
-            if (!_adminManager.HasAdminFlag(session, AdminFlags.Spawn))
+            if (_adminManager.GetAdminData(session)?.CanAdminPlace() != true || !_mapperGuard.Allow(session, ev.Coordinates)) // LuaM
                 return;
 
             var coordinates = GetCoordinates(ev.Coordinates);

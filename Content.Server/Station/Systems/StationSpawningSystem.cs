@@ -236,10 +236,11 @@ public sealed partial class StationSpawningSystem : SharedStationSpawningSystem
                     //Frontier - we handle bank stuff so we are wrapping each item spawn inside our own cached check.
                     //If the user's preferences haven't been loaded, only give them free items or fallbacks.
                     //This way, we will spawn every item we can afford in the order that they were originally sorted.
-                    if (free || loadoutProto.Price <= bankBalance && (loadoutProto.Price <= 0 || hasBalance)) // LuaM: free
+                    var price = _prototypeManager.TryIndex(group.Key, out var pricing) ? pricing.PriceOf(loadoutProto) : loadoutProto.Price; // LuaM
+                    if (free || price <= bankBalance && (price <= 0 || hasBalance)) // LuaM: free, loadoutProto.Price > price
                     {
                         if (!free) // LuaM
-                            bankBalance -= int.Max(0, loadoutProto.Price); // Treat negatives as zero.
+                            bankBalance -= int.Max(0, price); // Treat negatives as zero. LuaM: loadoutProto.Price > price
                         EquipStartingGear(entity.Value, loadoutProto, raiseEvent: false, spawnedStorageItems: loadoutAutoUseItems, deferredStorage: deferredLoadoutStorage); // LuaM: spawnedStorageItems, deferredStorage
                         equippedItems.Add(loadoutProto.ID);
 

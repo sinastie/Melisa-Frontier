@@ -10,6 +10,7 @@
   spawnGroup: Required
   gridPath: /Maps/_LuaM/POI/hokkaidoLuaM.yml # LuaM: /Maps/_Mono/POI/hokkaido.yml > /Maps/_LuaM/POI/hokkaidoLuaM.yml
   addComponents:
+  - type: SteadyLight # LuaM
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map
     radius: 500
     color: "#fca503"

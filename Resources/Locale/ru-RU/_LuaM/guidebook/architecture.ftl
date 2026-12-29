@@ -1,4 +1,4 @@
-guide-architecture-colossus-money = Деньги
+guide-architecture-colossus-money = Заряд и покупки
 guide-architecture-colossus-extraction = Добыча
 guide-architecture-colossus-laser-drill = Лазерный бур
 guide-architecture-colossus-expedition-enemies = Противники

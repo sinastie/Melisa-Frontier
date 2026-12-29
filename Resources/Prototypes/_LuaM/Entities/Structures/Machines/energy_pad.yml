@@ -1,0 +1,28 @@
+- type: entity
+  parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, BaseStructure]
+  id: LuaMEnergyPad
+  name: charge pad
+  description: Everything charged that lies here is counted by the ATM next to it. Drag the tank on it and press "Deposit".
+  components:
+  - type: GuideHelp
+    guides:
+    - Bank
+  - type: EnergyPad
+  - type: Physics
+    canCollide: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 15
+        mask:
+        - MachineMask
+  - type: Sprite
+    drawdepth: FloorTiles
+    sprite: _LuaM/Structures/Machines/energy_pad.rsi
+    layers:
+    - state: pad
+    - state: glow
+      shader: unshaded

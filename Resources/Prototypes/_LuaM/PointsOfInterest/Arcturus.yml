@@ -8,6 +8,7 @@
   spawnGroup: Required
   gridPath: /Maps/_LuaM/POI/ArcturusPOI.yml
   addComponents:
+  - type: SteadyLight
   - type: WallStyle
     style: TSF
   - type: MapRadiusIndicator

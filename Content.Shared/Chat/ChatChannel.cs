@@ -91,12 +91,14 @@ namespace Content.Shared.Chat
         /// </summary>
         Unspecified = 1 << 15,
 
+        Mapper = 1 << 16, // LuaM
+
         /// <summary>
         ///     Channels considered to be IC.
         /// </summary>
         IC = Local | Whisper | Radio | Dead | Emotes | Damage | Visual | CollectiveMind | Notifications,
 
-        AdminRelated = Admin | AdminAlert | AdminChat,
+        AdminRelated = Admin | AdminAlert | AdminChat | Mapper, // LuaM: Mapper
     }
 
     /// <summary>

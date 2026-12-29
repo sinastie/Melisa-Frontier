@@ -1,0 +1,10 @@
+- type: entity
+  parent: SpaceCash
+  id: LuaMEnergyCellSpent
+  suffix: 5
+  components:
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_low
+  - type: Stack
+    count: 5

@@ -6,7 +6,7 @@ yupi-ui-own-code = Your YUPI:
 yupi-ui-copy-tooltip = Copy code
 yupi-ui-balance = Balance:
 yupi-ui-low-rate-remaining = Low-rate allowance:
-yupi-ui-credits = { $amount } cr.
+yupi-ui-credits = { $amount } kJ
 yupi-ui-target-code = Recipient code:
 yupi-ui-amount = Amount:
 yupi-ui-send = Send
@@ -14,11 +14,11 @@ yupi-ui-send-cooldown = Send in { $time }
 yupi-ui-commission-hint =
     Commission is { $low }% within the allowance and { $high }% above it.
     The allowance recovers over 30 minutes.
-yupi-ui-commission-preview = Commission: { $commission } cr. Recipient gets: { $net } cr.
+yupi-ui-commission-preview = Commission: { $commission } kJ Recipient gets: { $net } kJ
 
-yupi-transfer-sent = Sent { $amount } cr. to account { $code }. Commission: { $commission } cr., recipient got { $net } cr.
-yupi-transfer-received = Incoming YUPI transfer from account { $code }: { $amount } cr.{ $hasSavings ->
-    [yes] {" "}Another { $savings } cr. went to savings.
+yupi-transfer-sent = Sent { $amount } kJ to account { $code }. Commission: { $commission } kJ, recipient got { $net } kJ
+yupi-transfer-received = Incoming YUPI transfer from account { $code }: { $amount } kJ{ $hasSavings ->
+    [yes] {" "}Another { $savings } kJ went to savings.
    *[no] {""}
 }
 

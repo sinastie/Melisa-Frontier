@@ -1,0 +1,21 @@
+- type: entity
+  parent: ClothingUniformBase
+  id: LuaMClothingUniformRags
+  name: torn jumpsuit
+  description: Someone wore it out long before you. More holes than cloth, but it's yours and it's free.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/rags.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Uniforms/Jumpsuit/rags.rsi
+
+- type: entity
+  parent: ClothingShoesBaseButcherable
+  id: LuaMClothingShoesWorn
+  name: worn-out boots
+  description: The sole hangs on a wire, a toe sticks out of the left one. Still better than bare deck.
+  components:
+  - type: Sprite
+    sprite: _LuaM/Clothing/Shoes/worn.rsi
+  - type: Clothing
+    sprite: _LuaM/Clothing/Shoes/worn.rsi

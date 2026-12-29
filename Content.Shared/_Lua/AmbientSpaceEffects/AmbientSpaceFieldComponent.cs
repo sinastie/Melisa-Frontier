@@ -52,6 +52,9 @@ public sealed partial class AmbientSpaceFieldComponent : Component
     [DataField, AutoNetworkedField]
     public int Form;
 
+    [DataField, AutoNetworkedField]
+    public float Opacity = 1f;
+
     public NebulaShape Shape => new(Facing, Stretch, Bend, Form);
     // LuaM-end
 }

@@ -768,8 +768,8 @@
     layers:
       - state: green
         scale: 0.7, 0.7
-      - sprite: Objects/Economy/cash.rsi
-        state: cash_500
+      - sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+        state: cell_small_3 # LuaM
       - sprite: _NF/Markers/general.rsi
         state: questionmark
         color: red

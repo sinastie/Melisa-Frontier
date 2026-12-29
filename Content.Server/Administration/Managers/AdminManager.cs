@@ -41,10 +41,10 @@ namespace Content.Server.Administration.Managers
         public event Action<AdminPermsChangedEventArgs>? OnPermsChanged;
 
         public IEnumerable<ICommonSession> ActiveAdmins => _admins
-            .Where(p => p.Value.Data.Active)
+            .Where(p => p.Value.Data.Active && !p.Value.Data.MapperOnly) // LuaM: MapperOnly
             .Select(p => p.Key);
 
-        public IEnumerable<ICommonSession> AllAdmins => _admins.Select(p => p.Key);
+        public IEnumerable<ICommonSession> AllAdmins => _admins.Where(p => !p.Value.Data.MapperOnly).Select(p => p.Key); // LuaM: MapperOnly
 
         private readonly AdminCommandPermissions _commandPermissions = new();
         private readonly AdminCommandPermissions _toolshedCommandPermissions = new();
@@ -53,7 +53,7 @@ namespace Content.Server.Administration.Managers
 
         public bool IsAdmin(ICommonSession session, bool includeDeAdmin = false)
         {
-            return GetAdminData(session, includeDeAdmin) != null;
+            return GetAdminData(session, includeDeAdmin) is { MapperOnly: false }; // LuaM: MapperOnly
         }
 
         public AdminData? GetAdminData(ICommonSession session, bool includeDeAdmin = false)
@@ -333,7 +333,7 @@ namespace Content.Server.Administration.Managers
                 msg.Admin = adminData.Data;
 
                 commands.AddRange(_commandPermissions.AdminCommands
-                    .Where(p => p.Value.Any(f => adminData.Data.HasFlag(f)))
+                    .Where(p => Runs(adminData.Data, p.Key, p.Value)) // LuaM
                     .Select(p => p.Key));
             }
 
@@ -483,7 +483,7 @@ namespace Content.Server.Administration.Managers
 
                 var data = new AdminData
                 {
-                    Flags = flags,
+                    Flags = Narrow(flags), // LuaM
                     Active = !dbData.Deadminned,
                 };
 
@@ -556,15 +556,7 @@ namespace Content.Server.Administration.Managers
                 return false;
             }
 
-            foreach (var flagReq in flagsReq)
-            {
-                if (data.HasFlag(flagReq))
-                {
-                    return true;
-                }
-            }
-
-            return false;
+            return Runs(data, cmdName, flagsReq); // LuaM
         }
 
         public bool CheckInvokable(CommandSpec command, ICommonSession? user, out IConError? error)
@@ -591,7 +583,7 @@ namespace Content.Server.Administration.Managers
             }
 
             var data = GetAdminData(user);
-            if (data == null)
+            if (data == null || data.MapperOnly) // LuaM: MapperOnly
             {
                 // Player isn't an admin.
                 error = new NoPermissionError(command);
@@ -663,7 +655,7 @@ namespace Content.Server.Administration.Managers
 
         private void SendPermsChangedEvent(ICommonSession session)
         {
-            var flags = GetAdminData(session)?.Flags;
+            var flags = IsAdmin(session) ? GetAdminData(session)?.Flags : null; // LuaM: IsAdmin
             OnPermsChanged?.Invoke(new AdminPermsChangedEventArgs(session, flags));
         }
 

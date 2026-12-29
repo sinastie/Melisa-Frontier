@@ -1,2 +1,2 @@
 ﻿shipyard-console-cash-label = Наличные:
-shipyard-console-paid-cash = Оплачено наличными: {$amount}. Сдача осталась в купюроприёмнике.
+shipyard-console-paid-cash = Оплачено ячейкой: {$amount}. Остаток заряда ждёт в приёмнике ячеек.

@@ -28,11 +28,11 @@ uplink-security-sentry-mk290-desc = Многоцелевая портативн�
 
 
 # Утилиты
-uplink-security-cash7500-name = 7.500 Кредитов
-uplink-security-cash7500-desc = Наличные, твёрдая валюта.
+uplink-security-cash7500-name = 7 500 кДж
+uplink-security-cash7500-desc = Заряд в ячейке, надёжнее любых бумажек.
 
-uplink-security-cash75000-name = 75.000 Кредитов
-uplink-security-cash75000-desc = Наличные, твердая валюта, оптом.
+uplink-security-cash75000-name = 75 000 кДж
+uplink-security-cash75000-desc = Заряд в ячейке, надёжнее любых бумажек, оптом.
 
 uplink-security-anti-poison-pen-name = Автоинъектор противоядия
 uplink-security-anti-poison-pen-desc = Быстрая доза антидота. Содержит ультраваскулин и эпинефрин.

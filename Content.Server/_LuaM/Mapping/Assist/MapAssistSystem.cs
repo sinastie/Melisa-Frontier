@@ -23,6 +23,7 @@ public sealed partial class MapAssistSystem : EntitySystem
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private DeviceListSystem _devices = default!;
+    [Dependency] private MapperGuardSystem _mapper = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
@@ -189,7 +190,7 @@ public sealed partial class MapAssistSystem : EntitySystem
 
     private bool Allowed(ICommonSession session)
     {
-        return _admin.HasAdminFlag(session, AdminFlags.Mapping);
+        return _admin.HasAdminFlag(session, AdminFlags.Mapping) && (!_mapper.Narrowed(session) || _mapper.Frozen(session.AttachedEntity));
     }
 
     private void OnWatch(MapAssistWatchEvent args, EntitySessionEventArgs session)

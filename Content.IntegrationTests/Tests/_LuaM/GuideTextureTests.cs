@@ -65,7 +65,7 @@ public sealed class GuideTextureTests
             var parser = pair.Client.ResolveDependency<DocumentParsingManager>();
             Assert.That(parser.TryAddMarkup(page, new ProtoId<GuideEntryPrototype>("ColossusNebulae")), Is.True);
             Assert.That(Descendants(page).OfType<GuidebookError>().Any(), Is.False);
-            Assert.That(Descendants(page).OfType<GuideTexture>().Count(), Is.EqualTo(7), "One radar illustration and six real weather icons.");
+            Assert.That(Descendants(page).OfType<GuideTexture>().Count(), Is.EqualTo(8), "One radar illustration and seven real weather icons.");
             foreach (var width in new[] { 320f, 560f })
             {
                 page.Measure(new Vector2(width, float.PositiveInfinity));

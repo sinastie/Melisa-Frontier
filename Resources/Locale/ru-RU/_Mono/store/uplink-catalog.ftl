@@ -4,10 +4,10 @@ uplink-hardsuit-syndie-medic-desc = Медицинский кроваво-кра
 
 
 # Обман
-uplink-Cash10000-name = 10.000 кредитов
+uplink-Cash10000-name = 10 000 кДж
 uplink-Cash10000-desc = Щедрая выплата от Картеля.
 
-uplink-Cash100000-name = 100.000 кредитов
+uplink-Cash100000-name = 100 000 кДж
 uplink-Cash100000-desc = Крупная выплата от Картеля, одним платежом.
 
 

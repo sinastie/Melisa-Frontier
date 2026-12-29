@@ -477,12 +477,13 @@ public sealed partial class LoadoutEditor : BoxContainer
     private void UpdateCost(RoleLoadout loadout)
     {
         var cost = 0;
-        foreach (var group in loadout.SelectedLoadouts.Values)
+        foreach (var (group, items) in loadout.SelectedLoadouts)
         {
-            foreach (var item in group)
+            _proto.TryIndex(group, out var groupProto);
+            foreach (var item in items)
             {
                 if (_proto.TryIndex(item.Prototype, out var itemProto))
-                    cost += itemProto.Price;
+                    cost += groupProto?.PriceOf(itemProto) ?? itemProto.Price;
             }
         }
 

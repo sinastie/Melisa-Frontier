@@ -54,4 +54,14 @@ public sealed partial class LoadoutGroupPrototype : IPrototype
     [DataField]
     public List<ProtoId<LoadoutPrototype>> Fallbacks = new();
     // End Frontier
+
+    // LuaM-start
+    [DataField]
+    public int FreePrice;
+
+    public int PriceOf(LoadoutPrototype loadout)
+    {
+        return FreePrice <= 0 || loadout.Price > 0 || Fallbacks.Contains(loadout.ID) ? loadout.Price : FreePrice;
+    }
+    // LuaM-end
 }

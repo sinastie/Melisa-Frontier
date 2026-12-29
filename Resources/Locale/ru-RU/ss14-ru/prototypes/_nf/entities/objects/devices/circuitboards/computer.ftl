@@ -3,6 +3,6 @@ ent-NfsdCriminalRecordsComputerCircuitboard = консоль криминаль�
 ent-NfsdAdvancedRadarConsoleCircuitboard = продвинутый радар Альянса (машинная плата)
     .desc = { ent-BaseComputerCircuitboard.desc }
 ent-ComputerWithdrawBankATMComputerCircuitboard = банкомат (машинная плата)
-    .desc = Машинная печатная плата для банкомата, предназначенного только для снятия наличных.
+    .desc = Машинная печатная плата для банкомата, который только выдаёт ячейки.
 ent-NFHolopadShipMachineCircuitboard = блюспейс голопад (машинная плата)
     .desc = Машинная печатная плата для блюспейс голопада.

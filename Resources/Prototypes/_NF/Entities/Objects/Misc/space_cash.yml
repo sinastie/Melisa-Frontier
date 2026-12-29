@@ -4,8 +4,8 @@
   suffix: 15000
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi
-    state: cash_10000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_large_1 # LuaM
   - type: Stack
     count: 15000
 
@@ -15,8 +15,8 @@
   suffix: 25000
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi
-    state: cash_25000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_large_2 # LuaM
   - type: Stack
     count: 25000
 
@@ -26,8 +26,8 @@
   suffix: 100000
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi
-    state: cash_100000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_tank_1 # LuaM
   - type: Stack
     count: 100000
 
@@ -35,13 +35,12 @@
 - type: entity
   parent: BaseItem
   id: SpaceCashCounterfeit
-  name: creditts
-  description: Valerian Standard C- What the hell...? THESE ARE LOUSY FAKES!!!
+  name: enegry cell # LuaM
+  description: Long-term charge storage. Wait, why is it so light? It's an empty shell with a light bulb inside! # LuaM
   components:
   - type: Item
     shape:
-    - 0,0,1,0
-    storedOffset: 0,-2
+    - 0,0,1,1 # LuaM
   - type: Cash
   - type: Currency
     price:
@@ -56,18 +55,20 @@
     stackType: CreditCounterfeit
     count: 1
     baseLayer: base
+    # LuaM-start
     layerStates:
-    - cash
-    - cash_10
-    - cash_100
-    - cash_500
-    - cash_1000
-    - cash_5000
-    - cash_10000
-    - cash_25000
-    - cash_50000
-    - cash_100000
-    - cash_250000
+    - cell_small_low
+    - cell_small_1
+    - cell_small_2
+    - cell_small_3
+    - cell_medium_1
+    - cell_medium_2
+    - cell_medium_2
+    - cell_medium_2
+    - cell_medium_2
+    - cell_medium_2
+    - cell_medium_2
+    # LuaM-end
     layerFunction: Threshold
   - type: UserInterface
     interfaces:
@@ -76,10 +77,12 @@
   - type: StackLayerThreshold
     thresholds: [10, 100, 500, 1000, 5000, 10000, 25000, 50000, 100000, 250000]
   - type: Sprite
-    sprite: _NF/Objects/Economy/counterfeit_cash.rsi
-    state: cash
+    # LuaM-start
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_low
     layers:
-    - state: cash
+    - state: cell_small_low
+    # LuaM-end
       map: ["base"]
   - type: Physics
     bodyType: Dynamic
@@ -100,13 +103,13 @@
   name: creditt
   unit: materials-unit-bill
   stackEntity: SpaceCashCounterfeit
-  icon: { sprite: _NF/Objects/Economy/counterfeit_cash.rsi, state: cash }
+  icon: { sprite: _LuaM/Objects/Economy/energy_cells.rsi, state: cell_medium_2 } # LuaM
   price: 0
 
 - type: stack
   id: CreditCounterfeit
   name: creditt
-  icon: { sprite: _NF/Objects/Economy/counterfeit_cash.rsi, state: cash }
+  icon: { sprite: _LuaM/Objects/Economy/energy_cells.rsi, state: cell_medium_2 } # LuaM
   spawn: SpaceCashCounterfeit
 
 - type: currency
@@ -123,7 +126,7 @@
   categories: [ HideSpawnMenu ]
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/counterfeit_cash.rsi
-    state: cash_100000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_medium_2 # LuaM
   - type: Stack
     count: 200000

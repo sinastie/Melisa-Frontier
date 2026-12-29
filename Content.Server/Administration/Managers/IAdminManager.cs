@@ -28,6 +28,8 @@ namespace Content.Server.Administration.Managers
         /// </summary>
         IEnumerable<ICommonSession> AllAdmins { get; }
 
+        IEnumerable<ICommonSession> Mappers { get; } // LuaM
+
         /// <summary>
         ///     De-admins an admin temporarily so they are effectively a normal player.
         /// </summary>

@@ -1128,7 +1128,7 @@ public sealed partial class ChatSystem : SharedChatSystem
     private IEnumerable<INetChannel> GetDeadChatClients()
     {
         return Filter.Empty()
-            .AddWhereAttachedEntity(HasComp<GhostComponent>)
+            .AddWhereAttachedEntity(uid => HasComp<GhostComponent>(uid) && !HasComp<Content.Server._LuaM.Mapping.MapperGhostComponent>(uid)) // LuaM: MapperGhost
             .Recipients
             .Union(_adminManager.ActiveAdmins)
             .Select(p => p.Channel);

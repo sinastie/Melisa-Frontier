@@ -1,4 +1,6 @@
 using System.Linq;
+using System.Numerics; // LuaM
+using Content.Server._LuaM.Mapping; // LuaM
 using Content.Server.Administration;
 using Content.Server.GameTicking;
 using Content.Shared.Administration;
@@ -152,15 +154,23 @@ namespace Content.Server.Mapping
             }
 
             // map successfully created. run misc helpful mapping commands
-            if (player.AttachedEntity is { Valid: true } playerEntity &&
+            var guard = _entities.System<MapperGuardSystem>(); // LuaM
+            var narrowed = guard.Narrowed(player); // LuaM
+            guard.Open(mapId); // LuaM
+            if (!narrowed && player.AttachedEntity is { Valid: true } playerEntity &&
                 _entities.GetComponent<MetaDataComponent>(playerEntity).EntityPrototype?.ID != GameTicker.AdminObserverPrototypeName.Id)
             {
                 shell.ExecuteCommand("aghost");
             }
 
             // don't interrupt mapping with events or auto-shuttle
-            shell.ExecuteCommand("changecvar events.enabled false");
-            shell.ExecuteCommand("changecvar shuttle.auto_call_time 0");
+            // LuaM-start
+            if (!narrowed)
+            {
+                shell.ExecuteCommand("changecvar events.enabled false");
+                shell.ExecuteCommand("changecvar shuttle.auto_call_time 0");
+            }
+            // LuaM-end
 
             var auto = _entities.System<MappingSystem>();
             if (grid != null)
@@ -168,7 +178,13 @@ namespace Content.Server.Mapping
             else
                 auto.ToggleAutosave(mapId, toLoad ?? "NEWMAP");
 
-            shell.ExecuteCommand($"tp 0 0 {mapId}");
+            // LuaM-start
+            if (!narrowed)
+                shell.ExecuteCommand($"tp 0 0 {mapId}");
+            else if (!guard.Enter(player, mapId, Vector2.Zero))
+                shell.WriteError(Loc.GetString("aghost-no-mind-self"));
+            // LuaM-end
+
             shell.RemoteExecuteCommand("mappingclientsidesetup");
             DebugTools.Assert(mapSys.IsPaused(mapId));
 

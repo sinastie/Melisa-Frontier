@@ -74,14 +74,8 @@ stack-stonecut-tobacco = каменный табак
 stack-dried-shrooms = сушеные грибы
 stack-fungal-whiff-tobacco = грибной табак
 stack-sweet-dreams-tobacco = табак "Сладкие сны"
-stack-nf-credit = {$amount ->
-    [1] кредит
-    *[other] кредитов
-}
-stack-counterfeit-credit = {$amount ->
-    [1] спессо
-    *[other] спессо
-}
+stack-nf-credit = кДж
+stack-counterfeit-credit = кДж
 stack-frontier-uplink-coin = монета аплинка {$amount ->
     [1] фронтира
     *[other] фронтира

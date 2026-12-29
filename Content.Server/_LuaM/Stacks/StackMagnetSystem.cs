@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Economy;
 using Content.Shared._LuaM.Stacks;
 using Content.Shared.Conveyor;
 using Content.Shared.Interaction;
@@ -271,7 +272,7 @@ public sealed partial class StackMagnetSystem : EntitySystem
     /// </summary>
     private bool IsMagnetic(EntityUid uid)
     {
-        return _materialQuery.HasComp(uid) || _unitQuery.HasComp(uid) || _magnetQuery.HasComp(uid);
+        return (_materialQuery.HasComp(uid) || _unitQuery.HasComp(uid) || _magnetQuery.HasComp(uid)) && !HasComp<EnergyCellComponent>(uid);
     }
 
     /// <summary>

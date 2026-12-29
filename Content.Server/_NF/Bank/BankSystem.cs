@@ -31,6 +31,7 @@ public sealed partial class BankSystem : SharedBankSystem
         base.Initialize();
         _log = Logger.GetSawmill("bank");
         InitializeATM();
+        InitializePads(); // LuaM
         InitializeStationATM();
 
         SubscribeLocalEvent<BankAccountComponent, PreferencesLoadedEvent>(OnPreferencesLoaded); // For late-add bank accounts
@@ -47,6 +48,7 @@ public sealed partial class BankSystem : SharedBankSystem
     {
         base.Update(frameTime);
         UpdateSectorBanks(frameTime);
+        UpdatePads(frameTime); // LuaM
     }
 
     public void OnCleanup(RoundRestartCleanupEvent _)

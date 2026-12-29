@@ -5,6 +5,7 @@ using Content.Server._Lua.SpaceHazards;
 using Content.Server._NF.Worldgen.Components.Debris;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking.Rules;
+using Content.Server._LuaM.Interference;
 using Content.Shared._Lua.AmbientSpaceEffects;
 using Content.Shared._Lua.SpaceHazards;
 using Content.Shared._LuaM.Nebula;
@@ -127,7 +128,7 @@ public sealed partial class NebulaShiftRuleSystem : GameRuleSystem<NebulaShiftRu
         var query = EntityQueryEnumerator<AmbientSpaceFieldComponent, TransformComponent>();
         while (query.MoveNext(out var uid, out var field, out var xform))
         {
-            if (field.Seed == 0 || xform.MapID == MapId.Nullspace || TerminatingOrDeleted(uid))
+            if (field.Seed == 0 || xform.MapID == MapId.Nullspace || TerminatingOrDeleted(uid) || HasComp<InterferenceCloudComponent>(uid))
                 continue;
 
             if (field.HasWeather)

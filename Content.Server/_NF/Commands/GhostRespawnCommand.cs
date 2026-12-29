@@ -1,4 +1,5 @@
 using Content.Server._Corvax.Respawn;
+using Content.Server._LuaM.Mapping; // LuaM
 using Content.Server.GameTicking;
 using Content.Server.Mind;
 using Content.Shared.Administration;
@@ -47,7 +48,7 @@ public sealed partial class GhostRespawnCommand : IConsoleCommand
             return;
         }
 
-        if (!_entityManager.TryGetComponent<GhostComponent>(shell.Player.AttachedEntity, out var ghost))
+        if (!_entityManager.TryGetComponent<GhostComponent>(shell.Player.AttachedEntity, out var ghost) || _entityManager.HasComponent<MapperGhostComponent>(shell.Player.AttachedEntity)) // LuaM: MapperGhost
         {
             shell.WriteLine("You are not a ghost.");
             return;

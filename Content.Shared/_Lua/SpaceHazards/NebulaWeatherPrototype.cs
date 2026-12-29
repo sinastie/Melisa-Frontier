@@ -16,6 +16,7 @@ public enum NebulaWeatherKind : byte
     Veil = 3,
     RadiationFog = 4,
     HeatWash = 5,
+    Interference = 6, // LuaM
 }
 
 [Prototype]

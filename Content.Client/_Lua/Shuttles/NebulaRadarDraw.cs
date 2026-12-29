@@ -190,7 +190,7 @@ public static class NebulaRadarDraw
         var topRight = Vector2.Transform(center + new Vector2(radius, radius), worldToScreen);
         var bottomRight = Vector2.Transform(center + new Vector2(radius, -radius), worldToScreen);
         var bottomLeft = Vector2.Transform(center + new Vector2(-radius, -radius), worldToScreen);
-        var tint = shader == null ? Color.FromSrgb(color.WithAlpha(field.HasWeather ? 0.4f : 0.3f)) * modulate : modulate;
+        var tint = shader == null ? Color.FromSrgb(color.WithAlpha(field.Opacity * (field.HasWeather ? 0.4f : 0.3f))) * modulate : modulate;
         // -- DrawPrimitives берёт V снизу вверх: строка 0 текстуры (+Y формы) должна попасть на верхний край
         Quad[0] = new DrawVertexUV2DColor(topLeft, new Vector2(0f, 1f), tint);
         Quad[1] = new DrawVertexUV2DColor(topRight, new Vector2(1f, 1f), tint);
@@ -206,7 +206,7 @@ public static class NebulaRadarDraw
             instance.SetParameter("nebula_color", Color.FromSrgb(color));
             instance.SetParameter("nebula_kind", (float) WeatherKind(field));
             instance.SetParameter("nebula_kind2", (float) WeatherKind(field, 1));
-            instance.SetParameter("nebula_frame", new Vector4(span, (field.Seed & 0xFF) * 0.37f, (field.Seed >> 8 & 0xFF) * 0.29f, field.HasWeather ? 1f : 0.85f));
+            instance.SetParameter("nebula_frame", new Vector4(span, (field.Seed & 0xFF) * 0.37f, (field.Seed >> 8 & 0xFF) * 0.29f, field.Opacity * (field.HasWeather ? 1f : 0.85f)));
             instance.SetParameter("pixel_scale", Vector2.Distance(topLeft, topRight) / span);
             handle.UseShader(instance);
         }
@@ -242,6 +242,7 @@ public static class NebulaRadarDraw
             "NebulaHeatWash" => 4,
             "NebulaVeil" => 5,
             "NebulaEmpStorm" => 6,
+            "LuaMInterference" => 7,
             _ => 0,
         };
     }

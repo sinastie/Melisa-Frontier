@@ -19,6 +19,17 @@ public sealed partial class BankATMComponent : Component
     [DataField]
     public Dictionary<SectorBankAccount, float> TaxAccounts = new();
 
+    // LuaM-start
+    [DataField]
+    public float Loss;
+
+    [DataField]
+    public EntProtoId? Pad;
+
+    [ViewVariables]
+    public int ShownPadCharge;
+    // LuaM-end
+
     [DataField]
     public ItemSlot CashSlot = new();
 

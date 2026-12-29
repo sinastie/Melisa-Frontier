@@ -80,6 +80,14 @@
     - toggleautosave
     - toggledecals
     - drawline # Lua
+    # LuaM-start
+    - mappingclientsidesetup
+    - showmarkers
+    - showsubfloor
+    - showsubfloorforever
+    - showmechanisms
+    - hidemechanisms
+    # LuaM-end
 
 - Flags: QUERY
   Commands:

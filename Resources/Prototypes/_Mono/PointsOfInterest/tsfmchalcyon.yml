@@ -22,6 +22,7 @@
   separationDistance: 7500 # LuaM
   gridPath: /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml # LuaM: /Maps/_Mono/POI/tsfmchalcyon.yml > /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml
   addComponents:
+  - type: SteadyLight # LuaM
   - type: WallStyle # LuaM: walls of the faction
     style: TSF
   - type: MapRadiusIndicator # LuaM: faction zone on the shuttle map

@@ -49,9 +49,9 @@ public sealed partial class BankSystem
             return;
 
         // to keep the window stateful
-        GetInsertedCashAmount(component, out var deposit);
+        GetInsertedCashAmount((uid, component), out var deposit); // LuaM
 
-        var state = new BankATMMenuInterfaceState(0, 0, false, deposit);
+        var state = new BankATMMenuInterfaceState(0, 0, false, GetNetDeposit(component, deposit)); // LuaM
 
         // check for a bank account
         if (!TryComp<BankAccountComponent>(player, out var bank))
@@ -94,7 +94,7 @@ public sealed partial class BankSystem
 
         //spawn the cash stack of whatever cash type the ATM is configured to.
         var stackPrototype = _prototypeManager.Index<StackPrototype>(component.CashType);
-        _stackSystem.Spawn(args.Amount, stackPrototype, uid.ToCoordinates());
+        GiveCells((uid, component), player, _stackSystem.Spawn(args.Amount, stackPrototype, uid.ToCoordinates())); // LuaM
 
         _uiSystem.SetUiState(uid, args.UiKey, state);
     }
@@ -106,9 +106,9 @@ public sealed partial class BankSystem
 
         // gets the money inside a cashslot of an ATM.
         // Dynamically knows what kind of cash to look for according to BankATMComponent
-        GetInsertedCashAmount(component, out var deposit);
+        GetInsertedCashAmount((uid, component), out var deposit); // LuaM
 
-        var state = new BankATMMenuInterfaceState(0, 0, false, deposit);
+        var state = new BankATMMenuInterfaceState(0, 0, false, GetNetDeposit(component, deposit)); // LuaM
 
         // make sure the user actually has a bank
         if (!TryComp<BankAccountComponent>(player, out var bank))
@@ -134,28 +134,18 @@ public sealed partial class BankSystem
             return;
         }
 
-        // validate stack prototypes
-        if (!TryComp<StackComponent>(component.CashSlot.ContainerSlot.ContainedEntity, out var stackComponent) ||
-            string.IsNullOrEmpty(stackComponent.StackTypeId.Id))
+        // LuaM-start
+        if (deposit <= 0)
         {
-            _log.Info($"ATM cash slot contains bad stack prototype");
             ConsolePopup(args.Actor, Loc.GetString("bank-atm-menu-wrong-cash"));
             PlayDenySound(uid, component);
             _uiSystem.SetUiState(uid, args.UiKey, state);
             return;
         }
-
-        // and then check them against the ATM's CashType
-        if (_prototypeManager.Index<StackPrototype>(component.CashType) != _prototypeManager.Index<StackPrototype>(stackComponent.StackTypeId))
-        {
-            _log.Info($"{stackComponent.StackTypeId} is not {component.CashType}");
-            ConsolePopup(args.Actor, Loc.GetString("bank-atm-menu-wrong-cash"));
-            PlayDenySound(uid, component);
-            _uiSystem.SetUiState(uid, args.UiKey, state);
-            return;
-        }
+        // LuaM-end
 
         var originalDeposit = deposit;
+        deposit -= GetLoss(component, originalDeposit); // LuaM
         foreach (var (account, taxCoeff) in component.TaxAccounts)
         {
             if (!float.IsFinite(taxCoeff) || taxCoeff <= 0.0f)
@@ -187,17 +177,25 @@ public sealed partial class BankSystem
 
         // yeet and delete the stack in the cash slot after success
         _containerSystem.CleanContainer(cashSlot);
+        BurnPadCells((uid, component)); // LuaM
         _uiSystem.SetUiState(uid, args.UiKey, state);
         return;
     }
 
     private void OnCashSlotChanged(EntityUid uid, BankATMComponent component, ContainerModifiedMessage args)
+    // LuaM-start
+    {
+        RefreshATM(uid, component);
+    }
+
+    private void RefreshATM(EntityUid uid, BankATMComponent component)
+    // LuaM-end
     {
         if (!TryComp<ActivatableUIComponent>(uid, out var uiComp) || uiComp.Key is null)
             return;
 
         var uiUsers = _uiSystem.GetActors(uid, uiComp.Key);
-        GetInsertedCashAmount(component, out var deposit);
+        GetInsertedCashAmount((uid, component), out var deposit); // LuaM
 
         foreach (var user in uiUsers)
         {
@@ -207,13 +205,8 @@ public sealed partial class BankSystem
             if (!TryComp<BankAccountComponent>(player, out var bank))
                 continue;
 
-            var state = new BankATMMenuInterfaceState(bank.Balance, 0, true, deposit);
+            var state = new BankATMMenuInterfaceState(bank.Balance, 0, true, GetNetDeposit(component, deposit)); // LuaM
             state.Savings = GetEntSavings(player);
-
-            if (component.CashSlot.ContainerSlot?.ContainedEntity is not { Valid : true } cash)
-                state.Deposit = 0;
-            else
-                state.Deposit = deposit;
 
             _uiSystem.SetUiState(uid, uiComp.Key, state);
         }
@@ -223,9 +216,9 @@ public sealed partial class BankSystem
     {
         var player = args.Actor;
 
-        GetInsertedCashAmount(component, out var deposit);
+        GetInsertedCashAmount((uid, component), out var deposit); // LuaM
 
-        var state = new BankATMMenuInterfaceState(0, 0, false, deposit);
+        var state = new BankATMMenuInterfaceState(0, 0, false, GetNetDeposit(component, deposit)); // LuaM
 
         if (!TryComp<BankAccountComponent>(player, out var bank))
         {
@@ -241,9 +234,10 @@ public sealed partial class BankSystem
         _uiSystem.SetUiState(uid, args.UiKey, state);
     }
 
-    private void GetInsertedCashAmount(BankATMComponent component, out int amount)
+    private void GetInsertedCashAmount(Entity<BankATMComponent> atm, out int amount) // LuaM
     {
-        amount = 0;
+        var component = atm.Comp; // LuaM
+        amount = GetPadCharge(atm); // LuaM
         var cashEntity = component.CashSlot.ContainerSlot?.ContainedEntity;
         // Nothing inserted: amount should be 0.
         if (cashEntity is null)
@@ -258,7 +252,7 @@ public sealed partial class BankSystem
         }
 
         // Valid amount: output the stack's value.
-        amount = cashStack.Count;
+        amount = (int) Math.Min((long) amount + cashStack.Count, int.MaxValue); // LuaM
         return;
     }
 

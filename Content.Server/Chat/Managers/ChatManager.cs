@@ -1,6 +1,7 @@
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Runtime.InteropServices;
+using Content.Server._LuaM.Mapping; // LuaM
 using Content.Server.Administration;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -221,7 +222,7 @@ internal sealed partial class ChatManager : IChatManager
 
     private IEnumerable<INetChannel> GetDeadChatClients()
     {
-        var ghostFilter = Filter.Empty().AddWhereAttachedEntity(entity => _entityManager.HasComponent<GhostComponent>(entity));
+        var ghostFilter = Filter.Empty().AddWhereAttachedEntity(entity => _entityManager.HasComponent<GhostComponent>(entity) && !_entityManager.HasComponent<MapperGhostComponent>(entity)); // LuaM: MapperGhost
         var adminFilter = _adminManager.ActiveAdmins;
 
         return ghostFilter.Recipients.Union(adminFilter).Select(p => p.Channel);
@@ -275,6 +276,11 @@ internal sealed partial class ChatManager : IChatManager
             case OOCChatType.Admin:
                 SendAdminChat(player, message);
                 break;
+            // LuaM-start
+            case OOCChatType.Mapper:
+                SendMapperChat(player, message);
+                break;
+            // LuaM-end
         }
     }
 
@@ -454,5 +460,6 @@ internal sealed partial class ChatManager : IChatManager
 public enum OOCChatType : byte
 {
     OOC,
-    Admin
+    Admin,
+    Mapper // LuaM
 }

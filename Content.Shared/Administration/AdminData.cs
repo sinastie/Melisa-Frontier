@@ -32,6 +32,8 @@ namespace Content.Shared.Administration
         /// </summary>
         public AdminFlags Flags;
 
+        public bool MapperOnly => (Flags & AdminFlags.Mapping) != 0 && (Flags & (AdminFlags.Admin | AdminFlags.Moderator | AdminFlags.Host)) == 0; // LuaM
+
         /// <summary>
         ///     Checks whether this admin has an admin flag.
         /// </summary>
@@ -48,7 +50,7 @@ namespace Content.Shared.Administration
         /// </summary>
         public bool CanAdminPlace()
         {
-            return HasFlag(AdminFlags.Spawn);
+            return HasFlag(AdminFlags.Spawn) || Active && MapperOnly; // LuaM: MapperOnly
         }
 
         /// <summary>

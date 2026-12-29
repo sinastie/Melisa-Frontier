@@ -75,7 +75,7 @@ public interface ISharedAdminManager
     /// <returns>true if the player is an admin, false otherwise.</returns>
     bool IsAdmin(EntityUid uid, bool includeDeAdmin = false)
     {
-        return GetAdminData(uid, includeDeAdmin) != null;
+        return GetAdminData(uid, includeDeAdmin) is { MapperOnly: false }; // LuaM: MapperOnly
     }
 
     /// <summary>
@@ -90,6 +90,6 @@ public interface ISharedAdminManager
     /// <returns>true if the player is an admin, false otherwise.</returns>
     bool IsAdmin(ICommonSession session, bool includeDeAdmin = false)
     {
-        return GetAdminData(session, includeDeAdmin) != null;
+        return GetAdminData(session, includeDeAdmin) is { MapperOnly: false }; // LuaM: MapperOnly
     }
 }

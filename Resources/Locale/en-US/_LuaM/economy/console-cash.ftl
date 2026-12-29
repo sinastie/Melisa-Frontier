@@ -1,1 +1,1 @@
-﻿console-cash-paid = Paid in cash: {$amount}. The change stays in the cash slot.
+﻿console-cash-paid = Paid with a cell: {$amount}. The leftover charge stays in the cell slot.

@@ -6,7 +6,7 @@ yupi-ui-own-code = Ваш ЮПИ:
 yupi-ui-copy-tooltip = Скопировать код
 yupi-ui-balance = Баланс:
 yupi-ui-low-rate-remaining = Льготный лимит:
-yupi-ui-credits = { $amount } кр.
+yupi-ui-credits = { $amount } кДж
 yupi-ui-target-code = Код получателя:
 yupi-ui-amount = Сумма:
 yupi-ui-send = Отправить
@@ -14,11 +14,11 @@ yupi-ui-send-cooldown = Отправить через { $time }
 yupi-ui-commission-hint =
     Комиссия { $low }% в пределах лимита, { $high }% сверх него.
     Лимит восстанавливается в течение 30 минут.
-yupi-ui-commission-preview = Комиссия: { $commission } кр. Получателю дойдёт: { $net } кр.
+yupi-ui-commission-preview = Комиссия: { $commission } кДж Получателю дойдёт: { $net } кДж
 
-yupi-transfer-sent = Перевод { $amount } кр. на счёт { $code } выполнен. Комиссия: { $commission } кр., получателю дошло { $net } кр.
-yupi-transfer-received = Входящий перевод ЮПИ со счёта { $code }: { $amount } кр.{ $hasSavings ->
-    [yes] {" "}Ещё { $savings } кр. ушло в сбережения.
+yupi-transfer-sent = Перевод { $amount } кДж на счёт { $code } выполнен. Комиссия: { $commission } кДж, получателю дошло { $net } кДж
+yupi-transfer-received = Входящий перевод ЮПИ со счёта { $code }: { $amount } кДж{ $hasSavings ->
+    [yes] {" "}Ещё { $savings } кДж ушло в сбережения.
    *[no] {""}
 }
 

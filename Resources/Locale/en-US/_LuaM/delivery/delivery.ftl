@@ -4,12 +4,12 @@ job-name-delivery-courier = Courier
 job-description-delivery-courier = Deliver ColossDelivery orders to the people of the sector. Pick up parcels from the delivery telepad on Colossus Central and bring them to the customers.
 
 delivery-order-placed = Order #{ $id } placed. A courier will be notified.
-delivery-notify-new-order = New order #{ $id } for { $customer }. Courier payout: { $payout } cr.
+delivery-notify-new-order = New order #{ $id } for { $customer }. Courier payout: { $payout } kJ
 delivery-order-taken = You took order #{ $id }.
 delivery-order-expired = Delivery time for order #{ $id } ran out. The order is cancelled and the customer is refunded.
 delivery-parcel-wrong-customer = The bag won't open: this is not your order.
 delivery-parcel-opened = You open the delivery bag.
-delivery-courier-paid = Order delivered! You received { $amount } cr.
+delivery-courier-paid = Order delivered! You received { $amount } kJ
 delivery-courier-none = not assigned
 
 delivery-parcel-examine-order = Order [color=#F5C518]#{ $id }[/color].
@@ -22,44 +22,44 @@ delivery-error-unavailable = The delivery service is currently unavailable.
 delivery-error-no-account = Account unavailable.
 delivery-error-no-id = Insert an ID card into your PDA to place an order.
 delivery-error-too-many-items = An order can contain at most 30 items.
-delivery-error-too-cheap = The minimum order is 5,000 cr.
+delivery-error-too-cheap = The minimum order is 5,000 kJ
 delivery-error-too-many-orders = You already have too many active orders.
 delivery-error-insufficient-funds = Insufficient funds.
 delivery-error-invalid-cart = The cart is invalid.
 
 delivery-ui-maintenance = MAINTENANCE
 delivery-ui-account-unavailable = ACCOUNT UNAVAILABLE
-delivery-ui-balance = Balance: { $amount } cr.
+delivery-ui-balance = Balance: { $amount } kJ
 delivery-ui-search = Search items...
 delivery-ui-clear = Clear
 delivery-ui-order = Order
 delivery-ui-my-orders = My orders
 delivery-ui-no-orders = No active orders.
 delivery-ui-courier-profile = Courier profile
-delivery-ui-courier-stats = Delivered: { $delivered } · Earned: { $earned } cr.
+delivery-ui-courier-stats = Delivered: { $delivered } · Earned: { $earned } kJ
 delivery-ui-active-orders = Active orders
-delivery-ui-cart-summary = Items: { $count }/{ $max } · Total: [color={ $color }]{ $total } cr.[/color] (min. { $min } cr.)
-delivery-ui-price = { $amount } cr.
+delivery-ui-cart-summary = Items: { $count }/{ $max } · Total: [color={ $color }]{ $total } kJ[/color] (min. { $min } kJ)
+delivery-ui-price = { $amount } kJ
 delivery-ui-order-title = Order #{ $id } · { $customer }
 delivery-ui-status-waiting = Status: waiting for a courier
 delivery-ui-status-yours = Status: taken by you
 delivery-ui-status-taken = Status: taken by { $courier }
-delivery-ui-order-money = Cost: { $total } cr.
-delivery-ui-order-money-courier = Cost: { $total } cr. · Your cut: { $payout } cr.
+delivery-ui-order-money = Cost: { $total } kJ
+delivery-ui-order-money-courier = Cost: { $total } kJ · Your cut: { $payout } kJ
 delivery-ui-order-position = Bag: X { $x }, Y { $y }
 delivery-ui-order-position-unknown = Bag: position unknown
 delivery-ui-item = { $name } ×{ $count }
 delivery-ui-items-more = {" "}and { $count } more
 delivery-ui-time-left = Time left: { $time }
 delivery-ui-take = Take order
-delivery-courier-paid-cash = Order delivered! You received { $amount } cr in cash.
+delivery-courier-paid-cash = Order delivered! You received { $amount } kJ in cells.
 delivery-ui-maintenance-hint = The delivery service is closed for now.
 delivery-ui-account-unavailable-hint = Banking is unavailable for this character.
 delivery-ui-catalog-loading = Loading catalog...
 delivery-ui-page = Page { $page }/{ $pages } · items: { $count }
 delivery-ui-cart-empty = The cart is empty.
 delivery-ui-nothing-found = Nothing found.
-delivery-ui-cash-payout = Payouts: cash
+delivery-ui-cash-payout = Payouts: cells
 
 delivery-category-all = All items
 delivery-category-cart = Cart

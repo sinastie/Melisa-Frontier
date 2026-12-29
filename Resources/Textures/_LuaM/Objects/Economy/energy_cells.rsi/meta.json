@@ -1,0 +1,44 @@
+{
+    "version": 1,
+    "license": "CC-BY-SA-4.0",
+    "copyright": "Drawn by sinastie for Melisa-Frontier",
+    "size": {
+        "x": 32,
+        "y": 32
+    },
+    "states": [
+        {
+            "name": "cell_small_low"
+        },
+        {
+            "name": "cell_small_1"
+        },
+        {
+            "name": "cell_small_2"
+        },
+        {
+            "name": "cell_small_3"
+        },
+        {
+            "name": "cell_medium_1"
+        },
+        {
+            "name": "cell_medium_2"
+        },
+        {
+            "name": "cell_large_1"
+        },
+        {
+            "name": "cell_large_2"
+        },
+        {
+            "name": "cell_block"
+        },
+        {
+            "name": "cell_tank_1"
+        },
+        {
+            "name": "cell_tank_2"
+        }
+    ]
+}

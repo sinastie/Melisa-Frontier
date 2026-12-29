@@ -4,12 +4,12 @@ job-name-delivery-courier = Курьер
 job-description-delivery-courier = Доставляйте заказы ColossDelivery жителям сектора. Получайте посылки на телепаде доставки "Централ" и несите их заказчикам.
 
 delivery-order-placed = Заказ №{ $id } оформлен и ждёт курьера.
-delivery-notify-new-order = Новый заказ №{ $id } для { $customer }. Оплата курьеру: { $payout } кр.
+delivery-notify-new-order = Новый заказ №{ $id } для { $customer }. Оплата курьеру: { $payout } кДж
 delivery-order-taken = Вы взяли заказ №{ $id }.
 delivery-order-expired = Срок доставки заказа №{ $id } истёк. Заказ отменён, деньги возвращены заказчику.
 delivery-parcel-wrong-customer = Посылка не открывается: это не ваш заказ.
 delivery-parcel-opened = Вы открыли посылку.
-delivery-courier-paid = Заказ доставлен! Вам начислено { $amount } кр.
+delivery-courier-paid = Заказ доставлен! Вам начислено { $amount } кДж
 delivery-courier-none = не назначен
 
 delivery-parcel-examine-order = Заказ [color=#F5C518]№{ $id }[/color].
@@ -22,44 +22,44 @@ delivery-error-unavailable = Сервис доставки сейчас недо
 delivery-error-no-account = Аккаунт недоступен.
 delivery-error-no-id = Вставьте ID-карту в КПК, чтобы оформить заказ.
 delivery-error-too-many-items = В заказе не больше 30 предметов.
-delivery-error-too-cheap = Минимальная сумма заказа: 5.000 кр.
+delivery-error-too-cheap = Минимальная сумма заказа: 5 000 кДж
 delivery-error-too-many-orders = У вас уже слишком много активных заказов.
 delivery-error-insufficient-funds = Недостаточно средств на счёте.
 delivery-error-invalid-cart = Корзина заполнена неверно.
 
 delivery-ui-maintenance = ТЕХНИЧЕСКИЕ РАБОТЫ
 delivery-ui-account-unavailable = АККАУНТ НЕДОСТУПЕН
-delivery-ui-balance = Баланс: { $amount } кр.
+delivery-ui-balance = Баланс: { $amount } кДж
 delivery-ui-search = Поиск товара...
 delivery-ui-clear = Очистить
 delivery-ui-order = Заказать
 delivery-ui-my-orders = Мои заказы
 delivery-ui-no-orders = Активных заказов нет.
 delivery-ui-courier-profile = Профиль курьера
-delivery-ui-courier-stats = Доставлено заказов: { $delivered } · Заработано: { $earned } кр.
+delivery-ui-courier-stats = Доставлено заказов: { $delivered } · Заработано: { $earned } кДж
 delivery-ui-active-orders = Активные заказы
-delivery-ui-cart-summary = Предметов: { $count }/{ $max } · Сумма: [color={ $color }]{ $total } кр.[/color] (мин. { $min } кр.)
-delivery-ui-price = { $amount } кр.
+delivery-ui-cart-summary = Предметов: { $count }/{ $max } · Сумма: [color={ $color }]{ $total } кДж[/color] (мин. { $min } кДж)
+delivery-ui-price = { $amount } кДж
 delivery-ui-order-title = Заказ №{ $id } · { $customer }
 delivery-ui-status-waiting = Статус: ждёт курьера
 delivery-ui-status-yours = Статус: взят вами
 delivery-ui-status-taken = Статус: взят курьером { $courier }
-delivery-ui-order-money = Стоимость: { $total } кр.
-delivery-ui-order-money-courier = Стоимость: { $total } кр. · Вам: { $payout } кр.
+delivery-ui-order-money = Стоимость: { $total } кДж
+delivery-ui-order-money-courier = Стоимость: { $total } кДж · Вам: { $payout } кДж
 delivery-ui-order-position = Посылка: X { $x }, Y { $y }
 delivery-ui-order-position-unknown = Посылка: координаты неизвестны
 delivery-ui-item = { $name } ×{ $count }
 delivery-ui-items-more = {" "}и ещё { $count }
 delivery-ui-time-left = Осталось: { $time }
 delivery-ui-take = Взять заказ
-delivery-courier-paid-cash = Заказ доставлен! Вам выдано { $amount } кр. наличными.
+delivery-courier-paid-cash = Заказ доставлен! Вам выдано { $amount } кДж ячейками.
 delivery-ui-maintenance-hint = Служба доставки сейчас закрыта.
 delivery-ui-account-unavailable-hint = Банковские операции недоступны для этого персонажа.
 delivery-ui-catalog-loading = Загрузка каталога...
 delivery-ui-page = Стр. { $page }/{ $pages } · товаров: { $count }
 delivery-ui-cart-empty = Корзина пуста.
 delivery-ui-nothing-found = Ничего не найдено.
-delivery-ui-cash-payout = Выплаты: наличными
+delivery-ui-cash-payout = Выплаты: ячейками
 
 delivery-category-all = Все товары
 delivery-category-cart = Корзина

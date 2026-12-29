@@ -85,10 +85,10 @@ uplink-pirate-comms-computer-circuitboard-desc = Печатная плата, с
 uplink-pirate-security-cyborg-module-name = Модуль киборга «Страж»
 uplink-pirate-security-cyborg-module-desc = Модуль, содержащий мачете, энергетический пистолет и стандартную дубинку СБ. Можно установить в вашего киборга.
 
-uplink-pirate-cash10000-name = 10.000 кредитов
+uplink-pirate-cash10000-name = 10 000 кДж
 uplink-pirate-cash10000-desc = Ваша награда за труды во благо Дамаса.
 
-uplink-pirate-cash100000-name = 100.000 кредитов
+uplink-pirate-cash100000-name = 100 000 кДж
 uplink-pirate-cash100000-desc = Ваша награда за труды во благо Дамаса.
 
 uplink-syndicate-applicator-name = Продвинутый аппликатор нанитов

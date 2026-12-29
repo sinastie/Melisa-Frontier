@@ -43,7 +43,7 @@ public sealed partial class GridKeepSystem
     private const string Extension = ".yml";
     private const string Stamp = "yyyyMMdd-HHmmssfff";
     private const string NoEntity = "invalid";
-    private static readonly ResPath Folder = new("/kept_grids");
+    public static readonly ResPath Folder = new("/kept_grids");
     private static readonly ResPath Backups = Folder / "copies";
     private static readonly HashSet<string> Forgotten = new() { "DeadDrop", "Joint", "JointRelayTarget", "StationMember" };
     private static readonly HashSet<string> DockedState = new() { "Airtight", "Door", "DoorBolt", "Occluder", "Physics" };

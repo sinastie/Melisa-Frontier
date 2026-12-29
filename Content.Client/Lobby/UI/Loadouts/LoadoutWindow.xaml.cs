@@ -123,7 +123,7 @@ public sealed partial class LoadoutWindow : FancyWindow
             {
                 if (protoManager.TryIndex(equipment.Prototype, out var equipProto))
                 {
-                    cost += equipProto.Price;
+                    cost += protoManager.TryIndex(loadoutGroup.Key, out var groupProto) ? groupProto.PriceOf(equipProto) : equipProto.Price; // LuaM
                 }
             }
         }

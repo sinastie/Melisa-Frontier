@@ -14,6 +14,7 @@ public static class ChatChannelExtensions
             ChatChannel.Admin => Color.Red,
             ChatChannel.AdminAlert => Color.Red,
             ChatChannel.AdminChat => Color.HotPink,
+            ChatChannel.Mapper => Color.Gold, // LuaM
             ChatChannel.Whisper => Color.DarkGray,
             _ => Color.LightGray
         };

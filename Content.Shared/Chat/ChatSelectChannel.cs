@@ -56,6 +56,8 @@ namespace Content.Shared.Chat
         /// </summary>
         Admin = ChatChannel.AdminChat,
 
+        Mapper = ChatChannel.Mapper, // LuaM
+
         Console = ChatChannel.Unspecified
     }
 }

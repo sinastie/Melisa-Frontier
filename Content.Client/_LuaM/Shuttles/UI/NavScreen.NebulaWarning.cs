@@ -4,6 +4,7 @@ using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Audio;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Player;
+using Robust.Shared.Prototypes;
 
 namespace Content.Client.Shuttles.UI;
 
@@ -18,7 +19,12 @@ public sealed partial class NavScreen
     private static readonly SoundSpecifier NebulaWarningSound = new SoundPathSpecifier("/Audio/Effects/double_beep.ogg");
     private static readonly Color NebulaWarningColor = Color.FromHex("#FF5A4A");
 
+    private static readonly LocId NebulaWarningText = "shuttle-console-nebula-warning";
+    private static readonly LocId InterferenceWarningText = "luam-interference-warning";
+    private static readonly ProtoId<NebulaWeatherPrototype> InterferenceWeather = "LuaMInterference";
+
     private PanelContainer? _nebulaWarning;
+    private Label? _nebulaWarningLabel;
     private TimeSpan _nextNebulaWarningCheck;
     private TimeSpan _nextNebulaWarning;
     private TimeSpan _nebulaWarningHideAt;
@@ -45,6 +51,8 @@ public sealed partial class NavScreen
         _nextNebulaWarning = now + NebulaWarningCooldown;
         _nebulaWarningHideAt = now + NebulaWarningDuration;
         GetNebulaWarning().Visible = true;
+        var onlyInterference = presence.ActiveWeathers.Count == 1 && presence.ActiveWeathers[0] == InterferenceWeather;
+        _nebulaWarningLabel!.Text = Loc.GetString((onlyInterference ? InterferenceWarningText : NebulaWarningText).Id);
         _entManager.System<SharedAudioSystem>().PlayGlobal(NebulaWarningSound, Filter.Local(), false, AudioParams.Default.WithVolume(-8f));
     }
 
@@ -68,12 +76,12 @@ public sealed partial class NavScreen
             MouseFilter = MouseFilterMode.Ignore,
             Visible = false,
         };
-        _nebulaWarning.AddChild(new Label
+        _nebulaWarningLabel = new Label
         {
-            Text = Loc.GetString("shuttle-console-nebula-warning"),
             FontColorOverride = NebulaWarningColor,
             HorizontalAlignment = HAlignment.Center,
-        });
+        };
+        _nebulaWarning.AddChild(_nebulaWarningLabel);
 
         if (NavRadar.Parent is LayoutContainer layout)
         {

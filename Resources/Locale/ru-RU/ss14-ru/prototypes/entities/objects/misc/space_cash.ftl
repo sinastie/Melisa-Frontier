@@ -1,5 +1,5 @@
-ent-SpaceCash = кредиты
-    .desc = Нужно иметь деньги.
+ent-SpaceCash = энергоячейка
+    .desc = Заряд долгого хранения, которым расплачиваются вместо денег. Чем больше заряда, тем крупнее сама ячейка.
 ent-SpaceCash10 = { ent-SpaceCash }
     .suffix = 10
     .desc = { ent-SpaceCash.desc }

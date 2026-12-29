@@ -23,19 +23,20 @@
   - MelisaBra
   - MelisaPants
   - MelisaSocks
-  - MercenaryHead
+  - LuaMVagrantHead # LuaM: MercenaryHead > LuaMVagrantHead
   - MercenaryNeck # LuaM: ContractorNeck > MercenaryNeck
-  - MercenaryJumpsuit
-  - MercenaryGloves
-  - MercenaryBackpack
-  - MercenaryOuterClothing
-  - MercenaryShoes
-  - MercenaryFace
-  - MercenaryGlasses
-  - MercenaryBelt
-  - MercenaryEars
+  - LuaMVagrantJumpsuit # LuaM: MercenaryJumpsuit > LuaMVagrantJumpsuit
+  - LuaMVagrantGloves # LuaM: MercenaryGloves > LuaMVagrantGloves
+  - LuaMVagrantBackpack # LuaM: MercenaryBackpack > LuaMVagrantBackpack
+  - LuaMVagrantOuterClothing # LuaM: MercenaryOuterClothing > LuaMVagrantOuterClothing
+  - LuaMVagrantShoes # LuaM: MercenaryShoes > LuaMVagrantShoes
+  - LuaMVagrantFace # LuaM: MercenaryFace > LuaMVagrantFace
+  - LuaMVagrantGlasses # LuaM: MercenaryGlasses > LuaMVagrantGlasses
+  - LuaMVagrantBelt # LuaM: MercenaryBelt > LuaMVagrantBelt
+  - LuaMVagrantEars # LuaM: MercenaryEars > LuaMVagrantEars
   - ContractorEncryptionKey
   - ContractorBoxSurvival
+  - LuaMVagrantCell # LuaM
   - ContractorPDA
   - ContractorWallet
   - ContractorCartridge

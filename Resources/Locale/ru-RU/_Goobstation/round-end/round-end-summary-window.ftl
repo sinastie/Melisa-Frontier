@@ -4,4 +4,4 @@ round-end-summary-window-last-words = [italic][color=gray]"{$lastWords}"[/color]
 round-end-summary-window-death = Они умерли {$severity} {$type} смертью.
 round-end-summary-window-death-unknown = Тело не удалось обнаружить.
 round-end-summary-window-station-report-tab-title = Отчёт станции
-no-station-report-summited = Отчёт станции не был отправлен, назначенный на вашу станцию ПНТ оштрафован на 2000 кредитов.
+no-station-report-summited = Отчёт станции не был отправлен, назначенный на вашу станцию ПНТ оштрафован на 2000 кДж.

@@ -4,8 +4,8 @@
   suffix: 50000
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_50000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_block # LuaM
   - type: Stack
     count: 50000
 
@@ -15,7 +15,7 @@
   suffix: 75000
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_50000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_block # LuaM
   - type: Stack
     count: 75000

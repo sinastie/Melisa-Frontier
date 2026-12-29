@@ -125,6 +125,7 @@ public sealed partial class NebulaWeatherSystem : EntitySystem
             }
         }
 
+        RecordInterference(); // LuaM
         CommitPresence();
         CleanupVeil();
         CleanupWeatherEventTimers();

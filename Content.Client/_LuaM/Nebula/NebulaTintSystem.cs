@@ -84,7 +84,7 @@ public sealed partial class NebulaTintSystem : EntitySystem
         var query = EntityQueryEnumerator<AmbientSpaceFieldComponent, TransformComponent>();
         while (query.MoveNext(out _, out var field, out var xform))
         {
-            if (xform.MapID != eye.MapId || field.Seed == 0)
+            if (xform.MapID != eye.MapId || field.Seed == 0 || field.Opacity < 0.5f)
                 continue;
 
             if (!NebulaVeilHelpers.IsInMidZone(field, _transform.GetWorldPosition(xform), eye.Position))

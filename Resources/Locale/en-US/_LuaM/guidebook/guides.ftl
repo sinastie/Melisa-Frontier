@@ -1,7 +1,7 @@
 guide-entry-colossus-home = Colossus Sector: Getting Started
 guide-entry-colossus-first-trip = Your First Trip
 guide-entry-colossus-ships = Ships and Piloting
-guide-entry-colossus-work = Earning Credits and Production
+guide-entry-colossus-work = Earning Charge and Production
 guide-entry-colossus-combat = Combat and Safety
 guide-entry-colossus-sector = Sector and Factions
 guide-entry-colossus-basics = SS14 Reference

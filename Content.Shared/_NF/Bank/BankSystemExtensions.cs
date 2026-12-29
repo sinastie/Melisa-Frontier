@@ -64,7 +64,7 @@ public static class BankSystemExtensions
 
     public static string ToSpesoString(long amount, CultureInfo? culture = null)
     {
-        return ToCurrencyString(amount, culture, symbolOverride: "$", symbolLocation: CurrencySymbolLocation.Prefix);
+        return ToCurrencyString(amount, culture, symbolOverride: Loc.GetString("luam-energy-unit"), symbolLocation: CurrencySymbolLocation.Suffix); // LuaM
     }
 
     public static string ToDoubloonString(long amount, CultureInfo? culture = null)

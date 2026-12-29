@@ -14,7 +14,7 @@ shuttle-records-no-bank-account = У станции нет банковског�
 shuttle-records-insufficient-funds = У станции недостаточно средств.
 shuttle-records-no-access = Доступ запрещен.
 shuttle-records-transaction-confirm = Вы уверены?
-shuttle-records-transaction-cost = Стоимость транзакции: { $cost } кредитов
+shuttle-records-transaction-cost = Стоимость транзакции: { $cost } кДж
 shuttle-records-search = Название шаттла или имя его Владельца
 shuttle-records-time-of-purchase = Дата покупки: [color=white]{ $time }[/color]
 shuttle-records-show-active-only = Показывать только активные шаттлы

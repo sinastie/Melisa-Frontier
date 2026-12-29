@@ -14,3 +14,11 @@
   license: "CC0-1.0"
   copyright: "Original procedural sound effect for Monolith-DS, generated with Codex in 2026. Synthesized from filtered noise and damped oscillators, no external samples."
   source: "NA"
+
+- files:
+  - grid_down.ogg
+  - grid_failing.ogg
+  - grid_up.ogg
+  license: "CC0-1.0"
+  copyright: "Synthesized for Technovoid by sinastie"
+  source: "https://github.com/sinastie/Melisa-Frontier"

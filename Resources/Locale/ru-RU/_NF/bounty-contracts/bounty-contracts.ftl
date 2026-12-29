@@ -15,7 +15,7 @@ bounty-contracts-program-name = Контракты
 ## Radio Announcements
 
 bounty-contracts-radio-name = Контракт!
-bounty-contracts-radio-create = Назначена награда за "{ $target }". Вознаграждение: { $reward }$.
+bounty-contracts-radio-create = Назначена награда за "{ $target }". Вознаграждение: { $reward }.
 bounty-contract-collection-name-command = Командование
 bounty-contract-collection-name-public = Публичные
 bounty-contracts-announcement-radio-name = Служба контрактов

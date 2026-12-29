@@ -1,4 +1,4 @@
-guide-entry-colossus-home = Начало и деньги
+guide-entry-colossus-home = Начало и заработок
 guide-entry-colossus-first-trip = Первый выход
 guide-entry-colossus-ships = Корабль и полёт
 guide-entry-colossus-work = Виды заработка

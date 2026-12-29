@@ -170,7 +170,7 @@ public sealed partial class ZoneParallaxSystem : EntitySystem
             if (delta.LengthSquared() > reach * reach)
                 continue;
 
-            var weight = Presence(field, radius, delta);
+            var weight = Presence(field, radius, delta) * field.Opacity;
             if (weight <= _nebulaGoal || !TryGetNebulaParallax(field, out var id))
                 continue;
 

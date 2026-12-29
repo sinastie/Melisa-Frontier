@@ -41,7 +41,7 @@
   name: uplink-Cash10000-name
   description: uplink-Cash10000-desc
   productEntity: SpaceCash10000
-  icon: { sprite: Objects/Economy/cash.rsi, state: cash_1000000 }
+  icon: { sprite: _LuaM/Objects/Economy/energy_cells.rsi, state: cell_large_1 } # LuaM
   cost:
     Telecrystal: 5
   categories:
@@ -57,7 +57,7 @@
   name: uplink-Cash100000-name
   description: uplink-Cash100000-desc
   productEntity: SpaceCash100000
-  icon: { sprite: _NF/Objects/Economy/cash.rsi, state: cash_100000 }
+  icon: { sprite: _LuaM/Objects/Economy/energy_cells.rsi, state: cell_tank_1 } # LuaM
   cost:
     Telecrystal: 50
   categories:

@@ -1,0 +1,24 @@
+- type: nebulaWeather
+  id: LuaMInterference
+  kind: Interference
+  blocksFtl: false
+  thrustMultiplier: 0.85
+  radarIcon: /Textures/_LuaM/Interface/Radar/nebula_interference.png
+
+- type: entity
+  id: LuaMInterferenceCloud
+  name: interference cloud
+  description: A drifting clot of static.
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Transform
+    gridTraversal: false
+  - type: AmbientSpaceField
+    effect: Nebula
+    radius: 100
+    density: 0.5
+    color: "#C084FCFF"
+    weathers:
+    - LuaMInterference
+  - type: InterferenceCloud

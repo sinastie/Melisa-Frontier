@@ -1,8 +1,8 @@
 seeds-noun-nothing = {""}
 
 # Seeds
-seeds-spesos-name = speso
-seeds-spesos-display-name = speso trees
+seeds-spesos-name = cell tree
+seeds-spesos-display-name = cell trees
 seeds-pear-name = pear
 seeds-pear-display-name = pear trees
 seeds-coffee-name = coffee

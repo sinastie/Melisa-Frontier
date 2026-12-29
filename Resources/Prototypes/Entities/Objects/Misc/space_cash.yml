@@ -1,14 +1,35 @@
 - type: entity
   parent: BaseItem
   id: SpaceCash
-  name: credits
-  description: Veridian Standard Credits, the lifeblood of the galaxy! Most commonly referred to as "Credits" they are prints sourced from the Veridian Emerald Bank, the largest bank in the galaxy.
+  name: energy cell # LuaM
+  description: Long-term charge storage. Nobody trusts printed money anymore, so everything is paid in charge. The bigger the charge, the bigger the cell. # LuaM
   components:
   - type: Cash
+  # LuaM-start
   - type: Item
     shape:
-    - 0,0,1,0
-    storedOffset: 0,-2
+    - 0,0,0,1
+  - type: EnergyCell
+    tiers:
+    - charge: 0
+      size: Small
+      shape:
+      - 0,0,0,1
+    - charge: 1000
+      size: Normal
+      shape:
+      - 0,0,1,1
+    - charge: 10000
+      size: Normal
+      shape:
+      - 0,0,2,1
+    - charge: 50000
+      size: Normal
+      shape:
+      - 0,0,3,2
+    - charge: 100000
+      size: Ginormous
+  # LuaM-end
   - type: Currency
     price:
       Speso: 1
@@ -22,18 +43,20 @@
     stackType: Credit
     count: 1
     baseLayer: base
+    # LuaM-start
     layerStates:
-    - cash
-    - cash_10
-    - cash_100
-    - cash_500
-    - cash_1000
-    - cash_5000 # Frontier: larger denominations
-    - cash_10000 # Frontier: larger denominations
-    - cash_25000 # Frontier: larger denominations
-    - cash_50000 # Frontier: larger denominations
-    - cash_100000 # Frontier: larger denominations
-    - cash_250000 # Frontier: larger denominations (cash_1000000<cash_250000)
+    - cell_small_low
+    - cell_small_1
+    - cell_small_2
+    - cell_small_3
+    - cell_medium_1
+    - cell_medium_2
+    - cell_large_1
+    - cell_large_2
+    - cell_block
+    - cell_tank_1
+    - cell_tank_2
+    # LuaM-end
     layerFunction: Threshold # Frontier: multicolour cash
   # cherry-pick from space-station#32938 courtesy of Ilya246
   - type: UserInterface
@@ -44,10 +67,12 @@
   - type: StackLayerThreshold # Frontier
     thresholds: [10, 100, 500, 1000, 5000, 10000, 25000, 50000, 100000, 250000] # Frontier
   - type: Sprite
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: larger denominations
-    state: cash
+    # LuaM-start
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_low
     layers:
-    - state: cash
+    - state: cell_small_low
+    # LuaM-end
       map: ["base"]
   - type: Physics
     bodyType: Dynamic
@@ -64,43 +89,22 @@
   - type: CargoSellBlacklist
   - type: ShipyardSellCondition # Frontier: Teleport to shipyard console on sale
     preserveOnSale: true
-
-  # Moths can eat credits #
-  - type: Food
-    solution: food
-    delay: 0.5
-    forceFeedDelay: 0.5
-    requiresSpecialDigestion: true
-  - type: FlavorProfile
-    flavors:
-    - paper
-  - type: BadFood
-  - type: SolutionContainerManager
-    solutions:
-      food:
-        maxVol: 10
-        reagents:
-        - ReagentId: Fiber
-          Quantity: 1
   - type: Tag
     tags:
-    - ClothMade
-    - Paper
     - SpaceCash # Mono
-  - type: MothFood
 
 - type: material
   id: Credit
   name: credit
   unit: materials-unit-bill
   stackEntity: SpaceCash
-  icon: { sprite: _NF/Objects/Economy/cash.rsi, state: cash } # Frontier: use Frontier sprite set
+  icon: { sprite: _LuaM/Objects/Economy/energy_cells.rsi, state: cell_medium_2 } # LuaM
   price: 0
 
 - type: stack
   id: Credit
   name: credits
-  icon: { sprite: _NF/Objects/Economy/cash.rsi, state: cash } # Frontier: use Frontier sprite set
+  icon: { sprite: _LuaM/Objects/Economy/energy_cells.rsi, state: cell_medium_2 } # LuaM
   spawn: SpaceCash
 
 - type: entity
@@ -109,8 +113,8 @@
   suffix: 10
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_10
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_small_1 # LuaM
   - type: Stack
     count: 10
 
@@ -120,8 +124,8 @@
   suffix: 100
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_100
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_small_2 # LuaM
   - type: Stack
     count: 100
 
@@ -131,8 +135,8 @@
   suffix: 500
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_500
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_small_3 # LuaM
   - type: Stack
     count: 500
 
@@ -142,8 +146,8 @@
   suffix: 1000
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_1000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_medium_1 # LuaM
   - type: Stack
     count: 1000
 
@@ -153,8 +157,8 @@
   suffix: 2500
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_1000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_medium_1 # LuaM
   - type: Stack
     count: 2500
 
@@ -164,8 +168,8 @@
   suffix: 5000
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_5000 # Frontier: cash_1000<cash_5000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_medium_2 # LuaM
   - type: Stack
     count: 5000
 
@@ -175,8 +179,8 @@
   suffix: 7500 # Mono
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_5000 # Frontier: cash_1000<cash_5000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_medium_2 # LuaM
   - type: Stack
     count: 7500
 
@@ -186,8 +190,8 @@
   suffix: 10000
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_10000 # Frontier: cash_1000<cash_10000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_large_1 # LuaM
   - type: Stack
     count: 10000
 
@@ -197,8 +201,8 @@
   suffix: 20000
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_10000 # Frontier: cash_1000<cash_10000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_large_1 # LuaM
   - type: Stack
     count: 20000
 
@@ -208,8 +212,8 @@
   suffix: 30000
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_25000 # Frontier: cash_1000<cash_25000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_large_2 # LuaM
   - type: Stack
     count: 30000
 
@@ -219,7 +223,7 @@
   suffix: 1000000
   components:
   - type: Icon
-    sprite: _NF/Objects/Economy/cash.rsi # Frontier: use Frontier sprite set
-    state: cash_250000 # Frontier: cash_1000000<cash_250000
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
+    state: cell_tank_2 # LuaM
   - type: Stack
     count: 1000000
