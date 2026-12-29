@@ -55,6 +55,7 @@ namespace Content.Server.Entry
         private IServerDbManager? _dbManager;
         private IWatchlistWebhookManager _watchlistWebhookManager = default!;
         private IConnectionManager? _connectionManager;
+        private IAdminLogManager? _adminLogs; // LuaM
 
         /// <inheritdoc />
         public override void Init()
@@ -111,7 +112,8 @@ namespace Content.Server.Entry
                 logManager.GetSawmill("Storage").Level = LogLevel.Info;
                 logManager.GetSawmill("db.ef").Level = LogLevel.Info;
 
-                IoCManager.Resolve<IAdminLogManager>().Initialize();
+                _adminLogs = IoCManager.Resolve<IAdminLogManager>(); // LuaM
+                _adminLogs.Initialize(); // LuaM
                 IoCManager.Resolve<IConnectionManager>().Initialize();
                 _dbManager.Init();
                 IoCManager.Resolve<IServerPreferencesManager>().Init();
@@ -204,6 +206,7 @@ namespace Content.Server.Entry
                     _playTimeTracking?.Update();
                     _watchlistWebhookManager.Update();
                     _connectionManager?.Update();
+                    _adminLogs?.Update(); // LuaM
                     break;
             }
         }

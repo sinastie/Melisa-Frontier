@@ -77,6 +77,8 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
     private int _currentLogId;
     private int NextLogId => Interlocked.Increment(ref _currentLogId);
     private GameRunLevel _runLevel = GameRunLevel.PreRoundLobby;
+    private bool _roundKnown; // LuaM
+    private bool PreRound => _runLevel == GameRunLevel.PreRoundLobby && !_roundKnown; // LuaM
 
     // 1 when saving, 0 otherwise
     private int _savingLogs;
@@ -119,7 +121,7 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
 
     public async void Update()
     {
-        if (_runLevel == GameRunLevel.PreRoundLobby)
+        if (PreRound) // LuaM
         {
             await PreRoundUpdate();
             return;
@@ -205,7 +207,7 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
             _sawmill.Error($"Dropped {dropped} logs. Current max threshold: {_dropThreshold}");
         }
 
-        if (_runLevel == GameRunLevel.PreRoundLobby && !_preRoundLogQueue.IsEmpty)
+        if (PreRound && !_preRoundLogQueue.IsEmpty) // LuaM
         {
             _sawmill.Error($"Dropping {_preRoundLogQueue.Count} pre-round logs. Current cap: {_preRoundQueueMax}");
         }
@@ -246,6 +248,12 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
 
     public void RoundStarting(int id)
     {
+        // LuaM-start
+        if (_roundKnown && _currentRoundId == id)
+            return;
+
+        _roundKnown = true;
+        // LuaM-end
         _currentRoundId = id;
         CacheNewRound();
     }
@@ -256,6 +264,7 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
 
         if (level == GameRunLevel.PreRoundLobby)
         {
+            _roundKnown = false; // LuaM
             Interlocked.Exchange(ref _currentLogId, 0);
 
             if (!_preRoundLogQueue.IsEmpty)
@@ -280,7 +289,7 @@ public sealed partial class AdminLogManager : SharedAdminLogManager, IAdminLogMa
 
     private void Add(LogType type, LogImpact impact, string message, JsonDocument json, HashSet<Guid> players)
     {
-        var preRound = _runLevel == GameRunLevel.PreRoundLobby;
+        var preRound = PreRound; // LuaM
         var count = preRound ? _preRoundLogQueue.Count : _logQueue.Count;
         if (count >= _dropThreshold)
         {
