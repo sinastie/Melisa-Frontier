@@ -22,6 +22,7 @@ public sealed partial class TattooSystem : SharedTattooSystem
 
     private readonly Dictionary<EntityUid, TattooWorn> _worn = new();
     private Action<TattooAnswerEvent>? _waiting;
+    private ShaderInstance? _reset;
 
     public override void Initialize()
     {
@@ -98,7 +99,8 @@ public sealed partial class TattooSystem : SharedTattooSystem
             foreach (var layer in worn.Plates.Keys)
                 Peel((uid, sprite), layer);
         }
-        worn.Dispose();
+        if (worn.Live)
+            worn.Dispose();
     }
 
     public bool Skin(Entity<HumanoidAppearanceComponent> body, HumanoidVisualLayers layer)
@@ -148,7 +150,11 @@ public sealed partial class TattooSystem : SharedTattooSystem
             Peel(sprite, layer);
             if (!_sprite.LayerMapTryGet(sprite, layer, out index, false))
                 return;
-            own = _sprite.AddRsiLayer(sprite, state.StateId, rsi, Above(body, layer, index));
+            var top = Above(body, layer, index);
+            _sprite.AddTextureLayer(sprite, Texture.Transparent, top);
+            _sprite.LayerMapSet(sprite, ResetKey(layer), top);
+            body.Comp2.LayerSetShader(top, _reset ??= Reset(), Shader);
+            own = _sprite.AddRsiLayer(sprite, state.StateId, rsi, top + 1);
             _sprite.LayerMapSet(sprite, key, own);
             _sprite.LayerSetOffset(sprite, own, drawn.Offset);
             body.Comp2.LayerSetShader(own, Ink(plate, state, drawn.Offset), Shader);
@@ -158,6 +164,13 @@ public sealed partial class TattooSystem : SharedTattooSystem
         }
         _sprite.LayerSetVisible(sprite, own, drawn.Visible);
         _sprite.LayerSetColor(sprite, own, Color.White.WithAlpha(drawn.Color.A));
+    }
+
+    private ShaderInstance Reset()
+    {
+        var shader = _proto.Index(Shader).InstanceUnique();
+        shader.SetParameter("inkBox", Vector4.Zero);
+        return shader;
     }
 
     private ShaderInstance Ink(TattooPlate plate, RSI.State state, Vector2 offset)
@@ -211,8 +224,11 @@ public sealed partial class TattooSystem : SharedTattooSystem
 
     private void Peel(Entity<SpriteComponent?> sprite, HumanoidVisualLayers layer)
     {
+        _sprite.RemoveLayer(sprite, ResetKey(layer), false);
         _sprite.RemoveLayer(sprite, Key(layer), false);
     }
 
     private static string Key(HumanoidVisualLayers layer) => $"tattoo-{layer}";
+
+    private static string ResetKey(HumanoidVisualLayers layer) => $"tattoo-{layer}-reset";
 }

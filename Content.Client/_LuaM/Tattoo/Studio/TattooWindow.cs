@@ -368,6 +368,9 @@ public sealed class TattooWindow : BaseWindow, IWindowPopoutExcluded
             case Keyboard.Key.Escape when _canvas is { Pick: not null, Held: false }:
                 _canvas.Unpick();
                 break;
+            case Keyboard.Key.Escape when _canvas.CanUndo:
+                Say(Loc.GetString("tattoo-say-unsaved"));
+                break;
             default:
                 return false;
         }

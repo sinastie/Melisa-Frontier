@@ -73,6 +73,7 @@ tattoo-say-eyes = На глазах не рисуем
 tattoo-say-hidden = Тут кожу не видно
 tattoo-say-locked = Выбрано: { $part }, остальное закрыто
 tattoo-say-empty = Тут пусто
+tattoo-say-unsaved = Рисунок ещё не сохранён. Нажми "Готово" или "Отмена".
 tattoo-say-inks = Красок на персонажа не больше { $count }, взята ближайшая
 tattoo-say-full = Слишком много краски, сотри что-нибудь
 tattoo-say-stamp-off = Эскиз мимо тела

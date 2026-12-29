@@ -137,7 +137,7 @@ public sealed partial class HolopadSystem : SharedHolopadSystem
         // Remove shading from all layers (except displacement maps)
         for (int i = 0; i < hologramSprite.AllLayers.Count(); i++)
         {
-            if (!_sprite.TryGetLayer((hologram, hologramSprite), i, out var layer, false)) // LuaM
+            if (!_sprite.TryGetLayer((hologram, hologramSprite), i, out var layer, false) || layer.ShaderPrototype == "LuaMTattoo") // LuaM
                 continue;
 
             // LuaM - the bent clothes keep their bend without the stencil test, in the comms window it cut them off and the one shown looked naked

@@ -212,7 +212,7 @@ public sealed partial class AnnouncementPortraitView : Control
             var layerCount = sprite.AllLayers.Count();
             for (var i = 0; i < layerCount; i++)
             {
-                if (!sprites.TryGetLayer((doll, sprite), i, out var layer, false))
+                if (!sprites.TryGetLayer((doll, sprite), i, out var layer, false) || layer.ShaderPrototype == "LuaMTattoo")
                     continue;
                 var shader = layer.ShaderPrototype == "DisplacedStencilDraw" || layer.ShaderPrototype == "HologramDisplacedDraw"
                     ? "HologramDisplacedDraw" : "unshaded";

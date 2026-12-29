@@ -73,6 +73,7 @@ tattoo-say-eyes = No drawing on eyes
 tattoo-say-hidden = Skin is not visible here
 tattoo-say-locked = Selected: { $part }, the rest is locked
 tattoo-say-empty = Nothing here
+tattoo-say-unsaved = The drawing is not saved yet. Press "Done" or "Cancel".
 tattoo-say-inks = No more than { $count } inks per character, the closest one is used
 tattoo-say-full = Too much ink, erase something
 tattoo-say-stamp-off = The sketch is off the body
