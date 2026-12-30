@@ -1,1 +1,1 @@
-loadout-group-luam-vagrant-cell = Последняя ячейка
+loadout-group-luam-vagrant-cell = Последняя ячейка и зажим

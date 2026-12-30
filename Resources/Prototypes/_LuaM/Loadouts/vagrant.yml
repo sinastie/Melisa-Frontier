@@ -21,6 +21,7 @@
   storage:
     back:
     - LuaMEnergyCellSpent
+    - LuaMChargeClamp
 
 - type: loadoutGroup
   id: LuaMVagrantCell

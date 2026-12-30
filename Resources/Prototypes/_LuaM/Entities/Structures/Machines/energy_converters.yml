@@ -1,0 +1,143 @@
+- type: entity
+  parent: BaseMachine
+  id: LuaMDeadStorage
+  name: dead storage unit
+  description: A ship storage unit with its cables cut off long ago. Something inside still hums.
+  components:
+  - type: GuideHelp
+    guides:
+    - Bank
+  - type: Transform
+    anchored: true
+  - type: Battery
+    maxCharge: 8000000
+    startingCharge: 8000000
+    pricePerJoule: 0
+  - type: LeftoverCharge
+  - type: StaticPrice
+    price: 100
+  - type: Sprite
+    sprite: _LuaM/Structures/Machines/dead_storage.rsi
+    snapCardinals: true
+    layers:
+    - state: base
+    - state: high
+      map: [ "level" ]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.LeftoverChargeVisuals.Level:
+        level:
+          Empty: { visible: false }
+          Low: { visible: true, state: low }
+          High: { visible: true, state: high }
+
+- type: entity
+  abstract: true
+  parent: BaseMachine
+  id: LuaMEnergyConverterBase
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: GuideHelp
+    guides:
+    - Bank
+  - type: ItemSlots
+    slots:
+      cell:
+        name: luam-converter-slot
+        ejectOnBreak: true
+        insertSound: /Audio/Machines/id_insert.ogg
+        ejectSound: /Audio/Machines/id_swipe.ogg
+        whitelist:
+          components:
+          - EnergyCell
+  - type: ContainerContainer
+    containers:
+      cell: !type:ContainerSlot
+  - type: PointLight
+    enabled: false
+    radius: 2
+    energy: 1.2
+    color: "#35c9e6"
+    castShadows: false
+  - type: AmbientSound
+    enabled: false
+    volume: -8
+    range: 6
+    sound:
+      path: /Audio/Ambience/Objects/engine_hum.ogg
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.EnergyConverterVisuals.Running:
+        lamp:
+          True: { visible: true }
+          False: { visible: false }
+
+- type: entity
+  parent: [ LuaMEnergyConverterBase, BaseMachinePowered ]
+  id: LuaMEnergyConverterMakeshift
+  name: makeshift converter
+  description: A coil, a scrap of cable and hope. Runs off a power distribution box and pours the ship's power into an energy cell. More than half goes into heat.
+  components:
+  - type: EnergyConverter
+    load: 5000
+    efficiency: 0.4
+  - type: ApcPowerReceiver
+    powerLoad: 0
+  - type: RadarBlip
+    enabled: false
+    radarColor: "#e0962f"
+    scale: 1.5
+    visibleFromOtherGrids: true
+  - type: Sprite
+    sprite: _LuaM/Structures/Machines/converter_makeshift.rsi
+    snapCardinals: true
+    layers:
+    - state: base
+    - state: running
+      map: [ "lamp" ]
+      shader: unshaded
+      visible: false
+  - type: StaticPrice
+    price: 100
+  - type: Construction
+    graph: LuaMEnergyConverterMakeshift
+    node: converter
+
+- type: entity
+  parent: LuaMEnergyConverterBase
+  id: LuaMEnergyConverterIndustrial
+  name: industrial converter
+  description: A factory converter. Needs a high-voltage cable under it, wastes about a third of the power and is seen on every radar in the area.
+  components:
+  - type: EnergyConverter
+    load: 12000
+    efficiency: 0.65
+  - type: PowerConsumer
+    voltage: High
+    drawRate: 0
+  - type: NodeContainer
+    examinable: true
+    nodes:
+      input:
+        !type:CableDeviceNode
+        nodeGroupID: HVPower
+  - type: RadarBlip
+    enabled: false
+    radarColor: "#35c9e6"
+    scale: 2.5
+    visibleFromOtherGrids: true
+  - type: Sprite
+    sprite: _LuaM/Structures/Machines/converter_industrial.rsi
+    snapCardinals: true
+    layers:
+    - state: base
+    - state: running
+      map: [ "lamp" ]
+      shader: unshaded
+      visible: false
+  - type: StaticPrice
+    price: 2500

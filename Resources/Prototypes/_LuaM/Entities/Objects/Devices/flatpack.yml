@@ -38,3 +38,21 @@
   - type: Sprite
     layers:
     - state: science_server
+
+- type: entity
+  parent: BaseNFFlatpack
+  id: LuaMEnergyConverterFlatpack
+  name: industrial converter flatpack
+  description: A flatpack used for constructing an industrial energy converter.
+  components:
+  - type: GuideHelp
+    guides:
+    - Bank
+  - type: Flatpack
+    entity: LuaMEnergyConverterIndustrial
+  - type: StaticPrice
+    price: 2500
+    vendPrice: 45000
+  - type: Sprite
+    layers:
+    - state: power_generator

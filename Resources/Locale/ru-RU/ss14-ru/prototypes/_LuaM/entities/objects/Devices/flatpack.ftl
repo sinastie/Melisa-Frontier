@@ -7,3 +7,6 @@ ent-ComputerSalvageExpeditionFlatpack = упакованная консоль у
 
 ent-RDServerColossusFlatpack = упакованный РнД-сервер Централа
     .desc = Набор для сборки РнД-сервера Централа.
+
+ent-LuaMEnergyConverterFlatpack = упакованный промышленный конвертер
+    .desc = Набор для сборки промышленного конвертера энергии.

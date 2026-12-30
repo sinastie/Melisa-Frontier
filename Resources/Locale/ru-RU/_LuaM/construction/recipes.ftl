@@ -1431,3 +1431,7 @@ construction-GasFilterInlineAlt1 = { ent-GasFilterInlineAlt1 }
 construction-GasFilterInlineAlt1-desc = { ent-GasFilterInlineAlt1.desc }
 construction-GasFilterInlineAlt2 = { ent-GasFilterInlineAlt2 }
 construction-GasFilterInlineAlt2-desc = { ent-GasFilterInlineAlt2.desc }
+construction-LuaMChargeClamp = { ent-LuaMChargeClamp }
+construction-LuaMChargeClamp-desc = { ent-LuaMChargeClamp.desc }
+construction-LuaMEnergyConverterMakeshift = { ent-LuaMEnergyConverterMakeshift }
+construction-LuaMEnergyConverterMakeshift-desc = { ent-LuaMEnergyConverterMakeshift.desc }

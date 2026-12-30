@@ -1,0 +1,29 @@
+- type: construction
+  name: makeshift clamp
+  id: LuaMChargeClamp
+  graph: LuaMChargeClamp
+  startNode: start
+  targetNode: clamp
+  category: construction-category-tools
+  description: Pours the charge left in an old storage unit into an energy cell.
+  icon:
+    sprite: _LuaM/Objects/Economy/charge_clamp.rsi
+    state: icon
+  objectType: Item
+
+- type: construction
+  name: makeshift converter
+  id: LuaMEnergyConverterMakeshift
+  graph: LuaMEnergyConverterMakeshift
+  startNode: start
+  targetNode: converter
+  category: construction-category-machines
+  description: Turns the ship's power into charge for energy cells. More than half goes into heat.
+  icon:
+    sprite: _LuaM/Structures/Machines/converter_makeshift.rsi
+    state: base
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked

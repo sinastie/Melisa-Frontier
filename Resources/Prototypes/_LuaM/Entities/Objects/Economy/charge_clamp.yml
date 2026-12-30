@@ -1,0 +1,22 @@
+- type: entity
+  parent: BaseItem
+  id: LuaMChargeClamp
+  name: makeshift clamp
+  description: Two crocodile clips on a scrap of cable. Bites into an old power storage unit and pours whatever is left there into an energy cell. More than half burns off on the way.
+  components:
+  - type: GuideHelp
+    guides:
+    - Bank
+  - type: ChargeClamp
+  - type: Sprite
+    sprite: _LuaM/Objects/Economy/charge_clamp.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Tools/cable-coils.rsi
+    heldPrefix: coilhv
+    size: Small
+  - type: StaticPrice
+    price: 10
+  - type: Construction
+    graph: LuaMChargeClamp
+    node: clamp

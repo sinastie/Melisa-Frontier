@@ -1,0 +1,58 @@
+- type: constructionGraph
+  id: LuaMChargeClamp
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: clamp
+      steps:
+      - material: Steel
+        amount: 2
+        doAfter: 1
+      - material: Cable
+        amount: 5
+        doAfter: 1
+  - node: clamp
+    entity: LuaMChargeClamp
+
+- type: constructionGraph
+  id: LuaMEnergyConverterMakeshift
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: converter
+      completed:
+      - !type:SnapToGrid { }
+      steps:
+      - material: Steel
+        amount: 10
+        doAfter: 4
+      - material: Cable
+        amount: 15
+        doAfter: 3
+      - material: Capacitor
+        amount: 2
+        doAfter: 2
+  - node: converter
+    entity: LuaMEnergyConverterMakeshift
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:EmptyAllContainers { }
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 10
+      - !type:SpawnPrototype
+        prototype: CableApcStack1
+        amount: 15
+      - !type:SpawnPrototype
+        prototype: CapacitorStockPart
+        amount: 2
+      - !type:DeleteEntity { }
+      steps:
+      - tool: Screwing
+        doAfter: 4

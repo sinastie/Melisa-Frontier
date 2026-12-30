@@ -1326,3 +1326,7 @@ construction-NordfallVanguardFlag = Nordfall Vanguard flag
 construction-NordfallVanguardFlag-desc = A black flag bearing the red eagle of the Nordfall Vanguard.
 construction-BannerPirates = pirate banner
 construction-BannerPirates-desc = A black banner with a skull and crossbones. Nothing good flies under it.
+construction-LuaMChargeClamp = makeshift clamp
+construction-LuaMChargeClamp-desc = Pours the charge left in an old storage unit into an energy cell.
+construction-LuaMEnergyConverterMakeshift = makeshift converter
+construction-LuaMEnergyConverterMakeshift-desc = Turns the ship's power into charge for energy cells. More than half goes into heat.
