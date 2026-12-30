@@ -4,6 +4,8 @@ using Content.Shared.FixedPoint;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Projectiles;
 using Content.Shared._Mono.ArmorPiercing; // LuaM
+using Content.Shared._Mono.SpaceArtillery; // LuaM
+using Content.Server._LuaM.Breach; // LuaM
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
@@ -16,6 +18,7 @@ namespace Content.Server.Projectiles;
 public sealed partial class ProjectileSystem : SharedProjectileSystem
 {
     [Dependency] private DestructibleSystem _destructibleSystem = default!;
+    [Dependency] private BreachSystem _breach = default!; // LuaM
 
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedTransformSystem _transformSystem = default!;
@@ -63,7 +66,25 @@ public sealed partial class ProjectileSystem : SharedProjectileSystem
         // var deleted = Deleted(target); // Mono: Unused
 
         // Call base implementation to handle damage application and other effects
-        var modifiedDamage = base.ProjectileCollide(projectile, target, collisionCoordinates, predicted);
+        // LuaM-start
+        DamageSpecifier? modifiedDamage;
+        if (HasComp<ShipWeaponProjectileComponent>(uid))
+        {
+            _breach.Begin(collisionCoordinates ?? _transformSystem.GetMapCoordinates(uid), ourBody.LinearVelocity);
+            try
+            {
+                modifiedDamage = base.ProjectileCollide(projectile, target, collisionCoordinates, predicted);
+            }
+            finally
+            {
+                _breach.End();
+            }
+        }
+        else
+        {
+            modifiedDamage = base.ProjectileCollide(projectile, target, collisionCoordinates, predicted);
+        }
+        // LuaM-end
 
         if (modifiedDamage == null)
         {

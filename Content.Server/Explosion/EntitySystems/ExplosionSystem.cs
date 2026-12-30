@@ -1,4 +1,3 @@
-using Content.Server._Funkystation.Explosion.EntitySystems; // LuaM: RMC explosion visuals
 using Content.Shared._LuaM.Explosion; // LuaM
 using System.Linq;
 using System.Numerics;
@@ -52,7 +51,7 @@ namespace Content.Server.Explosion.EntitySystems;
 public sealed partial class ExplosionSystem : SharedExplosionSystem
 {
     [Dependency] private IRobustRandom _robustRandom = default!;
-    [Dependency] private ExplosionEffectSystem _explosionEffect = default!; // LuaM: RMC explosion visuals
+    [Dependency] private Content.Server._LuaM.Breach.BreachSystem _breach = default!; // LuaM
     [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IConfigurationManager _cfg = default!;
@@ -463,15 +462,6 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
 
         var visualEnt = CreateExplosionVisualEntity(pos, queued.Proto.ID, spaceMatrix, spaceData, gridData.Values, iterationIntensity);
 
-        // LuaM start: RMC explosion visuals from forky-station #136 for every explosion with the plain fire, ship shells included.
-        // The fire tiles of such an explosion are hidden, so the two animations don't stack. Coloured fire (radioactive, cryo) stays.
-        if (queued.Proto.FireColor == null)
-        {
-            AddComp<ExplosionHideFireComponent>(visualEnt);
-            _explosionEffect.SpawnEffects(pos, iterationIntensity.Count);
-        }
-        // LuaM end
-
         // WOLFGATE(Planets) START: a silent blast still carves its crater, it just does not shake, push or sound.
         // See QueuedExplosion.Silent. The upstream shake and sound are only re-indented under this guard.
         if (!queued.Silent)
@@ -512,6 +502,8 @@ public sealed partial class ExplosionSystem : SharedExplosionSystem
             _audio.PlayGlobal(farSound, farFilter, true, farSound.Params);
         }
         // WOLFGATE END
+
+        _breach.Wave(pos, queued.TotalIntensity, queued.Cause); // LuaM
 
         return new Explosion(this,
             queued.Proto,

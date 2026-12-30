@@ -9,6 +9,7 @@
     snap:
     - Window
   components:
+  - type: LuaMBreakableGlass # LuaM
   - type: RangedDamageSound # WOLFGATE - material bullet impacts
     soundGroups:
       Brute:

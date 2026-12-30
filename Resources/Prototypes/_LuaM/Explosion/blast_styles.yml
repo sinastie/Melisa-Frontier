@@ -1,0 +1,236 @@
+- type: blastStyle
+  id: LuaMBlastCharge
+  explosions:
+  - Default
+  - Minibomb
+  - MicroBomb
+  - HeadsetPunishment
+  palette:
+  - "#2A0D06"
+  - "#A3240A"
+  - "#F0701A"
+  - "#FFC04A"
+  - "#FFF6D8"
+  smokeDark: "#100E0C"
+  smokeLight: "#6C635A"
+  dustColor: "#A79C8C"
+  hotColor: "#FF6A1E"
+
+- type: blastStyle
+  id: LuaMBlastDemolition
+  explosions:
+  - DemolitionCharge
+  palette:
+  - "#3A2412"
+  - "#B4511A"
+  - "#FFA23A"
+  - "#FFE08A"
+  - "#FFFFFF"
+  smokeDark: "#38342E"
+  smokeLight: "#B5AC9E"
+  dustColor: "#C9BFAE"
+  hotColor: "#FF9A3E"
+  size: 0.8
+  speed: 1.8
+  burn: 0.2
+  tear: 1.2
+  puff: 0.85
+  spike: 1.5
+  flash: 1.6
+  smoke: 0.8
+  smokeLife: 2.4
+  dust: 1.3
+  sparks: 0.8
+  chunks: 1.8
+  trails: 9
+  wave: 1.5
+  scorch: 0.8
+
+- type: blastStyle
+  id: LuaMBlastHeavy
+  explosions:
+  - HardBomb
+  palette:
+  - "#260A05"
+  - "#9C1F08"
+  - "#F26414"
+  - "#FFBE3E"
+  - "#FFF9E2"
+  smokeDark: "#0C0A09"
+  smokeLight: "#584F47"
+  dustColor: "#93887A"
+  hotColor: "#FF5A14"
+  size: 1.05
+  speed: 0.75
+  burn: 0.85
+  tear: 1.1
+  puff: 1
+  spike: 0.45
+  flash: 1.5
+  smoke: 1
+  smokeLife: 2.8
+  dust: 1
+  sparks: 1.3
+  chunks: 1.3
+  trails: 10
+  wave: 1.7
+  scorch: 1.1
+
+- type: blastStyle
+  id: LuaMBlastFlame
+  explosions:
+  - FireBomb
+  - BottleBomb
+  - PyrogelBomb
+  palette:
+  - "#2A0803"
+  - "#A81E04"
+  - "#F25A0C"
+  - "#FFA526"
+  - "#FFE58A"
+  smokeDark: "#0B0908"
+  smokeLight: "#3E3732"
+  dustColor: "#6B5F54"
+  hotColor: "#FF4E0C"
+  size: 1.2
+  speed: 0.65
+  burn: 2.1
+  tear: 1.6
+  puff: 0.75
+  spike: 0.2
+  flash: 0.35
+  smoke: 0.95
+  smokeLife: 3.4
+  dust: 0.1
+  sparks: 0.7
+  chunks: 0.2
+  trails: 0
+  wave: 0.2
+  scorch: 1.2
+
+- type: blastStyle
+  id: LuaMBlastShip
+  explosions:
+  - HardBombShipGun
+  palette:
+  - "#30100A"
+  - "#B83A12"
+  - "#FF8A2A"
+  - "#FFD27A"
+  - "#FFFFFF"
+  smokeDark: "#24201E"
+  smokeLight: "#847C76"
+  dustColor: "#9A948C"
+  hotColor: "#FF7A2A"
+  size: 0.95
+  speed: 1.9
+  burn: 0.28
+  tear: 0.8
+  puff: 0.8
+  spike: 1.7
+  flash: 1.7
+  smoke: 0.55
+  smokeLife: 1.3
+  dust: 0.5
+  sparks: 1.8
+  chunks: 1.1
+  trails: 6
+  wave: 1.3
+  scorch: 0.8
+
+- type: blastStyle
+  id: LuaMBlastPower
+  explosions:
+  - PowerSink
+  palette:
+  - "#07122E"
+  - "#1C49C9"
+  - "#3FA5FF"
+  - "#A8E4FF"
+  - "#FFFFFF"
+  smokeDark: "#10151E"
+  smokeLight: "#5E6E82"
+  dustColor: "#7C8EA2"
+  hotColor: "#58B4FF"
+  size: 0.95
+  speed: 1.3
+  burn: 0.5
+  tear: 1.2
+  puff: 0.9
+  spike: 0.9
+  flash: 1.8
+  arc: 1.2
+  smoke: 0.6
+  smokeLife: 1.9
+  dust: 0.6
+  sparks: 1.8
+  chunks: 0.6
+  trails: 0
+  wave: 1.5
+  scorch: 0.9
+
+- type: blastStyle
+  id: LuaMBlastNuclear
+  explosions:
+  - Radioactive
+  palette:
+  - "#0E1E06"
+  - "#2F6410"
+  - "#86BE22"
+  - "#DDF06A"
+  - "#FFFFF0"
+  smokeDark: "#12160C"
+  smokeLight: "#6E7A52"
+  dustColor: "#98A078"
+  hotColor: "#A6E83A"
+  size: 1.05
+  speed: 0.8
+  burn: 1.1
+  tear: 0.9
+  puff: 1.15
+  spike: 0.35
+  flash: 1.9
+  pulse: 1.1
+  smoke: 0.9
+  smokeLife: 3.6
+  dust: 0.9
+  sparks: 0.9
+  chunks: 0.6
+  trails: 3
+  wave: 1.5
+  scorch: 1
+
+- type: blastStyle
+  id: LuaMBlastCryo
+  explosions:
+  - Cryo
+  palette:
+  - "#1B3E63"
+  - "#3F86BF"
+  - "#86CDEE"
+  - "#CFF1FF"
+  - "#FFFFFF"
+  smokeDark: "#4C6F8A"
+  smokeLight: "#A9C6D8"
+  dustColor: "#9DBBCC"
+  hotColor: "#000000"
+  chunkColors:
+  - "#E8F8FF"
+  - "#A8DCF2"
+  - "#6FB4D6"
+  size: 0.85
+  speed: 1.5
+  burn: 0.3
+  tear: 0.7
+  puff: 1.2
+  spike: 1.2
+  flash: 1
+  frost: true
+  smoke: 0.7
+  smokeLife: 4.2
+  dust: 1.1
+  sparks: 0.8
+  chunks: 1.3
+  trails: 0
+  wave: 1.2
+  scorch: 1.1

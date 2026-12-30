@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Breach;
 using Content.Shared._LuaM.Shipyard;
 using Content.Shared._Mono.ShipRepair.Components;
 using Content.Shared._NF.Bank;
@@ -94,7 +95,8 @@ public sealed partial class ShipyardSystem
                 if (spec.OriginalEntity is { } netOrig
                     && TryGetEntity(netOrig, out var orig)
                     && !TerminatingOrDeleted(orig.Value)
-                    && Transform(orig.Value).GridUid != null)
+                    && Transform(orig.Value).GridUid != null
+                    && !(TryComp<LuaMBreachComponent>(orig.Value, out var breach) && breach.Open))
                     continue;
 
                 lost += GetCachedPrice(protoId, priceCache);

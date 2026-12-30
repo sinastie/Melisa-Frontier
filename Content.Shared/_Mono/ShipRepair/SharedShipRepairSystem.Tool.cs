@@ -259,6 +259,9 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
                     // abort if we can't repair now
                     if (!ev.Handled || !ev.Repairable)
                         continue; // LuaM: return > continue, skip only this entity, the rest of the batch is paid for
+
+                    if (HasComp<Content.Shared._LuaM.Breach.LuaMBreachComponent>(origUid.Value)) // LuaM
+                        Del(origUid.Value); // LuaM
                 }
 
                 var protoId = repairData.EntityPalette[spec.ProtoIndex];

@@ -1,3 +1,4 @@
+using Content.Client._LuaM.Fluids.Liquid; // LuaM
 using Content.Client.IconSmoothing;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Fluids;
@@ -10,6 +11,7 @@ namespace Content.Client.Fluids;
 public sealed partial class PuddleSystem : SharedPuddleSystem
 {
     [Dependency] private IconSmoothSystem _smooth = default!;
+    [Dependency] private LiquidSystem _liquids = default!; // LuaM
     [Dependency] private SpriteSystem _sprite = default!;
 
     public override void Initialize()
@@ -66,6 +68,11 @@ public sealed partial class PuddleSystem : SharedPuddleSystem
         {
             _sprite.SetColor((uid, args.Sprite), args.Sprite.Color * baseColor);
         }
+
+        // LuaM-start
+        _liquids.SetPuddle((uid, component), volume, args.Sprite.Color.WithAlpha(1f));
+        _sprite.SetColor((uid, args.Sprite), args.Sprite.Color.WithAlpha(0f));
+        // LuaM-end
     }
 
     #region Spill

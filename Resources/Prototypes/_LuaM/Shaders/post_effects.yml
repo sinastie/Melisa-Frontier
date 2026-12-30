@@ -79,3 +79,23 @@
   id: LuaMFire
   kind: source
   path: "/Textures/_LuaM/Shaders/fire.swsl"
+
+- type: shader
+  id: LuaMBlastFire
+  kind: source
+  path: "/Textures/_LuaM/Shaders/blast_fire.swsl"
+
+- type: shader
+  id: LuaMBlastScorch
+  kind: source
+  path: "/Textures/_LuaM/Shaders/blast_scorch.swsl"
+
+- type: shader
+  id: LuaMBlastSmoke
+  kind: source
+  path: "/Textures/_LuaM/Shaders/blast_smoke.swsl"
+
+- type: shader
+  id: LuaMBlastBits
+  kind: source
+  path: "/Textures/_LuaM/Shaders/blast_bits.swsl"

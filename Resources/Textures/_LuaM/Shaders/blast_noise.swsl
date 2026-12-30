@@ -1,0 +1,70 @@
+highp float blastHash(highp vec2 p) {
+    highp vec3 q = fract(vec3(p.xyx) * 0.1031);
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.x + q.y) * q.z);
+}
+
+highp vec2 blastHash2(highp vec2 p) {
+    highp vec3 q = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+    q += dot(q, q.yzx + 33.33);
+    return fract((q.xx + q.yz) * q.zy);
+}
+
+highp float blastNoise(highp vec2 p) {
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(
+        mix(blastHash(i), blastHash(i + vec2(1.0, 0.0)), f.x),
+        mix(blastHash(i + vec2(0.0, 1.0)), blastHash(i + vec2(1.0, 1.0)), f.x),
+        f.y);
+}
+
+highp float blastFlow(highp vec2 p, highp float z) {
+    highp float i = floor(z);
+    highp float f = fract(z);
+    f = f * f * (3.0 - 2.0 * f);
+    return mix(blastNoise(p + i * vec2(37.3, 17.7)), blastNoise(p + (i + 1.0) * vec2(37.3, 17.7)), f);
+}
+
+highp float blastCloud(highp vec2 p, highp float z) {
+    return blastFlow(p, z) * 0.52
+        + blastFlow(p * 2.07 + 3.1, z * 1.6) * 0.28
+        + blastNoise(p * 4.3 + 9.2 + z) * 0.13
+        + blastNoise(p * 8.7 + 1.4 - z) * 0.07;
+}
+
+highp float blastStain(highp vec2 p) {
+    return blastNoise(p) * 0.52 + blastNoise(p * 2.07 + 3.1) * 0.28 + blastNoise(p * 4.3 + 9.2) * 0.20;
+}
+
+highp vec3 blastPuffs(highp vec2 p, highp float t) {
+    highp vec2 i = floor(p);
+    highp vec2 f = fract(p);
+    highp vec3 best = vec3(0.0);
+    for (int y = -1; y <= 1; y++) {
+        for (int x = -1; x <= 1; x++) {
+            highp vec2 g = vec2(float(x), float(y));
+            highp vec2 r = blastHash2(i + g);
+            highp float a = 6.2831 * r.x + t * (r.y - 0.5) * 2.4;
+            highp vec2 d = (f - g - 0.5 - 0.36 * vec2(cos(a), sin(a))) / (0.62 + 0.3 * r.y);
+            highp float h = 1.0 - dot(d, d);
+            if (h > best.z) {
+                best = vec3(d, h);
+            }
+        }
+    }
+    return vec3(best.xy, sqrt(best.z));
+}
+
+highp vec3 blastLinear(highp vec3 color) {
+    return zFromSrgb(vec4(max(color, vec3(0.0)), 1.0)).rgb;
+}
+
+highp vec4 blastOutput(highp vec3 color, highp float alpha) {
+    highp float cover = clamp(max(alpha, max(color.r, max(color.g, color.b))), 0.0, 1.0);
+    if (cover < 0.004) {
+        return vec4(0.0);
+    }
+    return vec4(blastLinear(color / cover), cover);
+}

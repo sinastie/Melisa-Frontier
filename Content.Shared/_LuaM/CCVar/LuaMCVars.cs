@@ -242,4 +242,10 @@ public sealed class LuaMCVars
 
     public static readonly CVarDef<float> InterferenceFloor =
         CVarDef.Create("luam.interference_floor", 0.3f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<bool> WallBreaches =
+        CVarDef.Create("luam.wall_breaches", true, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> GlassWave =
+        CVarDef.Create("luam.glass_wave", 1f, CVar.SERVERONLY);
 }

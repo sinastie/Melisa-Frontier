@@ -142,6 +142,15 @@ public sealed partial class DamageVisualsSystem : VisualizerSystem<DamageVisuals
         damageVisComp.Thresholds.Add(FixedPoint2.Zero);
         damageVisComp.Thresholds.Sort();
 
+        // LuaM-start
+        if (HasComp<Content.Shared._LuaM.Breach.LuaMBreakableGlassComponent>(entity)
+            && Content.Client._LuaM.Breach.BreachVisualsSystem.OwnsCracks(damageVisComp))
+        {
+            damageVisComp.Valid = false;
+            return;
+        }
+        // LuaM-end
+
         if (damageVisComp.Thresholds[0] != 0)
         {
             Log.Error($"ThresholdsLookup were invalid for entity {entity}. ThresholdsLookup: {damageVisComp.Thresholds}");

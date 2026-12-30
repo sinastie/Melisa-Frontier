@@ -1,0 +1,60 @@
+preset raw;
+blend_mode normal;
+
+varying highp vec2 spot;
+varying highp vec4 tint;
+
+uniform highp vec2 up;
+
+#include "/Textures/_LuaM/Shaders/blast_noise.swsl"
+
+const highp float Grid = 32.0;
+
+void vertex() {
+    spot = aPos;
+    tint = modulate;
+    VERTEX = apply_mvp(VERTEX);
+}
+
+void fragment() {
+    if (UV2.x >= 0.0) {
+        COLOR = vec4(blastLinear(tint.rgb), tint.a);
+    } else {
+        highp vec2 v = UV;
+#ifdef HAS_DFDX
+        highp vec2 gap = (floor(spot * Grid) + 0.5) / Grid - spot;
+        highp vec2 ax = dFdx(spot);
+        highp vec2 ay = dFdy(spot);
+        highp float area = ax.x * ay.y - ax.y * ay.x;
+        highp vec2 shift = vec2(gap.x * ay.y - gap.y * ay.x, ax.x * gap.y - ax.y * gap.x) / (abs(area) < 0.0000001 ? 0.0000001 : area);
+        v += dFdx(UV) * shift.x + dFdy(UV) * shift.y;
+#endif
+        highp float seed = -UV2.x;
+        highp float c = cos(UV2.y);
+        highp float s = sin(UV2.y);
+        v = vec2(c * v.x + s * v.y, c * v.y - s * v.x);
+        highp float inner = 1000.0;
+        highp float face = 0.0;
+        highp vec2 flat_shape = vec2(1.0, 1.0 + 1.6 * blastHash(vec2(seed, 9.0)));
+        for (int i = 0; i < 6; i++) {
+            highp float side = float(i);
+            highp float angle = (side + blastHash(vec2(seed, side)) * 0.95) * 1.0472;
+            highp float gapSide = 0.30 + 0.62 * blastHash(vec2(seed + 3.0, side * 1.7)) - dot(v * flat_shape, vec2(cos(angle), sin(angle)));
+            if (gapSide < inner) {
+                inner = gapSide;
+                face = side;
+            }
+        }
+        if (inner < 0.0) {
+            discard;
+        }
+        highp float turn = (face + 0.5) * 1.0472 + UV2.y;
+        highp vec2 normal = vec2(cos(turn), sin(turn));
+        highp vec2 lamp = up * 0.83 - vec2(up.y, -up.x) * 0.55;
+        highp float shade = 0.72 + 0.42 * dot(normal, lamp) * smoothstep(0.42, 0.0, inner)
+            + (blastHash(floor(v * 3.0) + seed) - 0.5) * 0.22;
+        highp float hot = clamp(tint.a - 1.0, 0.0, 1.0);
+        highp vec3 light = mix(clamp(texture2D(lightMap, FRAGCOORD.xy * SCREEN_PIXEL_SIZE).rgb, 0.03, 1.4), vec3(1.0), hot);
+        COLOR = vec4(blastLinear(tint.rgb * shade) * light, min(tint.a, 1.0));
+    }
+}

@@ -12,6 +12,7 @@ using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Damage;
 using Content.Shared.Damage.Prototypes;
 using Content.Shared._LuaM.Body; // LuaM
+using Content.Shared._LuaM.Gore; // LuaM
 using Content.Shared.FixedPoint;
 using Content.Shared.Forensics;
 using Content.Shared.Forensics.Components;
@@ -177,6 +178,29 @@ public sealed partial class BloodstreamSystem : EntitySystem
     }
 
     // LuaM-start
+    private void UpdateBleedingVisuals(EntityUid uid, BloodstreamComponent bloodstream)
+    {
+        var amount = MathF.Ceiling(bloodstream.BleedAmount * 4f) / 4f;
+        if (bloodstream.BloodSolution is { } blood && blood.Comp.Solution.Volume <= FixedPoint2.Zero)
+            amount = 0f;
+
+        if (!TryComp<LuaMBleedingComponent>(uid, out var visuals))
+        {
+            if (amount <= 0f || TerminatingOrDeleted(uid))
+                return;
+
+            visuals = AddComp<LuaMBleedingComponent>(uid);
+        }
+        else if (MathHelper.CloseTo(visuals.Amount, amount) && visuals.Reagent == bloodstream.BloodReagent)
+        {
+            return;
+        }
+
+        visuals.Amount = amount;
+        visuals.Reagent = bloodstream.BloodReagent;
+        Dirty(uid, visuals);
+    }
+
     private void UpdateBloodlossVisuals(EntityUid uid, BloodstreamComponent bloodstream, float bloodPercentage)
     {
         if (!HasComp<ActorComponent>(uid))
@@ -486,6 +510,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             _alertsSystem.ShowAlert(uid, component.BleedingAlert, severity);
         }
 
+        UpdateBleedingVisuals(uid, component); // LuaM
         return true;
     }
 
@@ -537,6 +562,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
         if (!_solutionContainerSystem.ResolveSolution(uid, component.BloodSolutionName, ref component.BloodSolution, out var bloodSolution))
         {
             component.BloodReagent = reagent;
+            UpdateBleedingVisuals(uid, component); // LuaM
             return;
         }
 
@@ -546,6 +572,8 @@ public sealed partial class BloodstreamSystem : EntitySystem
 
         if (currentVolume > 0)
             _solutionContainerSystem.TryAddReagent(component.BloodSolution.Value, component.BloodReagent, currentVolume, null, GetEntityBloodData(uid));
+
+        UpdateBleedingVisuals(uid, component); // LuaM
     }
 
     private void OnDnaGenerated(Entity<BloodstreamComponent> entity, ref GenerateDnaEvent args)

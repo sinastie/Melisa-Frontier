@@ -1,0 +1,22 @@
+preset raw;
+blend_mode normal;
+
+varying highp vec4 tint;
+
+#include "/Textures/_LuaM/Shaders/blast_noise.swsl"
+
+void vertex() {
+    tint = modulate;
+    VERTEX = apply_mvp(VERTEX);
+}
+
+void fragment() {
+    highp vec4 liquid = texture2D(TEXTURE, UV) * tint;
+    if (liquid.a < 0.004) {
+        discard;
+    }
+    highp vec3 color = blastLinear(liquid.rgb);
+    highp float dark = 1.0 - clamp(sqrt(zGrayscale(color)), 0.0, 1.0);
+    highp vec3 lamp = min(texture2D(lightMap, FRAGCOORD.xy * SCREEN_PIXEL_SIZE).rgb, vec3(1.7));
+    COLOR = vec4(color * lamp, 1.0 - pow(1.0 - clamp(liquid.a, 0.0, 0.995), 1.0 + 0.7 * dark));
+}

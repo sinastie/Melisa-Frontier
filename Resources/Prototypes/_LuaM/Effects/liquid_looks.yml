@@ -1,0 +1,76 @@
+- type: liquidLook
+  id: LuaMLiquidBlood
+  reagents: [ Blood ]
+  color: "#9A0D0D"
+  density: 5
+  drying: 1
+
+- type: liquidLook
+  id: LuaMLiquidAlienBlood
+  reagents: [ AmmoniaBlood, AriralBlood, DemonBlood, GoblinBlood, ZombieBlood, Ichor, Sap ]
+  density: 5
+  drying: 1
+
+- type: liquidLook
+  id: LuaMLiquidHemolymph
+  reagents: [ CopperBlood ]
+  color: "#2F6FB8"
+  density: 3.4
+  drying: 1
+
+- type: liquidLook
+  id: LuaMLiquidInsectBlood
+  reagents: [ InsectBlood ]
+  density: 3.4
+  drying: 1
+
+- type: liquidLook
+  id: LuaMLiquidSlime
+  reagents: [ Slime ]
+  color: "#4FA83A"
+  density: 2.6
+  drying: 1
+
+- type: liquidLook
+  id: LuaMLiquidWater
+  reagents: [ Water ]
+  color: "#7DB2C6"
+  density: 0.42
+
+- type: liquidLook
+  id: LuaMLiquidClear
+  reagents: [ Holywater, SodaWater, SpaceCleaner ]
+  density: 0.42
+
+- type: liquidLook
+  id: LuaMLiquidFuel
+  reagents: [ WeldingFuel ]
+  color: "#B98A34"
+  density: 0.8
+  film: 0.95
+
+- type: liquidLook
+  id: LuaMLiquidFlammable
+  reagents: [ Napalm, ChlorineTrifluoride, SpaceLube ]
+  density: 1.6
+  film: 0.5
+
+- type: liquidLook
+  id: LuaMLiquidOil
+  reagents: [ Oil ]
+  density: 7
+  film: 0.4
+
+- type: liquidLook
+  id: LuaMLiquidAcid
+  reagents: [ SulfuricAcid, PolytrinicAcid, FluorosulfuricAcid, FerrochromicAcid ]
+  density: 1.5
+  fizz: 1
+
+- type: liquidLook
+  id: LuaMLiquidVomit
+  reagents: [ Vomit ]
+  color: "#8F8A38"
+  density: 5.5
+  fizz: 0.12
+  drying: 0.8

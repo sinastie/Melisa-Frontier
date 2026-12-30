@@ -44,6 +44,7 @@ namespace Content.Server.Destructible
         [Dependency] public IPrototypeManager PrototypeManager = default!;
         [Dependency] public IAdminLogManager _adminLogger = default!;
         [Dependency] public SharedTransformSystem TransformSystem = default!;
+        [Dependency] private Content.Server._LuaM.Breach.BreachSystem _breach = default!; // LuaM
 
         // Mono
         private EntityQuery<DestructibleComponent> _destructibleQuery;
@@ -61,6 +62,9 @@ namespace Content.Server.Destructible
         /// </summary>
         public void Execute(EntityUid uid, DestructibleComponent component, DamageChangedEvent args)
         {
+            if (_breach.Absorb(uid, component, args)) // LuaM
+                return; // LuaM
+
             foreach (var threshold in component.Thresholds)
             {
                 if (threshold.Reached(args.Damageable, this))

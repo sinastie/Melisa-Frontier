@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Explosion;
 using Content.Shared._LuaM.Performance;
 using Content.Shared.Explosion;
 using Content.Shared.Tiles;
@@ -151,8 +152,8 @@ public sealed partial class ExplosionSystem
         if (_microTiles.Count > 0 && !TerminatingOrDeleted(gridUid))
             _map.SetTiles(gridUid, grid, _microTiles);
 
-        if (micro.Proto.FireColor == null)
-            _explosionEffect.SpawnEffects(mapPos, 1);
+        _breach.Wave(mapPos, micro.TotalIntensity, micro.Cause);
+        RaiseNetworkEvent(new BlastPulseEvent(mapPos, micro.Proto.ID), Filter.Pvs(mapPos));
 
         if (CanPlaySmallExplosionSound(mapPos))
             _audio.PlayStatic(micro.Proto.SmallSound, Filter.Pvs(mapPos), micro.Epicenter, true, micro.Proto.SmallSound.Params);

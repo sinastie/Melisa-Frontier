@@ -1,0 +1,70 @@
+blend_mode normal;
+
+varying highp vec2 spot;
+
+uniform highp vec2 up;
+uniform highp float span;
+
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl"
+#include "/Textures/_LuaM/Shaders/blast_noise.swsl"
+
+highp float wallAt(highp vec2 tile) {
+    return texture2D(TEXTURE, (tile + span + 0.5) / (span * 2.0 + 1.0)).r;
+}
+
+void vertex() {
+    spot = aPos;
+}
+
+void fragment() {
+    highp vec2 w = artSnap(spot);
+    highp vec2 u = UV;
+    highp float grip = 1.0;
+#ifdef HAS_DFDX
+    highp vec2 ax = dFdx(spot);
+    highp vec2 ay = dFdy(spot);
+    highp float area = ax.x * ay.y - ax.y * ay.x;
+    highp vec2 gap = w - spot;
+    highp vec2 shift = vec2(gap.x * ay.y - gap.y * ay.x, ax.x * gap.y - ax.y * gap.x) / (abs(area) < 0.0000001 ? 0.0000001 : area);
+    u += dFdx(UV) * shift.x + dFdy(UV) * shift.y;
+    highp vec2 middle = w - u * length(ax) / max(length(dFdx(UV)), 0.0001);
+    highp vec2 own = floor(w);
+    highp float home = wallAt(own);
+    if (home > 0.9) {
+        grip = 0.34;
+    }
+    for (int i = 1; i <= 7; i++) {
+        highp vec2 m = floor(mix(w, middle, float(i) / 8.0));
+        if (distance(m, own) > (home > 0.05 ? 1.5 : 0.5) && wallAt(m) > 0.05) {
+            grip = 0.0;
+            break;
+        }
+    }
+#endif
+    highp float r2 = dot(u, u);
+    if (r2 > 1.0 || grip <= 0.0) {
+        discard;
+    }
+
+    highp float seed = UV2.x * 3.71;
+    highp float glow = floor(UV2.y * 0.5) / 15.0;
+    highp float wear = UV2.y - floor(UV2.y * 0.5) * 2.0;
+    highp float n = blastCloud(u * 1.35 + seed, wear * 1.6 + seed);
+    highp float n2 = blastNoise(u * 3.4 + UV2.x * 1.7 + wear);
+    highp float dense = 1.12 * (1.0 - r2) + (n - 0.5) * 1.15 + (n2 - 0.5) * 0.30;
+    highp float alpha = smoothstep(wear, wear + 0.62, dense) * smoothstep(1.0, 0.62, r2) * MODULATE.a * grip;
+    highp vec2 side = vec2(dot(u, vec2(up.y, -up.x)), dot(u, up));
+    highp float shade = dot(
+        normalize(vec3(side * 0.95 + (vec2(n, n2) - 0.5) * 0.9, 0.55 + sqrt(1.0 - r2) * 0.6)),
+        normalize(vec3(-0.46, 0.70, 0.55)));
+    shade = artStep(clamp(0.46 + 0.50 * shade + (n - 0.5) * 0.45, 0.0, 1.0), 8.0, w);
+    alpha = artStep(alpha, 10.0, w);
+
+    highp vec3 tint = MODULATE.rgb * pow(mix(0.20, 1.36, shade), 2.2);
+    highp vec3 lamp = mix(clamp(lightSample, 0.03, 1.5), vec3(1.0), clamp(glow, 0.0, 1.0));
+    highp float dark = 1.0 - clamp(sqrt(zGrayscale(tint)), 0.0, 1.0);
+    MODULATE = vec4(1.0);
+    LIGHT = vec4(1.0);
+    lightSample = vec3(1.0);
+    COLOR = vec4(tint * lamp, 1.0 - pow(1.0 - clamp(alpha, 0.0, 0.995), 1.0 + 0.7 * dark));
+}

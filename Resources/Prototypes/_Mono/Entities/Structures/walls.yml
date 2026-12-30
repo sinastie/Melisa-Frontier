@@ -11,6 +11,7 @@
     snap:
     - Wall
   components:
+  - type: LuaMBreachable # LuaM
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: WallDefense1
@@ -61,6 +62,7 @@
     snap:
     - Wall
   components:
+  - type: LuaMBreachable # LuaM
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: WallDefense2
@@ -111,6 +113,7 @@
     snap:
     - Wall
   components:
+  - type: LuaMBreachable # LuaM
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: WallDefense3
@@ -161,6 +164,7 @@
     snap:
     - Wall
   components:
+  - type: LuaMBreachable # LuaM
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: WallDefense3
@@ -212,6 +216,7 @@
     snap:
     - Wall
   components:
+  - type: LuaMBreachable # LuaM
   - type: Damageable
     damageContainer: StructuralInorganic
     damageModifierSet: WallDefense3

@@ -736,3 +736,7 @@ VoreTableRackGlamour: TableRackGlamour
 VoreTableRackSteel: TableRackSteel
 VoreTableRackWood: TableRackWood
 # LuaM end
+
+# LuaM start: blood spray is drawn by the client now
+LuaMBloodSpray: null
+# LuaM end

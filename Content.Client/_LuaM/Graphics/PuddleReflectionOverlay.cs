@@ -4,17 +4,15 @@
  * See AGPLv3.txt for details.
  */
 using System.Numerics;
-using Content.Shared.Fluids.Components;
+using Content.Client._LuaM.Fluids.Liquid;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Standing;
 using Content.Shared.Stealth.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
-using Robust.Client.Utility;
 using Robust.Shared.Enums;
 using Robust.Shared.Graphics;
-using Robust.Shared.Graphics.RSI;
 using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
@@ -29,7 +27,6 @@ public sealed partial class PuddleReflectionOverlay : Overlay
     private const int AtlasSize = Columns * Cell;
     private const float Ppm = EyeManager.PixelsPerMeter;
     private const float Compression = 0.85f;
-    private static readonly Box2 Tile = Box2.CenteredAround(Vector2.Zero, Vector2.One);
 
     [Dependency] private Robust.Client.Player.IPlayerManager _viewer = default!; // LuaM
     [Dependency] private IClyde _clyde = default!;
@@ -45,8 +42,7 @@ public sealed partial class PuddleReflectionOverlay : Overlay
     private readonly List<Reflection> _reflections = new();
     private readonly List<ShaderInstance> _shaders = new();
     private IRenderTexture? _atlas;
-    private readonly HashSet<Entity<PuddleComponent>> _puddles = new();
-    private readonly List<(Texture Mask, Matrix3x2 Matrix)> _visible = new();
+    private readonly LiquidSystem _liquids;
 
     public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
 
@@ -57,38 +53,14 @@ public sealed partial class PuddleReflectionOverlay : Overlay
         _transforms = _entities.System<SharedTransformSystem>();
         _sprites = _entities.System<SpriteSystem>();
         _interaction = _entities.System<SharedInteractionSystem>();
+        _liquids = _entities.System<LiquidSystem>();
         ZIndex = (int) Content.Shared.DrawDepth.DrawDepth.Puddles + 2; // LuaM: above wet shadows
     }
 
     protected override bool BeforeDraw(in OverlayDrawArgs args)
     {
-        _visible.Clear();
-        if (args.Viewport.Eye == null || args.Viewport.Eye != _eye.CurrentEye)
-            return false;
-
-        _puddles.Clear();
-        _lookup.GetEntitiesIntersecting(args.MapId, args.WorldAABB, _puddles, LookupFlags.Uncontained);
-        foreach (var puddle in _puddles)
-        {
-            var uid = puddle.Owner;
-            if (GetMask(uid, _entities, _sprites) is { } mask)
-                _visible.Add((mask, _transforms.GetWorldMatrix(uid)));
-        }
-
-        return _visible.Count != 0;
+        return args.Viewport.Eye != null && args.Viewport.Eye == _eye.CurrentEye && _liquids.Masks.Count != 0;
     }
-
-    // LuaM-start: reflections and shadows follow the same smoothed spill outline.
-    internal static Texture? GetMask(EntityUid uid, IEntityManager entities, SpriteSystem sprites)
-    {
-        if (!entities.TryGetComponent(uid, out SpriteComponent? sprite) || !sprite.AddToTree ||
-            sprite.Color.A <= 0f || !sprites.TryGetLayer((uid, sprite), 0, out var layer, false) ||
-            !layer.Visible || layer.ActualState is not { } state)
-            return null;
-
-        return state.GetFrame(RsiDirection.South, layer.AnimationFrame);
-    }
-    // LuaM-end
 
     protected override void Draw(in OverlayDrawArgs args)
     {
@@ -193,13 +165,13 @@ public sealed partial class PuddleReflectionOverlay : Overlay
             shader.SetParameter("footOffset", item.Offset);
             shader.SetParameter("height", item.Height);
             world.UseShader(shader);
-            foreach (var (mask, matrix) in _visible)
+            foreach (var mask in _liquids.Masks)
             {
-                if (!item.Area.Contains(matrix.Translation))
+                if (!item.Area.Contains(mask.Center))
                     continue;
 
-                world.SetTransform(matrix);
-                world.DrawTextureRect(mask, Tile, Color.White);
+                world.SetTransform(mask.Matrix);
+                world.DrawTextureRectRegion(mask.Texture, mask.Area, Color.White, mask.Region);
             }
         }
 
@@ -209,9 +181,9 @@ public sealed partial class PuddleReflectionOverlay : Overlay
 
     private bool TouchesSpill(Box2 area)
     {
-        foreach (var (_, matrix) in _visible)
+        foreach (var mask in _liquids.Masks)
         {
-            if (area.Contains(matrix.Translation))
+            if (area.Contains(mask.Center))
                 return true;
         }
 

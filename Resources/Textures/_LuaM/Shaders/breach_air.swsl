@@ -1,0 +1,37 @@
+blend_mode normal;
+
+uniform highp float time;
+
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl"
+#include "/Textures/_LuaM/Shaders/blast_noise.swsl"
+
+void fragment() {
+    highp vec2 p = artSnap(UV);
+    highp float wide = UV2.x;
+    highp float power = UV2.y;
+    highp float over = max(abs(p.y) - wide, 0.0);
+    highp float d = length(vec2(p.x, over));
+    highp float g = clamp(sqrt(wide * 2.0) * 0.75, 0.25, 1.3);
+    highp float reach = 1.1 + 2.7 * g;
+    highp float wobble = (blastNoise(p * 0.7 + time * 0.35) - 0.5) * 0.9;
+    highp vec2 away = vec2(p.x, sign(p.y) * over) / max(d, 0.05);
+    highp vec2 k = vec2(clamp(p.y, -wide, wide) * 1.35 + wobble, wobble * 0.6)
+        + away * mix(2.4, 0.45, smoothstep(0.2, 1.6, wide * 2.0));
+    highp float inside = step(p.x, 0.0);
+    highp float s = mix(-0.5 * d, d * (0.5 + 0.09 * d), inside) + time * 2.6 * g;
+    highp float n = blastFlow(k, s) * 0.6 + blastFlow(k * 2.3 + 7.0, s * 1.7) * 0.4;
+    highp float lace = smoothstep(0.36, 0.76, n);
+    highp float pull = lace * (1.0 - smoothstep(reach * 0.15, reach, d)) * 0.36 + exp(-d * 1.9) * (0.14 + 0.34 * n);
+    highp float jet = exp(-d / (0.28 + 0.42 * g)) * (0.05 + 0.5 * lace) * 0.42;
+    highp float a = min(1.0 - exp(-mix(jet, pull, inside) * power * 0.62), 0.18);
+    if (a < 0.006) {
+        discard;
+    }
+
+    highp float lamp = clamp(sqrt(zGrayscale(lightSample)), 0.34, 1.05);
+    highp vec3 tint = blastLinear(mix(vec3(0.62, 0.70, 0.76), vec3(0.88, 0.93, 0.96), a) * lamp);
+    MODULATE = vec4(1.0);
+    LIGHT = vec4(1.0);
+    lightSample = vec3(1.0);
+    COLOR = vec4(tint, pow(a, 1.7));
+}

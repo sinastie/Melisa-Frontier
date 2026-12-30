@@ -1,0 +1,20 @@
+uniform sampler2D detail;
+uniform highp vec4 cutArea;
+uniform highp vec4 crackArea;
+uniform highp vec2 turn;
+uniform highp float glass;
+
+void fragment() {
+    highp vec2 p = UV2 - 0.5;
+    p = clamp(vec2(p.x * turn.x - p.y * turn.y, p.x * turn.y + p.y * turn.x) + 0.5, 0.002, 0.998);
+    highp vec4 color = zTexture(UV);
+    highp float hole = step(0.5, texture2D(detail, mix(cutArea.xy, cutArea.zw, p)).a);
+    if (glass > 0.5) {
+        highp float pane = step(0.02, color.a) * (1.0 - step(0.8, color.a));
+        highp vec4 crack = zTextureSpec(detail, mix(crackArea.xy, crackArea.zw, p));
+        color.rgb = mix(color.rgb, crack.rgb, crack.a * pane);
+        color.a = mix(color.a, max(color.a, (0.36 + 0.42 * crack.a) * step(0.01, crack.a)), pane);
+        hole *= pane;
+    }
+    COLOR = vec4(color.rgb, color.a * (1.0 - hole));
+}

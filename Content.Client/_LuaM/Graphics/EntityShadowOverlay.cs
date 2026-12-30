@@ -4,8 +4,8 @@
  * See AGPLv3.txt for details.
  */
 using System.Numerics;
+using Content.Client._LuaM.Fluids.Liquid; // LuaM
 using Content.Shared.Buckle.Components;
-using Content.Shared.Fluids.Components; // LuaM
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;
 using Content.Shared.Mobs.Components;
@@ -33,7 +33,7 @@ namespace Content.Client._LuaM.Graphics;
 // -- Тень ложится на жидкость до отражения и до предметов.
 public sealed partial class EntityShadowOverlay : Overlay
 {
-    private static readonly ProtoId<ShaderPrototype> UnshadedShader = "unshaded"; // LuaM
+    private static readonly ProtoId<ShaderPrototype> LiquidMaskShader = "LuaMLiquidMask"; // LuaM
 
     // LuaM-start
     private const float RefreshInterval = 0.08f;
@@ -101,7 +101,7 @@ public sealed partial class EntityShadowOverlay : Overlay
     private float _lastDraw;
 
     // LuaM-start
-    private readonly HashSet<Entity<PuddleComponent>> _puddles = new();
+    private readonly LiquidSystem _liquids;
     private IRenderTexture? _wetMask;
     public override OverlaySpace Space => OverlaySpace.WorldSpaceEntities;
 
@@ -123,6 +123,7 @@ public sealed partial class EntityShadowOverlay : Overlay
         _lightTree = _entities.System<LightTreeSystem>();
         _occluders = _entities.System<OccluderSystem>();
         _sprites = _entities.System<SpriteSystem>();
+        _liquids = _entities.System<LiquidSystem>(); // LuaM
         ZIndex = (int) Content.Shared.DrawDepth.DrawDepth.Puddles + 1; // LuaM
         _texture = CreateTexture();
         _silhouette = _prototypes.Index(SilhouetteShader).InstanceUnique();
@@ -171,9 +172,7 @@ public sealed partial class EntityShadowOverlay : Overlay
     // LuaM-start
     private void PrepareWetMask(in OverlayDrawArgs args)
     {
-        _puddles.Clear();
-        _lookup.GetEntitiesIntersecting(args.MapId, args.WorldAABB, _puddles, LookupFlags.Uncontained);
-        var wet = _puddles.Count != 0;
+        var wet = _liquids.Masks.Count != 0;
         if (wet)
         {
             var viewport = args.Viewport;
@@ -188,18 +187,14 @@ public sealed partial class EntityShadowOverlay : Overlay
 
             var toMask = viewport.GetWorldToLocalMatrix() *
                 Matrix3x2.CreateScale((float) size.X / viewport.Size.X, (float) size.Y / viewport.Size.Y);
-            var tile = Box2.CenteredAround(Vector2.Zero, Vector2.One);
             var world = args.WorldHandle;
             world.RenderInRenderTarget(_wetMask, () =>
             {
-                world.UseShader(_prototypes.Index<ShaderPrototype>(UnshadedShader).Instance());
-                foreach (var puddle in _puddles)
+                world.UseShader(_prototypes.Index<ShaderPrototype>(LiquidMaskShader).Instance());
+                foreach (var mask in _liquids.Masks)
                 {
-                    if (PuddleReflectionOverlay.GetMask(puddle.Owner, _entities, _sprites) is not { } mask)
-                        continue;
-
-                    world.SetTransform(_transforms.GetWorldMatrix(puddle.Owner) * toMask);
-                    world.DrawTextureRect(mask, tile, Color.White);
+                    world.SetTransform(mask.Matrix * toMask);
+                    world.DrawTextureRectRegion(mask.Texture, mask.Area, Color.White, mask.Region);
                 }
                 world.SetTransform(Matrix3x2.Identity);
                 world.UseShader(null);

@@ -1,0 +1,157 @@
+preset raw;
+blend_mode none;
+
+uniform sampler2D tones;
+uniform sampler2D mixture;
+uniform sampler2D traits;
+uniform highp vec2 origin;
+uniform highp vec2 extent;
+uniform highp vec2 span;
+uniform highp vec2 up;
+uniform highp float clock;
+uniform highp vec2[16] ripples;
+uniform highp vec2[16] waves;
+uniform highp int rippleCount;
+
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl"
+#include "/Textures/_LuaM/Shaders/blast_noise.swsl"
+
+const highp float Threshold = 0.45;
+
+highp float seam(highp vec2 p) {
+    highp vec2 f = abs(fract(p) - 0.5);
+    return smoothstep(0.455, 0.49, max(f.x, f.y));
+}
+
+highp vec2 bend(highp vec2 p, highp float wall) {
+    return p
+        + (vec2(blastNoise(p * 1.25 + 11.0), blastNoise(p * 1.25 + 57.0)) - 0.5) * 0.26 * (1.0 - wall)
+        + (vec2(blastNoise(p * 3.1 + 7.0), blastNoise(p * 3.1 + 41.0)) - 0.5) * 0.085
+        + (vec2(blastNoise(p * 9.0 + 3.0), blastNoise(p * 9.0 + 19.0)) - 0.5) * 0.035;
+}
+
+highp float level(highp vec2 p, highp float wall) {
+    highp float w = -texture2D(tones, (bend(p, wall) - origin) / extent).r;
+    return w - Threshold + (1.0 - wall) * seam(p) * 0.24 * smoothstep(0.12, 0.4, w);
+}
+
+highp float dome(highp vec2 p, highp float wall) {
+    highp float k = 1.0 - min(max(level(p, wall), 0.0) * 2.4, 1.0);
+    return 1.0 - k * k;
+}
+
+void vertex() {
+    VERTEX = apply_mvp(VERTEX);
+}
+
+void fragment() {
+    highp vec2 p = origin + artSnap(UV * span);
+    highp float wall = UV2.x;
+    highp float rise = level(p, wall);
+    if (rise <= 0.0) {
+        discard;
+    }
+
+    highp vec2 spot = (bend(p, wall) - origin) / extent;
+    highp vec3 first = -texture2D(tones, spot).rgb;
+    highp vec3 second = -texture2D(mixture, spot).rgb;
+    highp vec3 third = -texture2D(traits, spot).rgb;
+    highp float weight = max(first.r, 0.001);
+    highp vec3 base = clamp(vec3(first.gb, second.r) / weight, 0.0, 1.0);
+    highp float dry = clamp(second.g / weight, 0.0, 1.0);
+    highp float density = second.b / weight;
+    highp float film = third.r / weight;
+    highp float fizz = third.g / weight;
+    highp float wet = 1.0 - smoothstep(0.15, 0.8, dry);
+    highp float thick = clamp(rise * 1.1, 0.0, 1.0);
+
+    highp vec2 e = vec2(artPixel, 0.0);
+    highp vec2 slope = vec2(
+        dome(p + e.xy, wall) - dome(p - e.xy, wall),
+        dome(p + e.yx, wall) - dome(p - e.yx, wall)) * 1.15 * (0.35 + 0.65 * wet);
+    highp float calm = smoothstep(0.75, 1.0, dome(p, wall));
+    slope -= (vec2(blastNoise(p * 4.0 + clock * 0.35), blastNoise(p * 4.0 + 13.0 - clock * 0.3)) - 0.5)
+        * (0.16 + 0.22 * (1.0 - clamp(density * 0.25, 0.0, 1.0))) * calm * wet;
+    for (int i = 0; i < 16; i++) {
+        if (i >= rippleCount) {
+            break;
+        }
+        highp vec2 d = p - ripples[i];
+        highp float r = length(d);
+        highp float age = waves[i].x;
+        highp float g = r - age * 1.5;
+        slope += d / max(r, 0.01) * cos(g * 34.0) * exp(-g * g * 60.0) * exp(-age * 3.0) * 0.9 * waves[i].y * step(0.02, r);
+    }
+
+    highp vec3 normal = normalize(vec3(-slope, 0.62));
+    highp vec3 lamp = normalize(vec3(up * 0.62 - vec2(up.y, -up.x) * 0.42, 0.66));
+    highp float facing = clamp(dot(normal, lamp), 0.0, 1.0);
+    highp float edge = 1.0 - smoothstep(0.0, 0.22, rise);
+    highp float alpha = 1.0 - exp(-density * (0.30 + 1.25 * thick));
+    highp vec3 color = base * mix(0.94, 0.62, clamp(thick * (0.4 + density * 0.12), 0.0, 1.0));
+    color *= 0.80 + 0.26 * floor(facing * 6.0 + 0.5) / 6.0;
+
+    highp float grain = blastNoise(p * 2.3 + 5.0) * 0.6 + blastNoise(p * 7.0 + 2.0) * 0.4;
+    color *= 0.9 + 0.2 * grain;
+    highp vec3 crust = base * vec3(0.42, 0.34, 0.32) * (0.72 + 0.45 * grain);
+    color = mix(color, crust, smoothstep(0.05, 0.85, dry));
+    color *= 1.0 - 0.45 * edge * smoothstep(0.15, 0.9, dry);
+    alpha *= mix(1.0, 0.62 + 0.38 * grain + 0.5 * edge, smoothstep(0.3, 1.0, dry) * 0.75);
+
+    if (wall < 0.5 && dry > 0.55 && thick > 0.25) {
+        highp float near = 9.0;
+        highp float next = 9.0;
+        highp vec2 v = p * 6.5;
+        highp vec2 cell = floor(v);
+        highp vec2 inside = fract(v);
+        for (int y = -1; y <= 1; y++) {
+            for (int x = -1; x <= 1; x++) {
+                highp vec2 g = vec2(float(x), float(y));
+                highp float gap = length(g + blastHash2(cell + g) - inside);
+                if (gap < near) {
+                    next = near;
+                    near = gap;
+                } else if (gap < next) {
+                    next = gap;
+                }
+            }
+        }
+        highp float crack = 1.0 - smoothstep(0.0, 0.09 * smoothstep(0.55, 1.0, dry), next - near);
+        alpha *= 1.0 - 0.6 * crack;
+        color *= 1.0 - 0.25 * crack;
+    }
+
+    if (film > 0.02) {
+        highp float layer = thick * 1.6 + blastNoise(p * 1.6 + clock * 0.05) * 1.5 + blastNoise(p * 5.0 - clock * 0.04) * 0.35;
+        highp vec3 rainbow = 0.5 + 0.5 * cos(6.2831 * (layer + vec3(0.0, 0.33, 0.67)));
+        rainbow = floor(rainbow * 5.0 + 0.5) / 5.0;
+        highp float amount = film * wet * (0.30 + 0.4 * blastNoise(p * 2.1 + 9.0));
+        color = mix(color, rainbow * 0.75, amount * 0.55);
+        alpha = max(alpha, amount * 0.62);
+    }
+
+    highp float sparkle = 0.0;
+    if (fizz > 0.05) {
+        for (int k = 0; k < 2; k++) {
+            highp vec2 v = p * (k == 0 ? 6.0 : 11.0);
+            highp vec2 cell = floor(v);
+            highp vec2 r = blastHash2(cell + float(k) * 31.0);
+            highp float beat = clock * (0.35 + 0.6 * r.y) + r.x;
+            highp float size = (0.08 + 0.26 * fract(beat)) * step(blastHash(cell + 7.0 + floor(beat)), fizz * 0.75);
+            highp vec2 offset = fract(v) - 0.5 - (r - 0.5) * 0.35;
+            highp float gap = length(offset);
+            if (size > 0.08 && gap < size) {
+                color = mix(color * 1.15, min(base * 1.7 + 0.12, vec3(1.0)), smoothstep(size - 0.13, size, gap) * 0.8);
+                sparkle += 0.35 * step(length(offset + vec2(size, -size) * 0.4), 0.09);
+            }
+        }
+    }
+
+    highp float shine = pow(max(dot(normal, normalize(lamp + vec3(0.0, 0.0, 1.0))), 0.0), 46.0) * wet * smoothstep(0.28, 0.75, thick);
+    shine = step(0.34, shine) * 0.10 + step(0.72, shine) * 0.16;
+    highp vec3 lit = color * alpha + shine * mix(vec3(1.0), mix(vec3(1.0), base * 1.4, 0.35), 0.25) + sparkle * 0.6;
+    alpha = max(alpha, min(1.0, shine * 0.9));
+    alpha = min(1.0, alpha + (1.0 - alpha) * (wall > 0.5 ? 0.10 : 0.20) * wet * min(1.0, rise * 6.0));
+    alpha = clamp(max(alpha, max(lit.r, max(lit.g, lit.b))), 0.004, 1.0);
+    COLOR = vec4(min(lit / alpha, vec3(1.0)), alpha);
+}

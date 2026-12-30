@@ -10,7 +10,7 @@ void fragment() {
     // All tiles share the same origin at the mob's feet. Only the liquid mask uses tile UVs.
     highp vec2 delta = (FRAGCOORD.xy - feet) * metersPerPixel;
     highp vec2 local = delta - vec2(0.0, footOffset);
-    highp float mask = zTexture(UV).a;
+    highp float mask = smoothstep(0.02, 0.18, zTexture(UV).a);
     if (delta.y < 0.0 || delta.y >= height || abs(local.x) >= 1.0 || abs(local.y) >= 1.0 || mask <= 0.0) {
         discard;
     }

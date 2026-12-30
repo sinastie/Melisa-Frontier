@@ -1,0 +1,74 @@
+preset raw;
+blend_mode normal;
+
+varying highp vec2 spot;
+
+uniform highp vec2 center;
+uniform highp float age;
+uniform highp float reach;
+uniform highp float seed;
+uniform highp float burn;
+uniform highp float scorch;
+uniform highp float frost;
+uniform highp float fade;
+uniform highp vec3 hotColor;
+
+#include "/Textures/_LuaM/Shaders/pixel_art.swsl"
+#include "/Textures/_LuaM/Shaders/blast_noise.swsl"
+
+void vertex() {
+    spot = aPos;
+    VERTEX = apply_mvp(VERTEX);
+}
+
+void fragment() {
+    highp vec2 p = artSnap(spot - center);
+    highp float e = length(p);
+    highp float d = e + max(UV.x, 0.0);
+    highp vec2 dir = e > 0.001 ? p / e : vec2(1.0, 0.0);
+    highp float stretch = sqrt(reach / 4.0);
+    highp float n = blastStain(p * 1.5 + seed);
+    highp float streak = blastNoise(dir * 6.0 + seed) * 0.6 + blastNoise(dir * 15.0 + seed) * 0.4;
+    highp float far = reach * 0.74 * (1.0 - exp(-age / stretch * 8.0));
+    highp float mark = 1.0 - smoothstep(0.25, 1.0, d / max(far, 0.05) + (n - 0.5) * 0.75 - (streak - 0.5) * 0.6);
+    mark *= smoothstep(0.0, 0.4, UV.y) * (1.0 - smoothstep(0.1, 0.4, UV2.y)) * smoothstep(0.15, 0.7, UV2.x);
+    if (mark <= 0.0) {
+        discard;
+    }
+
+    highp float alpha = artStep(mark * scorch, 8.0, p) * 0.72 * fade;
+    highp vec2 grain = floor(p / max(artPixel, 0.001) / 2.0);
+    highp float thick = 1.0 - abs(2.0 * blastStain(p * 2.3 + seed * 1.3) - 1.0);
+    highp float thin = 1.0 - abs(2.0 * blastStain(p * 5.1 + seed * 0.7) - 1.0);
+    highp float cinder = smoothstep(0.80, 0.97, thick) * 0.9
+        + smoothstep(0.86, 0.98, thin) * 0.55 * step(0.45, n)
+        + smoothstep(0.80, 0.92, blastHash(grain)) * 0.35 * (0.5 + 0.5 * sin(age * 9.0 + blastHash(grain + 3.0) * 40.0));
+    highp float hot = exp(-age / (burn * 2.0 * stretch)) * smoothstep(0.35, 0.95, mark) * cinder * (1.0 - frost);
+    highp vec3 color = vec3(0.012) * alpha;
+
+    if (frost > 0.0) {
+        highp vec2 q = p * 1.7 + seed;
+        highp vec2 i = floor(q);
+        highp vec2 f = fract(q);
+        highp float first = 9.0;
+        highp float second = 9.0;
+        for (int y = -1; y <= 1; y++) {
+            for (int x = -1; x <= 1; x++) {
+                highp vec2 g = vec2(float(x), float(y));
+                highp float l = length(g + blastHash2(i + g) - f);
+                if (l < first) {
+                    second = first;
+                    first = l;
+                } else if (l < second) {
+                    second = l;
+                }
+            }
+        }
+        highp float crack = 1.0 - smoothstep(0.02, 0.16, second - first);
+        highp float lamp = clamp(sqrt(zGrayscale(texture2D(lightMap, FRAGCOORD.xy * SCREEN_PIXEL_SIZE).rgb)), 0.12, 1.0);
+        alpha = artStep(mark * (0.30 + 0.55 * crack + 0.2 * n) * scorch, 5.0, p) * fade;
+        color = mix(vec3(0.45, 0.68, 0.86), vec3(0.93, 0.98, 1.0), crack) * alpha * lamp;
+    }
+
+    COLOR = blastOutput(color + hotColor * artStep(hot, 6.0, p), alpha);
+}

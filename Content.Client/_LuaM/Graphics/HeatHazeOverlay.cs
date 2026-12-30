@@ -1,11 +1,11 @@
 using System.Numerics;
+using Content.Client._LuaM.Explosion;
 using Content.Client.Atmos.Components;
 using Content.Client.Shuttles;
 using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;
 using Content.Shared.Atmos;
 using Content.Shared.Atmos.Components;
 using Content.Shared.Atmos.EntitySystems;
-using Content.Shared.Explosion.Components;
 using Content.Shared.Shuttles.Components;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
@@ -37,6 +37,7 @@ public sealed partial class HeatHazeOverlay : Overlay
     private readonly SharedMapSystem _maps;
     private readonly SharedAppearanceSystem _appearance;
     private readonly LuaMGyroscopeSystem _gyroscopes;
+    private readonly BlastSystem _blasts;
     private readonly ShaderInstance _source;
     private readonly ShaderInstance _haze;
     private readonly List<HeatSource> _sources = new();
@@ -53,6 +54,7 @@ public sealed partial class HeatHazeOverlay : Overlay
         _maps = _entities.System<SharedMapSystem>();
         _appearance = _entities.System<SharedAppearanceSystem>();
         _gyroscopes = _entities.System<LuaMGyroscopeSystem>();
+        _blasts = _entities.System<BlastSystem>();
         _source = _prototypes.Index(SourceShader).InstanceUnique();
         _haze = _prototypes.Index(HazeShader).InstanceUnique();
         ZIndex = 1000;
@@ -236,23 +238,16 @@ public sealed partial class HeatHazeOverlay : Overlay
 
     private void CollectExplosions(MapId mapId, Box2 bounds)
     {
-        var query = _entities.EntityQueryEnumerator<ExplosionVisualsComponent, AppearanceComponent>();
-        while (query.MoveNext(out var uid, out var visuals, out var appearance))
+        foreach (var blast in _blasts.Blasts)
         {
-            if (visuals.Epicenter.MapId != mapId
-                || !_appearance.TryGetData<int>(uid, ExplosionAppearanceData.Progress, out var progress, appearance))
+            var span = blast.Style.Burn * 3f;
+            if (blast.Map != mapId || blast.Vacuum || blast.Time >= span)
                 continue;
 
-            // -- По окончании взрыва сервер ставит прогресс в int.MaxValue: без ограничения пятно накрывало всю карту.
-            // -- Отгоревший взрыв, пока его визуал ещё гаснет, дрожит слабее
-            var iterations = Math.Max(visuals.Intensity.Count, 1);
-            var finished = progress >= iterations;
-            var radius = Math.Min(progress, iterations) + 2.5f;
-            var center = visuals.Epicenter.Position;
-            if (!bounds.Enlarged(radius).Contains(center))
-                continue;
-
-            Add(center, radius, finished ? 0.5f : 1f);
+            var center = blast.WorldCenter;
+            var radius = blast.Reach * 0.95f;
+            if (bounds.Enlarged(radius).Contains(center))
+                Add(center, radius, MathF.Min(1f, blast.Time * 4f) * (1f - blast.Time / span) * MathF.Min(1f, blast.Style.Burn));
         }
     }
 

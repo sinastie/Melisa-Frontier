@@ -1,0 +1,19 @@
+- type: shader
+  id: LuaMLiquidField
+  kind: source
+  path: "/Textures/_LuaM/Shaders/liquid_field.swsl"
+
+- type: shader
+  id: LuaMLiquidSurface
+  kind: source
+  path: "/Textures/_LuaM/Shaders/liquid_surface.swsl"
+
+- type: shader
+  id: LuaMLiquidLit
+  kind: source
+  path: "/Textures/_LuaM/Shaders/liquid_lit.swsl"
+
+- type: shader
+  id: LuaMLiquidMask
+  kind: source
+  path: "/Textures/_LuaM/Shaders/liquid_mask.swsl"

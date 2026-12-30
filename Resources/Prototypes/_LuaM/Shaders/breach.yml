@@ -1,0 +1,9 @@
+- type: shader
+  id: LuaMBreachCut
+  kind: source
+  path: "/Textures/_LuaM/Shaders/breach_cut.swsl"
+
+- type: shader
+  id: LuaMBreachAir
+  kind: source
+  path: "/Textures/_LuaM/Shaders/breach_air.swsl"
