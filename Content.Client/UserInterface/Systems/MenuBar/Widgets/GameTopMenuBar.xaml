@@ -94,6 +94,18 @@
         HorizontalExpand="True"
         AppendStyleClass="{x:Static style:StyleBase.ButtonSquare}"
         />
+    <!-- LuaM-start -->
+    <ui:MenuButton
+        Name="MapLabButton"
+        Access="Internal"
+        Visible="False"
+        Icon="{xe:Tex '/Textures/_LuaM/Interface/maplab.png'}"
+        ToolTip="{Loc 'maplab-title'}"
+        MinSize="42 64"
+        HorizontalExpand="True"
+        AppendStyleClass="{x:Static style:StyleBase.ButtonSquare}"
+        />
+    <!-- LuaM-end -->
     <ui:MenuButton
         Name="SandboxButton"
         Access="Internal"

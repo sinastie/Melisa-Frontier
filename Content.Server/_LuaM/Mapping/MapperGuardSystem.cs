@@ -9,6 +9,7 @@ using Content.Shared.Ghost;
 using Content.Shared.Popups;
 using Robust.Server.Console;
 using Robust.Server.Player;
+using Robust.Shared.ContentPack;
 using Robust.Shared.Enums;
 using Robust.Shared.Map;
 using Robust.Shared.Network.Messages;
@@ -23,6 +24,7 @@ public sealed partial class MapperGuardSystem : EntitySystem
     [Dependency] private GhostSystem _ghosts = default!;
     [Dependency] private IAdminManager _admins = default!;
     [Dependency] private IPlayerManager _players = default!;
+    [Dependency] private IResourceManager _resources = default!;
     [Dependency] private IServerConsoleHost _console = default!;
     [Dependency] private MetaDataSystem _meta = default!;
     [Dependency] private MindSystem _minds = default!;
@@ -66,6 +68,8 @@ public sealed partial class MapperGuardSystem : EntitySystem
         foreach (var uid in _strays)
             Leave(uid);
     }
+
+    public IReadOnlyCollection<MapId> Opened => _opened;
 
     public void Open(MapId map)
     {
@@ -140,7 +144,7 @@ public sealed partial class MapperGuardSystem : EntitySystem
         _opened.Clear();
     }
 
-    private void Leave(EntityUid ghost)
+    public void Leave(EntityUid ghost)
     {
         if (TryComp<ActorComponent>(ghost, out var actor) && _minds.TryGetMind(actor.PlayerSession, out var mindId, out var mind))
         {

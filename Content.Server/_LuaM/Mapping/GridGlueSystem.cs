@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Server.Decals;
+using Content.Server._LuaM.Mapping.Lab;
 using Content.Server.StationEvents.Components;
 using Content.Server.Worldgen.Components.Debris;
 using Content.Shared._LuaM.CCVar;
@@ -118,6 +119,34 @@ public sealed partial class GridGlueSystem : EntitySystem
         return (joined, Math.Max(0, total - joined - 1));
     }
 
+    public EntityUid? SewNearest(EntityUid uid, float reach, NetUserId user)
+    {
+        if (!TryComp(uid, out MapGridComponent? grid))
+            return null;
+
+        var map = Transform(uid).MapUid;
+        EntityUid? nearest = null;
+        var query = AllEntityQuery<MapGridComponent, TransformComponent>();
+        while (query.MoveNext(out var other, out var otherGrid, out var xform))
+        {
+            if (other == uid || xform.MapUid != map || !Usable(other) || !Aligned(uid, other, out _))
+                continue;
+
+            var gap = Gap((uid, grid), (other, otherGrid));
+            if (gap > reach)
+                continue;
+
+            reach = gap;
+            nearest = other;
+        }
+
+        if (nearest is not { } piece)
+            return null;
+
+        Sew(uid, piece, user);
+        return Merged(uid);
+    }
+
     private void OnTile(PlacementTileEvent args)
     {
         if (args.TileType == 0 || !_enabled)
@@ -197,7 +226,7 @@ public sealed partial class GridGlueSystem : EntitySystem
 
     private void Bridge(Entity<MapGridComponent> host, Vector2i index, bool live, MapCoordinates spot, NetUserId? user)
     {
-        if (live && !Joinable(host))
+        if (HasComp<MapLabGridComponent>(host) || live && !Joinable(host))
             return;
 
         var matrix = _transform.GetWorldMatrix(host);
@@ -206,7 +235,7 @@ public sealed partial class GridGlueSystem : EntitySystem
         {
             var world = new MapCoordinates(Vector2.Transform((Vector2) (index + side) + host.Comp.TileSizeHalfVector, matrix), map);
             if (_map.TryFindGridAt(world, out var other, out _) && other != host.Owner && Usable(other) &&
-                (!live || Joinable(other)))
+                !HasComp<MapLabGridComponent>(other) && (!live || Joinable(other)))
                 _bridges.Add((host, other, user));
         }
 
@@ -217,7 +246,7 @@ public sealed partial class GridGlueSystem : EntitySystem
         while (query.MoveNext(out var uid, out var grid, out var xform))
         {
             if (uid != host.Owner && xform.MapID == spot.MapId && Usable(uid) && Built(uid) &&
-                Gap((uid, grid), spot.Position) <= LiveReach)
+                !HasComp<MapLabGridComponent>(uid) && Gap((uid, grid), spot.Position) <= LiveReach)
                 _bridges.Add((host, uid, user));
         }
     }

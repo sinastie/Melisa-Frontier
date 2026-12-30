@@ -37,6 +37,7 @@ public sealed partial class MapAssistSystem : EntitySystem
     public MapAssistHint? Hint { get; private set; }
     public Vector2i? Hover { get; private set; }
     public bool Atmos { get; private set; }
+    public bool Open => _open;
     public bool ShowNets { get; set; } = true;
     public bool ShowZones { get; set; } = true;
     public bool ShowDim { get; set; } = true;

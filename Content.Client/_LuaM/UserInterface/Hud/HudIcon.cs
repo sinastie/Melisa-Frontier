@@ -44,6 +44,16 @@ public enum HudIconKind : byte
     Picker,
     Sound,
     Muted,
+    Crate,
+    Tile,
+    Decal,
+    Bolt,
+    Wall,
+    Mix,
+    Sew,
+    Pen,
+    Fold,
+    Unfold,
 }
 
 public sealed class HudIcon : Control
@@ -316,6 +326,53 @@ public sealed class HudIcon : Control
                 }
                 Line(new Vector2(16.5f, 9), new Vector2(21.5f, 15));
                 Line(new Vector2(21.5f, 9), new Vector2(16.5f, 15));
+                break;
+            case HudIconKind.Crate:
+                Path(new Vector2(4, 8), new Vector2(12, 4), new Vector2(20, 8), new Vector2(20, 16), new Vector2(12, 20), new Vector2(4, 16), new Vector2(4, 8));
+                Path(new Vector2(4, 8), new Vector2(12, 12), new Vector2(20, 8));
+                Line(new Vector2(12, 12), new Vector2(12, 20));
+                break;
+            case HudIconKind.Tile:
+                Box(new Vector2(4, 4), new Vector2(20, 20));
+                Line(new Vector2(12, 4), new Vector2(12, 20));
+                Line(new Vector2(4, 12), new Vector2(20, 12));
+                break;
+            case HudIconKind.Decal:
+                Line(new Vector2(4, 20), new Vector2(20, 4));
+                Line(new Vector2(4, 12), new Vector2(12, 4));
+                Line(new Vector2(12, 20), new Vector2(20, 12));
+                break;
+            case HudIconKind.Bolt:
+                Path(new Vector2(13.5f, 3), new Vector2(6, 13.5f), new Vector2(12, 13.5f), new Vector2(10.5f, 21), new Vector2(18, 10.5f), new Vector2(12, 10.5f), new Vector2(13.5f, 3));
+                break;
+            case HudIconKind.Wall:
+                Box(new Vector2(4, 4), new Vector2(20, 10));
+                Line(new Vector2(4, 14.5f), new Vector2(20, 14.5f));
+                Line(new Vector2(4, 20), new Vector2(20, 20));
+                Line(new Vector2(8, 14.5f), new Vector2(8, 20));
+                Line(new Vector2(16, 14.5f), new Vector2(16, 20));
+                break;
+            case HudIconKind.Mix:
+                Box(new Vector2(4, 4), new Vector2(11, 11));
+                Box(new Vector2(13, 13), new Vector2(20, 20));
+                Line(new Vector2(15, 4.5f), new Vector2(19.5f, 9));
+                Line(new Vector2(19.5f, 4.5f), new Vector2(15, 9));
+                Line(new Vector2(4.5f, 19.5f), new Vector2(10, 14));
+                break;
+            case HudIconKind.Sew:
+                Box(new Vector2(3, 6), new Vector2(9, 18));
+                Box(new Vector2(15, 6), new Vector2(21, 18));
+                Line(new Vector2(10.5f, 10), new Vector2(13.5f, 10));
+                Line(new Vector2(10.5f, 14), new Vector2(13.5f, 14));
+                break;
+            case HudIconKind.Pen:
+                Path(new Vector2(4.5f, 19.5f), new Vector2(5.3f, 15), new Vector2(16.5f, 3.8f), new Vector2(20.2f, 7.5f), new Vector2(9, 18.7f), new Vector2(4.5f, 19.5f));
+                break;
+            case HudIconKind.Fold:
+                Line(new Vector2(5, 12), new Vector2(19, 12));
+                break;
+            case HudIconKind.Unfold:
+                Box(new Vector2(5, 7), new Vector2(19, 17));
                 break;
         }
     }

@@ -1,5 +1,6 @@
 using System.Globalization;
 using System.Numerics;
+using Content.Server._LuaM.Mapping.Lab;
 using Robust.Shared.Map;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
@@ -27,11 +28,11 @@ public sealed partial class MapperGuardSystem
         ["loadgrid"] = (guard, _, args) => guard.FreshMap(args, 0) || guard.FrozenMap(args, 0),
         ["loadgridclean"] = (guard, _, args) => guard.FreshMap(args, 0) || guard.FrozenMap(args, 0),
         ["rmmap"] = (guard, _, args) => guard.FrozenMap(args, 0),
-        ["savemap"] = (guard, _, args) => guard.FrozenMap(args, 0) && Writable(args, 1),
+        ["savemap"] = (guard, session, args) => guard.FrozenMap(args, 0) && guard.Writable(session, args, 1),
         ["setambientlight"] = (guard, _, args) => guard.FrozenMap(args, 0),
         ["toggleautosave"] = (guard, _, args) => guard.FrozenMap(args, 0),
         ["rmgrid"] = (guard, _, args) => guard.FrozenEntity(args, 0),
-        ["savegrid"] = (guard, _, args) => guard.FrozenEntity(args, 0) && Writable(args, 1),
+        ["savegrid"] = (guard, session, args) => guard.FrozenEntity(args, 0) && guard.Writable(session, args, 1),
         ["tpgrid"] = (guard, _, args) => guard.FrozenEntity(args, 0) && (args.Count < 4 || guard.FrozenMap(args, 3)),
         ["gridtc"] = (guard, _, args) => guard.FrozenEntity(args, 0),
         ["rename"] = (guard, _, args) => guard.FrozenEntity(args, 0),
@@ -121,12 +122,15 @@ public sealed partial class MapperGuardSystem
         return index < args.Count && int.TryParse(args[index], out var id) ? new MapId(id) : null;
     }
 
-    private static bool Writable(List<string> args, int index)
+    private bool Writable(ICommonSession session, List<string> args, int index)
     {
         if (index >= args.Count)
             return false;
 
         var path = new ResPath(args[index]).ToRootedPath().Clean();
-        return path.Extension == "yml" && !path.TryRelativeTo(GridKeepSystem.Folder, out _);
+        return path.Extension == "yml" &&
+               !path.TryRelativeTo(GridKeepSystem.Folder, out _) &&
+               !path.TryRelativeTo(MapLabSystem.Folder, out _) &&
+               (!_resources.UserData.Exists(path) || path.TryRelativeTo(new ResPath($"/{session.Name}"), out _));
     }
 }

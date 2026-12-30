@@ -1,4 +1,4 @@
-using Content.Server.Administration.UI;
+using Content.Server._LuaM.Administration.RoleAccess; // LuaM
 using Content.Server.EUI;
 using Content.Shared.Administration;
 using Robust.Shared.Console;
@@ -22,7 +22,7 @@ namespace Content.Server.Administration.Commands
             }
 
             var eui = IoCManager.Resolve<EuiManager>();
-            var ui = new PermissionsEui();
+            var ui = new RoleAccessEui(); // LuaM
             eui.OpenEui(ui, player);
         }
     }

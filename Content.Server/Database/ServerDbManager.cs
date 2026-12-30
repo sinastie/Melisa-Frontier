@@ -4,6 +4,7 @@ using System.Net;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._LuaM.Administration.RoleAccess; // LuaM
 using Content.Server.Administration.Logs;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;
@@ -198,6 +199,7 @@ namespace Content.Server.Database
             ImmutableTypedHwid? hwId);
         Task<PlayerRecord?> GetPlayerRecordByUserName(string userName, CancellationToken cancel = default);
         Task<PlayerRecord?> GetPlayerRecordByUserId(NetUserId userId, CancellationToken cancel = default);
+        Task<List<PlayerSummary>> GetPlayerSummariesAsync(string tracker, CancellationToken cancel = default); // LuaM
         #endregion
 
         #region Connection Logs
@@ -692,6 +694,14 @@ namespace Content.Server.Database
             DbReadOpsMetric.Inc();
             return RunDbCommand(() => _db.GetPlayerRecordByUserId(userId, cancel));
         }
+
+        // LuaM-start
+        public Task<List<PlayerSummary>> GetPlayerSummariesAsync(string tracker, CancellationToken cancel = default)
+        {
+            DbReadOpsMetric.Inc();
+            return RunDbCommand(() => _db.GetPlayerSummariesAsync(tracker, cancel));
+        }
+        // LuaM-end
 
         public Task<int> AddConnectionLogAsync(
             NetUserId userId,

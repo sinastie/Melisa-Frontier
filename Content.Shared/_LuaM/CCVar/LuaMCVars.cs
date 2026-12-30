@@ -195,6 +195,12 @@ public sealed class LuaMCVars
     public static readonly CVarDef<int> GridKeepCopies =
         CVarDef.Create("luam.grid_keep_copies", 20, CVar.SERVERONLY);
 
+    public static readonly CVarDef<string> Founders =
+        CVarDef.Create("luam.founders", "nastepie,KoC9I4Ok", CVar.SERVERONLY);
+
+    public static readonly CVarDef<int> MapLabVersions =
+        CVarDef.Create("luam.map_lab_versions", 20, CVar.SERVERONLY);
+
     public static readonly CVarDef<bool> UnstableLight =
         CVarDef.Create("luam.unstable_light", true, CVar.SERVERONLY);
 

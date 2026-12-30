@@ -6,6 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
+using Content.Server._LuaM.Administration.RoleAccess; // LuaM
 using Content.Server._Mono.Company;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
@@ -748,6 +749,27 @@ namespace Content.Server.Database
 
             return record == null ? null : MakePlayerRecord(record);
         }
+
+        // LuaM-start
+        public async Task<List<PlayerSummary>> GetPlayerSummariesAsync(string tracker, CancellationToken cancel)
+        {
+            await using var db = await GetDb(cancel);
+
+            var times = await db.DbContext.PlayTime
+                .Where(time => time.Tracker == tracker)
+                .ToDictionaryAsync(time => time.PlayerId, time => time.TimeSpent, cancel);
+            var players = await db.DbContext.Player
+                .Select(player => new { player.UserId, player.LastSeenUserName, player.FirstSeenTime, player.LastSeenTime })
+                .ToListAsync(cancel);
+
+            return players.Select(player => new PlayerSummary(
+                new NetUserId(player.UserId),
+                player.LastSeenUserName,
+                NormalizeDatabaseTime(player.FirstSeenTime),
+                NormalizeDatabaseTime(player.LastSeenTime),
+                times.GetValueOrDefault(player.UserId))).ToList();
+        }
+        // LuaM-end
 
         protected async Task<bool> PlayerRecordExists(DbGuard db, NetUserId userId)
         {

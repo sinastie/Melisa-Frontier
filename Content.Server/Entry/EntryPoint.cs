@@ -1,4 +1,5 @@
 using Content.Server._LuaM.Mapping; // LuaM
+using Content.Server._LuaM.Mapping.Lab; // LuaM
 using Content.Server._Mono.Company; // Mono
 using Content.Server._Mono.MonoCoins; // Mono
 using Content.Server._NF.Auth;
@@ -222,6 +223,9 @@ namespace Content.Server.Entry
 
             if (_sysMan != null && _sysMan.TryGetEntitySystem<GridKeepSystem>(out var kept)) // LuaM
                 kept.Freeze(); // LuaM
+
+            if (_sysMan != null && _sysMan.TryGetEntitySystem<MapLabSystem>(out var lab)) // LuaM
+                lab.Freeze(); // LuaM
         }
 
         private static void LoadConfigPresets(IConfigurationManager cfg, IResourceManager res, ISawmill sawmill)

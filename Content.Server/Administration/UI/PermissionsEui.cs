@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using System.Threading.Tasks;
+using Content.Server._LuaM.Administration.RoleAccess; // LuaM
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
 using Content.Server.EUI;
@@ -146,7 +147,7 @@ namespace Content.Server.Administration.UI
                 return;
             }
 
-            if (!CanTouchRank(rank))
+            if (!CanTouchRank(rank) || await Founders.Hold(_db, rr.Id)) // LuaM
             {
                 _sawmill.Warning($"{Player} tried to remove higher-ranked admin rank {rank.Name}");
                 return;
@@ -165,7 +166,8 @@ namespace Content.Server.Administration.UI
                 return;
             }
 
-            if (!CanTouchRank(rank))
+            var lost = AdminFlagsHelper.NamesToFlags(rank.Flags.Select(f => f.Flag)) & ~ur.Flags; // LuaM
+            if (!CanTouchRank(rank) || lost != 0 && await Founders.Hold(_db, ur.Id)) // LuaM
             {
                 _sawmill.Warning($"{Player} tried to update higher-ranked admin rank {rank.Name}");
                 return;
@@ -219,7 +221,7 @@ namespace Content.Server.Administration.UI
                 return;
             }
 
-            if (!CanTouchAdmin(admin))
+            if (!CanTouchAdmin(admin) || await Founders.Has(_db, ra.UserId)) // LuaM
             {
                 _sawmill.Warning($"{Player} tried to remove higher-ranked admin {ra.UserId.ToString()}");
                 return;
@@ -250,7 +252,7 @@ namespace Content.Server.Administration.UI
                 return;
             }
 
-            if (!CanTouchAdmin(admin))
+            if (!CanTouchAdmin(admin) || await Founders.Has(_db, ua.UserId)) // LuaM
             {
                 _sawmill.Warning($"{Player} tried to modify higher-ranked admin {ua.UserId.ToString()}");
                 return;
