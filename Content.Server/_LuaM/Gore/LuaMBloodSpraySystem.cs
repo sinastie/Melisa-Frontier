@@ -1,4 +1,5 @@
 using Content.Server.Body.Components;
+using Content.Server.Body.Systems;
 using Content.Shared._LuaM.Gore;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Damage;
@@ -21,7 +22,9 @@ public sealed partial class LuaMBloodSpraySystem : EntitySystem
     private const float MaxHit = 1.1f;
     private const float ArterySlash = 8f;
     private const float ArteryChance = 0.25f;
-    private const int BurstBudget = 3;
+    private const float ArteryBlood = 0.35f;
+    private const float DryPower = 0.3f;
+    private const int BurstBudget = 2;
     private static readonly TimeSpan BurstWindow = TimeSpan.FromSeconds(1.5);
 
     [Dependency] private IGameTiming _timing = default!;
@@ -49,14 +52,19 @@ public sealed partial class LuaMBloodSpraySystem : EntitySystem
         var piercing = Damage(delta, "Piercing");
         var blunt = Damage(delta, "Blunt") * BluntShare;
         var wounding = slash + piercing + blunt;
-        if (wounding < MinWounding || !HasBlood(body) || !TakeBurst(body))
+        if (wounding < MinWounding)
+            return;
+
+        var blood = GetBloodShare(body);
+        if (blood <= 0f || !TakeBurst(body))
             return;
 
         var through = args.Origin != null && piercing > slash + blunt;
         var power = through
             ? PierceFloor + PierceScale * MathF.Min(1f, wounding / PierceFull)
             : Math.Clamp(wounding / HitFull, MinHit, MaxHit);
-        var artery = slash >= ArterySlash && _random.Prob(ArteryChance);
+        power *= DryPower + (1f - DryPower) * blood;
+        var artery = slash >= ArterySlash && blood > ArteryBlood && _random.Prob(ArteryChance);
         RaiseNetworkEvent(
             new LuaMBloodSprayEvent(GetNetEntity(ent), GetHitAngle(body, args.Origin), power, through, artery, bloodstream.BloodReagent),
             Filter.Pvs(ent, entityManager: EntityManager));
@@ -67,7 +75,7 @@ public sealed partial class LuaMBloodSpraySystem : EntitySystem
         return delta.DamageDict.TryGetValue(type, out var value) && value > FixedPoint2.Zero ? value.Float() : 0f;
     }
 
-    // -- Автоматический огонь не превращает тело в фонтан: не больше трёх брызг за полторы секунды
+    // -- Автоматический огонь не превращает тело в фонтан: не больше двух брызг за полторы секунды
     private bool TakeBurst(EntityUid body)
     {
         var now = _timing.CurTime;
@@ -90,10 +98,11 @@ public sealed partial class LuaMBloodSpraySystem : EntitySystem
         return true;
     }
 
-    private bool HasBlood(Entity<BloodstreamComponent> body)
+    private float GetBloodShare(Entity<BloodstreamComponent> body)
     {
         return _solutions.ResolveSolution(body.Owner, body.Comp.BloodSolutionName, ref body.Comp.BloodSolution, out var solution)
-            && solution.Volume > FixedPoint2.Zero;
+            ? BloodstreamSystem.GetVisibleShare(solution.Volume)
+            : 0f;
     }
 
     // -- Линия удара: от нападающего к телу; если её нет — случайное направление

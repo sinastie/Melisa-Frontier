@@ -26,4 +26,7 @@ public sealed partial class LiquidLookPrototype : IPrototype
 
     [DataField]
     public float Drying;
+
+    [DataField]
+    public bool Blood;
 }

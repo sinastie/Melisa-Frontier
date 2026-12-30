@@ -139,7 +139,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             if (bloodstream.BleedAmount > 0)
             {
                 // Blood is removed from the bloodstream at a 1-1 rate with the bleed amount
-                TryModifyBloodLevel(uid, (-bloodstream.BleedAmount), bloodstream);
+                TryModifyBloodLevel(uid, (_mobStateSystem.IsDead(uid) ? -bloodstream.BleedAmount * DeadBleedShare : -bloodstream.BleedAmount), bloodstream); // LuaM: the heart no longer pushes blood out of a corpse
                 // Bleed rate is reduced by the bleed reduction amount in the bloodstream component.
                 TryModifyBleedAmount(uid, -bloodstream.BleedReductionAmount * (bloodRecovery?.BleedReductionMultiplier ?? 1f), bloodstream); // LuaM: trait multiplier
             }
@@ -178,11 +178,19 @@ public sealed partial class BloodstreamSystem : EntitySystem
     }
 
     // LuaM-start
+    private const float DeadBleedShare = 0.5f;
+    private const float SpillShare = 0.5f;
+    private const float HumanBlood = 300f;
+
+    public static float GetVisibleShare(FixedPoint2 blood)
+    {
+        return Math.Clamp(blood.Float() / HumanBlood, 0f, 1f);
+    }
+
     private void UpdateBleedingVisuals(EntityUid uid, BloodstreamComponent bloodstream)
     {
-        var amount = MathF.Ceiling(bloodstream.BleedAmount * 4f) / 4f;
-        if (bloodstream.BloodSolution is { } blood && blood.Comp.Solution.Volume <= FixedPoint2.Zero)
-            amount = 0f;
+        var share = bloodstream.BloodSolution is { } blood ? GetVisibleShare(blood.Comp.Solution.Volume) : 1f;
+        var amount = MathF.Ceiling(bloodstream.BleedAmount * share * 4f) / 4f;
 
         if (!TryComp<LuaMBleedingComponent>(uid, out var visuals))
         {
@@ -470,6 +478,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
         if (!_solutionContainerSystem.ResolveSolution(uid, component.BloodTemporarySolutionName, ref component.TemporarySolution, out var tempSolution))
             return true;
 
+        newSol.ScaleSolution(SpillShare); // LuaM: clothes and skin keep the rest
         tempSolution.AddSolution(newSol, _prototypeManager);
 
         if (tempSolution.Volume > component.BleedPuddleThreshold)
@@ -528,6 +537,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
         {
             tempSol.MaxVolume += bloodSolution.MaxVolume;
             tempSol.AddSolution(bloodSolution, _prototypeManager);
+            tempSol.ScaleSolution(SpillShare); // LuaM
             _solutionContainerSystem.RemoveAllSolution(component.BloodSolution.Value);
         }
 

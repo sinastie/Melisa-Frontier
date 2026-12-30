@@ -6,7 +6,7 @@
   components:
   - type: GuideHelp
     guides:
-    - Bank
+    - LuaMEnergyCells
   - type: Transform
     anchored: true
   - type: Battery
@@ -42,7 +42,7 @@
   components:
   - type: GuideHelp
     guides:
-    - Bank
+    - LuaMEnergyCells
   - type: ItemSlots
     slots:
       cell:

@@ -34,18 +34,37 @@ public sealed class LiquidBatch
 
     public void Add(Vector2 from, Vector2 to, Vector2 uvFrom, Vector2 uvTo, Vector2 data, Color color)
     {
-        if (_quads >= MaxQuads)
+        if (!TryReserve(out var start))
             return;
-
-        var start = _quads * 4;
-        if (start + 4 > _vertices.Length)
-            Array.Resize(ref _vertices, _vertices.Length * 2);
 
         _vertices[start] = Vertex(from, uvFrom, data, color);
         _vertices[start + 1] = Vertex(new Vector2(to.X, from.Y), new Vector2(uvTo.X, uvFrom.Y), data, color);
         _vertices[start + 2] = Vertex(to, uvTo, data, color);
         _vertices[start + 3] = Vertex(new Vector2(from.X, to.Y), new Vector2(uvFrom.X, uvTo.Y), data, color);
+    }
+
+    public void AddBand(Vector2 from, Vector2 fromSide, Vector2 to, Vector2 toSide, Vector2 along, float edge, Vector2 data, Color color)
+    {
+        if (!TryReserve(out var start))
+            return;
+
+        _vertices[start] = Vertex(from - fromSide, new Vector2(along.X, -edge), data, color);
+        _vertices[start + 1] = Vertex(to - toSide, new Vector2(along.Y, -edge), data, color);
+        _vertices[start + 2] = Vertex(to + toSide, new Vector2(along.Y, edge), data, color);
+        _vertices[start + 3] = Vertex(from + fromSide, new Vector2(along.X, edge), data, color);
+    }
+
+    private bool TryReserve(out int start)
+    {
+        start = _quads * 4;
+        if (_quads >= MaxQuads)
+            return false;
+
+        if (start + 4 > _vertices.Length)
+            Array.Resize(ref _vertices, _vertices.Length * 2);
+
         _quads++;
+        return true;
     }
 
     public void Draw(DrawingHandleWorld handle, Texture texture)

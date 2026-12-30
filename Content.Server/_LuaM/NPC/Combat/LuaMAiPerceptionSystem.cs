@@ -19,7 +19,7 @@ public sealed partial class LuaMAiPerceptionSystem : EntitySystem
 
     private readonly List<(EntityUid Uid, float Distance)> _candidates = new(CandidateLimit);
 
-    public EntityUid? FindVisibleHostile(Entity<LuaMAiComponent> ent, float range, EntityUid? preferred)
+    public EntityUid? FindVisibleHostile(Entity<LuaMAiComponent> ent, float range, EntityUid? preferred, bool ruthless = false)
     {
         var observer = ent.Owner;
         var grid = Transform(observer).GridUid;
@@ -30,7 +30,7 @@ public sealed partial class LuaMAiPerceptionSystem : EntitySystem
         {
             if (_candidates.Count >= CandidateLimit)
                 break;
-            if (target == observer || TerminatingOrDeleted(target) || !_mobs.IsAlive(target) || _containers.IsEntityInContainer(target))
+            if (target == observer || TerminatingOrDeleted(target) || !(ruthless ? !_mobs.IsDead(target) : _mobs.IsAlive(target)) || _containers.IsEntityInContainer(target))
                 continue;
 
             var position = _transform.GetMapCoordinates(target);

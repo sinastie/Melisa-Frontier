@@ -60,6 +60,7 @@ public sealed partial class LiquidSystem : EntitySystem
     private float _range = ViewRange;
     private float _calm;
     private float _share = 1f;
+    private float _blood = 1f;
     private float _nextSweep;
     private uint _frame;
 
@@ -79,6 +80,7 @@ public sealed partial class LiquidSystem : EntitySystem
         SubscribeLocalEvent<PuddleComponent, ComponentShutdown>(OnPuddleShutdown);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypesReloaded);
         Subs.CVar(_cfg, LuaMCVars.BloodEffects, _ => UpdateShare());
+        Subs.CVar(_cfg, LuaMCVars.BloodAmount, _ => UpdateShare());
         Subs.CVar(_cfg, CCVars.ParticleQuality, _ => UpdateShare());
         UpdateShare();
         LoadLooks();
@@ -109,6 +111,10 @@ public sealed partial class LiquidSystem : EntitySystem
     {
         var quality = Math.Clamp(_cfg.GetCVar(CCVars.ParticleQuality), 0, ParticleShare.Length - 1);
         _share = _cfg.GetCVar(LuaMCVars.BloodEffects) ? ParticleShare[quality] : 0f;
+        _blood = Math.Clamp(_cfg.GetCVar(LuaMCVars.BloodAmount), 0f, 2f);
+        if (_blood <= 0f)
+            HideBlood();
+
         if (_share > 0f)
             return;
 
@@ -119,6 +125,29 @@ public sealed partial class LiquidSystem : EntitySystem
         _bleeders.Clear();
         for (var i = _stains.Count - 1; i >= 0; i--)
             RemoveStain(i);
+    }
+
+    private void HideBlood()
+    {
+        _arteries.Clear();
+        _bleeders.Clear();
+        _drops.RemoveAll(static drop => drop.Material.Blood);
+        foreach (var walker in _walkers.Values)
+        {
+            if (walker.Soaked.Blood)
+                walker.Wet = 0f;
+        }
+
+        for (var i = _stains.Count - 1; i >= 0; i--)
+        {
+            if (_stains[i].Material.Blood)
+                RemoveStain(i);
+        }
+    }
+
+    private float AmountOf(in LiquidMaterial material)
+    {
+        return material.Blood ? _blood : 1f;
     }
 
     private void OnPrototypesReloaded(PrototypesReloadedEventArgs args)
@@ -277,7 +306,7 @@ public sealed partial class LiquidSystem : EntitySystem
         var color = known ? prototype!.SubstanceColor : Color.White;
         if (_looks.TryGetValue(reagent, out var look))
         {
-            material = new LiquidMaterial(Rgb(look.Color ?? color), look.Density, look.Film, look.Fizz, look.Drying);
+            material = new LiquidMaterial(Rgb(look.Color ?? color), look.Density, look.Film, look.Fizz, look.Drying, look.Blood);
         }
         else
         {
@@ -296,6 +325,7 @@ public sealed partial class LiquidSystem : EntitySystem
         var total = 0f;
         var color = Vector3.Zero;
         var traits = Vector4.Zero;
+        var blood = 0f;
         if (_solutions.TryGetSolution(uid, pool.Solution, out _, out var solution))
         {
             foreach (var (reagent, quantity) in solution.Contents)
@@ -308,6 +338,9 @@ public sealed partial class LiquidSystem : EntitySystem
                 color += material.Color * amount;
                 traits += new Vector4(material.Density, material.Film, material.Fizz, material.Drying) * amount;
                 total += amount;
+                if (material.Blood)
+                    blood += amount;
+
                 count++;
             }
         }
@@ -317,11 +350,13 @@ public sealed partial class LiquidSystem : EntitySystem
         {
             pool.NextLook = Clock + LookInterval;
             pool.Material = new LiquidMaterial(Rgb(pool.Fallback), 2.5f, 0f, 0f, 0.7f);
+            pool.Blood = 0f;
             return;
         }
 
         traits /= total;
-        pool.Material = new LiquidMaterial(color / total, traits.X, traits.Y, traits.Z, traits.W);
+        pool.Blood = blood / total;
+        pool.Material = new LiquidMaterial(color / total, traits.X, traits.Y, traits.Z, traits.W, pool.Blood > 0.5f);
     }
 
     private static Vector3 Rgb(Color color)

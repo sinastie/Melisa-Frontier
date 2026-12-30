@@ -47,7 +47,7 @@
   components:
   - type: GuideHelp
     guides:
-    - Bank
+    - LuaMEnergyCells
   - type: Flatpack
     entity: LuaMEnergyConverterIndustrial
   - type: StaticPrice

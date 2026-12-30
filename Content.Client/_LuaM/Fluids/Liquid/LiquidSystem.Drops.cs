@@ -23,10 +23,13 @@ public sealed partial class LiquidSystem
     private const float StandRaise = 0.25f;
     private const float FineDrop = 0.02f;
 
+    private static readonly Vector2i[] Sides = [new(1, 0), new(0, 1), new(-1, 0), new(0, -1)];
+
     private readonly List<LiquidDrop> _drops = new();
     private readonly List<LiquidStain> _stains = new();
     private readonly Stack<LiquidStain> _spare = new();
     private readonly List<LiquidRipple> _ripples = new();
+    private uint _serial;
     private readonly List<LiquidArtery> _arteries = new();
 
     public List<LiquidDrop> Drops => _drops;
@@ -35,10 +38,10 @@ public sealed partial class LiquidSystem
 
     private void OnSpray(LuaMBloodSprayEvent args)
     {
-        if (_share <= 0f || !TryGetEntity(args.Target, out var target))
+        if (_share <= 0f || _blood <= 0f || !TryGetEntity(args.Target, out var target))
             return;
 
-        var material = MaterialOf(args.Reagent);
+        var material = MaterialOf(args.Reagent) with { Blood = true };
         if (!TrySource(target.Value, material, out var source))
             return;
 
@@ -103,7 +106,7 @@ public sealed partial class LiquidSystem
 
     private void Jet(in LiquidSource source, float heading, float power, float count, float size)
     {
-        var drops = Math.Max(1, (int) MathF.Round(count * _share));
+        var drops = Math.Max(1, (int) MathF.Round(count * _share * AmountOf(source.Material)));
         var start = Direction(heading) * 0.05f;
         var lift = Between(0.7f, 1.3f);
         for (var i = 0; i < drops; i++)
@@ -119,6 +122,11 @@ public sealed partial class LiquidSystem
             Toss(source, Vector2.Zero, Direction(heading + Between(-0.45f, 0.45f)) * (power * Between(0.25f, 0.95f)),
                 Between(0.18f, 0.28f), Between(0.4f, 1.4f), Between(0.012f, 0.018f));
         }
+    }
+
+    private int Count(in LiquidSource source, int min, int max)
+    {
+        return (int) MathF.Round(_random.Next(min, max) * AmountOf(source.Material));
     }
 
     private float Speck(float force)
@@ -138,7 +146,7 @@ public sealed partial class LiquidSystem
                 Speck(heavy));
         }
 
-        for (var i = _random.Next(2, 5); i > 0; i--)
+        for (var i = Count(source, 2, 5); i > 0; i--)
         {
             Toss(source, Jitter(0.08f), Direction(Between(0f, MathF.Tau)) * Between(0.1f, 0.5f),
                 Between(0.15f, 0.35f), 0f, Between(0.03f, 0.045f));
@@ -147,14 +155,14 @@ public sealed partial class LiquidSystem
         if (heavy < 0.6f)
             return;
 
-        for (var i = _random.Next(2, 5); i > 0; i--)
+        for (var i = Count(source, 2, 5); i > 0; i--)
         {
             Toss(source, Vector2.Zero, Direction(heading + Between(-1.3f, 1.3f)) * Between(0.6f, 1.6f),
                 Between(0.18f, 0.3f), Between(1.2f, 2.2f), Between(0.055f, 0.075f));
         }
 
         var spot = source.Position + Jitter(0.12f);
-        if (IsFloor(source.Frame, spot))
+        if (IsFloor(source.Frame, spot) && _random.Prob(MathF.Min(1f, AmountOf(source.Material))))
         {
             Splat(Mark(source.Frame, spot, Direction(Between(0f, MathF.Tau)), source.Material, Between(1.1f, 1.9f)),
                 Between(0.08f, 0.13f) * (0.6f + 0.4f * heavy), _random.Next(4, 8));
@@ -163,7 +171,7 @@ public sealed partial class LiquidSystem
 
     private void Pierce(in LiquidSource source, float heading, float power)
     {
-        for (var i = _random.Next(6, 10); i > 0; i--)
+        for (var i = Count(source, 4, 8); i > 0; i--)
         {
             Jet(source, heading + (Between(-1f, 1f) + Between(-1f, 1f)) * 0.28f,
                 Between(3.4f, 8.2f) * power, Between(8f, 13f), Between(0.026f, 0.042f));
@@ -172,13 +180,13 @@ public sealed partial class LiquidSystem
         for (var i = 0; i < 2; i++)
             Jet(source, heading + MathF.PI + Between(-1.1f, 1.1f), Between(1f, 2f) * power, 4f, Between(0.024f, 0.03f));
 
-        for (var i = _random.Next(4, 8); i > 0; i--)
+        for (var i = Count(source, 4, 8); i > 0; i--)
         {
             Toss(source, Vector2.Zero, Direction(heading + Between(-0.7f, 0.7f)) * (Between(1f, 4f) * power),
                 Between(0.3f, 0.45f), Between(1.4f, 2.6f), Between(0.055f, 0.085f));
         }
 
-        for (var i = (int) MathF.Round(46f * _share); i > 0; i--)
+        for (var i = (int) MathF.Round(30f * MathF.Min(1f, power) * _share * AmountOf(source.Material)); i > 0; i--)
         {
             Toss(source, Vector2.Zero,
                 Direction(heading + (Between(-1f, 1f) + Between(-1f, 1f)) * 0.45f) * (Between(1f, 8f) * power),
@@ -187,7 +195,7 @@ public sealed partial class LiquidSystem
 
         var forward = Direction(heading);
         var spot = source.Position + forward * 0.14f;
-        if (IsFloor(source.Frame, spot))
+        if (IsFloor(source.Frame, spot) && _random.Prob(MathF.Min(1f, AmountOf(source.Material))))
         {
             Splat(Mark(source.Frame, spot, forward, source.Material, Between(1.1f, 1.9f)),
                 Between(0.12f, 0.17f) * power, 7);
@@ -196,7 +204,7 @@ public sealed partial class LiquidSystem
 
     private void Splash(in LiquidSource source, float volume)
     {
-        for (var i = (int) MathF.Round(MathF.Min(24f, 4f + volume * 20f) * _share); i > 0; i--)
+        for (var i = (int) MathF.Round(MathF.Min(24f, 4f + volume * 20f) * _share * AmountOf(source.Material)); i > 0; i--)
         {
             Toss(source, Vector2.Zero, Direction(Between(0f, MathF.Tau)) * Between(0.4f, 2.2f),
                 Between(0.05f, 0.15f), Between(0.5f, 1.6f), Between(0.014f, 0.04f));
@@ -274,14 +282,14 @@ public sealed partial class LiquidSystem
 
     private void Hit(in LiquidDrop drop)
     {
-        var speed = drop.Velocity.Length();
-        var inward = speed > 0.001f ? drop.Velocity / speed : Vector2.Zero;
         var up = UpIn(drop.Frame);
-        var spot = drop.Position + inward * Between(0.02f, 0.34f) + up * MathF.Min(0.3f, drop.Height * 0.35f);
+        var spot = FindFace(drop.Frame, drop.Position, out var face);
         var stain = Mark(drop.Frame, spot, new Vector2(up.Y, -up.X), drop.Material, Between(1.6f, 2.6f));
         var size = drop.Size;
         stain.Wall = true;
-        stain.Down = -up;
+        stain.Face = face;
+        stain.Depth = Between(0.02f, 0.34f);
+        stain.Lift = MathF.Min(0.3f, drop.Height * 0.35f);
         if (size < FineDrop)
         {
             stain.Add(0f, 0f, size * 1.3f);
@@ -297,6 +305,25 @@ public sealed partial class LiquidSystem
             stain.AddDrip(Between(-size, size), Between(0.12f, 0.62f) * MathF.Pow(size / 0.03f, 0.8f),
                 Between(0.25f, 0.9f), size * Between(0.5f, 0.72f));
         }
+    }
+
+    private Vector2 FindFace(EntityUid frame, Vector2 position, out Vector2 face)
+    {
+        var tile = position.Floored();
+        var offset = position - Center(tile);
+        var nearest = float.MaxValue;
+        face = Vector2.Zero;
+        foreach (var side in Sides)
+        {
+            var gap = 0.5f - Vector2.Dot(offset, side);
+            if (gap >= nearest || CellAt(frame, tile + side) == LiquidCell.Solid)
+                continue;
+
+            nearest = gap;
+            face = side;
+        }
+
+        return face == Vector2.Zero ? position : position + face * nearest;
     }
 
     private void Land(in LiquidDrop drop, Vector2i tile)
@@ -320,7 +347,7 @@ public sealed partial class LiquidSystem
         var stain = Mark(drop.Frame, drop.Position, axis, drop.Material, Between(1.1f, 1.9f));
         if (speed > 2f && _random.Prob(0.62f))
         {
-            Smear(stain, Between(0.14f, 0.3f) * (1f + speed * 0.04f), drop.Size * 0.8f);
+            Smear(stain, Between(0.14f, 0.3f) * (1f + speed * 0.04f), drop.Size * 0.8f, 1f);
             return;
         }
 
@@ -330,14 +357,20 @@ public sealed partial class LiquidSystem
             stain.Add(Between(-size, size) * 1.4f, Between(-size, size) * 1.4f, size * Between(0.35f, 0.6f));
     }
 
-    private void Smear(LiquidStain stain, float length, float width)
+    private void Smear(LiquidStain stain, float length, float width, float ink)
     {
-        var count = _random.Next(7, 11);
-        var phase = Between(0f, MathF.Tau);
+        const int count = 5;
+        var heading = MathF.Atan2(stain.Axis.Y, stain.Axis.X);
+        var curve = Between(-0.35f, 0.35f);
+        var along = Between(0f, 90f);
+        var spot = stain.Position - stain.Axis * (length * 0.3f);
         for (var i = 0; i < count; i++)
         {
             var part = i / (count - 1f);
-            stain.Add(length * (part - 0.3f), MathF.Sin(part * 3f + phase) * width * 0.3f, width * (1f - 0.62f * part));
+            var forward = Direction(heading + curve * (part - 0.5f));
+            stain.AddStroke(new LiquidStroke(spot, new Vector2(-forward.Y, forward.X),
+                width * 1.5f * (i == 0 ? 0.55f : 1f - 0.75f * part), ink * (1f - 0.55f * part), along + length * part));
+            spot += forward * (length / (count - 1f));
         }
     }
 
@@ -373,7 +406,9 @@ public sealed partial class LiquidSystem
         stain.Frame = frame;
         stain.Position = position;
         stain.Axis = axis;
-        stain.Down = Vector2.Zero;
+        stain.Face = Vector2.Zero;
+        stain.Depth = 0f;
+        stain.Lift = 0f;
         stain.Material = material;
         stain.Age = 0f;
         stain.Life = life;
@@ -383,6 +418,8 @@ public sealed partial class LiquidSystem
         stain.Track = false;
         stain.Count = 0;
         stain.DripCount = 0;
+        stain.StrokeCount = 0;
+        stain.Serial = ++_serial;
         _stains.Add(stain);
         return stain;
     }
@@ -408,6 +445,7 @@ public sealed partial class LiquidSystem
 
     private void RemoveStain(int index)
     {
+        _stains[index].Serial = 0;
         _spare.Push(_stains[index]);
         _stains.RemoveSwap(index);
     }

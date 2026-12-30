@@ -37,6 +37,8 @@ public sealed partial class LuaMAiNavigationSystem : EntitySystem
     private const float WaypointReach = 0.18f;
     private const float DoorReach = 1.5f;
     private const float StuckSeconds = 3f;
+    private const float BodyRadius = 0.3f;
+    private const float ClearStep = 0.4f;
     private const int MaxRepaths = 3;
     private const int SearchBudget = 1536;
     private const int SearchSlice = 192;
@@ -80,7 +82,7 @@ public sealed partial class LuaMAiNavigationSystem : EntitySystem
         var here = LocalPosition(grid, uid);
         var skills = Skills(uid, ai);
         if (_routes.TryGetValue(uid, out var previous) && previous.Grid == grid && previous.Map == map &&
-            previous.Skills == skills && previous.Goal == destination && MathHelper.CloseTo(previous.Reach, reach) &&
+            !previous.Free && previous.Skills == skills && previous.Goal == destination && MathHelper.CloseTo(previous.Reach, reach) &&
             previous.State != LuaMAiNavigationState.Blocked &&
             (previous.State != LuaMAiNavigationState.Arrived || Vector2.DistanceSquared(here, destination) <= reach * reach))
             return;
@@ -102,6 +104,70 @@ public sealed partial class LuaMAiNavigationSystem : EntitySystem
         else
             QueuePath(uid, route);
         Input(uid, route);
+    }
+
+    public void Lead(EntityUid uid, EntityUid grid, Vector2 heading)
+    {
+        if (!TryComp<LuaMAiComponent>(uid, out var ai) || Transform(grid).MapUid is not { } map || !ValidContext(uid, grid, map))
+        {
+            Stop(uid);
+            return;
+        }
+
+        if (!_routes.TryGetValue(uid, out var route) || !route.Free || route.Grid != grid || route.Map != map)
+        {
+            route = new Route
+            {
+                Grid = grid,
+                Map = map,
+                Skills = Skills(uid, ai),
+                Free = true,
+                SpriteMoving = route?.SpriteMoving ?? false,
+            };
+            _routes[uid] = route;
+        }
+
+        route.Direction = heading;
+    }
+
+    public bool IsClear(Entity<MapGridComponent> grid, Vector2 from, Vector2 to)
+    {
+        var delta = to - from;
+        var length = delta.Length();
+        if (length < 0.01f)
+            return true;
+
+        var along = delta / length;
+        var side = new Vector2(-along.Y, along.X) * BodyRadius;
+        for (var gone = ClearStep; ; gone += ClearStep)
+        {
+            var point = from + along * MathF.Min(gone, length);
+            if (!IsPassable(grid, point + side) || !IsPassable(grid, point - side))
+                return false;
+
+            if (gone >= length)
+                return true;
+        }
+    }
+
+    private bool IsPassable(Entity<MapGridComponent> grid, Vector2 position)
+    {
+        var tile = GetTile(grid, grid.Comp, Cell(grid, grid.Comp, position));
+        if (!tile.Walkable)
+            return false;
+
+        foreach (var door in tile.Doors)
+        {
+            if (!TerminatingOrDeleted(door) && TryComp<DoorComponent>(door, out var state) && !IsOpen(state))
+                return false;
+        }
+
+        return true;
+    }
+
+    public Vector2 CellCenter(Entity<MapGridComponent> grid, Vector2 position)
+    {
+        return Center(grid, grid.Comp, Cell(grid, grid.Comp, position));
     }
 
     public void Stop(EntityUid uid)
@@ -225,6 +291,9 @@ public sealed partial class LuaMAiNavigationSystem : EntitySystem
 
     private void Steer(EntityUid uid, Route route)
     {
+        if (route.Free)
+            return;
+
         var heading = route.Direction;
         route.Direction = Vector2.Zero;
         if (route.State != LuaMAiNavigationState.Moving || !TryComp<MapGridComponent>(route.Grid, out var grid))

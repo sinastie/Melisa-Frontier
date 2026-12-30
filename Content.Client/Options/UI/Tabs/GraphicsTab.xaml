@@ -65,6 +65,7 @@
                 <CheckBox Name="BloodEffectsCheckBox"
                           Text="{Loc 'ui-options-luam-blood-effects'}"
                           ToolTip="{Loc 'ui-options-luam-blood-effects-tooltip'}" />
+                <ui:OptionSlider Name="BloodAmountSlider" Title="{Loc 'ui-options-luam-blood-amount'}" />
                 <CheckBox Name="LaserEffectsCheckBox"
                           Text="{Loc 'ui-options-luam-laser-effects'}"
                           ToolTip="{Loc 'ui-options-luam-laser-effects-tooltip'}" />

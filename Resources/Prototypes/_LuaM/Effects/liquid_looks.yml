@@ -4,12 +4,14 @@
   color: "#9A0D0D"
   density: 5
   drying: 1
+  blood: true
 
 - type: liquidLook
   id: LuaMLiquidAlienBlood
   reagents: [ AmmoniaBlood, AriralBlood, DemonBlood, GoblinBlood, ZombieBlood, Ichor, Sap ]
   density: 5
   drying: 1
+  blood: true
 
 - type: liquidLook
   id: LuaMLiquidHemolymph
@@ -17,12 +19,14 @@
   color: "#2F6FB8"
   density: 3.4
   drying: 1
+  blood: true
 
 - type: liquidLook
   id: LuaMLiquidInsectBlood
   reagents: [ InsectBlood ]
   density: 3.4
   drying: 1
+  blood: true
 
 - type: liquidLook
   id: LuaMLiquidSlime
@@ -30,6 +34,7 @@
   color: "#4FA83A"
   density: 2.6
   drying: 1
+  blood: true
 
 - type: liquidLook
   id: LuaMLiquidWater

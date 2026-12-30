@@ -26,7 +26,7 @@ highp float seam(highp vec2 p) {
 highp vec2 bend(highp vec2 p, highp float wall) {
     return p
         + (vec2(blastNoise(p * 1.25 + 11.0), blastNoise(p * 1.25 + 57.0)) - 0.5) * 0.26 * (1.0 - wall)
-        + (vec2(blastNoise(p * 3.1 + 7.0), blastNoise(p * 3.1 + 41.0)) - 0.5) * 0.085
+        + (vec2(blastNoise(p * 3.1 + 7.0), blastNoise(p * 3.1 + 41.0)) - 0.5) * 0.12
         + (vec2(blastNoise(p * 9.0 + 3.0), blastNoise(p * 9.0 + 19.0)) - 0.5) * 0.035;
 }
 

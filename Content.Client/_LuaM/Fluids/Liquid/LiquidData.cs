@@ -10,7 +10,7 @@ public enum LiquidCell : byte
     Solid,
 }
 
-public readonly record struct LiquidMaterial(Vector3 Color, float Density, float Film, float Fizz, float Drying);
+public readonly record struct LiquidMaterial(Vector3 Color, float Density, float Film, float Fizz, float Drying, bool Blood = false);
 
 public readonly record struct LiquidSpot(EntityUid Frame, Vector2i Tile);
 
@@ -29,6 +29,8 @@ public struct LiquidDrop
     public float Adrift;
     public LiquidMaterial Material;
 }
+
+public readonly record struct LiquidStroke(Vector2 Position, Vector2 Normal, float Width, float Ink, float Along);
 
 public struct LiquidRipple
 {
@@ -53,7 +55,9 @@ public sealed class LiquidStain
     public EntityUid Frame;
     public Vector2 Position;
     public Vector2 Axis;
-    public Vector2 Down;
+    public Vector2 Face;
+    public float Depth;
+    public float Lift;
     public LiquidMaterial Material;
     public float Age;
     public float Life;
@@ -65,6 +69,9 @@ public sealed class LiquidStain
     public int Count;
     public Vector4[] Drips = new Vector4[2];
     public int DripCount;
+    public LiquidStroke[] Strokes = Array.Empty<LiquidStroke>();
+    public int StrokeCount;
+    public uint Serial;
 
     public void Add(float x, float y, float size)
     {
@@ -72,6 +79,14 @@ public sealed class LiquidStain
             Array.Resize(ref Blobs, Count * 2);
 
         Blobs[Count++] = new Vector3(x, y, size);
+    }
+
+    public void AddStroke(in LiquidStroke stroke)
+    {
+        if (StrokeCount == Strokes.Length)
+            Array.Resize(ref Strokes, Math.Max(6, StrokeCount * 2));
+
+        Strokes[StrokeCount++] = stroke;
     }
 
     public void AddDrip(float side, float length, float speed, float size)
@@ -83,7 +98,8 @@ public sealed class LiquidStain
 
 public sealed class LiquidPool
 {
-    public const int LobeCount = 7;
+    public const int LobeCount = 9;
+    public const int BeadCount = 5;
 
     public EntityUid Frame;
     public Vector2i Tile;
@@ -100,11 +116,13 @@ public sealed class LiquidPool
     public Color Fallback;
     public float NextLook;
     public int Reagents;
+    public float Blood;
     public uint Seed;
     public bool Placed;
     public bool Active;
     public bool Gone;
-    public readonly Vector3[] Lobes = new Vector3[LobeCount];
+    public readonly Vector4[] Lobes = new Vector4[LobeCount];
+    public readonly Vector4[] Beads = new Vector4[BeadCount];
 }
 
 public sealed class LiquidWalker
@@ -118,8 +136,13 @@ public sealed class LiquidWalker
     public float NextDrip;
     public float NextBeat;
     public float Heading;
-    public float Flow = 0.6f;
+    public float Along;
+    public float Run;
+    public float Idle;
+    public uint Seed;
+    public Vector2 Normal;
+    public LiquidStain? Trail;
+    public uint TrailSerial;
     public bool Left;
     public uint Seen;
-    public readonly Vector2[] Lanes = new Vector2[3];
 }

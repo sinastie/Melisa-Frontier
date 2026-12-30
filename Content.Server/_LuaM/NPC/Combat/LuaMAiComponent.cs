@@ -9,6 +9,9 @@ public sealed partial class LuaMAiComponent : Component
     [DataField]
     public bool CanOpenDoors = true;
 
+    [DataField]
+    public bool Wild;
+
     [ViewVariables]
     public bool Controlled;
 

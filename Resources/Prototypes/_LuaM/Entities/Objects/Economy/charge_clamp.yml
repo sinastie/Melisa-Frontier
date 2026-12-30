@@ -6,7 +6,7 @@
   components:
   - type: GuideHelp
     guides:
-    - Bank
+    - LuaMEnergyCells
   - type: ChargeClamp
   - type: Sprite
     sprite: _LuaM/Objects/Economy/charge_clamp.rsi

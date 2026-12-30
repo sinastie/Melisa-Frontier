@@ -123,6 +123,9 @@ public sealed class LuaMCVars
     public static readonly CVarDef<bool> BloodEffects =
         CVarDef.Create("luam.blood_effects", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 
+    public static readonly CVarDef<float> BloodAmount =
+        CVarDef.Create("luam.blood_amount", 1f, CVar.ARCHIVE | CVar.CLIENTONLY);
+
     public static readonly CVarDef<bool> LaserEffects =
         CVarDef.Create("luam.laser_effects", true, CVar.ARCHIVE | CVar.CLIENTONLY);
 

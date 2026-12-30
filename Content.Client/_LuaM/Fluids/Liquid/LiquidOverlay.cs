@@ -20,13 +20,18 @@ public abstract class LiquidOverlay : Overlay
     private const float PaintInterval = 1f / 30f;
     private const float KeepTime = 5f;
     private const float Reach = 1.74f;
-    private const float FloorBend = 0.19f;
+    private const float FloorBend = 0.21f;
     private const float WallBend = 0.06f;
     private const float WetLimit = 0.5f;
     private const float ClockLoop = 900f;
     private const int SizeStep = 64;
     private const int MaxSize = 2048;
     private const int Margin = 1;
+    private const float PoolCore = 0.84f;
+    private const float BandReach = 1.45f;
+    private const float BandEdge = 1.25f;
+    private const float InkSteps = 62f;
+    private const float InkPack = 256f;
     private const byte Touched = 1;
     private const byte Soaked = 2;
 
@@ -324,10 +329,11 @@ public abstract class LiquidOverlay : Overlay
 
     private void AddStain(LiquidStain stain)
     {
-        if (stain.Position.X < _region.Left - 1f
-            || stain.Position.Y < _region.Bottom - 1f
-            || stain.Position.X > _region.Right + 1f
-            || stain.Position.Y > _region.Top + 1f)
+        var margin = stain.StrokeCount > 0 ? 2f : 1f;
+        if (stain.Position.X < _region.Left - margin
+            || stain.Position.Y < _region.Bottom - margin
+            || stain.Position.X > _region.Right + margin
+            || stain.Position.Y > _region.Top + margin)
             return;
 
         var material = stain.Material;
@@ -337,24 +343,40 @@ public abstract class LiquidOverlay : Overlay
         var dry = MathF.Min(1f, stain.Age * 1.5f) * material.Drying;
         var density = material.Density * (1f - stain.Faint) * (stain.Wall ? 0.8f : 1f);
         var axis = stain.Axis;
+        var origin = stain.Position;
+        var down = Vector2.Zero;
+        var open = 1f;
+        if (stain.Wall)
+        {
+            down = -_system.UpIn(stain.Frame);
+            open = Math.Clamp(1f + Vector2.Dot(stain.Face, down) * 1.6f, 0f, 1f);
+            origin -= stain.Face * (stain.Depth * (0.2f + 0.8f * open)) + down * (stain.Lift * open);
+        }
+
         for (var i = 0; i < stain.Count; i++)
         {
             var blob = stain.Blobs[i];
             var offset = new Vector2(blob.X * axis.X - blob.Y * axis.Y, blob.X * axis.Y + blob.Y * axis.X) * spread;
-            AddBlob(stain.Position + offset, blob.Z * keep * Reach, material, dry, density, Touched);
+            AddBlob(origin + offset, blob.Z * keep * Reach, material, dry, density, Touched);
         }
 
-        var side = new Vector2(-stain.Down.Y, stain.Down.X);
+        for (var i = 1; i < stain.StrokeCount; i++)
+            AddBand(stain.Strokes[i - 1], stain.Strokes[i], keep, material, dry, density);
+
+        if (open < 0.05f)
+            return;
+
+        var side = new Vector2(-down.Y, down.X);
         for (var i = 0; i < stain.DripCount; i++)
         {
             var drip = stain.Drips[i];
-            var length = drip.Y * (1f - MathF.Exp(-stain.Time * drip.Z * 0.6f));
+            var length = drip.Y * open * (1f - MathF.Exp(-stain.Time * drip.Z * 0.6f));
             var count = Math.Max(1, (int) MathF.Ceiling(length / (drip.W * 0.8f)));
             for (var j = 1; j <= count; j++)
             {
                 var part = j / (float) count;
                 var radius = drip.W * (j == count ? 1.15f : 0.62f + 0.25f * (1f - part));
-                AddBlob(stain.Position + side * (drip.X + MathF.Sin(j * 1.7f + drip.X * 99f) * 0.004f) + stain.Down * (length * part),
+                AddBlob(origin + side * (drip.X + MathF.Sin(j * 1.7f + drip.X * 99f) * 0.004f) + down * (length * part),
                     radius * keep * Reach, material, MathF.Min(1f, dry * 1.2f), density, Touched);
             }
         }
@@ -371,11 +393,22 @@ public abstract class LiquidOverlay : Overlay
         var material = pool.Material;
         var radius = pool.Radius;
         var mark = pool.Dry <= WetLimit ? (byte) (Touched | Soaked) : Touched;
-        AddBlob(pool.Position, radius * Reach, material, pool.Dry, material.Density, mark);
+        AddBlob(pool.Position, radius * PoolCore * Reach, material, pool.Dry, material.Density, mark);
         foreach (var lobe in pool.Lobes)
         {
-            AddBlob(pool.Position + new Vector2(lobe.X, lobe.Y) * radius, radius * lobe.Z * Reach,
+            var grown = Grown(pool.Shown, lobe.W);
+            AddBlob(pool.Position + new Vector2(lobe.X, lobe.Y) * (radius * grown), radius * lobe.Z * (0.45f + 0.55f * grown) * Reach,
                 material, pool.Dry, material.Density, mark);
+        }
+
+        foreach (var bead in pool.Beads)
+        {
+            var grown = Grown(pool.Shown, bead.W);
+            if (grown > 0f)
+            {
+                AddBlob(pool.Position + new Vector2(bead.X, bead.Y) * radius, bead.Z * grown * pool.Fade * Reach,
+                    material, pool.Dry, material.Density, mark);
+            }
         }
 
         for (var i = 0; i < Links.Length; i++)
@@ -419,18 +452,41 @@ public abstract class LiquidOverlay : Overlay
         }
     }
 
-    private void AddBlob(Vector2 spot, float radius, in LiquidMaterial material, float dry, float density, byte mark)
+    private static float Grown(float shown, float lag)
     {
-        if (radius < 0.004f)
+        var part = Math.Clamp((shown * 1.5f - lag) / 0.6f, 0f, 1f);
+        return part * part * (3f - 2f * part);
+    }
+
+    private void AddBand(in LiquidStroke from, in LiquidStroke to, float keep, in LiquidMaterial material, float dry, float density)
+    {
+        var ink = Math.Clamp((from.Ink + to.Ink) * 0.5f * keep, 0f, 1f);
+        if (ink < 0.03f)
             return;
 
-        var bend = _wall ? WallBend : FloorBend;
-        var left = Math.Max(_region.Left, (int) MathF.Floor(spot.X - radius - bend));
-        var bottom = Math.Max(_region.Bottom, (int) MathF.Floor(spot.Y - radius - bend));
-        var right = Math.Min(_region.Right - 1, (int) MathF.Floor(spot.X + radius + bend));
-        var top = Math.Min(_region.Top - 1, (int) MathF.Floor(spot.Y + radius + bend));
-        if (left > right || bottom > top)
+        var fromSide = from.Normal * (from.Width * BandReach);
+        var toSide = to.Normal * (to.Width * BandReach);
+        var low = Vector2.Min(Vector2.Min(from.Position - fromSide, from.Position + fromSide),
+            Vector2.Min(to.Position - toSide, to.Position + toSide));
+        var high = Vector2.Max(Vector2.Max(from.Position - fromSide, from.Position + fromSide),
+            Vector2.Max(to.Position - toSide, to.Position + toSide));
+        if (!Touch(low, high, Touched))
             return;
+
+        _blobs.AddBand(from.Position, fromSide, to.Position, toSide, new Vector2(from.Along, to.Along), BandEdge,
+            new Vector2(density * (0.28f + 0.72f * ink), Pack(material) + (1f + MathF.Round(ink * InkSteps)) * InkPack),
+            new Color(material.Color.X, material.Color.Y, material.Color.Z, dry));
+    }
+
+    private bool Touch(Vector2 low, Vector2 high, byte mark)
+    {
+        var bend = _wall ? WallBend : FloorBend;
+        var left = Math.Max(_region.Left, (int) MathF.Floor(low.X - bend));
+        var bottom = Math.Max(_region.Bottom, (int) MathF.Floor(low.Y - bend));
+        var right = Math.Min(_region.Right - 1, (int) MathF.Floor(high.X + bend));
+        var top = Math.Min(_region.Top - 1, (int) MathF.Floor(high.Y + bend));
+        if (left > right || bottom > top)
+            return false;
 
         for (var y = bottom; y <= top; y++)
         {
@@ -438,9 +494,24 @@ public abstract class LiquidOverlay : Overlay
                 _marks[(y - _region.Bottom) * _region.Width + x - _region.Left] |= mark;
         }
 
+        return true;
+    }
+
+    private static float Pack(in LiquidMaterial material)
+    {
+        return MathF.Floor(Math.Clamp(material.Film, 0f, 1f) * 100f) * 2f + Math.Clamp(material.Fizz, 0f, 1f) * 0.9f + 0.5f;
+    }
+
+    private void AddBlob(Vector2 spot, float radius, in LiquidMaterial material, float dry, float density, byte mark)
+    {
+        if (radius < 0.004f)
+            return;
+
         var half = new Vector2(radius, radius);
-        var pack = MathF.Floor(Math.Clamp(material.Film, 0f, 1f) * 100f) * 2f + Math.Clamp(material.Fizz, 0f, 1f) * 0.9f + 0.5f;
-        _blobs.Add(spot - half, spot + half, -Vector2.One, Vector2.One, new Vector2(density, pack),
+        if (!Touch(spot - half, spot + half, mark))
+            return;
+
+        _blobs.Add(spot - half, spot + half, -Vector2.One, Vector2.One, new Vector2(density, Pack(material)),
             new Color(material.Color.X, material.Color.Y, material.Color.Z, dry));
     }
 

@@ -79,8 +79,10 @@ public sealed partial class LuaMAiSystem : EntitySystem
             }
 
             var awake = Awake(uid);
-            if (awake && !ai.Controlled && now >= ai.YieldUntil)
+            if (awake && !ai.Controlled && !ai.Wild && now >= ai.YieldUntil)
                 TakeControl(uid, ai);
+            else if (!awake && ai.Controlled && ai.Wild)
+                Yield(uid, ai, TimeSpan.Zero);
             else if (!awake && ai.Controlled)
                 Release(uid, ai);
         }

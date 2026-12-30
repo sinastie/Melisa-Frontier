@@ -13,6 +13,7 @@ public sealed partial class LiquidSystem
     private const float FreshTime = 1f;
     private const float SourceReach = 1.1f;
     private const float Edge = 0.06f;
+    private const float SpreadRate = 0.9f;
 
     private readonly Dictionary<EntityUid, LiquidPool> _pools = new();
     private readonly Dictionary<LiquidSpot, LiquidPool> _spots = new();
@@ -34,9 +35,16 @@ public sealed partial class LiquidSystem
             var seed = pool.Seed;
             for (var i = 0; i < LiquidPool.LobeCount; i++)
             {
-                var angle = MathF.Tau * i / LiquidPool.LobeCount + (Noise(ref seed) - 0.5f) * 0.9f;
-                var offset = Direction(angle) * (0.5f + 0.5f * Noise(ref seed));
-                pool.Lobes[i] = new Vector3(offset, 0.3f + 0.34f * Noise(ref seed));
+                var angle = MathF.Tau * i / LiquidPool.LobeCount + (Noise(ref seed) - 0.5f) * 1.1f;
+                var far = MathF.Pow(Noise(ref seed), 1.6f);
+                pool.Lobes[i] = new Vector4(Direction(angle) * (0.35f + 0.85f * far), 0.52f - 0.26f * far + 0.12f * Noise(ref seed),
+                    0.55f * Noise(ref seed));
+            }
+
+            for (var i = 0; i < LiquidPool.BeadCount; i++)
+            {
+                pool.Beads[i] = new Vector4(Direction(MathF.Tau * Noise(ref seed)) * (1.12f + 0.4f * Noise(ref seed)),
+                    0.022f + 0.04f * Noise(ref seed), 0.2f + 0.7f * Noise(ref seed));
             }
 
             _pools[uid] = pool;
@@ -91,10 +99,11 @@ public sealed partial class LiquidSystem
         _spots.Clear();
         _dried.Clear();
         var blend = 1f - MathF.Exp(-2.4f * delta);
+        var spread = 1f - MathF.Exp(-SpreadRate * delta);
         foreach (var (uid, pool) in _pools)
         {
-            var target = pool.Gone ? 0f : MathF.Min(MaxShown, pool.Held);
-            pool.Shown += (target - pool.Shown) * blend;
+            var target = pool.Gone ? 0f : ShownOf(pool);
+            pool.Shown += (target - pool.Shown) * (target > pool.Shown ? spread : blend);
             if (pool.Gone && (pool.Shown < 0.01f || !pool.Active))
             {
                 _dried.Add(uid);
@@ -122,6 +131,11 @@ public sealed partial class LiquidSystem
 
         foreach (var uid in _dried)
             _pools.Remove(uid);
+    }
+
+    private float ShownOf(LiquidPool pool)
+    {
+        return MathF.Min(MaxShown, pool.Held * (1f + (_blood - 1f) * pool.Blood));
     }
 
     private void Dry(EntityUid uid, LiquidPool pool, float delta, float blend)
@@ -168,7 +182,7 @@ public sealed partial class LiquidSystem
         var fresh = _calm > FreshTime
             && xform.MapID == _map
             && Vector2.DistanceSquared(_transforms.GetWorldPosition(xform), _center) < FreshRange * FreshRange;
-        pool.Shown = fresh ? 0f : MathF.Min(MaxShown, pool.Held);
+        pool.Shown = fresh ? 0f : ShownOf(pool);
         if (fresh && pool.Volume > 0.4f && CellAt(grid, tile) == LiquidCell.Floor)
             Splash(new LiquidSource(grid, pool.Origin, Vector2.Zero, 0f, pool.Material), pool.Volume);
     }

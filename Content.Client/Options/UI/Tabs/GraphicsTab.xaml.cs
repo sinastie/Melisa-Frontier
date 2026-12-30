@@ -101,6 +101,7 @@ public sealed partial class GraphicsTab : Control
         Control.AddOptionCheckBox(LuaMCVars.PuddleReflections, PuddleReflectionsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.EntityShadows, EntityShadowsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.BloodEffects, BloodEffectsCheckBox);
+        Control.AddOptionPercentSlider(LuaMCVars.BloodAmount, BloodAmountSlider, max: 1.5f);
         Control.AddOptionCheckBox(LuaMCVars.LaserEffects, LaserEffectsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.ThrusterEffects, ThrusterEffectsCheckBox);
         Control.AddOptionCheckBox(LuaMCVars.HitFlash, HitFlashCheckBox);

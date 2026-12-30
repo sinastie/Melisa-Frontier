@@ -200,6 +200,7 @@ public sealed class GuideHub : BoxContainer, IDocumentTag
         ["ColossusFireControlServers"] = "GunneryServerLow",
         ["Bank"] = "ComputerBankATM",
         ["SafetyDepositBox"] = "SafetyDepositBoxMedium",
+        ["LuaMEnergyCells"] = "LuaMDeadStorage",
         ["CargoHauling"] = "CrateTradeSecureNormal",
         ["ColossusCourier"] = "DeliveryCourierPDA",
         ["LuaMContraband"] = "ContrabandPallet",

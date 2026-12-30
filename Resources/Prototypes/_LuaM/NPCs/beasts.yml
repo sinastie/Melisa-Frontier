@@ -1,0 +1,66 @@
+- type: beastMind
+  id: LuaMBeastPredator
+  tasks:
+  - SimpleHostileCompound
+  - XenoCompound
+  - DragonCarpCompound
+  pounce: 3.5
+  fleeAt: 0.6
+
+- type: beastMind
+  id: LuaMBeastChimera
+  tasks:
+  - ChimeraHostileCompound
+  ruthless: true
+  sight: 14
+  ring: 3.5
+  pack: 14
+  attackers: 3
+  bites: 4
+  pounce: 4.5
+  fleeAt: 0.7
+
+- type: beastMind
+  id: LuaMBeastBrawler
+  priority: 1
+  tasks:
+  - SimpleHostileCompound
+  kinds:
+  - MobHumanoidHostileBase
+  - MobExplorerBase
+  stalks: false
+  ring: 2.5
+  bites: 4
+  fleeAt: 0.6
+
+- type: beastMind
+  id: LuaMBeastBrute
+  priority: 1
+  tasks:
+  - SimpleHostileCompound
+  kinds:
+  - BaseMobFlesh
+  - BaseMobFleshSalvage
+  - BaseMobFleshExpeditions
+  - BaseMobAdultSlimes
+  - MobElementalBase
+  - MobMonolithicBase
+  - MobRogueSiliconBase
+  - SimpleArtifactMobBase
+  - MobArcIndShredder
+  stalks: false
+  attackers: 99
+  bites: 0
+
+- type: beastMind
+  id: LuaMBeastPlain
+  priority: 2
+  tasks:
+  - SimpleHostileCompound
+  kinds:
+  - BaseMobAsteroid
+  - MobBee
+  - MobTick
+  - MobGrenadePenguin
+  - ActionAnimateSpell
+  enabled: false

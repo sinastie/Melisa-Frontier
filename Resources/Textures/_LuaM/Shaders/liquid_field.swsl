@@ -5,18 +5,33 @@ varying highp vec4 tint;
 
 uniform highp float part;
 
+#include "/Textures/_LuaM/Shaders/blast_noise.swsl"
+
+highp float smear(highp vec2 p, highp float ink) {
+    highp float limit = 0.5 + 0.42 * blastNoise(vec2(p.x * 2.3, p.y > 0.0 ? 13.0 : 71.0));
+    highp float edge = 1.0 - smoothstep(limit, limit + 0.34, abs(p.y));
+    highp float grain = blastNoise(vec2(p.x * 0.7, p.y * 3.4 + blastNoise(vec2(p.x * 1.1, 5.0)) * 1.2 + 40.0)) * 0.55
+        + blastNoise(vec2(p.x * 2.1 + 31.0, p.y * 8.0 + 90.0)) * 0.45;
+    return edge * clamp(0.45 + (ink * 1.2 - grain) * 2.4, 0.0, 1.15);
+}
+
 void vertex() {
     tint = modulate;
     VERTEX = apply_mvp(VERTEX);
 }
 
 void fragment() {
+    highp float ink = floor(UV2.y / 256.0);
+    highp float pack = UV2.y - ink * 256.0;
     highp float k = max(0.0, 1.0 - dot(UV, UV));
     k *= k;
+    if (ink > 0.5) {
+        k = smear(UV, (ink - 1.0) / 62.0);
+    }
     highp vec3 value = vec3(1.0, tint.rg);
     if (part > 1.5) {
-        highp float film = floor(UV2.y * 0.5);
-        value = vec3(film * 0.01, (UV2.y - film * 2.0 - 0.5) / 0.9, 0.0);
+        highp float film = floor(pack * 0.5);
+        value = vec3(film * 0.01, (pack - film * 2.0 - 0.5) / 0.9, 0.0);
     } else if (part > 0.5) {
         value = vec3(tint.b, tint.a, UV2.x);
     }

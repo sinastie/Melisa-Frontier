@@ -28,6 +28,7 @@ public sealed partial class LuaMAiNavigationSystem
         public TimeSpan ProgressTime;
         public int Repaths;
         public bool Queued;
+        public bool Free;
         public bool SpriteMoving;
         public Search? Search;
         public DoAfterId? PryAttempt;
