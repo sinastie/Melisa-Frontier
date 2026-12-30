@@ -75,6 +75,7 @@
   parent:
   - MobPunkBase
   - MobHumanoidHostileAISimpleRanged
+  - LuaMHostileGunner # LuaM
   categories: [ HideSpawnMenu ]
   components:
   - type: MovementSpeedModifier
@@ -117,6 +118,7 @@
   parent:
   - MobPunkBase
   - MobHumanoidHostileAISimpleRanged
+  - LuaMHostileGunner # LuaM
   categories: [ HideSpawnMenu ]
   components:
   - type: MovementSpeedModifier
@@ -136,6 +138,9 @@
     availableModes:
     - FullAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+  - type: LuaMAiGun # LuaM
+    range: 6 # LuaM
+    near: 0 # LuaM
 
 ## Tier 3
 - type: entity
@@ -158,6 +163,7 @@
   parent:
   - MobPunkBase
   - MobHumanoidHostileAISimpleRanged
+  - LuaMHostileGunner # LuaM
   id: MobPunkGangerSmg
   categories: [ HideSpawnMenu ]
   components:
@@ -191,6 +197,7 @@
   - MobPunkBase
   - MobHumanoidHostileAISimpleRanged
   - NFMobBossRestrictions
+  - LuaMHostileGunner # LuaM
   name: punk gang leader
   description: It takes a formidable figure to lead a pack of street trash. These leaders usually wield scavenged SMGs and wear armor taken from unfortunate security forces. Usually high on meth and booze.
   categories: [ HideSpawnMenu ]

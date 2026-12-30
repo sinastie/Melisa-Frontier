@@ -1,0 +1,13 @@
+- type: entity
+  id: LuaMHostileGunner
+  abstract: true
+  components:
+  - type: LuaMAi
+  - type: LuaMAiCombat
+  - type: LuaMAiGun
+
+- type: startingGear
+  id: LuaMSpirateGear
+  parent: PirateGear
+  equipment:
+    gloves: ClothingHandsGlovesColorBlackPistol

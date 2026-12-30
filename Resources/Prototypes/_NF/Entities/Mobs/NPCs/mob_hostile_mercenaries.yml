@@ -120,7 +120,7 @@
 
 - type: entity
   name: mercenary soldier
-  parent: MobMercenaryBase
+  parent: [ MobMercenaryBase, LuaMHostileGunner ] # LuaM
   id: MobMercenarySoldierPistol
   description: Low-ranking soldiers armed with a variety of surplus weapons.
   categories: [ HideSpawnMenu ]
@@ -162,7 +162,7 @@
 
 - type: entity
   name: mercenary soldier
-  parent: MobMercenaryBase
+  parent: [ MobMercenaryBase, LuaMHostileGunner ] # LuaM
   id: MobMercenarySoldierNovalite # No mosin: novalite rifle now
   description: Low-ranking soldiers armed with a variety of surplus weapons.
   categories: [ HideSpawnMenu ]
@@ -253,7 +253,7 @@
 
 - type: entity
   name: mercenary breacher
-  parent: MobMercenaryBase
+  parent: [ MobMercenaryBase, LuaMHostileGunner ] # LuaM
   id: MobMercenarySoldierRevolver
   description: Shock troopers that specialize in using the element of surprise and swift, aggressive action to achieve their objectives.
   categories: [ HideSpawnMenu ]
@@ -299,7 +299,7 @@
 
 - type: entity
   name: mercenary breacher
-  parent: MobMercenaryBase
+  parent: [ MobMercenaryBase, LuaMHostileGunner ] # LuaM
   id: MobMercenaryBreacherShotgun
   description: Shock troopers that specialize in using the element of surprise and swift, aggressive action to achieve their objectives.
   categories: [ HideSpawnMenu ]
@@ -344,11 +344,14 @@
     availableModes:
     - SemiAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+  - type: LuaMAiGun # LuaM
+    range: 6 # LuaM
+    near: 0 # LuaM
 
 ## Tier 3
 - type: entity
   name: mercenary paramedic
-  parent: MobMercenaryBase
+  parent: [ MobMercenaryBase, LuaMHostileGunner ] # LuaM
   id: MobMercenarySpecialistMedic
   description: Experienced mercenaries, specialists are practised and proficient in combat or support roles, possibly both.
   categories: [ HideSpawnMenu ]
@@ -410,7 +413,7 @@
 
 - type: entity
   name: mercenary ranger
-  parent: MobMercenaryBase
+  parent: [ MobMercenaryBase, LuaMHostileGunner ] # LuaM
   id: MobMercenarySpecialistAssault
   categories: [ HideSpawnMenu ]
   components:
@@ -461,7 +464,7 @@
 ## Tier 4 - Boss
 - type: entity
   name: mercenary captain
-  parent: [ MobMercenaryBase, NFMobBossRestrictions ]
+  parent: [ MobMercenaryBase, NFMobBossRestrictions, LuaMHostileGunner ] # LuaM
   id: MobMercenaryCaptain
   description: The leaders of these bands of brigands, a mercenary captain is both cruel and lethally effective. Exercise caution.
   categories: [ HideSpawnMenu ]

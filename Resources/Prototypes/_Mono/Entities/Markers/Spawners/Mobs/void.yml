@@ -12,6 +12,7 @@
   - MobHumanoidHostileAISimpleRanged
   - NFMobRestrictions
   - MobHumanoidHostileBaseShade
+  - LuaMHostileGunner # LuaM
   id: MobVoidBase
   components:
   - type: HTN # LuaM: SimpleRangedHostileCompound > LuaMInnateRangedHostileCompound, no weapon pickup, a held gun replaced their own one

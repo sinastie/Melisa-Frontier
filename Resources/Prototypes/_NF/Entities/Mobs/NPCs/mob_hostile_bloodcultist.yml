@@ -39,6 +39,7 @@
   - MobBloodCultistBase
   - MobHumanoidHostileAISimpleRanged
   #- MobLaserReflect # Added to prevent laser abuse from players
+  - LuaMHostileGunner # LuaM
   id: MobBloodCultistPriest
   description: Enlightened by the whispers of The Void That Is, these individuals are initiated into secret rituals. They lead the blood harvest and perform rites, bringing the day when Nar'Sie rises ever closer.
   categories: [ HideSpawnMenu ]
@@ -73,6 +74,7 @@
   - MobBloodCultistBase
   - MobHumanoidHostileAISimpleRanged
   #- MobLaserReflect # Added to prevent laser abuse from players
+  - LuaMHostileGunner # LuaM
   id: MobBloodCultistJanitor
   description: The fate of blood cults on space stations hinges on the actions of a single individual - the station janitor. This humble worker serves as the primary line of defense against the presence of blood cults, but even the most resolute individuals can be swayed by corruption.
   categories: [ HideSpawnMenu ]
@@ -100,6 +102,8 @@
     rechargeCooldown: 12
     rechargeSound:
       path: /Audio/_NF/Effects/silence.ogg
+  - type: LuaMAiGun # LuaM
+    range: 8 # LuaM
 
 # Blood Cult Acolyte, melee mob armed with eldritch sword (16 slash)
 - type: entity
@@ -138,6 +142,7 @@
   parent:
   - MobBloodCultistBase
   - MobHumanoidHostileAISimpleRanged
+  - LuaMHostileGunner # LuaM
   id: MobBloodCultistZealotRanged
   description: Adorned in matching red robes symbolizing devotion to their dark deity, each member is eager to prove their loyalty in the most gruesome ways.
   categories: [ HideSpawnMenu ]
@@ -170,6 +175,7 @@
   parent:
   - MobBloodCultistBase
   - MobHumanoidHostileAISimpleRanged
+  - LuaMHostileGunner # LuaM
   id: MobBloodCultistCaster
   description: Adorned in matching red robes symbolizing devotion to their dark deity, each member is eager to prove their loyalty in the most gruesome ways.
   categories: [ HideSpawnMenu ]
