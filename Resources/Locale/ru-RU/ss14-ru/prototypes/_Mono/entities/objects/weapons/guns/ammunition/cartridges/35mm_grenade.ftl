@@ -1,4 +1,5 @@
 ent-Cartridge35mmGrenadeSAPHE = граната (35x53мм полубронебойно-фугасный)
+    .desc = Мощная фугасная граната. Годится, чтобы перекрыть проход, накрыть толпу или устроить диверсию. Держись подальше.
 ent-Base35mmGrenade = базовая граната 35x53мм
     .desc = { ent-BaseItem.desc }
 ent-Cartridge35mmGrenadeStinger = граната 35x53мм FL/ST

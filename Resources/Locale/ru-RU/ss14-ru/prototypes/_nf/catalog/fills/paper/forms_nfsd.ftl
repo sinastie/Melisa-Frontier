@@ -1,4 +1,5 @@
 ent-PaperWrittenNfsdWarrant = папка с формами Альянса
+    .desc = { ent-Paper.desc }
 ent-PaperWrittenNfsdContrabandAmnesty = папка с формами Альянса
     .desc = Папка с шаблонами документов Альянса.
 ent-PaperWrittenNfsdContrabandPermit = папка с формами Альянса

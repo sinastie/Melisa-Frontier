@@ -1,2 +1,2 @@
-ent-SalvageSpawnerScrapBrass75 = SalvageSpawnerScrapBrass75
+ent-SalvageSpawnerScrapBrass75 = { ent-SalvageSpawnerScrapCommon }
 ent-SalvageScrapSpawnerBrass = SalvageScrapSpawnerBrass

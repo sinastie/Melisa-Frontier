@@ -1,6 +1,6 @@
 ent-BaseWeaponLauncher = Дебаг-гранатомёт
     .desc = Дерзай — налетай, целься и стреляй.
-ent-WeaponLauncherChinaLake = GL-16 «China-Lake»
+ent-WeaponLauncherChinaLake = GL-16 "Чайна-Лейк"
     .desc = БЛУП
 ent-WeaponLauncherRocket = RPG-7 «Занавес»
     .desc = Древний ручной реактивный гранатомёт.

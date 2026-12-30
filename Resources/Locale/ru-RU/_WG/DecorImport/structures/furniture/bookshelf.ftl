@@ -1,4 +1,5 @@
 ﻿ent-BayBookcase = книжный шкаф
+    .desc = { ent-Dresser.desc }
 ent-GoonBookcase = книжный шкаф
     .desc = Деревянная мебель для хранения книг.
 ent-GoonBookcaseButton = книжный шкаф
@@ -10,5 +11,6 @@ ent-GoonBookcaseDirectionalFull = книжный шкаф
 ent-GoonDecorationBookcase = книжный шкаф
     .desc = Это книжный шкаф. Полный книг.
 ent-NebulaBookcaseFancy = книжный шкаф
+    .desc = { ent-Dresser.desc }
 ent-NebulaBookcaseCart = книжная тележка
     .desc = Передвижная тележка для перевозки книг.

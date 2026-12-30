@@ -19,6 +19,7 @@ ent-ADTBarbellChair = стул со штангой
 ent-ADTChairRich = богатый стул
     .desc = Это стул.
 ent-ChairApid = сиденье апидов
+    .desc = { ent-SeatBase.desc }
 ent-ChairFroggy = лягушачий стул
     .desc = Вожделенный лягушачий стул, любимец публики.
 ent-ChairLovey = милый стул

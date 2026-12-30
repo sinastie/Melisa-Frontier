@@ -5,5 +5,6 @@ ent-R300ShellHE = фугасный снаряд 320x752мм
     .ammo-loader-weight = 48 кг
 
 ent-R300BulletHE = фугасный снаряд 320x752мм
+    .desc = { ent-BaseBullet.desc }
 ent-MuzzleFlashEffectR300 = { "" }
     .desc = { "" }

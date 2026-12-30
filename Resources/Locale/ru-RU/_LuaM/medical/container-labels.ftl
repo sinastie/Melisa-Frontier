@@ -1,0 +1,14 @@
+container-label-bicaridine-10u = бикаридин 10u
+container-label-charcoal-10u = уголь 10u
+container-label-copper-10u = медь 10u
+container-label-dermaline-10u = дермалин 10u
+container-label-dexalin-10u = дексалин 10u
+container-label-dylovene-10u = диловен 10u
+container-label-hyronalin-10u = хироналин 10u
+container-label-iron-10u = железо 10u
+container-label-kelotane-10u = келотан 10u
+container-label-mannitol-10u = маннитол 10u
+container-label-mesotaxinide-15u = мезотаксинид 15u
+container-label-potassium-iodide-10u = йодид калия 10u
+container-label-radiation-treatment-blend = смесь от лучевой болезни
+container-label-tricordrazine-10u = трикордразин 10u

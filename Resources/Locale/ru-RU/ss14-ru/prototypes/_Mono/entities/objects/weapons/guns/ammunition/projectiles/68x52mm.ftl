@@ -1,6 +1,9 @@
 ent-Bullet68x52mmCaseless = пуля (6.8x52мм безгильзовая)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet68x52mmCaselessPractice = пуля (6.8x52mm безгильзовая учебный)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet68x52mmCaselessRubber = пуля (6.8x52mm безгильзовая травматическиий)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet68x52mmCaselessHP = пуля (6.8x52мм безгильзовая экспансивная)
     .desc = { ent-BaseBullet.desc }
 ent-Bullet68x52mmCaselessRIP = пуля (6.8x52мм безгильзовая RIP)

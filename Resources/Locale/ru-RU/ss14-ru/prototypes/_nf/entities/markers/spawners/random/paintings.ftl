@@ -1,1 +1,1 @@
-ent-RandomPaintingHalloween = RandomPaintingHalloween
+ent-RandomPaintingHalloween = { ent-RandomPainting }

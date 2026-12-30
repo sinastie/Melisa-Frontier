@@ -5,6 +5,7 @@ ent-120mmCartridgeAPHEDS = бронебойно-фугасный подкали�
     .ammo-loader-weight = 12 кг
 
 ent-120mmBulletAPHEDS = бронебойно-фугасный подкалиберный снаряд 100x650мм
+    .desc = { ent-BaseBullet.desc }
 ent-MuzzleFlashEffect120mmAK800 = { "" }
     .desc = { "" }
 ent-MuzzleFlashEffect120mmAK820 = { ent-MuzzleFlashEffect120mmAK800 }

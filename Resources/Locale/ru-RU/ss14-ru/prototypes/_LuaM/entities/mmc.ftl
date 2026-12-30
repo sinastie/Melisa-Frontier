@@ -1,8 +1,16 @@
 ent-Cartridge635x40mmCaselessPlasma = патрон (6.35x40мм безгильзовый плазменный)
+    .desc = { ent-BaseCartridge635x40mmCaseless.desc }
 ent-Cartridge635x40mmCaselessHP = патрон (6.35x40мм безгильзовый экспансивный)
+    .desc = { ent-BaseCartridge635x40mmCaseless.desc }
 ent-Cartridge635x40mmCaselessRIP = патрон (6.35x40мм безгильзовый RIP)
+    .desc = { ent-BaseCartridge635x40mmCaseless.desc }
 ent-Cartridge635x40mmCaselessAP = патрон (6.35x40мм безгильзовый бронебойный)
+    .desc = { ent-BaseCartridge635x40mmCaseless.desc }
 ent-Bullet635x40mmCaselessPlasma = пуля (6.35x40мм безгильзовая плазменная)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet635x40mmCaselessHP = пуля (6.35x40мм безгильзовая экспансивная)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet635x40mmCaselessRIP = пуля (6.35x40мм безгильзовая RIP)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet635x40mmCaselessPlasteelAP = пуля (6.35x40мм безгильзовая бронебойная)
+    .desc = { ent-BaseBullet.desc }

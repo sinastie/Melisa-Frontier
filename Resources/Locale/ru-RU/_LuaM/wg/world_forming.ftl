@@ -1,0 +1,9 @@
+wg-world-forming-stage-waiting = ожидание очереди
+wg-world-forming-stage-caverns = входы в пещеры
+wg-world-forming-stage-cities = города
+wg-world-forming-stage-sites = объекты
+wg-world-forming-stage-roads = дороги
+wg-world-forming-stage-wrecks = обломки и лагеря
+wg-world-forming-stage-terrain = рельеф
+wg-world-forming-stage-boundary = граница
+wg-world-forming-stage-wildlife = дикая живность

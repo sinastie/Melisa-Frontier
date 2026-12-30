@@ -23,17 +23,25 @@ ent-MobHorrorExpeditions = ужас аномальной плоти
 ent-MobMawExpeditions = пасть аномальной плоти
     .desc = Неподвижные чудовища, готовые выпрыгнуть на жертву. Они вгрызаются в плоть, не отпуская, пока их не уничтожат. Эти пасти выглядят так, будто созданы из кошмаров безумного генетика. Не суйте пальцы, если только не хотите добавить немного острых ощущений в свою жизнь...
 
-ent-MobFleshJaredOldExpeditionsNewborn = MobFleshJaredOldExpeditionsNewborn
-ent-MobFleshJaredExpeditionsNewborn = MobFleshJaredExpeditionsNewborn
-ent-MobFleshClampOldExpeditionsNewborn = MobFleshClampOldExpeditionsNewborn
-ent-MobFleshLoverExpeditionsNewborn = MobFleshLoverExpeditionsNewborn
-ent-MobFleshClampExpeditionsNewborn = MobFleshClampExpeditionsNewborn
+ent-MobFleshJaredOldExpeditionsNewborn = { ent-BaseMobFleshExpeditionsNewborn }
+    .desc = { ent-BaseMobFleshExpeditionsNewborn.desc }
+ent-MobFleshJaredExpeditionsNewborn = { ent-BaseMobFleshExpeditionsNewborn }
+    .desc = { ent-BaseMobFleshExpeditionsNewborn.desc }
+ent-MobFleshClampOldExpeditionsNewborn = { ent-BaseMobFleshExpeditionsNewborn }
+    .desc = { ent-BaseMobFleshExpeditionsNewborn.desc }
+ent-MobFleshLoverExpeditionsNewborn = { ent-BaseMobFleshExpeditionsNewborn }
+    .desc = { ent-BaseMobFleshExpeditionsNewborn.desc }
+ent-MobFleshClampExpeditionsNewborn = { ent-BaseMobFleshExpeditionsNewborn }
+    .desc = { ent-BaseMobFleshExpeditionsNewborn.desc }
 ent-BaseMobFleshExpeditionsNewborn = новорождённая аномальная плоть
     .desc = Этот новорождённый монстр облит околоплодной жидкостью; движения вялые, но целенаправленные; конечности слабые, но смертоносные.
 ent-BoneSpikeGun = костяной шип
     .desc = Выстреливает короткую очередь костяных шипов.
-ent-MobFleshGolemAltExpeditionsNewborn = MobFleshGolemAltExpeditionsNewborn
-ent-MobFleshGolemExpeditionsNewborn = MobFleshGolemExpeditionsNewborn
-ent-MobFleshGolemOldExpeditionsNewborn = MobFleshGolemOldExpeditionsNewborn
+ent-MobFleshGolemAltExpeditionsNewborn = { ent-BaseMobFleshExpeditionsNewborn }
+    .desc = { ent-BaseMobFleshExpeditionsNewborn.desc }
+ent-MobFleshGolemExpeditionsNewborn = { ent-BaseMobFleshExpeditionsNewborn }
+    .desc = { ent-BaseMobFleshExpeditionsNewborn.desc }
+ent-MobFleshGolemOldExpeditionsNewborn = { ent-BaseMobFleshExpeditionsNewborn }
+    .desc = { ent-BaseMobFleshExpeditionsNewborn.desc }
 ent-ActionBoneSpike = [color=yellow]Костяной шип[/color]
     .desc = Выстреливает короткую очередь отравленных костяных шипов. [color=yellow]Перезарядка 5 сек.[/color]

@@ -1,2 +1,2 @@
-﻿ent-SalvageSpawnerPlastitaniumCommon = SalvageSpawnerPlastitaniumCommon
+﻿ent-SalvageSpawnerPlastitaniumCommon = { ent-SalvageSpawnerScrapCommon }
 ent-SpawnerPlastitaniumCommon = пластитан, 1-3

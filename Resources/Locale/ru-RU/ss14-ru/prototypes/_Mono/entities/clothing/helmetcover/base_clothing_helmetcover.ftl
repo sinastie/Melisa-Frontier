@@ -1,3 +1,3 @@
 ent-ClothingHelmetCoverBase = ClothingHelmetCoverBase
-ent-ClothingHeadHelmetCoverBlock = Blocked
+ent-ClothingHeadHelmetCoverBlock = Занято
     .desc = Сюда ничего не поместится

@@ -272,5 +272,5 @@ ent-MailSecurityDonuts = { ent-BaseMail }
     .suffix = пончики
     .desc = { ent-BaseMail.desc }
 
-ent-MailNFRGBBGun = MailNFRGBBGun
-ent-MailCommandNFWristwatchGold = MailCommandNFWristwatchGold
+ent-MailNFRGBBGun = посылка с воздушной винтовкой
+ent-MailCommandNFWristwatchGold = посылка с золотыми часами

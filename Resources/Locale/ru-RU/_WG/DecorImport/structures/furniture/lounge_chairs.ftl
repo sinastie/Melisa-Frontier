@@ -1,10 +1,16 @@
 ﻿ent-ADTDeckChair = шезлонг
     .desc = Шезлонг, чтобы ровно загореть в свете ближайшей звезды.
 ent-ChairBeachLoungeBlue = лежак
+    .desc = { ent-SeatBase.desc }
 ent-ChairBeachLoungeBrown = лежак
+    .desc = { ent-SeatBase.desc }
 ent-ChairBeachLoungeGreen = лежак
+    .desc = { ent-SeatBase.desc }
 ent-ChairBeachLoungeOrange = лежак
+    .desc = { ent-SeatBase.desc }
 ent-ChairBeachLoungeRed = лежак
+    .desc = { ent-SeatBase.desc }
 ent-ChairBeachLoungeWhite = лежак
+    .desc = { ent-SeatBase.desc }
 ent-ChairBigLog = большое бревно
     .desc = Большое бревно. На нём можно сидеть или грызть его, если вы бобёр или какой-нибудь человек-термит.

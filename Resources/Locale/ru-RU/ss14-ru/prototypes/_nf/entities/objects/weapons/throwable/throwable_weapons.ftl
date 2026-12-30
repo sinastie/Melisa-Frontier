@@ -11,4 +11,5 @@ ent-DartAberrantFleshHorrorSpike = костяной шип
 ent-DartAberrantFleshHorrorSpikeCluster = костяной шип
     .desc = Осторожно: острее, чем кажется.
 
-ent-DartAberrantFleshHorrorSpikeSpread = DartAberrantFleshHorrorSpikeSpread
+ent-DartAberrantFleshHorrorSpikeSpread = { ent-DartAberrantFleshHorrorSpike }
+    .desc = { ent-ConjuredObject10.desc }

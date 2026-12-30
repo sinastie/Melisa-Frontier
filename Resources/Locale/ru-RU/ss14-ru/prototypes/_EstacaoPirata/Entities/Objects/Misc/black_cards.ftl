@@ -1,4 +1,5 @@
 ent-CardBoxBlack = { ent-CardBoxBase }
+    .desc = { ent-CardBoxBase.desc }
 ent-CardDeckBlack = { ent-CardDeckBase }
 ent-CardBase = { ent-CardHandBase }
 ent-CardSc2OfClubsBlack = { ent-CardBase }

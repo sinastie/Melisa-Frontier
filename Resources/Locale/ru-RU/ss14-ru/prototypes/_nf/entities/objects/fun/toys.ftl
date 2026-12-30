@@ -93,6 +93,7 @@ ent-PlushieTrystan = Плюшевая офисная вульпа
 
 ent-PlushieYarrMoth = плюшевая пиратская моль
     .desc = Коварный и в шикарном плаще. Стрекочет, когда сжимаешь!
-ent-RevolverCapGunFakeGrown = RevolverCapGunFakeGrown
+ent-RevolverCapGunFakeGrown = { ent-RevolverCapGunFake }
+    .desc = { ent-RevolverCapGunFake.desc }
 ent-PlushieMailVulp = плюшевый почтовый вульп
     .desc = Пахнет мятой и напоминает о непрочитанной почте. Проверьте почту!

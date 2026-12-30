@@ -3,6 +3,7 @@
   parent: BaseVessel
   name: NXL Farseer
   description: Popular pursuit shuttle from the past. Now is kinda outdated in manner of armor-gun ratings, loved by many mercenaries and expeditors. Though, still capable to strike quite hard.
+  locDescription: vessel-farseer-desc
   price: 135000
   category: Small
   group: Expedition

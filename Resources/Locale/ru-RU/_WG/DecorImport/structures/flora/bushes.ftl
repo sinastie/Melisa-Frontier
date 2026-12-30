@@ -9,3 +9,4 @@ ent-GoonShrubDead = засохший кустарник
 ent-GoonShrubSnow = кустарник
     .desc = Куст. Как ни старайтесь, не понять, настоящий он или нет.
 ent-CoyoteFloraChompPalmy1 = пальмовый куст
+    .desc = { ent-BaseTree.desc }

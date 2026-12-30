@@ -15,6 +15,7 @@ ent-CMBedrollComfyYellow = расстеленная удобная скатка
 ent-NebulaBedBedroll = скатка
     .desc = Толстый мягкий мешок, в который может забиться человек. Лучше, чем спать на земле.
 ent-GoonFakeobjectBedrolls = скатки
+    .desc = { ent-Bed.desc }
 ent-BayMattressDirty = грязный матрас
     .desc = Грязный вонючий матрас в телесных жидкостях. Лучше его не трогать.
 ent-CoyoteBedMattress = матрас

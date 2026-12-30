@@ -1,8 +1,12 @@
 ent-20mmBullet = пуля 14x97мм
+    .desc = { ent-BaseBullet.desc }
 ent-90mmBulletBase = снаряд
 ent-220mmBulletAPHE = бронебойно-фугасный снаряд 130x820мм
+    .desc = { ent-BaseBullet.desc }
 ent-255mmBulletAPHE = бронебойно-фугасный снаряд 203x940мм
+    .desc = { ent-BaseBullet.desc }
 ent-AdderBullet = картечь «Аддера»
+    .desc = { ent-BaseBullet.desc }
 ent-ShipRailgunProjectileSubnuclear = ядерная болванка M381 «Харон» 280мм 1,5 кт
     .desc = Когда джинн вылетел из бутылки, обратно его уже не загонишь, тархан.
 ent-20mmBulletBase = { ent-BaseBullet }

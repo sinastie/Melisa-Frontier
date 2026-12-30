@@ -3,6 +3,7 @@ using System.Linq;
 using Content.Server._LuaM.Mapping;
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
+using Content.Server.Mind;
 using Content.Shared._LuaM.Mapping.Lab;
 using Content.Shared.CCVar;
 using Robust.Shared.ContentPack;
@@ -42,7 +43,8 @@ public sealed class MapLabTest
         {
             server.CfgMan.SetCVar(CCVars.ConsoleLoginLocal, false);
             server.ResolveDependency<IAdminManager>().ReloadAdmin(player);
-            server.PlayerMan.SetAttachedEntity(player, entities.SpawnEntity("MobObserver", live.GridCoords));
+            var minds = server.System<MindSystem>();
+            minds.TransferTo(minds.CreateMind(player.UserId, player.Name), entities.SpawnEntity("MobObserver", live.GridCoords));
         });
         await pair.RunTicksSync(20);
 

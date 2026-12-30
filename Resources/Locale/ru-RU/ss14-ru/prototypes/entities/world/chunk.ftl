@@ -1,4 +1,2 @@
 ent-WorldChunk = чанк мира
-    .desc =
-        It's rude to stare.
-        It's also a bit odd you're looking at the abstract representation of the grid of reality.
+    .desc = Пялиться невежливо. И вообще странно, что ты смотришь на абстрактное представление сетки реальности.

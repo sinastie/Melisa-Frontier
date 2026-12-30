@@ -47,10 +47,15 @@ ent-MobRogueSiliconGuardian = Цитадель
 ent-MobRogueSiliconBoss = Мех One Star
     .desc = Автономный боевой мех, используемый для наступательных операций. Теперь он является элитной охраной Бешеного ИИ и оснащен ракетными установками. Проявите крайнюю осторожность.
 
-ent-MobRogueSiliconScrapThrustersRangedAsteroid = MobRogueSiliconScrapThrustersRangedAsteroid
+ent-MobRogueSiliconScrapThrustersRangedAsteroid = { ent-MobRogueSiliconScrapThrustersAsteroid }
+    .desc = { ent-MobRogueSiliconScrapBase.desc }
 ent-MobRogueSiliconScrapThrustersAsteroid = неисправный мусорный блок
+    .desc = { ent-MobRogueSiliconScrapBase.desc }
 ent-MobRogueSiliconScrapAsteroid = неисправный мусорный блок
+    .desc = { ent-MobRogueSiliconScrapBase.desc }
 ent-MobRogueSiliconScrapThreadsAsteroid = неисправный мусорный блок
+    .desc = { ent-MobRogueSiliconScrapBase.desc }
 ent-TeslaGunBulletRogueSilicon = молния тесла-пушки
+    .desc = { ent-BaseBullet.desc }
 ent-RogueSiliconT1LootLoadout = { "" }
     .desc = { "" }

@@ -1,2 +1,4 @@
-ent-ShuttleGunDusterNfsd = ShuttleGunDusterNfsd
-ent-ShuttleGunFriendshipNfsd = ShuttleGunFriendshipNfsd
+ent-ShuttleGunDusterNfsd = { ent-ShuttleGunDuster }
+    .desc = { ent-ShuttleGunDuster.desc }
+ent-ShuttleGunFriendshipNfsd = { ent-ShuttleGunFriendship }
+    .desc = { ent-ShuttleGunFriendship.desc }

@@ -1,1 +1,2 @@
-ent-WeaponCaseShortDocumentsFilled = WeaponCaseShortDocumentsFilled
+ent-WeaponCaseShortDocumentsFilled = { ent-WeaponCaseShortDocuments }
+    .desc = { ent-WeaponCaseShortDocuments.desc }

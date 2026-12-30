@@ -1,1 +1,1 @@
-ent-MonoPlanetmapOreSandRich = Soft
+ent-MonoPlanetmapOreSandRich = спавнер планетарной руды

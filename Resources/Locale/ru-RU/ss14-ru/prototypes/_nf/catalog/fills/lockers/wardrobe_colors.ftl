@@ -1,2 +1,3 @@
 ent-NFSalvageWardrobe = NFSalvageWardrobe
-ent-NFWardrobeMixedFilled = NFWardrobeMixedFilled
+ent-NFWardrobeMixedFilled = { ent-WardrobeMixed }
+    .desc = { ent-WardrobeMixed.desc }

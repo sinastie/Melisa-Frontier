@@ -21,26 +21,26 @@
 - type: ambientSpaceBiome
   id: BiomeFarReachesIV
   parallax: LuaMZoneSpaceDeep # LuaM
-  name: Outer Cloud IV
-  description: "Is it really worth it?"
+  name: "Внешнее облако IV" # LuaM: Outer Cloud IV
+  description: "Стоит ли оно того?" # LuaM: Is it really worth it?
 
 - type: ambientSpaceBiome
   id: BiomeFarReachesIII
   parallax: LuaMZoneSpaceDeep # LuaM
-  name: Outer Cloud III
-  description: "Things have learnt to walk that ought to crawl."
+  name: "Внешнее облако III" # LuaM: Outer Cloud III
+  description: "То, чему положено ползать, научилось ходить." # LuaM: Things have learnt to walk that ought to crawl.
 
 - type: ambientSpaceBiome
   id: BiomeFarReachesII
   parallax: LuaMZoneSpaceDeep # LuaM
-  name: Outer Cloud II
-  description: "There's nothing this far out anymore. Or that's what you would find yourself wishing."
+  name: "Внешнее облако II" # LuaM: Outer Cloud II
+  description: "Так далеко уже ничего нет. По крайней мере, тебе хочется в это верить." # LuaM: There's nothing this far out anymore. Or that's what you would find yourself wishing.
 
 - type: ambientSpaceBiome
   id: BiomeFarReachesI
   parallax: LuaMZoneSpaceDeep # LuaM
-  name: Outer Cloud I
-  description: "You feel like the asteroids are moving even while you aren't. Or watching you. Or both."
+  name: "Внешнее облако I" # LuaM: Outer Cloud I
+  description: "Кажется, что астероиды движутся, даже когда ты стоишь. Или следят за тобой. Или и то и другое." # LuaM: You feel like the asteroids are moving even while you aren't. Or watching you. Or both.
 
 #actual biomes
 - type: ambientSpaceBiome

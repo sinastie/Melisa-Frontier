@@ -26,4 +26,5 @@ ent-LockerStationRepresentative = шкафчик смотрящего Центр
     .desc = { ent-LockerBaseSecure.desc }
 
 ent-LockerMaterials = шкафчик с материалами
+    .desc = { ent-ClosetBase.desc }
 ent-NFLockerBaseSecure = шкафчик почтальона

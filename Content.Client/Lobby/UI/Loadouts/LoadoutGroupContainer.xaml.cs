@@ -97,6 +97,10 @@ public sealed partial class LoadoutGroupContainer : BoxContainer
                 var loadoutContainer = new LoadoutContainer(loadoutProto, !enabled, reason, _groupProto.PriceOf(loadProto)); // LuaM
                 loadoutContainer.Select.Pressed = pressed;
                 loadoutContainer.Text = string.IsNullOrEmpty(loadProto.Name) ? loadoutSystem.GetName(loadProto) : loadProto.Name; // Frontier: allow overriding loadout names
+                // LuaM-start
+                if (Loc.TryGetString($"loadout-name-{loadProto.ID}", out var localized))
+                    loadoutContainer.Text = localized;
+                // LuaM-end
 
                 loadoutContainer.Select.OnPressed += args =>
                 {

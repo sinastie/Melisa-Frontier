@@ -40,7 +40,7 @@
   - type: Sprite
     state: pill14
   - type: Label
-    currentLabel: mannitol 10u
+    currentLabel: container-label-mannitol-10u # LuaM
   - type: SolutionContainerManager
     solutions:
       food:
@@ -207,7 +207,7 @@
   id: OligArithMedicalVial
   components:
     - type: Label
-      currentLabel: radiation treatment blend
+      currentLabel: container-label-radiation-treatment-blend # LuaM
     - type: SolutionContainerManager
       solutions:
         beaker:
@@ -435,7 +435,7 @@
   id: OligArithMedicalVialBluespace
   components:
     - type: Label
-      currentLabel: radiation treatment blend
+      currentLabel: container-label-radiation-treatment-blend # LuaM
     - type: SolutionContainerManager
       solutions:
         beaker:

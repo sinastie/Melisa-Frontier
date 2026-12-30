@@ -7,3 +7,4 @@ ent-BulletBloodCultDarkBolt = кровавый снаряд
 
 ent-BloodCultLaser = BloodCultLaser
 ent-BulletEldritchHand = потусторонняя рука
+    .desc = { ent-BaseBullet.desc }

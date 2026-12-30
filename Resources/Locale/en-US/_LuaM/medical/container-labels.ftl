@@ -1,0 +1,14 @@
+container-label-bicaridine-10u = bicaridine 10u
+container-label-charcoal-10u = charcoal 10u
+container-label-copper-10u = copper 10u
+container-label-dermaline-10u = dermaline 10u
+container-label-dexalin-10u = dexalin 10u
+container-label-dylovene-10u = dylovene 10u
+container-label-hyronalin-10u = hyronalin 10u
+container-label-iron-10u = iron 10u
+container-label-kelotane-10u = kelotane 10u
+container-label-mannitol-10u = mannitol 10u
+container-label-mesotaxinide-15u = mesotaxinide 15u
+container-label-potassium-iodide-10u = potassium iodide 10u
+container-label-radiation-treatment-blend = radiation treatment blend
+container-label-tricordrazine-10u = tricordrazine 10u

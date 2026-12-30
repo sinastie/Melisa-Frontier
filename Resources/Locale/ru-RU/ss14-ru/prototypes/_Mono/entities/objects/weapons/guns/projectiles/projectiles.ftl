@@ -1,9 +1,14 @@
 ent-BulletEnergyGun45_magnum = заряд .45 магнум
 ent-HeavyPulse = тяжёлый импульсный заряд
+    .desc = { ent-BaseBullet.desc }
 ent-HeavyPulseExp = взрывной импульсный заряд
+    .desc = { ent-BaseBullet.desc }
 ent-BulletLaserSlug = энергетическая пуля
+    .desc = { ent-BaseBullet.desc }
 ent-BulletLaserPellet = энергия
+    .desc = { ent-BaseBullet.desc }
 ent-BulletLaserSpreadMono = энергия
+    .desc = { ent-BaseBullet.desc }
 ent-BulletMonolithicGestalt = заряд гештальта
     .desc = Ззз...ть?
 ent-BulletMonolithicGolomRanged = шип голума

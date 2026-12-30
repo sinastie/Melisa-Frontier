@@ -1,0 +1,9 @@
+wg-recipe-cinder-cap-soup = рецепт супа из пепельных шляпок
+wg-cave-firepod-swells = Огненный стручок раздувается и раскаляется добела!
+wg-cave-firepod-bursts = Огненный стручок взрывается вспышкой жара!
+wg-cave-ventpuff-puff = Отдушинный гриб выкашливает жёлтое облако!
+wg-flora-fireblossom-singe = Огнецвет опаляет вас!
+wg-flora-spitter-spit = Угольный цветок плюётся в вас горящим угольком!
+wg-flora-ashlung-puff = Пепельное лёгкое выпускает облако дыма!
+wg-recipe-ash-shroom-soup = рецепт супа из пепельных грибов
+wg-recipe-blossom-fizz = рецепт цветочной шипучки

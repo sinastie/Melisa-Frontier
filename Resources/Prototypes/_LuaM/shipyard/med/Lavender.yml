@@ -3,6 +3,7 @@
   parent: BaseVessel
   name: 22T Lavender
   description: Shuttle for long-range non-combatant operations, Lavender - is one of bestseller-shuttles by many medics!
+  locDescription: vessel-lavender-desc
   price: 112000
   category: Medium
   group: Medical

@@ -847,14 +847,20 @@ ent-NFWallAndesiteCobblebrickUraniumGolem = { ent-NFWallAndesiteCobblebrickUrani
 
 
 ent-NFWallSandstone = сверхуплотнённый лёд # special name
-ent-NFWallSnowCobblebrick = NFWallSnowCobblebrick
+    .desc = { ent-NFAsteroidWall.desc }
+ent-NFWallSnowCobblebrick = { ent-WallSnowCobblebrick }
+    .desc = { ent-NFAsteroidWall.desc }
 ent-NFWallAndesiteCobblebrick = Кладка из андезита
     .desc = Плотная рудная жила, богатая бананиумом. Чрезвычайно твёрдая.
-ent-NFWallNecropolis = NFWallNecropolis
+ent-NFWallNecropolis = { ent-WallNecropolis }
+    .desc = { ent-NFAsteroidWall.desc }
 ent-NFWallSandCobblebrick = Кладка из песка
     .desc = Плотная рудная жила, богатая бананиумом. Чрезвычайно твёрдая.
-ent-NFWallAsteroidCobblebrick = NFWallAsteroidCobblebrick
+ent-NFWallAsteroidCobblebrick = { ent-WallAsteroidCobblebrick }
+    .desc = { ent-NFAsteroidWall.desc }
 ent-NFWallChromiteCobblebrick = Кладка из хромита
     .desc = Плотная рудная жила, богатая бананиумом. Чрезвычайно твёрдая.
-ent-NFWallCobblebrick = NFWallCobblebrick
-ent-NFWallBasaltCobblebrick = NFWallBasaltCobblebrick
+ent-NFWallCobblebrick = { ent-WallCobblebrick }
+    .desc = { ent-NFAsteroidWall.desc }
+ent-NFWallBasaltCobblebrick = { ent-WallBasaltCobblebrick }
+    .desc = { ent-NFAsteroidWall.desc }

@@ -15,4 +15,6 @@ ent-PaperWrittenMedicalFormServiceInvoice = Счет за медицинские
     .desc = { ent-Paper.desc }
 
 ent-PaperWrittenMedicalFormReceiptInvoice = медицинская карта пациента
+    .desc = { ent-Paper.desc }
 ent-PaperWrittenMedicalFormRelease = медицинская карта пациента
+    .desc = { ent-Paper.desc }

@@ -41,4 +41,6 @@ ent-LockerWallEVAColorFsb = настенный шкаф EVA "FSB"
 ent-LockerWallEVAColorFsbFilled = { ent-LockerWallEVAColorFsb }
     .desc = { ent-LockerWallColorBase.desc }
 ent-LockerWallEVAColorLvhi = настенный шкаф EVA LVHI
+    .desc = { ent-BaseWallCloset.desc }
 ent-LockerWallEVAColorEmergency = настенный шкаф EVA экстренный
+    .desc = { ent-BaseWallCloset.desc }

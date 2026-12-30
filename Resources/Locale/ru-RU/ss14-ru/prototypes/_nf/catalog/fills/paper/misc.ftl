@@ -21,3 +21,4 @@ ent-PaperWrittenGriftyWindow = записка для босса
     .desc = { ent-PaperOffice.desc }
 
 ent-PaperWrittenPartyProcedure = официальная процедура подготовки к вечеринке
+    .desc = { ent-Paper.desc }

@@ -10,4 +10,5 @@ ent-SoapConjuredBloodCultCluster = мыло
 ent-ShellSoapConjuredBloodCultCluster = { ent-SoapConjured }
     .desc = { ent-SoapConjured.desc }
 
-ent-SoapletBloodCultSpread = SoapletBloodCultSpread
+ent-SoapletBloodCultSpread = { ent-SoapletBloodCult }
+    .desc = { ent-BaseBullet.desc }

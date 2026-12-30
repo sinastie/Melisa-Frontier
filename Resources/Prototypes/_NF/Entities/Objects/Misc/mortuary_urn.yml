@@ -17,8 +17,8 @@
   - type: ItemSlots
     slots:
       ashes_slot:
-        insertVerbText: Put Ashes
-        ejectVerbText: Empty Ashes
+        insertVerbText: mortuary-urn-verb-insert # LuaM
+        ejectVerbText: mortuary-urn-verb-eject # LuaM
         name: Urn Contents
         startingItem: null
         whitelist:

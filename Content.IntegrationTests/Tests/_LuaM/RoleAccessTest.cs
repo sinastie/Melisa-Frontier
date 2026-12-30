@@ -40,7 +40,7 @@ public sealed class RoleAccessTest
 
         await Send(new AccessGrantMessage(Guest, AccessRole.Moderator));
         Assert.That(await Rank(Guest), Is.EqualTo("mod"));
-        Assert.That(Person("Guest").Role, Is.EqualTo(AccessRole.Moderator));
+        Assert.That((await Person("Guest")).Role, Is.EqualTo(AccessRole.Moderator));
 
         await Send(new AccessPauseMessage(Guest, true));
         Assert.That((await db.GetAdminDataForAsync(Guest))?.Suspended, Is.True);
@@ -54,15 +54,17 @@ public sealed class RoleAccessTest
 
         await Send(new AccessGrantMessage(Founder, AccessRole.Player));
         Assert.That(await db.GetAdminDataForAsync(Founder), Is.Not.Null);
-        Assert.That(Person(founder).Lock, Is.EqualTo(AccessLock.Founder));
+        Assert.That((await Person(founder)).Lock, Is.EqualTo(AccessLock.Founder));
 
         await server.WaitPost(() => panel.Close());
         await pair.CleanReturnAsync();
         return;
 
-        AccessPerson Person(string name)
+        async Task<AccessPerson> Person(string name)
         {
-            return ((RoleAccessEuiState) panel.GetNewState()).People.Single(person => person.Name == name);
+            AccessPerson found = default!;
+            await server.WaitPost(() => found = ((RoleAccessEuiState) panel.GetNewState()).People.Single(person => person.Name == name));
+            return found;
         }
 
         async Task<string?> Rank(NetUserId id)

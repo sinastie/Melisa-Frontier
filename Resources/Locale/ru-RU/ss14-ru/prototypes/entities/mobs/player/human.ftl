@@ -24,5 +24,5 @@ ent-MobHumanSyndicateAgentSpy = шпион Картеля
 ent-MobHumanSyndicateAgentThief = вор Картеля
     .desc = { ent-MobHumanSyndicateAgent.desc }
     .suffix = { ent-MobHumanSyndicateAgent.suffix }
-ent-MobHumanWizard = Wizard
+ent-MobHumanWizard = Волшебник
     .desc = { ent-MobHuman.desc }

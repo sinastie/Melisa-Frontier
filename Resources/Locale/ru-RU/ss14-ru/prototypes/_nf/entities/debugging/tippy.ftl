@@ -1,1 +1,1 @@
-ent-NFTippy = NFTippy
+ent-NFTippy = Типпи

@@ -2,7 +2,7 @@ ent-NFPosterLegitMagnusWatching = Всегда Следим
     .desc = На этом постере изображён божественный судья, который не упустит ни одной мелочи. Слышите таинственный "Боньк"? Возможно, это ваш страх быть пойманным. Или судья действительно следит за вами?
 ent-NFPosterContrabandEmsCoords = Напоминание о координатах костюма
     .desc = Рози-медработник, напоминающий вам переключить датчики вашего костюма на режим координат! Будьте спокойны и уверены, что ваша следующая смерть, возможно, не станет последней!
-ent-NFPosterLegitBahamaMama = «Bahama Mama's»
+ent-NFPosterLegitBahamaMama = плакат "Багама Мама"
     .desc = Поднимите ноги и насладитесь имитацией тропического пляжа в Bahama Mama's.
 ent-NFPosterLegitWinnerWinner = Победитель-победитель
   .desc = Аппетитный жаркий кусок дразнит вас. Так близко, и так далеко.
@@ -34,7 +34,7 @@ ent-NFPosterContrabandKillerFashion = Убойная мода
     .desc = Печатная копия того, что, по всей видимости, является нарисованным от руки плакатом с изображением гоблина в рваной тунике и с копьем.
 
 # Langstad-Voigt Heavy Industries
-ent-NFPosterContrabandLvhiLogo = «Langstad-Voigt Heavy Industries»
+ent-NFPosterContrabandLvhiLogo = плакат "Лангстад-Войт Хэви Индастриз"
   .desc = Постер с логотипом «Langstad-Voigt Heavy Industries». Слоган под ним: «За пределами звёзд, в пределах вашей досягаемости.»
 ent-NFPosterContrabandLvhiMountains = LVHI: Добыча
   .desc = Постер изображает планетарную кору с горным хребтом и слоем магмы. Рекламный слоган: «Langstad-Voigt Heavy Industries: Добываем небеса, строим новые горизонты.»
@@ -48,7 +48,7 @@ ent-NFPosterContrabandLvhiSpace = LVHI: Космическая добыча
     .desc = Постер изображает планету, полную минералов, и её спутник, освещённые загадочным голубым светом далёкой звезды. Текст приглашает вас использовать шаттлы «Langstad-Voigt Heavy Industries» для смелых экспедиций в глубины космоса. Отправься на поиски сокровищ вселенной с LVHI!
 
 # Far Star Biotech
-ent-NFPosterContrabandFsbLogo = «Far Star Biotech»
+ent-NFPosterContrabandFsbLogo = плакат "Фар Стар Биотех"
     .desc = «Far Star Biotech»: Где бы вы ни находились, знайте, что с нами ваше тело в безопасности.
 ent-NFPosterContrabandFsbApothecary = FSB: Апотекарий
     .desc = «Far Star Biotech» Апотекарий! Для опытных химиков: «Far Star Biotech» Апотекарий может предложить первоклассное обслуживание по цене, которую вы заслуживаете.
@@ -64,7 +64,7 @@ ent-NFPosterContrabandFsbRetort = FSB: Реторта
   .desc = «Far Star Biotech» Реторта! Зажгите свой потенциал!
 ent-NFPosterContrabandFsbCaladrius = FSB: Каладрий
   .desc = «Far Star Biotech» Каладрий, когда больше не к кому обратиться — вы будете рады видеть нас!
-ent-NFPosterContrabandFscLogo = «Far Star Commerce»
+ent-NFPosterContrabandFscLogo = плакат "Фар Стар Коммерс"
   .desc = «Far Star Commerce»: без венчурного капитала не бывает приключений.
 ent-NFPosterContrabandFscSurveyor = FSC: Сюрвейер
   .desc = «Far Star Commerce» Сюрвейер — нет выбора лучше, когда вариантов не осталось.

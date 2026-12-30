@@ -1,0 +1,9 @@
+wg-cavern-icicle-creaks = Сосулька над вами скрипит!
+wg-cavern-icicle-falls = Сосулька падает и разлетается градом осколков!
+wg-cavern-plasma-bloom-vents = Цветок выпускает облако плазмы!
+reagent-name-wg-frostbelle-chill = холод морозноцвета
+reagent-desc-wg-frostbelle-chill = Сок морозноцвета. Вызывает онемение и замедляет того, кто его принял.
+reagent-name-wg-warm-broth = тёплый бульон
+reagent-desc-wg-warm-broth = Наваристый бульон, который согревает тело и облегчает вред от холода.
+wg-flora-whipvine-lash = { CAPITALIZE(THE($plant)) } хлещет вас по ногам!
+wg-flora-frostpod-burst = Морозный стручок лопается облаком ледяной мглы!

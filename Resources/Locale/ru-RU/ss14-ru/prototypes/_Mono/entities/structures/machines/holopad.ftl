@@ -1,6 +1,9 @@
 ent-HolopadUSSPBaikal = Коалиция "Байкал", POI
+    .desc = { ent-NFHolopadShip.desc }
 ent-HolopadCommissarBaikal = комиссар Коалиции
+    .desc = { ent-NFHolopadShip.desc }
 ent-HolopadJupiter = Дамас "Таран"
+    .desc = { ent-NFHolopadShip.desc }
 ent-HolopadVG = { ent-NFHolopadPoiBase }
     .desc = { ent-NFHolopadPoiBase.desc }
     .suffix = VG, Camelot

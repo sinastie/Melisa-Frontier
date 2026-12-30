@@ -3,6 +3,7 @@
   parent: BaseVessel
   name: NXL Spammender
   description: News shuttle for agitation, propaganda, news and other work with public.
+  locDescription: vessel-spammender-desc
   price: 53000
   category: Small
   group: Shipyard

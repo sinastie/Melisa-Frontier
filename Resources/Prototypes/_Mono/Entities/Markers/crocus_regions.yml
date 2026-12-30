@@ -10,7 +10,7 @@
 
 - type: ambientSpaceBiome
   id: CrocusBiome
-  name: Crocus
+  name: "Крокус" # LuaM: Crocus
 
 - type: entity
   id: BiomeSourceFallbackJianghuiIndustrial
@@ -25,7 +25,7 @@
 - type: ambientSpaceBiome
   id: CrocusBiomeJianghuiIndustrial
   name: Промзона Заречье # LuaM: Jianghui Industrial Zone > Промзона Заречье
-  description: "An industrial zone in the upper latitudes of Crocus."
+  description: "Промышленная зона в верхних широтах Крокуса." # LuaM: An industrial zone in the upper latitudes of Crocus.
 
 - type: entity
   id: BiomeSourceFallbackJianghuiCity
@@ -40,7 +40,7 @@
 - type: ambientSpaceBiome
   id: CrocusBiomeJianghuiCity
   name: Окраины Заречья # LuaM: Jianghui Outskirts > Окраины Заречья
-  description: "Freshly-built infrastructure already evacuated and ruined."
+  description: "Только что отстроенные кварталы, уже брошенные и разрушенные." # LuaM: Freshly-built infrastructure already evacuated and ruined.
 
 - type: entity
   id: BiomeSourceFallbackJianghuiPort
@@ -55,4 +55,4 @@
 - type: ambientSpaceBiome
   id: CrocusBiomeJianghuiPort
   name: Грузовой порт Заречья # LuaM: Jianghui Industrial Port > Грузовой порт Заречья
-  description: "One of the most important stops in regional supply chains."
+  description: "Одна из главных остановок на торговых путях региона." # LuaM: One of the most important stops in regional supply chains.

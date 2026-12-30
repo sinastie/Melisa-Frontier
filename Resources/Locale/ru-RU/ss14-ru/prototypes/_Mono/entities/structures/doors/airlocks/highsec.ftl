@@ -1,6 +1,9 @@
 ent-HighSecUSSPSecureLocked = Коалиция, охрана, закрыто
+    .desc = { ent-HighSecDoor.desc }
 ent-HighSecUSSPCommandLocked = Коалиция, командование, закрыто
+    .desc = { ent-HighSecDoor.desc }
 ent-HighSecUSSPLocked = Коалиция, закрыто
+    .desc = { ent-HighSecDoor.desc }
 ent-HighSecViperLocked = { ent-HighSecDoor }
     .desc = { ent-HighSecDoor.desc }
     .suffix = Viper Group, Закрыт

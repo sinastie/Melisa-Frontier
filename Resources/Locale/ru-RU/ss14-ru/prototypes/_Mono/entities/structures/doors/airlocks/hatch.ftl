@@ -1,8 +1,13 @@
 ent-AirlockHatchUSSP = Коалиция, Закрыт
+    .desc = { ent-Airlock.desc }
 ent-AirlockHatchUSSPSecure = Коалиция, охранный, Закрыт
+    .desc = { ent-Airlock.desc }
 ent-AirlockHatchUSSPCommand = Коалиция, командный, Закрыт
+    .desc = { ent-Airlock.desc }
 ent-AirlockHatchGrandVizierLocked = Капитан Дамаса, Закрыт
+    .desc = { ent-Airlock.desc }
 ent-AirlockHatchPDVCommandLocked = Дамас командный, Закрыт
+    .desc = { ent-Airlock.desc }
 ent-AirlockHatchViper = { ent-AirlockHatchSyndicate }
     .desc = { ent-AirlockHatchSyndicate.desc }
     .suffix = Viper Group, Закрыт

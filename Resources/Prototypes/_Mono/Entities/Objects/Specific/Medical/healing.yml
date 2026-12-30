@@ -23,7 +23,7 @@
   - type: Sprite
     state: pill16
   - type: Label
-    currentLabel: mesotaxinide 15u
+    currentLabel: container-label-mesotaxinide-15u # LuaM
   - type: SolutionContainerManager
     solutions:
       food:
@@ -39,7 +39,7 @@
   suffix: Mesotaxinide 15u, 5
   components:
   - type: Label
-    currentLabel: mesotaxinide 15u
+    currentLabel: container-label-mesotaxinide-15u # LuaM
   - type: StorageFill
     contents:
     - id: PillMesotaxinide

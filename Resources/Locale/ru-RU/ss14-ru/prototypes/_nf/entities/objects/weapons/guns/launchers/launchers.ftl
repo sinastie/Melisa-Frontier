@@ -1,4 +1,4 @@
-ent-WeaponLauncherChinaLakeEmp = GL-16 «China-Lake»
+ent-WeaponLauncherChinaLakeEmp = GL-16 "Чайна-Лейк"
     .desc = БЛУП
     .suffix = ЭМИ
 ent-WeaponLauncherRocketEmp = RPG-7 «Занавес»

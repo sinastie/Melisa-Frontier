@@ -23,3 +23,4 @@ ent-LockerWallColorGenericBlue = { ent-LockerWallColorBase }
 ent-LockerWallColorGenericGreen = { ent-LockerWallColorBase }
     .desc = { ent-LockerWallColorBase.desc }
 ent-LockerWallColorHydroponics = настенный шкаф ботаника
+    .desc = { ent-BaseWallCloset.desc }

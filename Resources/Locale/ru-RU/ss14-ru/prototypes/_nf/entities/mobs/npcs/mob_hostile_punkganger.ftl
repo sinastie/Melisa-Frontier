@@ -15,11 +15,11 @@ ent-MobPunkGangerArmoredElite = лидер панк-банды
 
 ent-ActionThrowPartyNade = [color=yellow]Бросить праздничную гранату[/color]
     .desc = Метает активированную праздничную гранату с химсоставом, взрывается при контакте. [color=yellow]Перезарядка 20 сек.[/color]
-ent-MobPunkGangerSmg = MobPunkGangerSmg
-ent-MobPunkGangerMeleeT1 = MobPunkGangerMeleeT1
+ent-MobPunkGangerSmg = панк-автоматчик
+ent-MobPunkGangerMeleeT1 = панк-громила
 ent-MobPunkGangerLeader = лидер панк-банды
     .desc = Чтобы возглавить стаю уличного отребья, нужна сильная личность. Обычно вооружены ПП и носят броню, снятую с охранников. Часто под метом и выпивкой.
-ent-MobPunkGangerMeleeT3 = MobPunkGangerMeleeT3
+ent-MobPunkGangerMeleeT3 = панк-громила
 ent-PartyNadeGun = гранатомёт праздничный
     .desc = Нужен для стрельбы гранатами.
-ent-MobPunkGangerMeleeT2 = MobPunkGangerMeleeT2
+ent-MobPunkGangerMeleeT2 = панк-громила

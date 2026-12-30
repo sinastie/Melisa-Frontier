@@ -20,8 +20,8 @@
   - type: ItemSlots
     slots:
       mail_slot:
-        insertVerbText: Put in Mail
-        ejectVerbText: Take out Mail
+        insertVerbText: mail-capsule-verb-insert-mail # LuaM
+        ejectVerbText: mail-capsule-verb-eject-mail # LuaM
         name: Mail
         startingItem: null
         whitelist:
@@ -35,8 +35,8 @@
         insertOnInteract: true
         priority: 3
       food_slot:
-        insertVerbText: Put in Food
-        ejectVerbText: Take out Food
+        insertVerbText: mail-capsule-verb-insert-food # LuaM
+        ejectVerbText: mail-capsule-verb-eject-food # LuaM
         name: Food
         startingItem: null
         whitelist:
@@ -45,8 +45,8 @@
         insertOnInteract: true
         priority: 2
       cash_slot:
-        insertVerbText: Put in Cash
-        ejectVerbText: Take out Cash
+        insertVerbText: mail-capsule-verb-insert-cash # LuaM
+        ejectVerbText: mail-capsule-verb-eject-cash # LuaM
         name: Cash
         startingItem: null
         whitelist:

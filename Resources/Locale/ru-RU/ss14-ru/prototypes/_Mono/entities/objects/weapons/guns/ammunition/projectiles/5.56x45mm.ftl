@@ -1,8 +1,16 @@
 ﻿ent-Bullet556x45mmFMJ = пуля (5.56x45мм FMJ)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet556x45mmPractice = пуля (5.56x45mm учебный)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet556x45mmRubber = пуля (5.56x45mm травматическиий)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet556x45mmIncendiary = пуля (5.56x45mm зажигательный)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet556x45mmUranium = пуля (5.56x45mm урановый)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet556x45mmHP = пуля (5.56x45mm экспансивный)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet556x45mmRIP = пуля (5.56x45mm RIP)
+    .desc = { ent-BaseBullet.desc }
 ent-Bullet556x45mmPlasteelAP = пуля (5.56x45mm бронебойный)
+    .desc = { ent-BaseBullet.desc }
