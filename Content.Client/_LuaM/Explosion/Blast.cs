@@ -75,6 +75,7 @@ public sealed partial class Blast
     public float Time => Age / Stretch;
     public float FireTime => MathF.Max(2.6f * Style.Burn, 1.8f) * Stretch;
     public bool HasParticles => Puffs.Count + Trails.Count + Veil.Count + Pieces.Count > 0;
+    public bool Settled => Age > FireTime && !HasParticles;
 
     public float ScorchFade => Style.Frost
         ? MathF.Max(0f, 1f - Age / FrostLife)
@@ -95,8 +96,7 @@ public sealed partial class Blast
                 + Style.Pulse * 1.3f * MathF.Exp(-beat * beat);
         }
     }
-    public bool Finished => Age > FireTime
-        && !HasParticles
+    public bool Finished => Settled
         && (ScorchFade <= 0f || Litter.Count == 0 && Field.Floors.Count == 0);
 
     public static Vector3 Rgb(Color color)
@@ -140,6 +140,11 @@ public sealed partial class Blast
         Scorch.SetParameter("frost", Style.Frost ? 1f : 0f);
         Scorch.SetParameter("hotColor", Rgb(Style.HotColor));
         Smoke.SetParameter("span", (float) Field.Span);
+    }
+
+    public void Hurry(float step)
+    {
+        Age = (Style.Frost ? Age : MathF.Max(Age, ScorchLife - ScorchFadeTime)) + step;
     }
 
     public void Settle()

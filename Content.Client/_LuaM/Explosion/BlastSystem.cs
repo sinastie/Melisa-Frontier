@@ -27,7 +27,9 @@ public sealed partial class BlastSystem : EntitySystem
     [Dependency] private SharedPointLightSystem _lights = default!;
     [Dependency] private SharedTransformSystem _transforms = default!;
 
-    private const int MaxBlasts = 40;
+    private const int MaxBlasts = 96;
+    private const int MaxSettled = 36;
+    private const int MaxActive = 40;
     private const int MaxPulses = 24;
     private const int MaxLights = 8;
     private const float ViewRange = 32f;
@@ -38,6 +40,9 @@ public sealed partial class BlastSystem : EntitySystem
     private const float CheckInterval = 0.12f;
     private const float FloorInterval = 0.25f;
     private const float PulseRadius = 0.5f;
+    private const float CrowdStep = 0.12f;
+    private const float MinCrowdShare = 0.3f;
+    private const float HurriedFade = 4f;
     private const float MinSolidWidth = 0.8f;
     private const int BlockingLayers = (int) (CollisionGroup.Impassable | CollisionGroup.HighImpassable);
     private static readonly float[] ParticleShare = [0f, 0.35f, 0.65f, 1f];
@@ -121,6 +126,7 @@ public sealed partial class BlastSystem : EntitySystem
 
         var up = (-_eye.CurrentEye.Rotation).RotateVec(Vector2.UnitY);
         var lit = 0;
+        var settled = 0;
         for (var i = _blasts.Count - 1; i >= 0; i--)
         {
             var blast = _blasts[i];
@@ -157,42 +163,91 @@ public sealed partial class BlastSystem : EntitySystem
 
             if (blast.Finished)
                 Remove(i);
-            else if (blast.Age > blast.FireTime && !blast.HasParticles)
+            else if (blast.Settled)
+            {
                 blast.Settle();
+                if (++settled > MaxSettled)
+                    blast.Hurry(frameTime * HurriedFade);
+            }
         }
     }
 
     private void Launch()
     {
-        foreach (var uid in _pending)
+        if (_pending.Count == 0 && _pulses.Count == 0)
+            return;
+
+        try
         {
-            if (!TryComp<ExplosionVisualsComponent>(uid, out var visuals))
-                continue;
-
-            var last = 0;
-            var frame = EntityUid.Invalid;
-            var most = Measure(visuals.SpaceTiles, ref last);
-            foreach (var (grid, tiles) in visuals.Tiles)
+            foreach (var uid in _pending)
             {
-                var count = Measure(tiles, ref last);
-                if (count <= most || !_grids.HasComp(grid))
-                    continue;
-
-                most = count;
-                frame = grid;
+                if (TryComp<ExplosionVisualsComponent>(uid, out var visuals))
+                    Launch(visuals);
             }
 
-            Start(visuals.Epicenter, visuals.ExplosionType, last * 0.5f, frame);
-        }
+            var active = CountActive();
+            foreach (var pulse in _pulses)
+            {
+                if (active >= MaxActive)
+                    break;
 
-        _pending.Clear();
-        foreach (var pulse in _pulses)
-        {
-            if (_blasts.Count < MaxPulses)
                 Start(pulse.Epicenter, pulse.Explosion, PulseRadius, EntityUid.Invalid);
+                active++;
+            }
+        }
+        finally
+        {
+            _pending.Clear();
+            _pulses.Clear();
+        }
+    }
+
+    private void Launch(ExplosionVisualsComponent visuals)
+    {
+        var last = 0;
+        var frame = EntityUid.Invalid;
+        var most = Measure(visuals.SpaceTiles, ref last);
+        foreach (var (grid, tiles) in visuals.Tiles)
+        {
+            var count = Measure(tiles, ref last);
+            if (count <= most || !_grids.HasComp(grid))
+                continue;
+
+            most = count;
+            frame = grid;
         }
 
-        _pulses.Clear();
+        Start(visuals.Epicenter, visuals.ExplosionType, last * 0.5f, frame);
+    }
+
+    private int CountActive()
+    {
+        var active = 0;
+        foreach (var blast in _blasts)
+        {
+            if (blast.Age <= blast.FireTime)
+                active++;
+        }
+
+        return active;
+    }
+
+    private void MakeRoom()
+    {
+        if (_blasts.Count < MaxBlasts)
+            return;
+
+        var oldest = 0;
+        for (var i = 0; i < _blasts.Count; i++)
+        {
+            if (!_blasts[i].Settled)
+                continue;
+
+            oldest = i;
+            break;
+        }
+
+        Remove(oldest);
     }
 
     private static int Measure(Dictionary<int, List<Vector2i>>? rings, ref int last)
@@ -240,9 +295,7 @@ public sealed partial class BlastSystem : EntitySystem
         for (var i = 0; i < palette.Length; i++)
             palette[i] = Blast.Rgb(style.Palette[i]);
 
-        if (_blasts.Count >= MaxBlasts)
-            Remove(0);
-
+        MakeRoom();
         _seed = (_seed + 97) % 977;
         var blast = new Blast(style, palette, epicenter.MapId, frame, origin, tileSize, local - (Vector2) origin, reach, _seed * 0.37f,
             _prototypes.Index(FireShader).InstanceUnique(),
@@ -268,14 +321,8 @@ public sealed partial class BlastSystem : EntitySystem
         blast.Field.BuildWalls(_clyde);
         blast.Prepare();
 
-        var busy = 0;
-        foreach (var other in _blasts)
-        {
-            if (other.HasParticles)
-                busy++;
-        }
-
-        blast.Share = ParticleShare[Math.Clamp(_cfg.GetCVar(CCVars.ParticleQuality), 0, ParticleShare.Length - 1)] / (1f + busy * 0.25f);
+        blast.Share = ParticleShare[Math.Clamp(_cfg.GetCVar(CCVars.ParticleQuality), 0, ParticleShare.Length - 1)]
+            * MathF.Max(MinCrowdShare, 1f / (1f + CountActive() * CrowdStep));
         blast.Emit(blast.Share);
         _blasts.Add(blast);
     }
