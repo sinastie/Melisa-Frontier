@@ -19,14 +19,21 @@ public sealed partial class EventUplinkSystem : EntitySystem
         return HasComp<UplinkMasterComponent>(user) && HasComp<StoreComponent>(store);
     }
 
+    public bool IsStaff(EntityUid user)
+    {
+        return HasComp<UplinkMasterComponent>(user) || HasComp<EventRoleComponent>(user);
+    }
+
+    public bool IsAllowed(EntityUid user, EventUplink kind)
+    {
+        return HasComp<UplinkMasterComponent>(user)
+            || TryComp(user, out EventRoleComponent? role) && role.Uplinks.Contains(kind);
+    }
+
     private void OnOpenAttempt(Entity<EventUplinkComponent> ent, ref ActivatableUIOpenAttemptEvent args)
     {
-        if (args.Cancelled
-            || IsMaster(args.User, ent)
-            || TryComp(args.User, out EventRoleComponent? role) && role.Uplinks.Contains(ent.Comp.Kind))
-        {
+        if (args.Cancelled || IsAllowed(args.User, ent.Comp.Kind))
             return;
-        }
 
         args.Cancel();
         _popup.PopupClient(Loc.GetString("event-uplink-denied"), ent, args.User);

@@ -1,0 +1,72 @@
+- type: entity
+  parent: BaseItem
+  id: TechnovoidWardrobe
+  name: wardrobe uplink
+  description: Every outfit, piece of underwear and decoration in the sector. Answers only to event staff.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Specific/wardrobe.rsi
+    state: device
+  - type: Item
+    sprite: Objects/Devices/communication.rsi
+    heldPrefix: old-radio
+    size: Small
+  - type: TechnovoidWardrobe
+  - type: ActivatableUI
+    key: enum.WardrobeUiKey.Key
+    requiresComplex: true
+    inHandsOnly: false
+    singleUser: true
+  - type: UserInterface
+    interfaces:
+      enum.WardrobeUiKey.Key:
+        type: WardrobeBoundUserInterface
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseItem
+  id: TechnovoidWardrobeBag
+  name: garment bag
+  description: A roomy bag for a whole outfit. Takes nothing but clothes.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Specific/wardrobe.rsi
+    state: bag
+  - type: Item
+    sprite: Clothing/Back/Duffels/duffel.rsi
+    size: Ginormous
+  - type: Storage
+    maxItemSize: Ginormous
+    grid:
+    - 0,0,17,9
+    whitelist:
+      components:
+      - Clothing
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+        ents: []
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseItem
+  id: TechnovoidDecorParcel
+  categories: [ HideSpawnMenu ]
+  name: decor parcel
+  description: Click the floor and the thing inside takes its place, facing you.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Specific/wardrobe.rsi
+    state: parcel
+  - type: Item
+    sprite: Objects/Storage/boxes.rsi
+    size: Normal
+  - type: TechnovoidDecorParcel
+  - type: StaticPrice
+    price: 0
