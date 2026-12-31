@@ -1,0 +1,31 @@
+- type: entity
+  parent: [ MobHumanoidInvetory, MobHumanoidHostileBase ]
+  id: TechnovoidHostileHuman
+  abstract: true
+  components:
+  - type: HumanoidAppearance
+    species: Human
+    hideLayersOnEquip:
+    - Hair
+    - Snout
+  - type: RandomHumanoidAppearance
+    randomizeName: false
+  - type: Inventory
+    femaleDisplacements:
+      jumpsuit:
+        sizeMaps:
+          32:
+            sprite: Mobs/Species/Human/displacement.rsi
+            state: jumpsuit-female
+  - type: TechnovoidOutfit
+    chances:
+      mask: 0.6
+      eyes: 0.4
+      belt: 0.7
+    costume:
+    - head
+    - mask
+    - eyes
+    - neck
+    - outerClothing
+    - belt

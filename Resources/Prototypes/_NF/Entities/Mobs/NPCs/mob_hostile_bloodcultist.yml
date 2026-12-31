@@ -3,7 +3,7 @@
   abstract: true
   parent:
   - TechnovoidFieldKitRough # Technovoid
-  - MobHumanoidHostileBaseShade # Mono: MobHumanoidHostileBase -> MobHumanoidHostileBaseShade
+  - TechnovoidHostileHuman # Technovoid: MobHumanoidHostileBaseShade > TechnovoidHostileHuman
   - MobHumanoidInvetory
   - NFMobRestrictions
   id: MobBloodCultistBase

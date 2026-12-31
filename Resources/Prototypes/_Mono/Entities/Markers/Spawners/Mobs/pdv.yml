@@ -12,7 +12,7 @@
   - MobHumanoidInvetory
   - MobHumanoidHostileAISimpleRanged
   - NFMobRestrictions
-  - MobHumanoidHostileBase
+  - TechnovoidHostileHuman # Technovoid: MobHumanoidHostileBase > TechnovoidHostileHuman
   - LuaMHostileGunner # LuaM
   id: MobPDVBase
   components:

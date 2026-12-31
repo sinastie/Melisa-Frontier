@@ -1,0 +1,205 @@
+- type: entity
+  parent: MarkerBase
+  id: TechnovoidFighterSpawner
+  abstract: true
+  suffix: AI, Hostile
+  components:
+  - type: RandomSpawner
+    chance: 1
+    offset: 0
+
+- type: entity
+  parent: TechnovoidFighterSpawner
+  id: TechnovoidFighterSpawnerMelisa
+  name: Melisa fighter spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - state: ai
+    - sprite: _NF/Mobs/Species/Templates/human.rsi
+      state: human
+    - sprite: _LuaM/Objects/Weapons/Guns/Rifles/f2000_inhands_32x.rsi
+      state: wielded-inhand-right
+  - type: RandomSpawner
+    prototypes:
+    - TechnovoidFighterMelisaSoldier
+    - TechnovoidFighterMelisaSoldier
+    - TechnovoidFighterMelisaSoldier
+    - TechnovoidFighterMelisaBreacher
+    - TechnovoidFighterMelisaBreacher
+    - TechnovoidFighterMelisaMedic
+    rarePrototypes:
+    - TechnovoidFighterMelisaCommander
+    rareChance: 0.1
+
+- type: entity
+  parent: TechnovoidFighterSpawner
+  id: TechnovoidFighterSpawnerDamas
+  name: Damas fighter spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - state: ai
+    - sprite: _NF/Mobs/Species/Templates/human.rsi
+      state: human
+    - sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_pdv_inhands_32x.rsi
+      state: wielded-inhand-right
+  - type: RandomSpawner
+    prototypes:
+    - TechnovoidFighterDamasSoldier
+    - TechnovoidFighterDamasSoldier
+    - TechnovoidFighterDamasSoldier
+    - TechnovoidFighterDamasBreacher
+    - TechnovoidFighterDamasBreacher
+    - TechnovoidFighterDamasMedic
+    rarePrototypes:
+    - TechnovoidFighterDamasCommander
+    rareChance: 0.1
+
+- type: entity
+  parent: TechnovoidFighterSpawner
+  id: TechnovoidFighterSpawnerAlliance
+  name: Alliance fighter spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - state: ai
+    - sprite: _NF/Mobs/Species/Templates/human.rsi
+      state: human
+    - sprite: _Mono/Objects/Weapons/Guns/Rifles/lecter_inhands_32x.rsi
+      state: wielded-inhand-right
+  - type: RandomSpawner
+    prototypes:
+    - TechnovoidFighterAllianceSoldier
+    - TechnovoidFighterAllianceSoldier
+    - TechnovoidFighterAllianceSoldier
+    - TechnovoidFighterAllianceBreacher
+    - TechnovoidFighterAllianceBreacher
+    - TechnovoidFighterAllianceMedic
+    rarePrototypes:
+    - TechnovoidFighterAllianceCommander
+    rareChance: 0.1
+
+- type: entity
+  parent: TechnovoidFighterSpawner
+  id: TechnovoidFighterSpawnerPortGuard
+  name: port guard fighter spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - state: ai
+    - sprite: _NF/Mobs/Species/Templates/human.rsi
+      state: human
+    - sprite: _Mono/Objects/Weapons/Guns/Rifles/lecter_inhands_32x.rsi
+      state: wielded-inhand-right
+  - type: RandomSpawner
+    prototypes:
+    - TechnovoidFighterPortGuardSoldier
+    - TechnovoidFighterPortGuardSoldier
+    - TechnovoidFighterPortGuardSoldier
+    - TechnovoidFighterPortGuardBreacher
+    - TechnovoidFighterPortGuardBreacher
+    - TechnovoidFighterPortGuardMedic
+    rarePrototypes:
+    - TechnovoidFighterPortGuardCommander
+    rareChance: 0.1
+
+- type: entity
+  parent: TechnovoidFighterSpawner
+  id: TechnovoidFighterSpawnerRemnants
+  name: Coalition remnant fighter spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - state: ai
+    - sprite: _NF/Mobs/Species/Templates/human.rsi
+      state: human
+    - sprite: _Mono/Objects/Weapons/Guns/Rifles/akm_inhands_32x.rsi
+      state: wielded-inhand-right
+  - type: RandomSpawner
+    prototypes:
+    - TechnovoidFighterRemnantsSoldier
+    - TechnovoidFighterRemnantsSoldier
+    - TechnovoidFighterRemnantsSoldier
+    - TechnovoidFighterRemnantsBreacher
+    - TechnovoidFighterRemnantsBreacher
+    - TechnovoidFighterRemnantsMedic
+    rarePrototypes:
+    - TechnovoidFighterRemnantsCommander
+    rareChance: 0.1
+
+- type: entity
+  parent: TechnovoidFighterSpawner
+  id: TechnovoidFighterSpawnerCartel
+  name: Cartel fighter spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - state: ai
+    - sprite: _NF/Mobs/Species/Templates/human.rsi
+      state: human
+    - sprite: Objects/Weapons/Guns/Rifles/ak.rsi
+      state: wielded-inhand-right
+  - type: RandomSpawner
+    prototypes:
+    - TechnovoidFighterCartelSoldier
+    - TechnovoidFighterCartelSoldier
+    - TechnovoidFighterCartelSoldier
+    - TechnovoidFighterCartelBreacher
+    - TechnovoidFighterCartelBreacher
+    - TechnovoidFighterCartelMedic
+    rarePrototypes:
+    - TechnovoidFighterCartelCommander
+    rareChance: 0.1
+
+- type: entity
+  parent: TechnovoidFighterSpawner
+  id: TechnovoidFighterSpawnerViper
+  name: Viper fighter spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - state: ai
+    - sprite: _NF/Mobs/Species/Templates/human.rsi
+      state: human
+    - sprite: _Mono/Objects/Weapons/Guns/Rifles/v78_inhands_32x.rsi
+      state: wielded-inhand-right
+  - type: RandomSpawner
+    prototypes:
+    - TechnovoidFighterViperSoldier
+    - TechnovoidFighterViperSoldier
+    - TechnovoidFighterViperSoldier
+    - TechnovoidFighterViperBreacher
+    - TechnovoidFighterViperBreacher
+    - TechnovoidFighterViperMedic
+    rarePrototypes:
+    - TechnovoidFighterViperCommander
+    rareChance: 0.1
+
+- type: entity
+  parent: TechnovoidFighterSpawner
+  id: TechnovoidFighterSpawnerAny
+  name: random faction fighter spawner
+  components:
+  - type: Sprite
+    layers:
+    - state: red
+    - state: ai
+    - sprite: _NF/Mobs/Species/Templates/human.rsi
+      state: human
+  - type: RandomSpawner
+    prototypes:
+    - TechnovoidFighterSpawnerMelisa
+    - TechnovoidFighterSpawnerDamas
+    - TechnovoidFighterSpawnerAlliance
+    - TechnovoidFighterSpawnerPortGuard
+    - TechnovoidFighterSpawnerRemnants
+    - TechnovoidFighterSpawnerCartel
+    - TechnovoidFighterSpawnerViper

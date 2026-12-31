@@ -1,4 +1,16 @@
 - type: entity
+  id: TechnovoidFieldKitStandard
+  abstract: true
+  components:
+  - type: TechnovoidAiMedic
+    supplies:
+      Tourniquet: 1
+      Gauze: 3
+      Brutepack: 2
+      Ointment: 2
+      TechnovoidInjectorTrauma: 1
+
+- type: entity
   id: TechnovoidFieldKitMarine
   abstract: true
   components:
@@ -8,7 +20,8 @@
       Gauze: 3
       MedicatedSuture: 2
       RegenerativeMesh: 2
-      BruteAutoInjector: 1
+      TechnovoidInjectorTrauma: 2
+      TechnovoidInjectorBurn: 1
 
 - type: entity
   id: TechnovoidFieldKitGuard
@@ -18,9 +31,10 @@
     supplies:
       Tourniquet: 1
       Gauze: 3
-      Brutepack: 2
-      Ointment: 2
-      PunctAutoInjector: 1
+      Brutepack: 3
+      Ointment: 3
+      TechnovoidInjectorTrauma: 2
+      TechnovoidInjectorBurn: 1
 
 - type: entity
   id: TechnovoidFieldKitAgent
@@ -29,10 +43,11 @@
   - type: TechnovoidAiMedic
     supplies:
       Tourniquet: 1
-      Gauze: 2
+      Gauze: 3
       MedicatedSuture: 2
       Ointment: 2
-      CombatMedipen: 1
+      TechnovoidInjectorTrauma: 2
+      TechnovoidInjectorBurn: 1
 
 - type: entity
   id: TechnovoidFieldKitMedic
@@ -44,7 +59,8 @@
       Gauze: 5
       MedicatedSuture: 4
       RegenerativeMesh: 4
-      BruteAutoInjector: 2
+      TechnovoidInjectorTrauma: 3
+      TechnovoidInjectorBurn: 2
 
 - type: entity
   id: TechnovoidFieldKitRemnant
@@ -54,8 +70,9 @@
     supplies:
       Tourniquet: 1
       Gauze: 2
-      Brutepack: 1
-      BruteAutoInjector: 1
+      Brutepack: 2
+      Ointment: 1
+      TechnovoidInjectorTrauma: 2
 
 - type: entity
   id: TechnovoidFieldKitMercenary
@@ -63,9 +80,11 @@
   components:
   - type: TechnovoidAiMedic
     supplies:
+      Tourniquet: 1
       Gauze: 3
       Brutepack: 2
-      Ointment: 1
+      Ointment: 2
+      TechnovoidInjectorTrauma: 1
 
 - type: entity
   id: TechnovoidFieldKitExplorer
@@ -73,9 +92,11 @@
   components:
   - type: TechnovoidAiMedic
     supplies:
+      Tourniquet: 1
       Gauze: 2
-      Brutepack: 1
+      Brutepack: 2
       Ointment: 3
+      TechnovoidInjectorTrauma: 1
 
 - type: entity
   id: TechnovoidFieldKitRough
@@ -83,8 +104,11 @@
   components:
   - type: TechnovoidAiMedic
     supplies:
-      Gauze: 2
-      Brutepack: 1
+      Tourniquet: 1
+      Gauze: 3
+      Brutepack: 2
+      Ointment: 1
+      TechnovoidInjectorTrauma: 1
 
 - type: entity
   id: TechnovoidFieldKitMage
@@ -92,5 +116,8 @@
   components:
   - type: TechnovoidAiMedic
     supplies:
-      Gauze: 1
+      Tourniquet: 1
+      Gauze: 2
+      Brutepack: 1
       RegenerativeMesh: 3
+      TechnovoidInjectorBurn: 1

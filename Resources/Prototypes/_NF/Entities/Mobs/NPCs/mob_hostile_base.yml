@@ -355,6 +355,7 @@
   suffix: AI, Hostile
   abstract: true
   parent:
+  - TechnovoidFieldKitStandard # Technovoid
   - NFMobAtmos
   - MobBloodstream
   - MobFlammable

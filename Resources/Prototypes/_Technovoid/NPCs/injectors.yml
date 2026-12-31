@@ -1,0 +1,60 @@
+- type: entity
+  parent: ChemicalMedipen
+  id: TechnovoidInjectorTrauma
+  name: field trauma injector
+  description: A soldier's injector for bullet wounds, cuts and bruises. Closes bleeding and works fast.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    layers:
+    - state: bicpen
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: bicpen_empty
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 15
+        reagents:
+        - ReagentId: Bicaridine
+          Quantity: 10
+        - ReagentId: TranexamicAcid
+          Quantity: 5
+  - type: TechnovoidAiRemedy
+    heals:
+    - Blunt
+    - Slash
+    - Piercing
+
+- type: entity
+  parent: ChemicalMedipen
+  id: TechnovoidInjectorBurn
+  name: field burn injector
+  description: A soldier's injector for burns, frostbite and electrical injuries.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    layers:
+    - state: dermpen
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: dermpen_empty
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 15
+        reagents:
+        - ReagentId: Dermaline
+          Quantity: 10
+        - ReagentId: Leporazine
+          Quantity: 5
+  - type: TechnovoidAiRemedy
+    heals:
+    - Heat
+    - Shock
+    - Cold
+    - Caustic

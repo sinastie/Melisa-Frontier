@@ -29,6 +29,21 @@ public sealed partial class TechnovoidAiMedicComponent : Component
     public TimeSpan Calm = TimeSpan.FromSeconds(1.5);
 
     [DataField]
+    public float FightDamage = 0.3f;
+
+    [DataField]
+    public float Danger = 4f;
+
+    [DataField]
+    public TimeSpan Lull = TimeSpan.FromSeconds(2);
+
+    [DataField]
+    public TimeSpan DressingTime = TimeSpan.FromSeconds(8);
+
+    [DataField]
+    public TimeSpan DressingCooldown = TimeSpan.FromSeconds(12);
+
+    [DataField]
     public TimeSpan TreatCooldown = TimeSpan.FromSeconds(2);
 
     [DataField]
@@ -60,4 +75,22 @@ public sealed partial class TechnovoidAiMedicComponent : Component
 
     [ViewVariables]
     public TimeSpan LastThreat;
+
+    [ViewVariables]
+    public TimeSpan LastHit;
+
+    [ViewVariables]
+    public TimeSpan NextDressing;
+
+    [ViewVariables]
+    public TimeSpan DressingUntil;
+
+    [ViewVariables]
+    public EntProtoId? Remedy;
+
+    [ViewVariables]
+    public int Doses;
+
+    [ViewVariables]
+    public TimeSpan NextDose;
 }

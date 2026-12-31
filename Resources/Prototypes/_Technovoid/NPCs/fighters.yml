@@ -1,0 +1,696 @@
+- type: entity
+  parent: [ NFMobRestrictions, TechnovoidHostileHuman, LuaMHostileGunner ]
+  id: TechnovoidFighter
+  abstract: true
+  components:
+  - type: HTN
+    rootTask:
+      task: LuaMInnateRangedHostileCompound
+  - type: Body
+    prototype: HumanSyntheticOrgans
+    requiredLegs: 2
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetMedium
+  - type: MobThresholds
+    thresholds:
+      0: Alive
+      120: Critical
+      170: Dead
+  - type: MovementSpeedModifier
+    baseWalkSpeed: 4.5
+    baseSprintSpeed: 4.5
+  - type: Bloodstream
+    bloodMaxVolume: 250
+  - type: NoExternalBloodRestore
+  - type: Magboots
+  - type: NoSlip
+  - type: AutoWakeUp
+
+- type: entity
+  parent: [ TechnovoidFieldKitGuard, TechnovoidFighter ]
+  id: TechnovoidFighterMelisa
+  abstract: true
+  components:
+  - type: NpcFactionMember
+    factions:
+    - MMC
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformMMC
+      - ClothingUniformMMCCargos
+      - ClothingUniformMMCJumpsuit
+      - ClothingUniformMMCWarm
+      - ClothingUniformMMCJeans
+      head:
+      - ClothingHeadHelmetBasic
+      - ClothingHeadHelmetMercenaryBlack
+      mask:
+      - ClothingMaskGasSecurity
+      - ClothingMaskNeckGaiter
+      eyes:
+      - ClothingEyesHudSecurity
+      outerClothing:
+      - ClothingOuterArmorBPVestLight
+      - ClothingOuterArmorBasicSlim
+      belt:
+      - ClothingBeltWebbingsNormalBlack
+      neck:
+      - ClothingNeckIFFBlue
+
+- type: entity
+  parent: [ TechnovoidFighterGunRifle, TechnovoidFighterMelisa ]
+  id: TechnovoidFighterMelisaSoldier
+  name: Melisa soldier
+  suffix: AI, Hostile
+  description: This one works for the Melisa security service and does not ask questions.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsF2000Gear
+    - TechnovoidArmsXianGear
+
+- type: entity
+  parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterMelisa ]
+  id: TechnovoidFighterMelisaBreacher
+  name: Melisa breacher
+  suffix: AI, Hostile
+  description: This one works for the Melisa security service and does not ask questions.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsBulldogGear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+
+- type: entity
+  parent: [ TechnovoidFieldKitMedic, TechnovoidFighterGunSmg, TechnovoidFighterMelisa ]
+  id: TechnovoidFighterMelisaMedic
+  name: Melisa medic
+  suffix: AI, Hostile
+  description: This one works for the Melisa security service and does not ask questions.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsVectorGear
+    - TechnovoidArmsMasamuneGear
+
+- type: entity
+  parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterMelisa ]
+  id: TechnovoidFighterMelisaCommander
+  name: Melisa commander
+  suffix: AI, Hostile
+  description: This one works for the Melisa security service and does not ask questions.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsPrometheusGear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformMMC
+      - ClothingUniformMMCCargos
+      - ClothingUniformMMCJumpsuit
+      - ClothingUniformMMCWarm
+      - ClothingUniformMMCJeans
+      head:
+      - ClothingHelmetHardsuitMieyoCombat
+      mask:
+      - ClothingMaskGasSecurity
+      - ClothingMaskNeckGaiter
+      eyes:
+      - ClothingEyesHudSecurity
+      outerClothing:
+      - ClothingOuterHardsuitMieyoCombat
+      belt:
+      - ClothingBeltWebbingsNormalBlack
+      neck:
+      - ClothingNeckIFFBlue
+
+- type: entity
+  parent: [ TechnovoidFieldKitGuard, TechnovoidFighter ]
+  id: TechnovoidFighterDamas
+  abstract: true
+  components:
+  - type: NpcFactionMember
+    factions:
+    - PirateNF
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformPDVInfantry
+      - ClothingUniformJumpsuitNfsdTacCream
+      head:
+      - ClothingHeadHelmetCombatPDV
+      - ClothingHeadHatNfsdBeretBrown
+      mask:
+      - ClothingMaskGasPDV
+      - ClothingMaskNeckGaiter
+      eyes:
+      - ClothingEyesBallisticGogglesGreen
+      outerClothing:
+      - ClothingOuterArmorBPVestMediumPDV
+      - ClothingOuterArmorBPVestMedium
+      belt:
+      - ClothingBeltPDVInfantry
+      neck:
+      - ClothingNeckIFFOrange
+
+- type: entity
+  parent: [ TechnovoidFighterGunRifle, TechnovoidFighterDamas ]
+  id: TechnovoidFighterDamasSoldier
+  name: Damas soldier
+  suffix: AI, Hostile
+  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsWsprPdvGear
+    - TechnovoidArmsVympelPdvGear
+
+- type: entity
+  parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterDamas ]
+  id: TechnovoidFighterDamasBreacher
+  name: Damas breacher
+  suffix: AI, Hostile
+  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsBulldogPdvGear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+
+- type: entity
+  parent: [ TechnovoidFieldKitMedic, TechnovoidFighterGunSmg, TechnovoidFighterDamas ]
+  id: TechnovoidFighterDamasMedic
+  name: Damas medic
+  suffix: AI, Hostile
+  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsC20rPdvGear
+
+- type: entity
+  parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterDamas ]
+  id: TechnovoidFighterDamasCommander
+  name: Damas commander
+  suffix: AI, Hostile
+  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsM90PdvGear
+    - TechnovoidArmsMolotPdvGear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformPDVInfantry
+      - ClothingUniformJumpsuitNfsdTacCream
+      head:
+      - ClothingHeadHelmetHardsuitAshen
+      mask:
+      - ClothingMaskGasPDV
+      - ClothingMaskNeckGaiter
+      eyes:
+      - ClothingEyesBallisticGogglesGreen
+      outerClothing:
+      - ClothingOuterHardsuitAshen
+      belt:
+      - ClothingBeltPDVInfantry
+      neck:
+      - ClothingNeckIFFOrange
+
+- type: entity
+  parent: [ TechnovoidFieldKitMarine, TechnovoidFighter ]
+  id: TechnovoidFighterAlliance
+  abstract: true
+  components:
+  - type: NpcFactionMember
+    factions:
+    - TSFMC
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformTSFMC
+      - ClothingUniformTSFMCDesert
+      - ClothingUniformTSFMCForest
+      head:
+      - ClothingHeadHatUtilityTsfmc
+      - ClothingHeadBPHelmetLight
+      mask:
+      - ClothingMaskNeckGaiter
+      - ClothingMaskGasSecurity
+      eyes:
+      - ClothingEyesBallisticGogglesGreen
+      - ClothingEyesGlassesCheapSunglasses
+      outerClothing:
+      - ClothingOuterArmorBPVestMedium
+      - ClothingOuterArmorBPVestLight
+      belt:
+      - ClothingBeltWebbingsNormalTSFMC
+      neck:
+      - ClothingNeckIFFCyan
+
+- type: entity
+  parent: [ TechnovoidFighterGunRifle, TechnovoidFighterAlliance ]
+  id: TechnovoidFighterAllianceSoldier
+  name: Alliance soldier
+  suffix: AI, Hostile
+  description: This one was officially never sent here by the Alliance.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsLecterGear
+    - TechnovoidArmsXlr556Gear
+
+- type: entity
+  parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterAlliance ]
+  id: TechnovoidFighterAllianceBreacher
+  name: Alliance breacher
+  suffix: AI, Hostile
+  description: This one was officially never sent here by the Alliance.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsEnforcerGear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+
+- type: entity
+  parent: [ TechnovoidFieldKitMedic, TechnovoidFighterGunSmg, TechnovoidFighterAlliance ]
+  id: TechnovoidFighterAllianceMedic
+  name: Alliance medic
+  suffix: AI, Hostile
+  description: This one was officially never sent here by the Alliance.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsHclm45TsfGear
+    - TechnovoidArmsDrozdGear
+
+- type: entity
+  parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterAlliance ]
+  id: TechnovoidFighterAllianceCommander
+  name: Alliance commander
+  suffix: AI, Hostile
+  description: This one was officially never sent here by the Alliance.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsRiversongGear
+    - TechnovoidArmsAnnieGear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+
+- type: entity
+  parent: [ TechnovoidFieldKitMarine, TechnovoidFighter ]
+  id: TechnovoidFighterPortGuard
+  abstract: true
+  components:
+  - type: NpcFactionMember
+    factions:
+    - CC
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformJumpsuitNfsd
+      - ClothingUniformJumpsuitNfsdShort
+      - ClothingUniformJumpsuitNfsdTacBlack
+      - ClothingUniformJumpsuitNfsdTacGray
+      head:
+      - ClothingHeadHelmetNfsd
+      - ClothingHeadHatNfsdBeretCream
+      - ClothingHeadHatNfsdBeretGreen
+      mask:
+      - ClothingMaskGasNfsd
+      eyes:
+      - ClothingEyesHudNfsd
+      outerClothing:
+      - ClothingOuterArmorNfsd
+      belt:
+      - ClothingBeltNfsdWebbing
+      neck:
+      - ClothingNeckIFFGreen
+
+- type: entity
+  parent: [ TechnovoidFighterGunRifle, TechnovoidFighterPortGuard ]
+  id: TechnovoidFighterPortGuardSoldier
+  name: port guard soldier
+  suffix: AI, Hostile
+  description: This one keeps the peace around Central. Leave the port guard alone and it will leave you alone.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsLecterGear
+    - TechnovoidArmsAcrGear
+
+- type: entity
+  parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterPortGuard ]
+  id: TechnovoidFighterPortGuardBreacher
+  name: port guard breacher
+  suffix: AI, Hostile
+  description: This one keeps the peace around Central. Leave the port guard alone and it will leave you alone.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsPumpGear
+    - TechnovoidArmsEnforcerGear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+
+- type: entity
+  parent: [ TechnovoidFieldKitMedic, TechnovoidFighterGunSmg, TechnovoidFighterPortGuard ]
+  id: TechnovoidFighterPortGuardMedic
+  name: port guard medic
+  suffix: AI, Hostile
+  description: This one keeps the peace around Central. Leave the port guard alone and it will leave you alone.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsHclm45Gear
+
+- type: entity
+  parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterPortGuard ]
+  id: TechnovoidFighterPortGuardCommander
+  name: port guard commander
+  suffix: AI, Hostile
+  description: This one keeps the peace around Central. Leave the port guard alone and it will leave you alone.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsAcrGear
+    - TechnovoidArmsS14Gear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformJumpsuitNfsd
+      - ClothingUniformJumpsuitNfsdShort
+      - ClothingUniformJumpsuitNfsdTacBlack
+      - ClothingUniformJumpsuitNfsdTacGray
+      head:
+      - ClothingHeadHelmetHardsuitNfsdSheriff
+      mask:
+      - ClothingMaskGasNfsd
+      eyes:
+      - ClothingEyesHudNfsd
+      outerClothing:
+      - ClothingOuterHardsuitNfsdSheriff
+      belt:
+      - ClothingBeltNfsdWebbing
+      neck:
+      - ClothingNeckIFFGreen
+
+- type: entity
+  parent: [ TechnovoidFieldKitRemnant, TechnovoidFighter ]
+  id: TechnovoidFighterRemnants
+  abstract: true
+  components:
+  - type: NpcFactionMember
+    factions:
+    - USSP
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformUSSP
+      head:
+      - ClothingHeadHelmetCombatUSSP
+      - ClothingHeadHelmetHeavyUSSP
+      - ClothingHeadHatUshanka
+      mask:
+      - ClothingMaskGas
+      - ClothingMaskNeckGaiter
+      outerClothing:
+      - ClothingOuterArmorBPVestLight
+      - ClothingOuterArmorBulletproof
+      belt:
+      - ClothingBeltWebbingsNormalRangerGreen
+      neck:
+      - ClothingNeckIFFRed
+
+- type: entity
+  parent: [ TechnovoidFighterGunRifle, TechnovoidFighterRemnants ]
+  id: TechnovoidFighterRemnantsSoldier
+  name: Coalition remnant soldier
+  suffix: AI, Hostile
+  description: This one still fights for a Coalition that is long gone.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsAkmGear
+    - TechnovoidArmsAk12Gear
+
+- type: entity
+  parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterRemnants ]
+  id: TechnovoidFighterRemnantsBreacher
+  name: Coalition remnant breacher
+  suffix: AI, Hostile
+  description: This one still fights for a Coalition that is long gone.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsSaigaGear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+
+- type: entity
+  parent: [ TechnovoidFieldKitMedic, TechnovoidFighterGunSmg, TechnovoidFighterRemnants ]
+  id: TechnovoidFighterRemnantsMedic
+  name: Coalition remnant medic
+  suffix: AI, Hostile
+  description: This one still fights for a Coalition that is long gone.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsPpshGear
+    - TechnovoidArmsKedrGear
+
+- type: entity
+  parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterRemnants ]
+  id: TechnovoidFighterRemnantsCommander
+  name: Coalition remnant commander
+  suffix: AI, Hostile
+  description: This one still fights for a Coalition that is long gone.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsMolotGear
+    - TechnovoidArmsAk12Gear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformUSSP
+      head:
+      - ClothingHeadHelmetHardsuitUsspL10
+      mask:
+      - ClothingMaskGas
+      - ClothingMaskNeckGaiter
+      outerClothing:
+      - ClothingOuterHardsuitUsspL10
+      belt:
+      - ClothingBeltWebbingsNormalRangerGreen
+      neck:
+      - ClothingNeckIFFRed
+
+- type: entity
+  parent: [ TechnovoidFieldKitAgent, TechnovoidFighter ]
+  id: TechnovoidFighterCartel
+  abstract: true
+  components:
+  - type: NpcFactionMember
+    factions:
+    - SyndicateNF
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformJumpsuitOperative
+      - ClothingUniformJumpsuitRecruitSyndieNF
+      - ClothingUniformJumpsuitRepairmanSyndieNF
+      head:
+      - ClothingHeadHelmetSwatSyndicate
+      - ClothingHeadHatSyndie
+      mask:
+      - ClothingMaskGasSyndicate
+      - ClothingMaskNeckGaiter
+      eyes:
+      - ClothingEyesGlassesCheapSunglasses
+      outerClothing:
+      - ClothingOuterArmorBulletproof
+      - ClothingOuterArmorBPVestLight
+      belt:
+      - ClothingBeltMilitaryWebbing
+      neck:
+      - ClothingNeckIFFPurple
+
+- type: entity
+  parent: [ TechnovoidFighterGunRifle, TechnovoidFighterCartel ]
+  id: TechnovoidFighterCartelSoldier
+  name: Cartel soldier
+  suffix: AI, Hostile
+  description: This one collects debts for the Cartel. Yours included.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsAkGear
+    - TechnovoidArmsDragonfangGear
+
+- type: entity
+  parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterCartel ]
+  id: TechnovoidFighterCartelBreacher
+  name: Cartel breacher
+  suffix: AI, Hostile
+  description: This one collects debts for the Cartel. Yours included.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsBulldogGear
+    - TechnovoidArmsDoubleBarrelGear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+
+- type: entity
+  parent: [ TechnovoidFieldKitMedic, TechnovoidFighterGunSmg, TechnovoidFighterCartel ]
+  id: TechnovoidFighterCartelMedic
+  name: Cartel medic
+  suffix: AI, Hostile
+  description: This one collects debts for the Cartel. Yours included.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsC20rGear
+
+- type: entity
+  parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterCartel ]
+  id: TechnovoidFighterCartelCommander
+  name: Cartel commander
+  suffix: AI, Hostile
+  description: This one collects debts for the Cartel. Yours included.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsM90Gear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformJumpsuitOperative
+      - ClothingUniformJumpsuitRecruitSyndieNF
+      - ClothingUniformJumpsuitRepairmanSyndieNF
+      head:
+      - ClothingHeadHatSyndieMAA
+      mask:
+      - ClothingMaskGasSyndicate
+      - ClothingMaskNeckGaiter
+      eyes:
+      - ClothingEyesGlassesCheapSunglasses
+      outerClothing:
+      - ClothingOuterCoatSyndieCapArmored
+      belt:
+      - ClothingBeltMilitaryWebbing
+      neck:
+      - ClothingNeckIFFPurple
+
+- type: entity
+  parent: [ TechnovoidFieldKitMercenary, TechnovoidFighter ]
+  id: TechnovoidFighterViper
+  abstract: true
+  components:
+  - type: NpcFactionMember
+    factions:
+    - VG
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformJumpsuitViperGroupUniform
+      - ClothingUniformJumpsuitViperGroupTurtleneck
+      head:
+      - ClothingHeadBPHelmetLight
+      - ClothingHeadHelmetMercenaryBlack
+      mask:
+      - ClothingMaskGasViper
+      eyes:
+      - ClothingEyesBallisticGogglesRed
+      outerClothing:
+      - ClothingOuterArmorBPVestLight
+      - ClothingOuterArmorBPVestMedium
+      belt:
+      - ClothingBeltWebbingsNormalBlack
+      neck:
+      - ClothingNeckIFFNeutral
+
+- type: entity
+  parent: [ TechnovoidFighterGunRifle, TechnovoidFighterViper ]
+  id: TechnovoidFighterViperSoldier
+  name: Viper soldier
+  suffix: AI, Hostile
+  description: This one is paid by the hour and shoots by contract.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsV78Gear
+    - TechnovoidArmsF2000Gear
+
+- type: entity
+  parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterViper ]
+  id: TechnovoidFighterViperBreacher
+  name: Viper breacher
+  suffix: AI, Hostile
+  description: This one is paid by the hour and shoots by contract.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsJackGear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+
+- type: entity
+  parent: [ TechnovoidFieldKitMedic, TechnovoidFighterGunSmg, TechnovoidFighterViper ]
+  id: TechnovoidFighterViperMedic
+  name: Viper medic
+  suffix: AI, Hostile
+  description: This one is paid by the hour and shoots by contract.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsAk220Gear
+    - TechnovoidArmsVectorGear
+
+- type: entity
+  parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterViper ]
+  id: TechnovoidFighterViperCommander
+  name: Viper commander
+  suffix: AI, Hostile
+  description: This one is paid by the hour and shoots by contract.
+  components:
+  - type: Loadout
+    prototypes:
+    - TechnovoidArmsV79pGear
+  - type: Damageable
+    damageModifierSet: MobHostileDamageModifierSetHigh
+  - type: TechnovoidOutfit
+    slots:
+      jumpsuit:
+      - ClothingUniformJumpsuitViperGroupUniform
+      - ClothingUniformJumpsuitViperGroupTurtleneck
+      head:
+      - ClothingHeadHelmetHardsuitViperGroupStandard
+      mask:
+      - ClothingMaskGasViper
+      eyes:
+      - ClothingEyesBallisticGogglesRed
+      outerClothing:
+      - ClothingOuterHardsuitViperGroupStandard
+      belt:
+      - ClothingBeltWebbingsNormalBlack
+      neck:
+      - ClothingNeckIFFNeutral

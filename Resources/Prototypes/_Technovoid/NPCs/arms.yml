@@ -1,0 +1,1009 @@
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsF2000
+  suffix: F2000
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/Rifles/f2000_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsXian
+  suffix: Xian
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/xian_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsVector
+  suffix: Vector
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/SMGs/vector.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsMasamune
+  suffix: Masamune
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/SMGs/masamune.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsPrometheus
+  suffix: Prometheus
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/prometheus_a3_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsBulldog
+  suffix: Bulldog
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: Objects/Weapons/Guns/Shotguns/bulldog.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsWsprPdv
+  suffix: WsprPdv
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_pdv_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsVympelPdv
+  suffix: VympelPdv
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/Rifles/vympel_pdv_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsC20rPdv
+  suffix: C20rPdv
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/SMGs/c20r_pdv.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsBulldogPdv
+  suffix: BulldogPdv
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/Shotguns/bulldog_pdv.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsM90Pdv
+  suffix: M90Pdv
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/Rifles/m90_pdv_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsMolotPdv
+  suffix: MolotPdv
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/Rifles/molot_pdv_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsLecter
+  suffix: Lecter
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/lecter_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsXlr556
+  suffix: Xlr556
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/xlr556_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsHclm45Tsf
+  suffix: Hclm45Tsf
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/SMGs/ntsf_hclm_45_tsf.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsDrozd
+  suffix: Drozd
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/SMGs/drozd_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsEnforcer
+  suffix: Enforcer
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: Objects/Weapons/Guns/Shotguns/enforcer_inhands_64x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsRiversong
+  suffix: Riversong
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/riversong_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsAnnie
+  suffix: Annie
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/annie_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsAcr
+  suffix: Acr
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/Rifles/ACR_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsHclm45
+  suffix: Hclm45
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/SMGs/ntsf_hclm_45.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsPump
+  suffix: Pump
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: Objects/Weapons/Guns/Shotguns/pump_inhands_64x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsS14
+  suffix: S14
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/Rifles/s14_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsAkm
+  suffix: Akm
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/akm_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsAk12
+  suffix: Ak12
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/Rifles/ak12_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsPpsh
+  suffix: Ppsh
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/SMGs/ppsh_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsKedr
+  suffix: Kedr
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/SMGs/kedr_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsSaiga
+  suffix: Saiga
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _LuaM/Objects/Weapons/Guns/Shotguns/saiga_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsMolot
+  suffix: Molot
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/molot_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsAk
+  suffix: Ak
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: Objects/Weapons/Guns/Rifles/ak.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsDragonfang
+  suffix: Dragonfang
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/dragonfang_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsC20r
+  suffix: C20r
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: Objects/Weapons/Guns/SMGs/c20r.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsDoubleBarrel
+  suffix: DoubleBarrel
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: Objects/Weapons/Guns/Shotguns/db_shotgun_inhands_64x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsM90
+  suffix: M90
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/m90_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsV78
+  suffix: V78
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/v78_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsV79p
+  suffix: V79p
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Rifles/v79p_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsAk220
+  suffix: Ak220
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/SMGs/ak220.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsJack
+  suffix: Jack
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _Mono/Objects/Weapons/Guns/Shotguns/jack_inhands_32x.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsPickaxe
+  suffix: Pickaxe
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: Objects/Weapons/Melee/pickaxe.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsAccelerator
+  suffix: Accelerator
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: Objects/Weapons/Guns/Basic/kinetic_accelerator.rsi
+        state: inhand-right
+      - sprite: Objects/Tools/flashlight.rsi
+        state: inhand-left
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsGlaive
+  suffix: Glaive
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: Objects/Weapons/Melee/crusher_glaive-inhands.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsSawnAccelerator
+  suffix: SawnAccelerator
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _NF/Objects/Weapons/Guns/Basic/sawn_kinetic_accelerator.rsi
+        state: inhand-right
+      - sprite: Objects/Weapons/Melee/crusher_dagger.rsi
+        state: inhand-left
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsDrills
+  suffix: Drills
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: Objects/Tools/handdrill.rsi
+        state: inhand-right
+      - sprite: Objects/Tools/handdrill.rsi
+        state: inhand-left
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsHeavyAccelerator
+  suffix: HeavyAccelerator
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: Objects/Weapons/Guns/Basic/kinetic_accelerator.rsi
+        state: wielded-inhand-right
+
+- type: entity
+  parent: ClothingHandsGlovesColorBlackSMG
+  id: TechnovoidArmsEnergyPickaxe
+  suffix: EnergyPickaxe
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Clothing
+    clothingVisuals:
+      gloves:
+      - sprite: Clothing/Hands/Gloves/Color/color.rsi
+        state: equipped-HAND
+        color: "#535353"
+      - sprite: _NF/Objects/Weapons/Melee/energy_pickaxe.rsi
+        state: inhand-left
+      - sprite: _NF/Objects/Weapons/Melee/energy_pickaxe.rsi
+        state: inhand-left-blade
+        shader: unshaded
+        color: "#e95151"
+
+- type: startingGear
+  id: TechnovoidArmsF2000Gear
+  equipment:
+    gloves: TechnovoidArmsF2000
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsXianGear
+  equipment:
+    gloves: TechnovoidArmsXian
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsVectorGear
+  equipment:
+    gloves: TechnovoidArmsVector
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsMasamuneGear
+  equipment:
+    gloves: TechnovoidArmsMasamune
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsPrometheusGear
+  equipment:
+    gloves: TechnovoidArmsPrometheus
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsBulldogGear
+  equipment:
+    gloves: TechnovoidArmsBulldog
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsWsprPdvGear
+  equipment:
+    gloves: TechnovoidArmsWsprPdv
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsVympelPdvGear
+  equipment:
+    gloves: TechnovoidArmsVympelPdv
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsC20rPdvGear
+  equipment:
+    gloves: TechnovoidArmsC20rPdv
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsBulldogPdvGear
+  equipment:
+    gloves: TechnovoidArmsBulldogPdv
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsM90PdvGear
+  equipment:
+    gloves: TechnovoidArmsM90Pdv
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsMolotPdvGear
+  equipment:
+    gloves: TechnovoidArmsMolotPdv
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsLecterGear
+  equipment:
+    gloves: TechnovoidArmsLecter
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsXlr556Gear
+  equipment:
+    gloves: TechnovoidArmsXlr556
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsHclm45TsfGear
+  equipment:
+    gloves: TechnovoidArmsHclm45Tsf
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsDrozdGear
+  equipment:
+    gloves: TechnovoidArmsDrozd
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsEnforcerGear
+  equipment:
+    gloves: TechnovoidArmsEnforcer
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsRiversongGear
+  equipment:
+    gloves: TechnovoidArmsRiversong
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsAnnieGear
+  equipment:
+    gloves: TechnovoidArmsAnnie
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsAcrGear
+  equipment:
+    gloves: TechnovoidArmsAcr
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsHclm45Gear
+  equipment:
+    gloves: TechnovoidArmsHclm45
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsPumpGear
+  equipment:
+    gloves: TechnovoidArmsPump
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsS14Gear
+  equipment:
+    gloves: TechnovoidArmsS14
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsAkmGear
+  equipment:
+    gloves: TechnovoidArmsAkm
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsAk12Gear
+  equipment:
+    gloves: TechnovoidArmsAk12
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsPpshGear
+  equipment:
+    gloves: TechnovoidArmsPpsh
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsKedrGear
+  equipment:
+    gloves: TechnovoidArmsKedr
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsSaigaGear
+  equipment:
+    gloves: TechnovoidArmsSaiga
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsMolotGear
+  equipment:
+    gloves: TechnovoidArmsMolot
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsAkGear
+  equipment:
+    gloves: TechnovoidArmsAk
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsDragonfangGear
+  equipment:
+    gloves: TechnovoidArmsDragonfang
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsC20rGear
+  equipment:
+    gloves: TechnovoidArmsC20r
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsDoubleBarrelGear
+  equipment:
+    gloves: TechnovoidArmsDoubleBarrel
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsM90Gear
+  equipment:
+    gloves: TechnovoidArmsM90
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsV78Gear
+  equipment:
+    gloves: TechnovoidArmsV78
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsV79pGear
+  equipment:
+    gloves: TechnovoidArmsV79p
+    shoes: ClothingShoesBootsJack
+
+- type: startingGear
+  id: TechnovoidArmsAk220Gear
+  equipment:
+    gloves: TechnovoidArmsAk220
+    shoes: ClothingShoesBootsCombat
+
+- type: startingGear
+  id: TechnovoidArmsJackGear
+  equipment:
+    gloves: TechnovoidArmsJack
+    shoes: ClothingShoesBootsJack
+
+- type: entity
+  id: TechnovoidFighterGunRifle
+  abstract: true
+  components:
+  - type: BasicEntityAmmoProvider
+    proto: Cartridge556x45mmFMJ
+    capacity: 6
+    count: 6
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 0.4
+    rechargeSound:
+      path: /Audio/_NF/Effects/silence.ogg
+  - type: Gun
+    showExamineText: false
+    fireRate: 2.5
+    minAngle: 4
+    maxAngle: 18
+    damageModifier: 0.8
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/light_rifle_1.ogg
+
+- type: entity
+  id: TechnovoidFighterGunShotgun
+  abstract: true
+  components:
+  - type: BasicEntityAmmoProvider
+    proto: ShellShotgun12_gaugeBuckshot
+    capacity: 2
+    count: 2
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 1.5
+    rechargeSound:
+      path: /Audio/_NF/Effects/silence.ogg
+  - type: Gun
+    showExamineText: false
+    fireRate: 0.7
+    minAngle: 1
+    maxAngle: 10
+    damageModifier: 0.8
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+  - type: TechnovoidAiGun
+    range: 6
+    near: 0
+
+- type: entity
+  id: TechnovoidFighterGunSmg
+  abstract: true
+  components:
+  - type: BasicEntityAmmoProvider
+    proto: Bullet9x19mmFMJ
+    capacity: 8
+    count: 8
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 0.3
+    rechargeSound:
+      path: /Audio/_NF/Effects/silence.ogg
+  - type: Gun
+    showExamineText: false
+    fireRate: 3.3
+    minAngle: 5
+    maxAngle: 20
+    damageModifier: 0.7
+    selectedMode: FullAuto
+    availableModes:
+    - FullAuto
+    soundGunshot: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/smg.ogg
+  - type: TechnovoidAiGun
+    range: 8
+
+- type: entity
+  id: TechnovoidFighterGunHeavy
+  abstract: true
+  components:
+  - type: BasicEntityAmmoProvider
+    proto: Cartridge762x39mmFMJ
+    capacity: 4
+    count: 4
+  - type: RechargeBasicEntityAmmo
+    rechargeCooldown: 0.5
+    rechargeSound:
+      path: /Audio/_NF/Effects/silence.ogg
+  - type: Gun
+    showExamineText: false
+    fireRate: 2
+    minAngle: 2
+    maxAngle: 12
+    damageModifier: 0.9
+    selectedMode: SemiAuto
+    availableModes:
+    - SemiAuto
+    soundGunshot: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/heavy_rifle_1.ogg

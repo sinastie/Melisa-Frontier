@@ -14,6 +14,7 @@
     - state: icon
       color: "#535353"
   - type: Clothing
+    renderLayer: pocket1 # Technovoid: the weapon is drawn above the armor
     clothingVisuals:
       gloves:
       - sprite: Clothing/Hands/Gloves/Color/color.rsi
