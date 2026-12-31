@@ -2,7 +2,7 @@
   parent: [BaseStructureDisableToolUse, BaseStructureIndestructible, BaseStructure]
   id: LuaMEnergyPad
   name: charge pad
-  description: Everything charged that lies here is counted by the ATM next to it. Drag the tank on it and press "Deposit".
+  description: Everything charged that lies here is counted by the ATM next to it. Put cells on it to deposit their charge or to withdraw into them.
   components:
   - type: GuideHelp
     guides:

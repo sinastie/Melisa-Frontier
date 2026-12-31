@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.HitLocation; // LuaM
 using Content.Shared.Damage;
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Hitscan.Events;
@@ -7,6 +8,8 @@ namespace Content.Shared.Weapons.Hitscan.Systems;
 public sealed partial class HitscanBasicDamageSystem : EntitySystem
 {
     [Dependency] private DamageableSystem _damage = default!;
+    [Dependency] private HitLocationSystem _hitLocation = default!; // LuaM
+    [Dependency] private SharedTransformSystem _transform = default!; // LuaM
 
     public override void Initialize()
     {
@@ -24,12 +27,14 @@ public sealed partial class HitscanBasicDamageSystem : EntitySystem
 
         foreach (var hitEntity in args.HitEntities) // Mono edit
         {
+            _hitLocation.Shoot(hitEntity, args.Shooter, _transform.ToMapCoordinates(args.FromCoordinates), args.ShotDirection); // LuaM
             var damageDealt = _damage.TryChangeDamage(hitEntity,
                 dmg,
                 origin: args.Gun,
                 tool: ent.Owner, // Mono - we need this
                 armorPenetration: ent.Comp.ArmorPenetration,
                 ignoreResistances: ent.Comp.IgnoreResistances); // Mono - AP
+            _hitLocation.Clear(); // LuaM
 
             if (damageDealt == null)
                 continue;

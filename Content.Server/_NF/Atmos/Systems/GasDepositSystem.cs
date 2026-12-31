@@ -1,5 +1,6 @@
 using System.Numerics;
 using Content.Server._NF.Atmos.Components;
+using Content.Server._NF.Bank; // LuaM
 using Content.Server.Administration.Logs;
 using Content.Server.Atmos.EntitySystems;
 using Content.Server.Atmos.Piping.Components;
@@ -41,6 +42,7 @@ public sealed partial class GasDepositSystem : SharedGasDepositSystem
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private NodeContainerSystem _nodeContainer = default!;
     [Dependency] private StackSystem _stack = default!;
+    [Dependency] private BankSystem _bank = default!; // LuaM
 
     /// <summary>
     /// The fraction that a deposit's volume should be depleted to before it is considered "low volume".
@@ -282,7 +284,12 @@ public sealed partial class GasDepositSystem : SharedGasDepositSystem
             amount *= priceMod.Mod;
 
         var stackPrototype = _prototype.Index(ent.Comp.CashType);
-        _stack.Spawn((int)amount, stackPrototype, xform.Coordinates);
+        // LuaM-start
+        if (ent.Comp.CashType == BankSystem.PayStack)
+            _bank.PayOut(args.Actor, (int)amount, xform.Coordinates);
+        else
+            _stack.Spawn((int)amount, stackPrototype, xform.Coordinates);
+        // LuaM-end
         _audio.PlayPvs(ent.Comp.ApproveSound, ent);
         UI.SetUiState(ent.Owner,
             GasSaleConsoleUiKey.Key,

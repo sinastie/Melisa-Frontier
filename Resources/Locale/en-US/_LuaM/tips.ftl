@@ -1,0 +1,11 @@
+mono-tips-dataset-59 = A makeshift clamp drains old storage units into the energy cell you hold in your other hand. Look for them on wrecks, a full one gives up to 2,400 kJ.
+mono-tips-dataset-60 = A charge finder points at the nearest storage unit that still holds something. The EngiVend sells it, or build one from steel, cable and a capacitor.
+mono-tips-dataset-61 = Spent batteries from wrecks aren't trash: the clamp squeezes up to 360 kJ out of each.
+mono-tips-dataset-62 = A converter only charges cells off a fuel generator, antimatter, a TEG or a turbine. RTGs and solar panels won't do.
+mono-tips-dataset-63 = Heard about a drifting storage unit? It holds up to 9,600 kJ, nearly a full small cell. But everyone heard the coordinates.
+mono-tips-dataset-64 = A running converter shows up on other people's radars. Switch it on where nobody expects you.
+mono-tips-dataset-65 = No ship of your own? Ask to join a crew and agree on your share of the charge before departure.
+mono-tips-dataset-66 = Insulated gloves save you from getting shocked while draining storage units.
+mono-tips-dataset-67 = Every energy cell has a capacity: a small one holds 10,000 kJ, a medium one 100,000, a large one a million. Examine a cell to see how much charge is inside.
+mono-tips-dataset-68 = Deposited your charge at an ATM? Take the empty cell back. Without a cell of your own the clamp, the converter and ATM withdrawals won't work.
+mono-tips-dataset-69 = Short on cells? An autolathe prints small and medium ones from steel and glass, and the large one is built from the construction menu.

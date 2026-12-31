@@ -54,7 +54,7 @@ namespace Content.Client.Lobby.UI
 
             _createNewCharacterButton.OnPressed += args =>
             {
-                _preferencesManager.CreateCharacter(HumanoidCharacterProfile.Random());
+                _preferencesManager.CreateCharacter(HumanoidCharacterProfile.Random().WithBankBalance(0)); // LuaM
                 ReloadCharacterPickers();
                 args.Event.Handle();
             };
@@ -66,7 +66,7 @@ namespace Content.Client.Lobby.UI
             CharacterSelectButton.OnPressed += _ => CharactersPanel.Visible = !CharactersPanel.Visible;
             NewCharacterButton.OnPressed += _ =>
             {
-                _preferencesManager.CreateCharacter(HumanoidCharacterProfile.Random());
+                _preferencesManager.CreateCharacter(HumanoidCharacterProfile.Random().WithBankBalance(0)); // LuaM
                 ReloadCharacterPickers();
                 CharactersPanel.Visible = true;
             };

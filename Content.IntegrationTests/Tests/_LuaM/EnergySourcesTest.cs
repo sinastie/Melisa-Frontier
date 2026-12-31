@@ -32,6 +32,12 @@ public sealed class EnergySourcesTest
     supplyRate: 50000
     supplyRampTolerance: 50000
     supplyRampRate: 50000
+
+- type: entity
+  parent: LuaMTestHighVoltageSource
+  id: LuaMTestFuelSource
+  components:
+  - type: FuelGenerator
 ";
 
     [Test]
@@ -86,7 +92,7 @@ public sealed class EnergySourcesTest
         await server.WaitAssertion(() =>
         {
             entities.SpawnEntity("CableHV", map.GridCoords);
-            entities.SpawnEntity("LuaMTestHighVoltageSource", map.GridCoords);
+            var eternal = entities.SpawnEntity("LuaMTestHighVoltageSource", map.GridCoords);
             converter = entities.SpawnEntity("LuaMEnergyConverterIndustrial", map.GridCoords);
             var comp = entities.GetComponent<EnergyConverterComponent>(converter);
             Assert.That(converters.TryStart((converter, comp), out LocId? reason), Is.False);
@@ -95,6 +101,16 @@ public sealed class EnergySourcesTest
             var air = new GasMixture(Atmospherics.CellVolume) { Temperature = Atmospherics.T20C };
             air.AdjustMoles(Gas.Nitrogen, Atmospherics.MolesCellStandard);
             atmosphere.SetMapAtmosphere(map.MapUid, false, air);
+            Assert.That(converters.TryStart((converter, comp), out reason), Is.False);
+            Assert.That(reason?.Id, Is.EqualTo("luam-converter-eternal"));
+
+            entities.DeleteEntity(eternal);
+            entities.SpawnEntity("LuaMTestFuelSource", map.GridCoords);
+            Assert.That(converters.TryStart((converter, comp), out reason), Is.False);
+            Assert.That(reason?.Id, Is.EqualTo("luam-converter-no-cell"));
+
+            var empty = entities.SpawnEntity("LuaMEnergyCellSmall", map.GridCoords);
+            Assert.That(slots.TryInsert(converter, "cell", empty, null));
             Assert.That(converters.TryStart((converter, comp), out _));
 
             var rival = entities.SpawnEntity("LuaMEnergyConverterMakeshift", map.GridCoords);

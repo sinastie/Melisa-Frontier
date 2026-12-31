@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._LuaM.Economy; // LuaM
 using Content.Shared._LuaM.Stacks; // LuaM
 using Content.Shared.Examine;
 using Content.Shared.Hands.Components;
@@ -68,7 +69,17 @@ namespace Content.Shared.Stacks
 
             var localRotation = Transform(args.Used).LocalRotation;
 
-            if (!TryMergeStacks(uid, args.Used, out var transfered, stack, recipientStack))
+            // LuaM-start
+            var donor = uid;
+            var recipient = args.Used;
+            if (HasComp<EnergyCellComponent>(uid))
+            {
+                (donor, recipient) = (recipient, donor);
+                (stack, recipientStack) = (recipientStack, stack);
+            }
+            // LuaM-end
+
+            if (!TryMergeStacks(donor, recipient, out var transfered, stack, recipientStack)) // LuaM
                 return;
 
             args.Handled = true;
@@ -104,6 +115,11 @@ namespace Content.Shared.Stacks
                     break;
             }
 
+            // LuaM-start
+            if (recipient == uid)
+                (popupPos, userCoords) = (userCoords, popupPos);
+            // LuaM-end
+
             _storage.PlayPickupAnimation(args.Used, popupPos, userCoords, localRotation, args.User);
         }
 
@@ -127,7 +143,7 @@ namespace Content.Shared.Stacks
             if (!CanMerge(donor, recipient)) // LuaM
                 return false;
 
-            transferred = Math.Min(donorStack.Count, GetAvailableSpace(recipientStack));
+            transferred = Math.Max(0, Math.Min(donorStack.Count, GetAvailableSpace(recipientStack))); // LuaM
             SetCount(donor, donorStack.Count - transferred, donorStack);
             SetCount(recipient, recipientStack.Count + transferred, recipientStack);
             return transferred > 0;
@@ -149,7 +165,7 @@ namespace Content.Shared.Stacks
             if (!Resolve(user, ref hands, false))
                 return;
 
-            if (!Resolve(item, ref itemStack, false))
+            if (!Resolve(item, ref itemStack, false) || HasComp<EnergyCellComponent>(item)) // LuaM: || HasComp<EnergyCellComponent>(item)
             {
                 // This isn't even a stack. Just try to pickup as normal.
                 Hands.PickupOrDrop(user, item, handsComp: hands);
@@ -415,7 +431,7 @@ namespace Content.Shared.Stacks
 
         private void OnStackExamined(EntityUid uid, StackComponent component, ExaminedEvent args)
         {
-            if (!args.IsInDetailsRange)
+            if (!args.IsInDetailsRange || HasComp<EnergyCellComponent>(uid)) // LuaM: || HasComp<EnergyCellComponent>(uid)
                 return;
 
             args.PushMarkup(

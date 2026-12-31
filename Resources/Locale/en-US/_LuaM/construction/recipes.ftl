@@ -1330,3 +1330,7 @@ construction-LuaMChargeClamp = makeshift clamp
 construction-LuaMChargeClamp-desc = Pours the charge left in an old storage unit into an energy cell.
 construction-LuaMEnergyConverterMakeshift = makeshift converter
 construction-LuaMEnergyConverterMakeshift-desc = Turns the ship's power into charge for energy cells. More than half goes into heat.
+construction-LuaMChargeFinder = charge finder
+construction-LuaMChargeFinder-desc = Points at the nearest old storage unit that still has charge.
+construction-LuaMEnergyCellLarge = large energy cell
+construction-LuaMEnergyCellLarge-desc = A tank for a million kJ. Too heavy to lift, so it can only be dragged.

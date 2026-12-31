@@ -1,8 +1,10 @@
+using Content.Server._NF.Bank; // LuaM
 using Content.Server.Administration;
 using Content.Server.Administration.Logs;
 using Content.Server.Hands.Systems;
 using Content.Server.Popups;
 using Content.Server.Stack;
+using Content.Shared._LuaM.Economy; // LuaM
 using Content.Shared.Administration;
 using Content.Shared.Database;
 using Content.Shared.Ghost;
@@ -68,14 +70,23 @@ public sealed partial class SpawnRefundCommand : IConsoleCommand
         }
         args.TryGetValue(1, out var reason);
 
-        var refund = _entityManager.Spawn(CashPrototypeId);
-        _entity.GetEntitySystem<StackSystem>().SetCount(refund, amount);
+        // LuaM-start
+        var cells = _entity.GetEntitySystem<BankSystem>().SpawnCells(amount, _entityManager.GetComponent<TransformComponent>(uid).Coordinates);
+        if (cells.Count == 0)
+        {
+            shell.WriteError("Could not spawn the refund cells");
+            return;
+        }
 
-        if (!_entity.GetEntitySystem<HandsSystem>().TryPickupAnyHand(uid, refund))
+        var refund = cells[^1];
+        // LuaM-end
+
+        if (!_entity.GetEntitySystem<EnergyCellSystem>().IsDragOnly(refund) && !_entity.GetEntitySystem<HandsSystem>().TryPickupAnyHand(uid, refund)) // LuaM
         {
             shell.WriteError("You must have an empty hand");
             _entity.GetEntitySystem<PopupSystem>().PopupEntity("You must have an empty hand", uid, player, PopupType.MediumCaution);
-            _entityManager.DeleteEntity(refund);
+            foreach (var cell in cells) // LuaM
+                _entityManager.DeleteEntity(cell); // LuaM
             return;
         }
 

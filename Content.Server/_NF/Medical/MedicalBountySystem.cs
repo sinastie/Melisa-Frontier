@@ -201,7 +201,7 @@ public sealed partial class MedicalBountySystem : EntitySystem
         if (bountyPayout > 0)
         {
             // Use SpawnMultiple in case spesos ever have a limit.
-            _stack.SpawnMultiple("SpaceCash", bountyPayout, Transform(uid).Coordinates);
+            _bank.PayOut(ev.Actor, bountyPayout, Transform(uid).Coordinates); // LuaM
 
             // Pay tax accounts
             foreach (var (account, taxCoeff) in component.TaxAccounts)

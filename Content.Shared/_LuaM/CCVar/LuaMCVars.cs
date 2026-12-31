@@ -246,6 +246,15 @@ public sealed class LuaMCVars
     public static readonly CVarDef<float> InterferenceFloor =
         CVarDef.Create("luam.interference_floor", 0.3f, CVar.SERVERONLY);
 
+    public static readonly CVarDef<bool> StrayCharge =
+        CVarDef.Create("luam.stray_charge", true, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> StrayChargeIntervalMin =
+        CVarDef.Create("luam.stray_charge_interval_min", 25f, CVar.SERVERONLY);
+
+    public static readonly CVarDef<float> StrayChargeIntervalMax =
+        CVarDef.Create("luam.stray_charge_interval_max", 40f, CVar.SERVERONLY);
+
     public static readonly CVarDef<bool> WallBreaches =
         CVarDef.Create("luam.wall_breaches", true, CVar.SERVERONLY);
 

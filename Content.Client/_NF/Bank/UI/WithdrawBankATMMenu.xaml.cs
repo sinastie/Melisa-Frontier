@@ -30,6 +30,13 @@ public sealed partial class WithdrawBankATMMenu : FancyWindow
         WithdrawButton.Disabled = !enabled;
     }
 
+    // LuaM-start
+    public void SetRoom(int room)
+    {
+        RoomLabel.Text = BankSystemExtensions.ToSpesoString(room);
+    }
+    // LuaM-end
+
     private void OnWithdrawPressed(BaseButton.ButtonEventArgs obj)
     {
         WithdrawRequest?.Invoke();

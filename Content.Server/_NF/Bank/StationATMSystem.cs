@@ -81,6 +81,18 @@ public sealed partial class BankSystem
             return;
         }
 
+        // LuaM-start
+        var cell = component.CashSlot.ContainerSlot?.ContainedEntity ?? EntityUid.Invalid;
+        if (GetRoomDenial(_cells.GetRoom(cell), args.Amount) is { } denial)
+        {
+            ConsolePopup(args.Actor, denial);
+            PlayDenySound(uid, component);
+            _uiSystem.SetUiState(uid, args.UiKey,
+                new StationBankATMMenuInterfaceState(stationBank, hasAccess, deposit));
+            return;
+        }
+        // LuaM-end
+
         var enumVal = ParseLedgerType($"StationWithdrawal{args.Reason}", false);
         if (!TrySectorWithdraw(component.Account, args.Amount, enumVal))
         {
@@ -97,11 +109,15 @@ public sealed partial class BankSystem
 
         _adminLogger.Add(LogType.ATMUsage, LogImpact.Low, $"{ToPrettyString(player):actor} withdrew {args.Amount} from {component.Account} station bank account. '{args.Reason}': {args.Description}");
         //spawn the cash stack of whatever cash type the ATM is configured to.
-        var stackPrototype = _prototypeManager.Index<StackPrototype>(component.CashType);
-        _stackSystem.Spawn(args.Amount, stackPrototype, uid.ToCoordinates());
+        // LuaM-start
+        var filled = _cells.Fill(cell, args.Amount);
+        if (filled < args.Amount)
+            TrySectorDeposit(component.Account, args.Amount - filled, enumVal);
+        GetInsertedCashAmount(component, out deposit);
+        // LuaM-end
 
         _uiSystem.SetUiState(uid, args.UiKey,
-            new StationBankATMMenuInterfaceState(stationBank - args.Amount, hasAccess, deposit));
+            new StationBankATMMenuInterfaceState(stationBank - filled, hasAccess, deposit)); // LuaM
     }
 
     private void OnDeposit(EntityUid uid, StationBankATMComponent component, StationBankDepositMessage args)
@@ -213,8 +229,6 @@ public sealed partial class BankSystem
         SetInsertedCashAmount(component, args.Amount, out int leftAmount, out bool empty);
 
         // yeet and delete the stack in the cash slot after success if it's worth 0
-        if (empty)
-            _containerSystem.CleanContainer(cashSlot);
 
         _uiSystem.SetUiState(uid, args.UiKey,
             new StationBankATMMenuInterfaceState(stationBank + args.Amount, hasAccess, leftAmount));
@@ -310,8 +324,7 @@ public sealed partial class BankSystem
             return;
         }
 
-        int newAmount = cashStack.Count;
-        cashStack.Count = newAmount - amount;
+        _cells.Drain(cashEntity.Value, amount); // LuaM
         leftAmount = cashStack.Count;
 
         if (cashStack.Count <= 0)

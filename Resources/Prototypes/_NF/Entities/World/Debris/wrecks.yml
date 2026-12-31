@@ -70,7 +70,9 @@
         - id: SalvageGeneratorSpawner
           prob: 0.1
         - id: LuaMDeadStorage # LuaM
-          prob: 0.04 # LuaM
+          prob: 0.06 # LuaM
+        - id: LuaMSpentBattery # LuaM
+          prob: 0.12 # LuaM
         - id: SalvageFurnitureSpawner
           prob: 0.1
         - id: SalvageSuitStorageSpawner

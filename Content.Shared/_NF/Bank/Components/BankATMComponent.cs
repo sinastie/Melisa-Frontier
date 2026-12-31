@@ -26,8 +26,14 @@ public sealed partial class BankATMComponent : Component
     [DataField]
     public EntProtoId? Pad;
 
+    [DataField]
+    public bool WithdrawOnly;
+
     [ViewVariables]
     public int ShownPadCharge;
+
+    [ViewVariables]
+    public int ShownRoom;
     // LuaM-end
 
     [DataField]

@@ -16,3 +16,6 @@ public sealed partial class ClampedChargeComponent : Component
     [ViewVariables]
     public float Taken;
 }
+
+[RegisterComponent]
+public sealed partial class ChargeTraceComponent : Component;

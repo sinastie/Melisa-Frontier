@@ -2,8 +2,8 @@
 <controls:FancyWindow xmlns="https://spacestation14.io"
             xmlns:gfx="clr-namespace:Robust.Client.Graphics;assembly=Robust.Client"
             xmlns:controls="clr-namespace:Content.Client.UserInterface.Controls"
-            SetSize="300 163"
-            MinSize="300 163">
+            SetSize="300 199"
+            MinSize="300 199"> <!-- LuaM: 163 > 199 -->
     <BoxContainer Margin="10 2 10 2" Orientation="Vertical">
         <PanelContainer VerticalExpand="True" HorizontalExpand="True">
             <PanelContainer.PanelOverride>
@@ -25,6 +25,22 @@
             </BoxContainer>
             </PanelContainer>
         </BoxContainer>
+        <!-- LuaM-start -->
+        <BoxContainer Orientation="Horizontal">
+            <PanelContainer VerticalExpand="True" HorizontalExpand="True" Margin="2 2">
+                <PanelContainer.PanelOverride>
+                    <gfx:StyleBoxFlat BorderThickness="3" BorderColor="#2A3236" BackgroundColor="#07090A"/>
+                </PanelContainer.PanelOverride>
+                <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc 'bank-atm-menu-room-label'}"
+                   StyleClasses="LabelKeyText"
+                   Margin="4 4 4 4"/>
+            <Label Name="RoomLabel"
+                   Margin="4 4 4 4"/>
+            </BoxContainer>
+            </PanelContainer>
+        </BoxContainer>
+        <!-- LuaM-end -->
         <LineEdit Name="WithdrawEdit" MinSize="80 0"
                   PlaceHolder="{Loc 'bank-atm-menu-withdraw-amount'}" Margin="2 2"/>
         <PanelContainer VerticalExpand="False" HorizontalExpand="True" Margin="2 2">

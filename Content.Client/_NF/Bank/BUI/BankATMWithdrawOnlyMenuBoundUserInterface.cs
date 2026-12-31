@@ -45,5 +45,6 @@ public sealed class BankATMWithdrawOnlyMenuBoundUserInterface : BoundUserInterfa
 
         _menu?.SetEnabled(bankState.Enabled);
         _menu?.SetBalance(bankState.Balance);
+        _menu?.SetRoom(bankState.Room); // LuaM
     }
 }

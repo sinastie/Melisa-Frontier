@@ -3,6 +3,15 @@
   id: SpaceCash250
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_low
+  - type: Sprite
+    layers:
+    - state: cell_small_low
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 250
 
@@ -11,6 +20,15 @@
   id: SpaceCash750
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_low
+  - type: Sprite
+    layers:
+    - state: cell_small_low
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 750
 
@@ -19,6 +37,15 @@
   id: SpaceCash1250
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_1
+  - type: Sprite
+    layers:
+    - state: cell_small_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 1250
 
@@ -27,6 +54,15 @@
   id: SpaceCash1500
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_1
+  - type: Sprite
+    layers:
+    - state: cell_small_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 1500
 
@@ -35,6 +71,15 @@
   id: SpaceCash1750
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_1
+  - type: Sprite
+    layers:
+    - state: cell_small_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 1750
 
@@ -43,6 +88,15 @@
   id: SpaceCash2000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_1
+  - type: Sprite
+    layers:
+    - state: cell_small_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 2000
 
@@ -51,6 +105,15 @@
   id: SpaceCash2250
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_1
+  - type: Sprite
+    layers:
+    - state: cell_small_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 2250
 
@@ -59,6 +122,15 @@
   id: SpaceCash2750
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_1
+  - type: Sprite
+    layers:
+    - state: cell_small_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 2750
 
@@ -67,6 +139,15 @@
   id: SpaceCash3000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_1
+  - type: Sprite
+    layers:
+    - state: cell_small_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 3000
 
@@ -75,6 +156,15 @@
   id: SpaceCash3250
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_1
+  - type: Sprite
+    layers:
+    - state: cell_small_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 3250
 
@@ -83,6 +173,15 @@
   id: SpaceCash3500
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_1
+  - type: Sprite
+    layers:
+    - state: cell_small_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 3500
 
@@ -91,6 +190,15 @@
   id: SpaceCash3750
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_1
+  - type: Sprite
+    layers:
+    - state: cell_small_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 3750
 
@@ -99,6 +207,15 @@
   id: SpaceCash4000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_2
+  - type: Sprite
+    layers:
+    - state: cell_small_2
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 4000
 
@@ -107,6 +224,15 @@
   id: SpaceCash4250
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_2
+  - type: Sprite
+    layers:
+    - state: cell_small_2
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 4250
 
@@ -115,6 +241,15 @@
   id: SpaceCash4500
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_2
+  - type: Sprite
+    layers:
+    - state: cell_small_2
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 4500
 
@@ -123,6 +258,15 @@
   id: SpaceCash4750
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_2
+  - type: Sprite
+    layers:
+    - state: cell_small_2
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 4750
 
@@ -133,6 +277,15 @@
   id: SpaceCash5500
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_2
+  - type: Sprite
+    layers:
+    - state: cell_small_2
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 5500
 
@@ -141,6 +294,15 @@
   id: SpaceCash6000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_2
+  - type: Sprite
+    layers:
+    - state: cell_small_2
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 6000
 
@@ -149,6 +311,15 @@
   id: SpaceCash6500
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_2
+  - type: Sprite
+    layers:
+    - state: cell_small_2
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 6500
 
@@ -157,6 +328,15 @@
   id: SpaceCash7000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_2
+  - type: Sprite
+    layers:
+    - state: cell_small_2
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 7000
 
@@ -165,6 +345,15 @@
   id: SpaceCash8000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_3
+  - type: Sprite
+    layers:
+    - state: cell_small_3
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 8000
 
@@ -173,6 +362,15 @@
   id: SpaceCash8500
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_3
+  - type: Sprite
+    layers:
+    - state: cell_small_3
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 8500
 
@@ -181,61 +379,133 @@
   id: SpaceCash9000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_small_3
+  - type: Sprite
+    layers:
+    - state: cell_small_3
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 9000
 
 - type: entity
-  parent: SpaceCash
+  parent: LuaMEnergyCellMedium # LuaM
   id: SpaceCash11000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_large_1
+  - type: Sprite
+    layers:
+    - state: cell_large_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 11000
 
 - type: entity
-  parent: SpaceCash
+  parent: LuaMEnergyCellMedium # LuaM
   id: SpaceCash12000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_large_1
+  - type: Sprite
+    layers:
+    - state: cell_large_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 12000
 
 - type: entity
-  parent: SpaceCash
+  parent: LuaMEnergyCellMedium # LuaM
   id: SpaceCash13000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_large_1
+  - type: Sprite
+    layers:
+    - state: cell_large_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 13000
 
 - type: entity
-  parent: SpaceCash
+  parent: LuaMEnergyCellMedium # LuaM
   id: SpaceCash14000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_large_1
+  - type: Sprite
+    layers:
+    - state: cell_large_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 14000
 
 - type: entity
-  parent: SpaceCash
+  parent: LuaMEnergyCellMedium # LuaM
   id: SpaceCash16000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_large_1
+  - type: Sprite
+    layers:
+    - state: cell_large_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 16000
 
 - type: entity
-  parent: SpaceCash
+  parent: LuaMEnergyCellMedium # LuaM
   id: SpaceCash18000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_large_1
+  - type: Sprite
+    layers:
+    - state: cell_large_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 18000
 
 - type: entity
-  parent: SpaceCash
+  parent: LuaMEnergyCellMedium # LuaM
   id: SpaceCash24000
   categories: [ HideSpawnMenu ]
   components:
+  # LuaM-start
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_large_1
+  - type: Sprite
+    layers:
+    - state: cell_large_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 24000

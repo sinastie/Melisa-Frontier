@@ -1,6 +1,7 @@
 using System.Collections.Frozen;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
+using Content.Shared._LuaM.Economy; // LuaM
 using Content.Shared._LuaM.SafetyDepositBox; // LuaM
 using Content.Shared._WF.SafetyDepositBox.Components; // LuaM
 using Content.Shared.ActionBlocker;
@@ -1057,6 +1058,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
         }
 
         if (!ignoreStacks
+            && !HasComp<EnergyCellComponent>(insertEnt) // LuaM
             && _stackQuery.TryGetComponent(insertEnt, out var stack)
             && HasSpaceInStacks((uid, storageComp), stack.StackTypeId))
         {
@@ -1187,7 +1189,7 @@ public abstract partial class SharedStorageSystem : EntitySystem
          * For now we just treat items as always being the same size regardless of stack count.
          */
 
-        if (!stackAutomatically || !_stackQuery.TryGetComponent(insertEnt, out var insertStack))
+        if (!stackAutomatically || !_stackQuery.TryGetComponent(insertEnt, out var insertStack) || HasComp<EnergyCellComponent>(insertEnt)) // LuaM: || HasComp<EnergyCellComponent>(insertEnt)
         {
             if (!ContainerSystem.Insert(insertEnt, storageComp.Container))
                 return false;

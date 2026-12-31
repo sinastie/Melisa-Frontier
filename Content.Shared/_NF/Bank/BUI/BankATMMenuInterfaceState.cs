@@ -25,11 +25,14 @@ public sealed class BankATMMenuInterfaceState : BoundUserInterfaceState
     /// </summary>
     public int Deposit;
 
-    public BankATMMenuInterfaceState(int balance, long savings, bool enabled, int deposit)
+    public int Room; // LuaM
+
+    public BankATMMenuInterfaceState(int balance, long savings, bool enabled, int deposit, int room) // LuaM
     {
         Balance = balance;
         Savings = savings;
         Enabled = enabled;
         Deposit = deposit;
+        Room = room; // LuaM
     }
 }

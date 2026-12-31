@@ -201,7 +201,8 @@ public sealed partial class UnstableLightSystem : EntitySystem
             || !_cfg.GetCVar(LuaMCVars.UnstableLight)
             || Transform(target).GridUid is not { } grid
             || !TryComp<UnstableLightComponent>(grid, out var light)
-            || !TryComp<StackComponent>(ent, out var stack))
+            || !TryComp<StackComponent>(ent, out var stack)
+            || stack.Count <= 0)
             return;
 
         args.Handled = true;

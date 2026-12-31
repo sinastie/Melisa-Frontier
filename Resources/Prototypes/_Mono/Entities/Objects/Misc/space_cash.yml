@@ -1,21 +1,33 @@
 - type: entity # Mono
-  parent: SpaceCash
+  parent: LuaMEnergyCellMedium # LuaM
   id: SpaceCash50000
   suffix: 50000
   components:
   - type: Icon
     sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
-    state: cell_block # LuaM
+    state: cell_large_1 # LuaM
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: cell_large_1
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 50000
 
 - type: entity # Mono
-  parent: SpaceCash
+  parent: LuaMEnergyCellMedium # LuaM
   id: SpaceCash75000
   suffix: 75000
   components:
   - type: Icon
     sprite: _LuaM/Objects/Economy/energy_cells.rsi # LuaM
-    state: cell_block # LuaM
+    state: cell_large_2 # LuaM
+  # LuaM-start
+  - type: Sprite
+    layers:
+    - state: cell_large_2
+      map: ["base"]
+  # LuaM-end
   - type: Stack
     count: 75000

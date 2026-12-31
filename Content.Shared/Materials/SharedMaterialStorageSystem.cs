@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Economy; // LuaM
 using System.Linq;
 using Content.Shared.Interaction;
 using Content.Shared.Interaction.Components;
@@ -352,6 +353,9 @@ public abstract partial class SharedMaterialStorageSystem : EntitySystem
         if (HasComp<UnremoveableComponent>(toInsert))
             return false;
 
+        if (HasComp<EnergyCellComponent>(toInsert)) // LuaM
+            return false;
+
         // Material Whitelist checked implicitly by CanChangeMaterialAmount();
 
         var multiplier = TryComp<StackComponent>(toInsert, out var stackComponent) ? stackComponent.Count : 1;
@@ -409,6 +413,9 @@ public abstract partial class SharedMaterialStorageSystem : EntitySystem
             return false;
 
         if (HasComp<UnremoveableComponent>(toInsert))
+            return false;
+
+        if (HasComp<EnergyCellComponent>(toInsert)) // LuaM
             return false;
 
         int multiplier;

@@ -1,4 +1,5 @@
 using System.Linq;
+using Content.Shared._LuaM.Economy; // LuaM
 using Content.Shared.Administration.Logs;
 using Content.Shared.Audio;
 using Content.Shared.Body.Components;
@@ -105,6 +106,9 @@ public abstract partial class SharedMaterialReclaimerSystem : EntitySystem
     {
         // LuaM-start
         if (EntityManager.IsQueuedForDeletion(item))
+            return false;
+
+        if (HasComp<EnergyCellComponent>(item))
             return false;
         // LuaM-end
 

@@ -1,9 +1,9 @@
 using Content.Server._LuaM.Lighting;
+using Content.Server._Mono.Radar;
 using Content.Server.Electrocution;
 using Content.Server.Popups;
 using Content.Server.Power.Components;
 using Content.Server.Power.EntitySystems;
-using Content.Server.Stack;
 using Content.Shared._LuaM.Economy;
 using Content.Shared._LuaM.Shuttles;
 using Content.Shared._NF.Shipyard.Components;
@@ -14,7 +14,6 @@ using Content.Shared.Interaction;
 using Content.Shared.Popups;
 using Content.Shared.Power;
 using Content.Shared.Power.Components;
-using Content.Shared.Stacks;
 using Robust.Server.Audio;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
@@ -26,15 +25,13 @@ public sealed partial class ChargeClampSystem : EntitySystem
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private BatterySystem _battery = default!;
     [Dependency] private ElectrocutionSystem _electrocution = default!;
-    [Dependency] private IPrototypeManager _proto = default!;
+    [Dependency] private EnergyCellSystem _cells = default!;
     [Dependency] private IRobustRandom _random = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedAppearanceSystem _appearance = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private StackSystem _stack = default!;
 
-    private static readonly ProtoId<StackPrototype> Charge = "Credit";
     private static readonly EntProtoId Sparks = "EffectSparks";
     private static readonly TimeSpan ShockTime = TimeSpan.FromSeconds(1.5);
 
@@ -87,6 +84,27 @@ public sealed partial class ChargeClampSystem : EntitySystem
         return false;
     }
 
+    private bool TryGetCell(EntityUid user, out EntityUid cell, out LocId reason)
+    {
+        reason = "luam-clamp-no-cell";
+        foreach (var held in _hands.EnumerateHeld(user))
+        {
+            if (!_cells.IsCell(held))
+                continue;
+
+            if (_cells.GetRoom(held) > 0)
+            {
+                cell = held;
+                return true;
+            }
+
+            reason = "luam-clamp-cell-full";
+        }
+
+        cell = default;
+        return false;
+    }
+
     private void OnUsed(Entity<ChargeClampComponent> ent, ref AfterInteractEvent args)
     {
         if (args.Handled
@@ -97,7 +115,7 @@ public sealed partial class ChargeClampSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (!TryGetSpare(target, out _, out var reason))
+        if (!TryGetSpare(target, out _, out var reason) || !TryGetCell(args.User, out _, out reason))
         {
             _popup.PopupEntity(Loc.GetString(reason), target, args.User);
             return;
@@ -106,6 +124,7 @@ public sealed partial class ChargeClampSystem : EntitySystem
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, args.User, ent.Comp.StepTime, new ChargeClampDoAfterEvent(), ent, target, ent)
         {
             BreakOnMove = true,
+            BreakOnWeightlessMove = false,
             BreakOnDamage = true,
             NeedHand = true,
         });
@@ -117,21 +136,24 @@ public sealed partial class ChargeClampSystem : EntitySystem
             return;
 
         args.Handled = true;
-        if (!TryGetSpare(target, out var spare, out var reason))
+        if (!TryGetSpare(target, out var spare, out var reason) || !TryGetCell(args.User, out var cell, out reason))
         {
             _popup.PopupEntity(Loc.GetString(reason), target, args.User);
             return;
         }
 
+        var room = _cells.GetRoom(cell);
         var drained = MathF.Min(spare, ent.Comp.DrainPerStep);
+        var charge = drained * ent.Comp.Efficiency / JoulesPerUnit + ent.Comp.Remainder;
+        if (charge > room)
+        {
+            drained = (room - ent.Comp.Remainder) * JoulesPerUnit / ent.Comp.Efficiency;
+            charge = room;
+        }
+
         _battery.UseCharge(target, drained);
         EnsureComp<ClampedChargeComponent>(target).Taken += drained;
-
-        var charge = drained * ent.Comp.Efficiency / JoulesPerUnit + ent.Comp.Remainder;
-        var units = (int) charge;
-        ent.Comp.Remainder = charge - units;
-        if (units > 0)
-            Give(args.User, units);
+        ent.Comp.Remainder = charge - _cells.Fill(cell, (int) charge);
 
         Spawn(Sparks, Transform(target).Coordinates);
         _audio.PlayPvs(ent.Comp.Sound, target);
@@ -139,23 +161,12 @@ public sealed partial class ChargeClampSystem : EntitySystem
             && _electrocution.TryDoElectrocution(args.User, target, ent.Comp.ShockDamage, ShockTime, true))
             return;
 
-        args.Repeat = TryGetSpare(target, out _, out _);
-        if (!args.Repeat)
+        if (!TryGetSpare(target, out _, out _))
             _popup.PopupEntity(Loc.GetString("luam-clamp-done"), target, args.User);
-    }
-
-    private void Give(EntityUid user, int units)
-    {
-        foreach (var held in _hands.EnumerateHeld(user))
-        {
-            if (!HasComp<EnergyCellComponent>(held) || !TryComp<StackComponent>(held, out var stack) || stack.StackTypeId != Charge)
-                continue;
-
-            _stack.SetCount(held, stack.Count + units, stack);
-            return;
-        }
-
-        _hands.PickupOrDrop(user, _stack.Spawn(units, _proto.Index(Charge), Transform(user).Coordinates));
+        else if (!TryGetCell(args.User, out _, out reason))
+            _popup.PopupEntity(Loc.GetString(reason), target, args.User);
+        else
+            args.Repeat = true;
     }
 
     private void OnLeftoverInit(Entity<LeftoverChargeComponent> ent, ref MapInitEvent args)
@@ -186,5 +197,11 @@ public sealed partial class ChargeClampSystem : EntitySystem
     {
         var level = charge < JoulesPerUnit ? LeftoverChargeLevel.Empty : charge < max * LowLevel ? LeftoverChargeLevel.Low : LeftoverChargeLevel.High;
         _appearance.SetData(uid, LeftoverChargeVisuals.Level, level);
+        if (level != LeftoverChargeLevel.Empty)
+            return;
+
+        RemComp<ChargeTraceComponent>(uid);
+        if (TryComp<RadarBlipComponent>(uid, out var blip))
+            blip.Enabled = false;
     }
 }

@@ -37039,7 +37039,7 @@ entities:
     - type: Transform
       pos: -0.5,46.5
       parent: 1
-- proto: SpaceCash
+- proto: LuaMEnergyCellLarge
   entities:
   - uid: 5852
     components:
@@ -37047,7 +37047,7 @@ entities:
       pos: 0.5359249,65.34316
       parent: 1
     - type: Stack
-      count: 2500000
+      count: 1000000
 - proto: SpawnAsakimWarrior
   entities:
   - uid: 5853

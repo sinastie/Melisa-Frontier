@@ -1435,3 +1435,7 @@ construction-LuaMChargeClamp = { ent-LuaMChargeClamp }
 construction-LuaMChargeClamp-desc = { ent-LuaMChargeClamp.desc }
 construction-LuaMEnergyConverterMakeshift = { ent-LuaMEnergyConverterMakeshift }
 construction-LuaMEnergyConverterMakeshift-desc = { ent-LuaMEnergyConverterMakeshift.desc }
+construction-LuaMChargeFinder = { ent-LuaMChargeFinder }
+construction-LuaMChargeFinder-desc = { ent-LuaMChargeFinder.desc }
+construction-LuaMEnergyCellLarge = { ent-LuaMEnergyCellLarge }
+construction-LuaMEnergyCellLarge-desc = { ent-LuaMEnergyCellLarge.desc }

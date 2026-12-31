@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.HitLocation; // LuaM
 using Content.Shared._LuaM.Weapons; // LuaM
 using Content.Goobstation.Common.MartialArts; // LuaM
 using System.Diagnostics.CodeAnalysis;
@@ -50,6 +51,7 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
     [Dependency] private   SharedPhysicsSystem     _physics         = default!;
     [Dependency] private   IPrototypeManager       _protoManager    = default!;
     [Dependency] private   StaminaSystem           _stamina         = default!;
+    [Dependency] private HitLocationSystem _hitLocation = default!; // LuaM
 
     private const int AttackMask = (int) (CollisionGroup.MobMask | CollisionGroup.Opaque);
 
@@ -607,7 +609,9 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
 
         var modifiedDamage = DamageSpecifier.ApplyModifierSets(damage + hitEvent.BonusDamage + attackedEvent.BonusDamage, hitEvent.ModifiersList);
         modifiedDamage = DamageSpecifier.ApplyModifierSets(modifiedDamage, attackedEvent.ModifiersList); // LuaM
+        _hitLocation.Strike(target.Value, user, GetCoordinates(ev.Coordinates)); // LuaM
         var damageResult = Damageable.TryChangeDamage(target, modifiedDamage, origin: user, armorPenetration: component.ArmorPenetration, partMultiplier: component.ClickPartDamageMultiplier); // Shitmed Change
+        _hitLocation.Clear(); // LuaM
 
         // LuaM-start: martial arts combos
         var comboEv = new ComboAttackPerformedEvent(user, target.Value, meleeUid, ComboAttackType.Harm);
@@ -804,7 +808,9 @@ public abstract partial class SharedMeleeWeaponSystem : EntitySystem
             RaiseLocalEvent(user, ref comboEv);
             // LuaM-end
 
+            _hitLocation.Swing(entity, user); // LuaM
             var damageResult = Damageable.TryChangeDamage(entity, modifiedDamage, origin: user, armorPenetration: component.HeavyArmorPenetration ?? component.ArmorPenetration, partMultiplier: component.HeavyPartDamageMultiplier); // Shitmed Change, LuaM: HeavyArmorPenetration
+            _hitLocation.Clear(); // LuaM
 
             if (damageResult != null && damageResult.GetTotal() > FixedPoint2.Zero)
             {

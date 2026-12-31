@@ -1,3 +1,5 @@
+using Content.Shared._LuaM.Economy; // LuaM
+using Content.Shared._LuaM.Stacks; // LuaM
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
 using Content.Shared.Verbs;
@@ -45,6 +47,11 @@ namespace Content.Server.Stack
         {
             if (!Resolve(uid, ref stack))
                 return null;
+
+            // LuaM-start
+            if (HasComp<EnergyCellComponent>(uid))
+                return null;
+            // LuaM-end
 
             // Try to remove the amount of things we want to split from the original stack...
             if (!Use(uid, amount, stack))
@@ -171,6 +178,11 @@ namespace Content.Server.Stack
             if (!args.CanAccess || !args.CanInteract || args.Hands == null || stack.Count == 1)
                 return;
 
+            // LuaM-start
+            if (stack.Count <= 0 && HasComp<EnergyCellComponent>(uid))
+                return;
+            // LuaM-end
+
             // Frontier: cherry-picked from ss14#32938, moved up top
             var priority = 1;
             if (_ui.HasUi(uid, StackCustomSplitUiKey.Key)) // Frontier: check for interface
@@ -236,6 +248,13 @@ namespace Content.Server.Stack
             StackComponent? stack = null,
             TransformComponent? userTransform = null)
         {
+            // LuaM-start
+            var splitEv = new StackUserSplitEvent(userUid, amount);
+            RaiseLocalEvent(uid, ref splitEv);
+            if (splitEv.Handled)
+                return;
+            // LuaM-end
+
             if (!Resolve(uid, ref stack))
                 return;
 

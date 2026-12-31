@@ -16,6 +16,26 @@
     entity: LuaMChargeClamp
 
 - type: constructionGraph
+  id: LuaMChargeFinder
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: finder
+      steps:
+      - material: Steel
+        amount: 3
+        doAfter: 1
+      - material: Cable
+        amount: 10
+        doAfter: 1
+      - material: Capacitor
+        amount: 1
+        doAfter: 1
+  - node: finder
+    entity: LuaMChargeFinder
+
+- type: constructionGraph
   id: LuaMEnergyConverterMakeshift
   start: start
   graph:
@@ -56,3 +76,26 @@
       steps:
       - tool: Screwing
         doAfter: 4
+
+- type: constructionGraph
+  id: LuaMEnergyCellLarge
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: cell
+      steps:
+      - material: Steel
+        amount: 20
+        doAfter: 4
+      - material: Plasteel
+        amount: 10
+        doAfter: 3
+      - material: Cable
+        amount: 15
+        doAfter: 3
+      - material: Capacitor
+        amount: 4
+        doAfter: 2
+  - node: cell
+    entity: LuaMEnergyCellLarge

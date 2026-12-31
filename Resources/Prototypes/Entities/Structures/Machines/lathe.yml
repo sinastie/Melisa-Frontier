@@ -179,6 +179,7 @@
     - ReportingStatic # DeltaV
     - Capacities # LuaM
     - HearingAidsStatic # LuaM
+    - LuaMEnergyCellsStatic # LuaM
   - type: EmagLatheRecipes
     emagStaticPacks:
     - StaticAmmoRecipePack

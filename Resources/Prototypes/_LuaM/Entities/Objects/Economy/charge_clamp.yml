@@ -20,3 +20,69 @@
   - type: Construction
     graph: LuaMChargeClamp
     node: clamp
+
+- type: entity
+  parent: BaseItem
+  id: LuaMSpentBattery
+  name: spent battery
+  description: A battery pulled out of some dead machine. Nobody needs it anymore, but a clamp can still squeeze something out.
+  components:
+  - type: GuideHelp
+    guides:
+    - LuaMEnergyCells
+  - type: Battery
+    maxCharge: 900000
+    startingCharge: 900000
+    pricePerJoule: 0
+  - type: LeftoverCharge
+    min: 0.4
+    max: 1
+  - type: StaticPrice
+    price: 15
+  - type: Item
+    size: Normal
+  - type: Sprite
+    sprite: _LuaM/Objects/Economy/spent_battery.rsi
+    layers:
+    - state: base
+    - state: high
+      map: [ "level" ]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.LeftoverChargeVisuals.Level:
+        level:
+          Empty: { visible: false }
+          Low: { visible: true, state: low }
+          High: { visible: true, state: high }
+
+- type: entity
+  parent: PinpointerBase
+  id: LuaMChargeFinder
+  name: charge finder
+  description: A pinpointer tuned to the hum of old storage units. Locks onto the nearest one that still has charge when switched on.
+  components:
+  - type: GuideHelp
+    guides:
+    - LuaMEnergyCells
+  - type: Sprite
+    layers:
+    - state: pinpointer-way
+      map: ["enum.PinpointerLayers.Base"]
+    - state: pinonnull
+      map: ["enum.PinpointerLayers.Screen"]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pinpointer-way
+  - type: Pinpointer
+    component: ChargeTrace
+    mediumDistance: 60
+    closeDistance: 20
+    reachedDistance: 2
+  - type: StaticPrice
+    price: 60
+  - type: Construction
+    graph: LuaMChargeFinder
+    node: finder

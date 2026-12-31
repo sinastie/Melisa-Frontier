@@ -124,8 +124,15 @@ namespace Content.Server.Power.EntitySystems
         /// </summary>
         private void CalculateBatteryPrice(EntityUid uid, BatteryComponent component, ref PriceCalculationEvent args)
         {
-            args.Price += component.CurrentCharge * component.PricePerJoule;
+            args.Price += MathF.Min(component.CurrentCharge, GetFactoryCharge(uid)) * component.PricePerJoule; // LuaM
         }
+
+        // LuaM-start
+        private float GetFactoryCharge(EntityUid uid)
+        {
+            return Prototype(uid) is { } proto && proto.TryComp<BatteryComponent>(out var fresh, EntityManager.ComponentFactory) ? fresh.CurrentCharge : 0f;
+        }
+        // LuaM-end
 
         private void OnChangeCharge(Entity<BatteryComponent> entity, ref ChangeChargeEvent args)
         {

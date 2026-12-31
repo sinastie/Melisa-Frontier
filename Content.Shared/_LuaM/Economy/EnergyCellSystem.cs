@@ -1,13 +1,10 @@
+using System.Diagnostics.CodeAnalysis;
 using Content.Shared._LuaM.Stacks;
-using Content.Shared.Hands.Components;
+using Content.Shared.Examine;
 using Content.Shared.Hands.EntitySystems;
-using Content.Shared.Inventory;
 using Content.Shared.Item;
 using Content.Shared.Popups;
 using Content.Shared.Stacks;
-using Content.Shared.Storage;
-using Content.Shared.Storage.EntitySystems;
-using Robust.Shared.Containers;
 using Robust.Shared.Network;
 using Robust.Shared.Prototypes;
 
@@ -16,73 +13,88 @@ namespace Content.Shared._LuaM.Economy;
 public sealed partial class EnergyCellSystem : EntitySystem
 {
     [Dependency] private INetManager _net = default!;
-    [Dependency] private SharedContainerSystem _container = default!;
     [Dependency] private SharedHandsSystem _hands = default!;
-    [Dependency] private SharedItemSystem _item = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
-    [Dependency] private SharedStorageSystem _storage = default!;
+    [Dependency] private SharedStackSystem _stack = default!;
 
-    private readonly Queue<EntityUid> _resized = new();
+    private static readonly ProtoId<StackPrototype> Charge = "Credit";
 
     public override void Initialize()
     {
         base.Initialize();
 
         SubscribeLocalEvent<EnergyCellComponent, MapInitEvent>(OnMapInit);
-        SubscribeLocalEvent<EnergyCellComponent, StackCountChangedEvent>(OnCountChanged);
-        SubscribeLocalEvent<EnergyCellComponent, StackMergeAttemptEvent>(OnMergeAttempt);
         SubscribeLocalEvent<EnergyCellComponent, GettingPickedUpAttemptEvent>(OnPickupAttempt);
+        SubscribeLocalEvent<EnergyCellComponent, ExaminedEvent>(OnExamined);
+        SubscribeLocalEvent<EnergyCellComponent, StackUserSplitEvent>(OnUserSplit);
     }
 
-    public override void Update(float frameTime)
+    public bool IsCell(EntityUid uid)
     {
-        base.Update(frameTime);
+        return TryGetCell(uid, out _);
+    }
 
-        for (var left = _resized.Count; left > 0; left--)
-        {
-            var uid = _resized.Dequeue();
-            if (!TerminatingOrDeleted(uid))
-                Settle(uid);
-        }
+    public int GetCharge(EntityUid uid)
+    {
+        return TryGetCell(uid, out var stack) ? stack.Count : 0;
+    }
+
+    public int GetCapacity(EntityUid uid)
+    {
+        return TryGetCell(uid, out var stack) ? _stack.GetMaxCount(stack) : 0;
+    }
+
+    public int GetRoom(EntityUid uid)
+    {
+        return TryGetCell(uid, out var stack) ? Math.Max(0, _stack.GetAvailableSpace(stack)) : 0;
+    }
+
+    public int Fill(EntityUid uid, int amount)
+    {
+        if (!TryGetCell(uid, out var stack))
+            return 0;
+
+        var added = Math.Max(0, Math.Min(amount, _stack.GetAvailableSpace(stack)));
+        _stack.SetCount(uid, stack.Count + added, stack);
+        return added;
+    }
+
+    public int Drain(EntityUid uid, int amount)
+    {
+        if (!TryGetCell(uid, out var stack))
+            return 0;
+
+        var taken = Math.Max(0, Math.Min(amount, stack.Count));
+        _stack.SetCount(uid, stack.Count - taken, stack);
+        return taken;
+    }
+
+    public bool IsDragOnly(EntityUid uid)
+    {
+        return TryComp<EnergyCellComponent>(uid, out var cell) && cell.DragOnly;
+    }
+
+    private bool TryGetCell(EntityUid uid, [NotNullWhen(true)] out StackComponent? stack)
+    {
+        stack = null;
+        return HasComp<EnergyCellComponent>(uid)
+            && TryComp(uid, out stack)
+            && stack.StackTypeId == Charge;
     }
 
     private void OnMapInit(Entity<EnergyCellComponent> ent, ref MapInitEvent args)
     {
-        if (TryComp<StackComponent>(ent, out var stack))
-            Resize(ent, stack.Count);
-    }
-
-    private void OnCountChanged(Entity<EnergyCellComponent> ent, ref StackCountChangedEvent args)
-    {
-        if (_net.IsClient || args.NewCount <= 0)
+        if (_net.IsClient || !TryGetCell(ent, out var stack))
             return;
 
-        var before = GetTier(ent.Comp, args.OldCount);
-        if (before == GetTier(ent.Comp, args.NewCount))
-            return;
-
-        Resize(ent, args.NewCount);
-        _resized.Enqueue(ent);
-    }
-
-    private void OnMergeAttempt(Entity<EnergyCellComponent> ent, ref StackMergeAttemptEvent args)
-    {
-        if (!TryComp<StackComponent>(ent, out var stack)
-            || !TryComp<StackComponent>(args.Donor, out var donor)
-            || !_container.TryGetContainingContainer((ent, null, null), out var container)
-            || GetTier(ent.Comp, stack.Count + donor.Count) is not { } tier
-            || tier == GetTier(ent.Comp, stack.Count))
-            return;
-
-        if (TryGetStorage(ent, out var storage))
-            args.Cancelled |= IsDragOnly(ent.Comp, stack.Count + donor.Count) || !SizeFits(tier.Size, storage);
-        else if (HasComp<InventoryComponent>(container.Owner) && !_hands.IsHolding(container.Owner, ent.Owner))
-            args.Cancelled = true;
+        var capacity = _stack.GetMaxCount(stack);
+        if (stack.Count > capacity)
+            _stack.SetCount(ent, capacity, stack);
     }
 
     private void OnPickupAttempt(Entity<EnergyCellComponent> ent, ref GettingPickedUpAttemptEvent args)
     {
-        if (args.Cancelled || !TryComp<StackComponent>(ent, out var stack) || !IsDragOnly(ent.Comp, stack.Count))
+        if (args.Cancelled || !ent.Comp.DragOnly)
             return;
 
         args.Cancel();
@@ -90,88 +102,42 @@ public sealed partial class EnergyCellSystem : EntitySystem
             _popup.PopupClient(Loc.GetString("luam-energy-cell-too-heavy"), ent, args.User);
     }
 
-    public bool IsDragOnly(EntityUid uid)
+    private void OnExamined(Entity<EnergyCellComponent> ent, ref ExaminedEvent args)
     {
-        return TryComp<EnergyCellComponent>(uid, out var cell)
-            && TryComp<StackComponent>(uid, out var stack)
-            && IsDragOnly(cell, stack.Count);
-    }
-
-    private bool IsDragOnly(EnergyCellComponent cell, int charge)
-    {
-        return charge >= cell.DragOnly;
-    }
-
-    private EnergyCellTier? GetTier(EnergyCellComponent cell, int charge)
-    {
-        EnergyCellTier? found = null;
-        foreach (var tier in cell.Tiers)
-        {
-            if (charge >= tier.Charge)
-                found = tier;
-        }
-
-        return found;
-    }
-
-    private void Resize(Entity<EnergyCellComponent> ent, int charge)
-    {
-        if (GetTier(ent.Comp, charge) is not { } tier || !TryComp<ItemComponent>(ent, out var item))
+        if (!args.IsInDetailsRange || !TryGetCell(ent, out var stack))
             return;
 
-        _item.SetSize(ent, tier.Size, item);
-        _item.SetShape(ent, tier.Shape, item);
+        var capacity = _stack.GetMaxCount(stack);
+        args.PushMarkup(stack.Count > 0
+            ? Loc.GetString("luam-energy-cell-examine", ("charge", stack.Count), ("capacity", capacity))
+            : Loc.GetString("luam-energy-cell-examine-empty", ("capacity", capacity)));
     }
 
-    private void Settle(EntityUid uid)
+    private void OnUserSplit(Entity<EnergyCellComponent> ent, ref StackUserSplitEvent args)
     {
-        if (!TryComp<EnergyCellComponent>(uid, out var cell)
-            || !TryComp<StackComponent>(uid, out var stack)
-            || !TryComp<ItemComponent>(uid, out var item))
+        if (args.Handled || !IsCell(ent))
             return;
 
-        var dragOnly = IsDragOnly(cell, stack.Count);
-        if (!TryGetStorage(uid, out var storage))
+        args.Handled = true;
+        if (args.Amount <= 0 || GetCharge(ent) <= 0)
+            return;
+
+        var holdsCell = false;
+        foreach (var held in _hands.EnumerateHeld(args.User))
         {
-            if (dragOnly
-                && _container.TryGetContainingContainer((uid, null, null), out var holder)
-                && HasComp<HandsComponent>(holder.Owner))
-                _hands.TryDrop(holder.Owner, uid, checkActionBlocker: false);
+            if (held == ent.Owner || !IsCell(held))
+                continue;
+
+            holdsCell = true;
+            if (GetRoom(held) <= 0)
+                continue;
+
+            var poured = Drain(ent, Math.Min(args.Amount, GetRoom(held)));
+            Fill(held, poured);
+            _popup.PopupCursor(Loc.GetString("luam-energy-cell-poured", ("units", poured)), args.User);
             return;
         }
 
-        if (!dragOnly && SizeFits(item.Size, storage))
-        {
-            if (storage.Comp.StoredItems.TryGetValue(uid, out var spot)
-                && _storage.ItemFitsInGridLocation((uid, item), (storage, storage.Comp), spot))
-            {
-                Dirty(storage, storage.Comp);
-                _storage.UpdateUI((storage, storage.Comp));
-                return;
-            }
-
-            if (_storage.TryGetAvailableGridSpace((storage, storage.Comp), (uid, item), out var free)
-                && _storage.TrySetItemStorageLocation((uid, item), (storage, storage.Comp), free.Value))
-                return;
-        }
-
-        _container.TryRemoveFromContainer(uid);
-    }
-
-    private bool TryGetStorage(EntityUid uid, out Entity<StorageComponent> storage)
-    {
-        storage = default;
-        if (!_container.TryGetContainingContainer((uid, null, null), out var container)
-            || container.ID != StorageComponent.ContainerId
-            || !TryComp<StorageComponent>(container.Owner, out var comp))
-            return false;
-
-        storage = (container.Owner, comp);
-        return true;
-    }
-
-    private bool SizeFits(ProtoId<ItemSizePrototype> size, Entity<StorageComponent> storage)
-    {
-        return _item.GetSizePrototype(size) <= _storage.GetMaxItemSize((storage, storage.Comp));
+        _popup.PopupCursor(Loc.GetString(holdsCell ? "luam-energy-cell-pour-full" : "luam-energy-cell-pour-none"), args.User);
     }
 }

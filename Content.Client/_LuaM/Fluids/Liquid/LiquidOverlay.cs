@@ -387,7 +387,8 @@ public abstract class LiquidOverlay : Overlay
         if (pool.Tile.X < _region.Left - 2
             || pool.Tile.Y < _region.Bottom - 2
             || pool.Tile.X > _region.Right + 1
-            || pool.Tile.Y > _region.Top + 1)
+            || pool.Tile.Y > _region.Top + 1
+            || pool.Radius < 0.01f)
             return;
 
         var material = pool.Material;

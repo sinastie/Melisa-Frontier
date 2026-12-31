@@ -50,8 +50,9 @@ public sealed partial class BankSystem
 
         // to keep the window stateful
         GetInsertedCashAmount((uid, component), out var deposit); // LuaM
+        var room = GetRoom((uid, component)); // LuaM
 
-        var state = new BankATMMenuInterfaceState(0, 0, false, GetNetDeposit(component, deposit)); // LuaM
+        var state = new BankATMMenuInterfaceState(0, 0, false, GetNetDeposit(component, deposit), room); // LuaM
 
         // check for a bank account
         if (!TryComp<BankAccountComponent>(player, out var bank))
@@ -77,6 +78,16 @@ public sealed partial class BankSystem
 
         state.Enabled = true;
 
+        // LuaM-start
+        if (GetRoomDenial(room, args.Amount) is { } denial)
+        {
+            ConsolePopup(args.Actor, denial);
+            PlayDenySound(uid, component);
+            _uiSystem.SetUiState(uid, args.UiKey, state);
+            return;
+        }
+        // LuaM-end
+
         // try to actually withdraw from the bank. Validation happens on the banking system but we still indicate error.
         if (!TryBankWithdraw(player, args.Amount))
         {
@@ -93,8 +104,14 @@ public sealed partial class BankSystem
         _adminLogger.Add(LogType.ATMUsage, LogImpact.Low, $"{ToPrettyString(player):actor} withdrew {args.Amount} from {ToPrettyString(uid)}");
 
         //spawn the cash stack of whatever cash type the ATM is configured to.
-        var stackPrototype = _prototypeManager.Index<StackPrototype>(component.CashType);
-        GiveCells((uid, component), player, _stackSystem.Spawn(args.Amount, stackPrototype, uid.ToCoordinates())); // LuaM
+        // LuaM-start
+        var left = FillCells((uid, component), args.Amount);
+        if (left > 0 && TryBankDeposit(player, left, false))
+            state.Balance = bank.Balance;
+        GetInsertedCashAmount((uid, component), out deposit);
+        state.Deposit = GetNetDeposit(component, deposit);
+        state.Room = GetRoom((uid, component));
+        // LuaM-end
 
         _uiSystem.SetUiState(uid, args.UiKey, state);
     }
@@ -104,11 +121,20 @@ public sealed partial class BankSystem
         if (args.Actor is not { Valid: true } player)
             return;
 
+        // LuaM-start
+        if (component.WithdrawOnly)
+        {
+            ConsolePopup(args.Actor, Loc.GetString("bank-atm-menu-transaction-denied"));
+            PlayDenySound(uid, component);
+            return;
+        }
+        // LuaM-end
+
         // gets the money inside a cashslot of an ATM.
         // Dynamically knows what kind of cash to look for according to BankATMComponent
         GetInsertedCashAmount((uid, component), out var deposit); // LuaM
 
-        var state = new BankATMMenuInterfaceState(0, 0, false, GetNetDeposit(component, deposit)); // LuaM
+        var state = new BankATMMenuInterfaceState(0, 0, false, GetNetDeposit(component, deposit), GetRoom((uid, component))); // LuaM
 
         // make sure the user actually has a bank
         if (!TryComp<BankAccountComponent>(player, out var bank))
@@ -137,7 +163,7 @@ public sealed partial class BankSystem
         // LuaM-start
         if (deposit <= 0)
         {
-            ConsolePopup(args.Actor, Loc.GetString("bank-atm-menu-wrong-cash"));
+            ConsolePopup(args.Actor, Loc.GetString(deposit < 0 ? "bank-atm-menu-wrong-cash" : "bank-atm-menu-empty-cell"));
             PlayDenySound(uid, component);
             _uiSystem.SetUiState(uid, args.UiKey, state);
             return;
@@ -146,12 +172,13 @@ public sealed partial class BankSystem
 
         var originalDeposit = deposit;
         deposit -= GetLoss(component, originalDeposit); // LuaM
+        var taxes = new List<(SectorBankAccount Account, int Tax)>(); // LuaM
         foreach (var (account, taxCoeff) in component.TaxAccounts)
         {
             if (!float.IsFinite(taxCoeff) || taxCoeff <= 0.0f)
                 continue;
             var tax = (int)Math.Floor(originalDeposit * taxCoeff);
-            TrySectorDeposit(account, tax, LedgerEntryType.AtmTax); // Mono BlackMarketAtmTax->AtmTax
+            taxes.Add((account, tax)); // LuaM
             deposit -= tax; // Charge the user whether or not the deposit went through.
         }
 
@@ -166,6 +193,13 @@ public sealed partial class BankSystem
             return;
         }
 
+        // LuaM-start
+        foreach (var (account, tax) in taxes)
+        {
+            TrySectorDeposit(account, tax, LedgerEntryType.AtmTax);
+        }
+        // LuaM-end
+
         ConsolePopup(args.Actor, Loc.GetString("bank-atm-menu-deposit-successful"));
         PlayConfirmSound(uid, component);
         _adminLogger.Add(LogType.ATMUsage, LogImpact.Low, $"{ToPrettyString(player):actor} deposited {deposit} into {ToPrettyString(uid)}");
@@ -176,8 +210,8 @@ public sealed partial class BankSystem
             state.Savings = _coins.GetMonoCoinsBalance(session.UserId) ?? 0;
 
         // yeet and delete the stack in the cash slot after success
-        _containerSystem.CleanContainer(cashSlot);
-        BurnPadCells((uid, component)); // LuaM
+        DrainCells((uid, component)); // LuaM
+        state.Room = GetRoom((uid, component)); // LuaM
         _uiSystem.SetUiState(uid, args.UiKey, state);
         return;
     }
@@ -196,6 +230,7 @@ public sealed partial class BankSystem
 
         var uiUsers = _uiSystem.GetActors(uid, uiComp.Key);
         GetInsertedCashAmount((uid, component), out var deposit); // LuaM
+        var room = GetRoom((uid, component)); // LuaM
 
         foreach (var user in uiUsers)
         {
@@ -205,7 +240,7 @@ public sealed partial class BankSystem
             if (!TryComp<BankAccountComponent>(player, out var bank))
                 continue;
 
-            var state = new BankATMMenuInterfaceState(bank.Balance, 0, true, GetNetDeposit(component, deposit)); // LuaM
+            var state = new BankATMMenuInterfaceState(bank.Balance, 0, true, GetNetDeposit(component, deposit), room); // LuaM
             state.Savings = GetEntSavings(player);
 
             _uiSystem.SetUiState(uid, uiComp.Key, state);
@@ -218,7 +253,7 @@ public sealed partial class BankSystem
 
         GetInsertedCashAmount((uid, component), out var deposit); // LuaM
 
-        var state = new BankATMMenuInterfaceState(0, 0, false, GetNetDeposit(component, deposit)); // LuaM
+        var state = new BankATMMenuInterfaceState(0, 0, false, GetNetDeposit(component, deposit), GetRoom((uid, component))); // LuaM
 
         if (!TryComp<BankAccountComponent>(player, out var bank))
         {

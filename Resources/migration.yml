@@ -740,3 +740,5 @@ VoreTableRackWood: TableRackWood
 # LuaM start: blood spray is drawn by the client now
 LuaMBloodSpray: null
 # LuaM end
+
+LuaMEnergyCellSpent: LuaMEnergyCellSmall # LuaM

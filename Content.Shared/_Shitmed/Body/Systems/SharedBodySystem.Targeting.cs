@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.HitLocation; // LuaM
 using Content.Shared._LuaM.Traits; // LuaM
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
@@ -33,6 +34,7 @@ public partial class SharedBodySystem
     private static readonly ProtoId<DamageModifierSetPrototype> PartDamageId = "PartDamage";
     [Dependency] private INetManager _net = default!;
     [Dependency] private MobStateSystem _mobState = default!;
+    [Dependency] private HitLocationSystem _hitLocation = default!; // LuaM
     [Dependency] private IRobustRandom _random = default!;
 
     [Dependency] private SharedPopupSystem _popup = default!;
@@ -122,6 +124,12 @@ public partial class SharedBodySystem
             {
                 targetPart = args.TargetPart;
             }
+            // LuaM-start
+            else if (_hitLocation.TryGet(ent, out var hitPart, out _))
+            {
+                targetPart = hitPart;
+            }
+            // LuaM-end
             else if (args.Origin.HasValue && _queryTargeting.TryComp(args.Origin.Value, out var targeter))
             {
                 targetPart = targeter.Target;
@@ -170,6 +178,12 @@ public partial class SharedBodySystem
             var (targetType, _) = ConvertTargetBodyPart(args.TargetPart.Value);
             args.Damage *= GetPartDamageModifier(targetType);
         }
+        // LuaM-start
+        else if (_hitLocation.TryGet(bodyEnt, out _, out var hitScale))
+        {
+            args.Damage *= hitScale;
+        }
+        // LuaM-end
     }
 
     private void OnPartDamageModify(Entity<BodyPartComponent> partEnt, ref DamageModifyEvent args)

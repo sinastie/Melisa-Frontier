@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.Economy; // LuaM
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;
@@ -297,7 +298,7 @@ public abstract partial class SharedEntityStorageSystem : EntitySystem
         _joints.RecursiveClearJoints(toInsert);
 
         // Try to stack
-        if (_stackQuery.TryGetComponent(toInsert, out var insertStack))
+        if (_stackQuery.TryGetComponent(toInsert, out var insertStack) && !HasComp<EnergyCellComponent>(toInsert)) // LuaM
         {
             var toInsertCount = insertStack.Count;
 

@@ -12,6 +12,19 @@
   objectType: Item
 
 - type: construction
+  name: charge finder
+  id: LuaMChargeFinder
+  graph: LuaMChargeFinder
+  startNode: start
+  targetNode: finder
+  category: construction-category-tools
+  description: Points at the nearest old storage unit that still has charge.
+  icon:
+    sprite: Objects/Devices/pinpointer.rsi
+    state: pinpointer-way
+  objectType: Item
+
+- type: construction
   name: makeshift converter
   id: LuaMEnergyConverterMakeshift
   graph: LuaMEnergyConverterMakeshift
@@ -25,5 +38,23 @@
   objectType: Structure
   placementMode: SnapgridCenter
   canBuildInImpassable: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: construction
+  name: large energy cell
+  id: LuaMEnergyCellLarge
+  graph: LuaMEnergyCellLarge
+  startNode: start
+  targetNode: cell
+  category: construction-category-machines
+  description: A tank for a million kJ. Too heavy to lift, so it can only be dragged.
+  icon:
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_tank_empty
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  canRotate: false
   conditions:
   - !type:TileNotBlocked

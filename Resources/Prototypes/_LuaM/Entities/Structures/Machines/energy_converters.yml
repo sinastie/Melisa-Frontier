@@ -14,11 +14,56 @@
     startingCharge: 8000000
     pricePerJoule: 0
   - type: LeftoverCharge
+  - type: ChargeTrace
   - type: StaticPrice
     price: 100
   - type: Sprite
     sprite: _LuaM/Structures/Machines/dead_storage.rsi
     snapCardinals: true
+    layers:
+    - state: base
+    - state: high
+      map: [ "level" ]
+      shader: unshaded
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.LeftoverChargeVisuals.Level:
+        level:
+          Empty: { visible: false }
+          Low: { visible: true, state: low }
+          High: { visible: true, state: high }
+
+- type: entity
+  parent: BaseStructureDynamic
+  id: LuaMDriftingStorage
+  name: drifting storage unit
+  description: A storage unit torn off a dead ship. Its emergency beacon still blinks, so there is charge left inside.
+  components:
+  - type: GuideHelp
+    guides:
+    - LuaMEnergyCells
+  - type: Battery
+    maxCharge: 24000000
+    startingCharge: 24000000
+    pricePerJoule: 0
+  - type: LeftoverCharge
+    min: 0.5
+    max: 1
+  - type: ChargeTrace
+  - type: StaticPrice
+    price: 100
+  - type: RadarBlip
+    radarColor: "#35c9e6"
+    scale: 2
+    shape: Diamond
+    visibleFromOtherGrids: true
+  - type: PointLight
+    radius: 4
+    energy: 1.5
+    color: "#35c9e6"
+  - type: Sprite
+    sprite: _LuaM/Structures/Machines/dead_storage.rsi
     layers:
     - state: base
     - state: high

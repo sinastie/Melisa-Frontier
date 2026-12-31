@@ -115,7 +115,7 @@ namespace Content.Server.Preferences.Managers
                         .WithPersistentData(oldHumanoid.Flags, oldHumanoid.Components, oldHumanoid.Items); // Mono
                 else
                     profile = humanoid
-                        .WithBankBalance(HumanoidCharacterProfile.DefaultBalance)
+                        .WithBankBalance(0) // LuaM: HumanoidCharacterProfile.DefaultBalance > 0
                         .WithPersistentData([], [], []); // Mono
 
                 profile = KeepTattoo(session, curPrefs, slot, (HumanoidCharacterProfile) profile); // LuaM

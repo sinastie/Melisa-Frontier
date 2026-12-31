@@ -39,6 +39,21 @@
         },
         {
             "name": "cell_tank_2"
+        },
+        {
+            "name": "cell_small_empty"
+        },
+        {
+            "name": "cell_large_empty"
+        },
+        {
+            "name": "cell_large_low"
+        },
+        {
+            "name": "cell_tank_empty"
+        },
+        {
+            "name": "cell_tank_low"
         }
     ]
 }

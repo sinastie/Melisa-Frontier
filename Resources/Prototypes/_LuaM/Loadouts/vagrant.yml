@@ -20,7 +20,7 @@
   id: LuaMSpentCell
   storage:
     back:
-    - LuaMEnergyCellSpent
+    - LuaMEnergyCellSmall
     - LuaMChargeClamp
 
 - type: loadoutGroup

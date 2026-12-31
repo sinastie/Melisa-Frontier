@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.HitLocation; // LuaM
 using System.Numerics;
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
 using Content.Shared._LuaM.Throwing; // LuaM
@@ -61,6 +62,7 @@ public abstract partial class SharedProjectileSystem : EntitySystem
     [Dependency] private INetManager _net = default!;
     [Dependency] private IConfigurationManager _cfg = default!; // Mono
     [Dependency] private IRobustRandom _random = default!; // BF14
+    [Dependency] private HitLocationSystem _hitLocation = default!; // LuaM
 
     // Cache of projectiles waiting for collision checks
     private readonly ConcurrentQueue<(EntityUid Uid, ProjectileComponent Component, EntityUid Target)> _pendingCollisionChecks = new();
@@ -161,12 +163,14 @@ public abstract partial class SharedProjectileSystem : EntitySystem
         DamageSpecifier modifiedDamage;
         if (_net.IsServer)
         {
+            _hitLocation.Shoot(target, component.Shooter, _transform.ToMapCoordinates(coordinates), ourBody.LinearVelocity); // LuaM
             modifiedDamage = _damageableSystem.TryChangeDamage(target,
                 ev.Damage,
                 component.IgnoreResistances,
                 origin: component.Shooter,
                 tool: uid,
                 armorPenetration: component.ArmorPenetration) ?? new DamageSpecifier();
+            _hitLocation.Clear(); // LuaM
         }
         else
         {

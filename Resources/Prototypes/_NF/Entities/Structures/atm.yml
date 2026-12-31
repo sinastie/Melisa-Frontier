@@ -18,7 +18,7 @@
   name: bank ATM
   id: ComputerBankATMDeposit
   parent: ComputerBankATMBase
-  description: Turns energy cells into a balance on your account and back. A tenth of the charge burns off, another 5% goes to the sector. Put big cells on the pad next to it. # LuaM
+  description: Moves charge between energy cells and your account. A deposit burns off a tenth of the charge, another 5% goes to the sector, and the empty cell stays with you. A withdrawal only goes into your own cell. Put it in the slot, or on the pad next to the ATM if it is a big one. # LuaM
   abstract: true
   components:
   # LuaM-start: contextual guidebook route.
@@ -55,7 +55,7 @@
   name: bank ATM
   id: ComputerBankATMDepositFree
   parent: ComputerBankATMDeposit
-  description: Used to deposit and withdraw funds from a personal bank account.
+  description: Moves charge between energy cells and your account without losses. After a deposit the empty cell stays with you. A withdrawal only goes into your own cell. Put it in the slot, or on the pad next to the ATM if it is a big one. # LuaM
   abstract: true
   components:
   - type: BankATM
@@ -69,7 +69,7 @@
   name: withdraw-only bank ATM
   id: ComputerBankATMWithdraw
   parent: ComputerBankATMBase
-  description: Used to withdraw funds from a personal bank account, unable to deposit.
+  description: Pays out charge from your account, but only into your own energy cell. Put a cell with free room in the slot first. It takes no deposits. # LuaM
   abstract: true
   components:
   # LuaM-start: contextual guidebook route.
@@ -84,7 +84,12 @@
       ejectSound: /Audio/Machines/tray_eject.ogg
       ejectOnBreak: true
       swap: false
-      locked: true
+      # LuaM-start
+      whitelist:
+        components:
+          - Cash
+    withdrawOnly: true
+    # LuaM-end
   - type: ActivatableUI
     key: enum.BankATMMenuUiKey.ATM
   - type: UserInterface

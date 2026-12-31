@@ -75,7 +75,7 @@ namespace Content.IntegrationTests.Tests.Lobby
                     Assert.That(clientStateManager.CurrentState, Is.TypeOf<LobbyState>());
                 });
 
-                profile = HumanoidCharacterProfile.Random();
+                profile = HumanoidCharacterProfile.Random().WithBankBalance(0); // LuaM
                 clientPrefManager.CreateCharacter(profile);
 
                 clientCharacters = clientPrefManager.Preferences?.Characters;
@@ -115,7 +115,7 @@ namespace Content.IntegrationTests.Tests.Lobby
 
             await client.WaitAssertion(() =>
             {
-                profile = HumanoidCharacterProfile.Random();
+                profile = HumanoidCharacterProfile.Random().WithBankBalance(0); // LuaM
 
                 clientPrefManager.CreateCharacter(profile);
 

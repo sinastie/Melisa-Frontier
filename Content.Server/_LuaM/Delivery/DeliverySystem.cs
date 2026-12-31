@@ -6,7 +6,6 @@ using Content.Server.Database;
 using Content.Server.GameTicking;
 using Content.Server.Pinpointer;
 using Content.Server.Preferences.Managers;
-using Content.Server.Stack;
 using Content.Shared._LuaM.Delivery;
 using Content.Shared._Mono.Traits.Physical;
 using Content.Shared._Mono.VendingMachine;
@@ -75,10 +74,8 @@ public sealed partial class DeliverySystem : EntitySystem
     [Dependency] private SharedIdCardSystem _idCard = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
-    [Dependency] private StackSystem _stack = default!;
     [Dependency] private UserInterfaceSystem _ui = default!;
 
-    private const string CashPrototype = "SpaceCash";
     private const double FallbackPrice = 20;
 
     private static readonly TimeSpan TickInterval = TimeSpan.FromSeconds(1);
@@ -591,7 +588,7 @@ public sealed partial class DeliverySystem : EntitySystem
 
         if (paidInCash)
         {
-            foreach (var cash in _stack.SpawnMultiple(CashPrototype, payout, courier))
+            foreach (var cash in _bank.SpawnCells(payout, Transform(courier).Coordinates))
                 _hands.PickupOrDrop(courier, cash);
         }
         else

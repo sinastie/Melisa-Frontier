@@ -1,10 +1,73 @@
 - type: entity
   parent: SpaceCash
-  id: LuaMEnergyCellSpent
-  suffix: 5
+  id: LuaMEnergyCellSmall
+  suffix: Empty
   components:
   - type: Icon
     sprite: _LuaM/Objects/Economy/energy_cells.rsi
-    state: cell_small_low
+    state: cell_small_empty
+  - type: Sprite
+    layers:
+    - state: cell_small_empty
+      map: ["base"]
   - type: Stack
-    count: 5
+    count: 0
+
+- type: entity
+  parent: SpaceCash
+  id: LuaMEnergyCellMedium
+  name: medium energy cell
+  description: A casing that holds up to 100,000 kJ. The charge inside is the money. Bulky, but it carries as much as ten small ones.
+  components:
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_large_empty
+  - type: Item
+    size: Normal
+    shape:
+    - 0,0,2,1
+  - type: Sprite
+    layers:
+    - state: cell_large_empty
+      map: ["base"]
+  - type: Stack
+    maxCountOverride: 100000
+    count: 0
+    layerStates:
+    - cell_large_empty
+    - cell_large_low
+    - cell_large_1
+    - cell_large_2
+  - type: StackLayerThreshold
+    thresholds: [1, 10000, 60000]
+
+- type: entity
+  parent: SpaceCash
+  id: LuaMEnergyCellLarge
+  name: large energy cell
+  description: A casing that holds up to 1,000,000 kJ. The charge inside is the money. Too heavy to pick up, so you drag it.
+  components:
+  - type: Icon
+    sprite: _LuaM/Objects/Economy/energy_cells.rsi
+    state: cell_tank_empty
+  - type: Item
+    size: Ginormous
+  - type: EnergyCell
+    dragOnly: true
+  - type: Sprite
+    layers:
+    - state: cell_tank_empty
+      map: ["base"]
+  - type: Stack
+    maxCountOverride: 1000000
+    count: 0
+    layerStates:
+    - cell_tank_empty
+    - cell_tank_low
+    - cell_tank_1
+    - cell_tank_2
+  - type: StackLayerThreshold
+    thresholds: [1, 100000, 600000]
+  - type: Construction
+    graph: LuaMEnergyCellLarge
+    node: cell

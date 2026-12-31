@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Client.Items;
 using Content.Client.Storage.Systems;
+using Content.Shared._LuaM.Economy; // LuaM
 using Content.Shared.Stacks;
 using Content.Shared.Stacks.Components;
 using JetBrains.Annotations;
@@ -30,6 +31,7 @@ namespace Content.Client.Stack
             base.SetCount(uid, amount, component);
 
             if (component.Lingering &&
+                !HasComp<EnergyCellComponent>(uid) && // LuaM
                 TryComp<SpriteComponent>(uid, out var sprite))
             {
                 // tint the stack gray and make it transparent if it's lingering.

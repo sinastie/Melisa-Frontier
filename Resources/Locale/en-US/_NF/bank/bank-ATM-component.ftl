@@ -16,11 +16,16 @@ bank-atm-menu-untaxed = Untaxed!
 
 vending-machine-menu-cash-slot-label = Cash Slot:{" "}
 
-bank-insufficient-funds = Insufficient Funds
+bank-insufficient-funds = Not enough charge! The guidebook tells how to get it: "Energy cells: scavenging and charging".
 bank-atm-menu-transaction-denied = Transaction Denied
 bank-atm-menu-deposit-successful = Deposit Accepted
 bank-atm-menu-withdraw-successful = Transfer Approved
 bank-atm-menu-wrong-cash = Wrong Currency Type
+bank-atm-menu-empty-cell = The cell holds no charge, nothing to deposit.
+bank-atm-menu-room-label = Room in cells:{" "}
+bank-atm-menu-no-cells = Nowhere to put the charge: insert a cell with free room.
+bank-atm-menu-no-room = The cells only have room for { $room }.
+bank-withdraw-failed = Transaction failed
 station-bank-atm-menu-title = Station Administration
 # Withdrawal reasons
 station-bank-payroll = Payroll

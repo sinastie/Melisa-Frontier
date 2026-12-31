@@ -4,6 +4,7 @@ using Content.Server.Cargo.Components;
 using Content.Server.Labels;
 using Content.Server.NameIdentifier;
 using Content.Server.Stack;
+using Content.Server._NF.Bank; // LuaM
 using Content.Shared._NF.Bank;
 using Content.Shared._NF.Medical; // Frontier
 using Content.Shared._LuaM.Cargo; // LuaM
@@ -188,13 +189,20 @@ public sealed partial class CargoSystem
             }
 
             // Mono
+            // LuaM-start
+            if (IsChargeReward(bountyPrototype.RewardProto))
+                _bank.PayOut(args.Seller, bountyPrototype.Reward, sold.ToCoordinates());
+            else
+            // LuaM-end
             if(bountyPrototype.Reward > 0)
                 _stack.SpawnMultiple(bountyPrototype.RewardProto, bountyPrototype.Reward, sold.ToCoordinates()); // It spawns it on the coordinates of the bounty instead of the console because idgaf. Maybe if someone bothered putting console coordinates in I would do it properly.
 
             // LuaM-start: Bonus rewards
             foreach (var bonus in bountyPrototype.BonusRewards) // LuaM
             {
-                if (bonus.Amount > 0)
+                if (IsChargeReward(bonus.Prototype))
+                    _bank.PayOut(args.Seller, bonus.Amount, sold.ToCoordinates());
+                else if (bonus.Amount > 0)
                     _stack.SpawnMultiple(bonus.Prototype, bonus.Amount, sold.ToCoordinates());
             }
             // LuaM-end
@@ -203,6 +211,15 @@ public sealed partial class CargoSystem
             _adminLogger.Add(LogType.Action, LogImpact.Low, $"Bounty \"{bounty.Value.Bounty}\" (id:{bounty.Value.Id}) was fulfilled");
         }
     }
+
+    // LuaM-start
+    private bool IsChargeReward(EntProtoId id)
+    {
+        return _protoMan.TryIndex(id, out var proto)
+            && proto.TryComp<StackComponent>(out var stack, Factory)
+            && stack.StackTypeId == BankSystem.PayStack;
+    }
+    // LuaM-end
 
     private bool TryGetBountyLabel(EntityUid uid,
         [NotNullWhen(true)] out EntityUid? labelEnt,

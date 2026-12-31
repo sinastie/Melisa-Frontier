@@ -1,3 +1,4 @@
+using Content.Shared._LuaM.HitLocation; // LuaM
 using Content.Server.Administration.Logs;
 using Content.Server.Damage.Components;
 using Content.Server.Weapons.Ranged.Systems;
@@ -24,6 +25,8 @@ namespace Content.Server.Damage.Systems
         [Dependency] private DamageExamineSystem _damageExamine = default!;
         [Dependency] private SharedCameraRecoilSystem _sharedCameraRecoil = default!;
         [Dependency] private SharedColorFlashEffectSystem _color = default!;
+        [Dependency] private HitLocationSystem _hitLocation = default!; // LuaM
+        [Dependency] private SharedTransformSystem _transform = default!; // LuaM
 
         public override void Initialize()
         {
@@ -37,7 +40,9 @@ namespace Content.Server.Damage.Systems
             if (TerminatingOrDeleted(args.Target))
                 return;
 
+            _hitLocation.Shoot(args.Target, args.Component.Thrower, _transform.GetMapCoordinates(uid), CompOrNull<PhysicsComponent>(uid)?.LinearVelocity ?? default); // LuaM
             var dmg = _damageable.TryChangeDamage(args.Target, component.Damage * _damageable.UniversalThrownDamageModifier, component.IgnoreResistances, origin: args.Component.Thrower);
+            _hitLocation.Clear(); // LuaM
 
             // Log damage only for mobs. Useful for when people throw spears at each other, but also avoids log-spam when explosions send glass shards flying.
             if (dmg != null && HasComp<MobStateComponent>(args.Target))

@@ -17,15 +17,16 @@ public sealed partial class LuaMBloodSprayVisualsSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<LuaMBloodSplatComponent, ComponentStartup>(OnSplatStartup);
         SubscribeLocalEvent<LuaMBloodSplatComponent, AfterAutoHandleStateEvent>(OnSplatState);
-        Subs.CVar(_cfg, LuaMCVars.BloodEffects, OnEnabledChanged, true);
+        Subs.CVar(_cfg, LuaMCVars.BloodEffects, _ => UpdateVisible(), true);
+        Subs.CVar(_cfg, LuaMCVars.BloodAmount, _ => UpdateVisible());
     }
 
-    private void OnEnabledChanged(bool enabled)
+    private void UpdateVisible()
     {
-        _enabled = enabled;
+        _enabled = _cfg.GetCVar(LuaMCVars.BloodEffects) && _cfg.GetCVar(LuaMCVars.BloodAmount) > 0f;
         var splats = EntityQueryEnumerator<LuaMBloodSplatComponent, SpriteComponent>();
         while (splats.MoveNext(out var uid, out _, out var sprite))
-            _sprite.SetVisible((uid, sprite), enabled);
+            _sprite.SetVisible((uid, sprite), _enabled);
     }
 
     private void OnSplatStartup(Entity<LuaMBloodSplatComponent> splat, ref ComponentStartup args)

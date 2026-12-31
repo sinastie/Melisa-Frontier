@@ -37,4 +37,7 @@ public sealed partial class EnergyConverterComponent : Component
 
     [ViewVariables]
     public float Received;
+
+    [ViewVariables]
+    public float Rejected;
 }

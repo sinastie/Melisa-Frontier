@@ -2,6 +2,7 @@ using System.Numerics;
 using Content.Server._LuaM.Economy;
 using Content.Server.Stack;
 using Content.Shared._LuaM.Economy;
+using Content.Shared._NF.Bank;
 using Content.Shared._NF.Bank.Components;
 using Content.Shared.Maps;
 using Content.Shared.Physics;
@@ -18,7 +19,6 @@ public sealed partial class BankSystem
     [Dependency] private EnergyCellSystem _cells = default!;
     [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private SharedMapSystem _map = default!;
-    [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private TurfSystem _turf = default!;
 
     private const float PadReach = 2.5f;
@@ -48,10 +48,12 @@ public sealed partial class BankSystem
                 continue;
 
             var charge = GetPadCharge((uid, atm));
-            if (charge == atm.ShownPadCharge)
+            var room = GetRoom((uid, atm));
+            if (charge == atm.ShownPadCharge && room == atm.ShownRoom)
                 continue;
 
             atm.ShownPadCharge = charge;
+            atm.ShownRoom = room;
             RefreshATM(uid, atm);
         }
     }
@@ -131,24 +133,62 @@ public sealed partial class BankSystem
         return (int) Math.Min(charge, int.MaxValue);
     }
 
-    private void BurnPadCells(Entity<BankATMComponent> atm)
+    private int GetRoom(Entity<BankATMComponent> atm)
     {
         FindPadCells(atm);
-        if (_onPad.Count == 0 || GetPad(atm) is not { } pad)
-            return;
+        var room = 0L;
+        if (atm.Comp.CashSlot.ContainerSlot?.ContainedEntity is { } slotted)
+            room += _cells.GetRoom(slotted);
 
         foreach (var uid in _onPad)
         {
-            Del(uid);
+            room += _cells.GetRoom(uid);
         }
 
-        Spawn(PadSparks, Transform(pad).Coordinates);
+        return (int) Math.Min(room, int.MaxValue);
     }
 
-    private void GiveCells(Entity<BankATMComponent> atm, EntityUid player, EntityUid cell)
+    private string? GetRoomDenial(int room, int amount)
     {
-        if (_cells.IsDragOnly(cell))
-            _transform.SetCoordinates(cell, Transform(GetPad(atm) ?? player).Coordinates);
+        if (room <= 0)
+            return Loc.GetString("bank-atm-menu-no-cells");
+
+        return amount > room
+            ? Loc.GetString("bank-atm-menu-no-room", ("room", BankSystemExtensions.ToSpesoString(room)))
+            : null;
+    }
+
+    private int FillCells(Entity<BankATMComponent> atm, int amount)
+    {
+        FindPadCells(atm);
+        if (atm.Comp.CashSlot.ContainerSlot?.ContainedEntity is { } slotted)
+            amount -= _cells.Fill(slotted, amount);
+
+        foreach (var uid in _onPad)
+        {
+            if (amount <= 0)
+                break;
+
+            amount -= _cells.Fill(uid, amount);
+        }
+
+        return amount;
+    }
+
+    private void DrainCells(Entity<BankATMComponent> atm)
+    {
+        if (atm.Comp.CashSlot.ContainerSlot?.ContainedEntity is { } slotted)
+            _cells.Drain(slotted, _cells.GetCharge(slotted));
+
+        FindPadCells(atm);
+        var sparks = false;
+        foreach (var uid in _onPad)
+        {
+            sparks |= _cells.Drain(uid, _cells.GetCharge(uid)) > 0;
+        }
+
+        if (sparks && GetPad(atm) is { } pad)
+            Spawn(PadSparks, Transform(pad).Coordinates);
     }
 
     private static int GetLoss(BankATMComponent atm, int charge)
