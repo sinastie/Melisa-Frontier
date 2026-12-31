@@ -7,6 +7,7 @@ using Content.Server._LuaM.RpPanel;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
 using Content.Shared.Buckle;
+using Content.Shared.Climbing.Components;
 using Content.Shared.Damage.Systems;
 using Content.Shared.DoAfter;
 using Content.Shared.Input;
@@ -18,6 +19,7 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Input;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
+using Robust.Shared.Physics.Systems;
 using Robust.Shared.Timing;
 using InputSystem = Robust.Client.GameObjects.InputSystem;
 
@@ -162,11 +164,18 @@ public sealed class RpWheelTest
             await server.WaitPost(() =>
             {
                 buckle.Unbuckle(user, user);
+                server.System<SharedPhysicsSystem>().WakeBody(user);
+            });
+            await pair.RunTicksSync(5);
+            await server.WaitPost(() =>
+            {
                 server.System<SharedTransformSystem>().SetCoordinates(user, map.GridCoords.Offset(new Vector2(2.5f, 0.5f)));
+                server.System<SharedPhysicsSystem>().WakeBody(user);
                 server.EntMan.GetComponent<RpPanelOwnerComponent>(user).LastInteraction = -RpPanelOwnerComponent.Cooldown;
             });
             await client.WaitPost(() => client.System<RpWheelSystem>().CooldownEnd = TimeSpan.Zero);
             await pair.RunTicksSync(30);
+            await server.WaitAssertion(() => Assert.That(server.EntMan.GetComponent<ClimbingComponent>(user).IsClimbing, Is.False));
         }
 
         async Task Use(EntityUid clicked, bool intimate, string action, RpState expected)
