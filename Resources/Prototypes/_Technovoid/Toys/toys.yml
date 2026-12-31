@@ -1,0 +1,583 @@
+- type: entity
+  parent: BaseItem
+  id: TechnovoidToyBase
+  abstract: true
+  components:
+  - type: Item
+    size: Small
+  - type: TechnovoidWardrobePlace
+    shelf: adult
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidMassager
+  name: massager
+  description: A cordless massager with a soft head and three speeds. Officially for sore shoulders.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/massager.rsi
+    state: icon
+  - type: TechnovoidToy
+    use: Hold
+    actions:
+    - TechnovoidToyMassager
+  - type: TechnovoidVibrator
+    handheld: true
+    modes:
+    - name: toy-mode-low
+      lines: toy-feel-low
+      heat: 2
+      volume: -14
+      pitch: 0.8
+    - name: toy-mode-mid
+      lines: toy-feel-mid
+      heat: 3
+      volume: -11
+      pitch: 1
+    - name: toy-mode-high
+      lines: toy-feel-high
+      heat: 4.5
+      volume: -8
+      pitch: 1.25
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidCapsule
+  name: buzzing capsule
+  description: A small smooth capsule. Hides under the clothes and answers to a remote.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/capsule.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: TechnovoidToy
+    use: Attach
+    actions:
+    - TechnovoidToyCapsule
+  - type: TechnovoidVibrator
+    modes:
+    - name: toy-mode-low
+      lines: toy-feel-low
+      heat: 2
+      volume: -14
+      pitch: 0.8
+    - name: toy-mode-mid
+      lines: toy-feel-mid
+      heat: 3
+      volume: -11
+      pitch: 1
+    - name: toy-mode-high
+      lines: toy-feel-high
+      heat: 4.5
+      volume: -8
+      pitch: 1.25
+    - name: toy-mode-wave
+      lines: toy-feel-wave
+      heat: 3.5
+      volume: -10
+      pitch: 1.1
+      wave: true
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidToyRemote
+  name: small remote
+  description: Links to a capsule, shorts or a buzzing toy. Reaches about ten meters.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/remote.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: TechnovoidToy
+    use: Remote
+    actions:
+    - TechnovoidToyRemote
+  - type: TechnovoidToyRemote
+
+- type: entity
+  parent: ClothingPantsBaseButcherable
+  id: TechnovoidBuzzShorts
+  name: shorts with a secret
+  description: Plain soft shorts. Someone may be holding the remote.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Pants/buzz_shorts.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Pants/buzz_shorts.rsi
+  - type: TechnovoidToy
+    use: Equip
+    slot: pants
+    actions:
+    - TechnovoidToyUnderwear
+  - type: TechnovoidVibrator
+    modes:
+    - name: toy-mode-low
+      lines: toy-feel-low
+      heat: 2
+      volume: -14
+      pitch: 0.8
+    - name: toy-mode-mid
+      lines: toy-feel-mid
+      heat: 3
+      volume: -11
+      pitch: 1
+    - name: toy-mode-high
+      lines: toy-feel-high
+      heat: 4.5
+      volume: -8
+      pitch: 1.25
+    - name: toy-mode-wave
+      lines: toy-feel-wave
+      heat: 3.5
+      volume: -10
+      pitch: 1.1
+      wave: true
+  - type: TechnovoidWardrobePlace
+    shelf: adult
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidCuffsBase
+  abstract: true
+  components:
+  - type: Tag
+    tags:
+    - Handcuffs
+  - type: UseDelay
+    delay: 3
+  - type: TechnovoidToyCuffs
+  - type: TechnovoidToy
+    use: Cuff
+    actions:
+    - TechnovoidToyCuffs
+
+- type: entity
+  parent: TechnovoidCuffsBase
+  id: TechnovoidCuffsLeatherBlack
+  name: black leather cuffs
+  description: Wide leather cuffs with buckles. It takes about ten seconds to wriggle out.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/cuffs_leather_black.rsi
+    state: icon
+  - type: Handcuff
+    cuffedRSI: _Technovoid/Objects/Toys/cuffs_leather_black.rsi
+    bodyIconState: body-overlay
+    cuffTime: 3
+    uncuffTime: 2
+    breakoutTime: 10
+
+- type: entity
+  parent: TechnovoidCuffsBase
+  id: TechnovoidCuffsLeatherRed
+  name: red leather cuffs
+  description: Wide leather cuffs with buckles. It takes about ten seconds to wriggle out.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/cuffs_leather_red.rsi
+    state: icon
+  - type: Handcuff
+    cuffedRSI: _Technovoid/Objects/Toys/cuffs_leather_red.rsi
+    bodyIconState: body-overlay
+    cuffTime: 3
+    uncuffTime: 2
+    breakoutTime: 10
+
+- type: entity
+  parent: TechnovoidCuffsBase
+  id: TechnovoidCuffsLeatherBrown
+  name: brown leather cuffs
+  description: Wide leather cuffs with buckles. It takes about ten seconds to wriggle out.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/cuffs_leather_brown.rsi
+    state: icon
+  - type: Handcuff
+    cuffedRSI: _Technovoid/Objects/Toys/cuffs_leather_brown.rsi
+    bodyIconState: body-overlay
+    cuffTime: 3
+    uncuffTime: 2
+    breakoutTime: 10
+
+- type: entity
+  parent: TechnovoidCuffsBase
+  id: TechnovoidCuffsSoftBlack
+  name: black soft cuffs
+  description: Fluffy cuffs on a thin chain. Come off with one good tug.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/cuffs_soft_black.rsi
+    state: icon
+  - type: Handcuff
+    cuffedRSI: _Technovoid/Objects/Toys/cuffs_soft_black.rsi
+    bodyIconState: body-overlay
+    cuffTime: 2
+    uncuffTime: 1
+    breakoutTime: 2
+  - type: TechnovoidToy
+    use: Cuff
+    actions:
+    - TechnovoidToySoftCuffs
+
+- type: entity
+  parent: TechnovoidCuffsBase
+  id: TechnovoidCuffsSoftRed
+  name: red soft cuffs
+  description: Fluffy cuffs on a thin chain. Come off with one good tug.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/cuffs_soft_red.rsi
+    state: icon
+  - type: Handcuff
+    cuffedRSI: _Technovoid/Objects/Toys/cuffs_soft_red.rsi
+    bodyIconState: body-overlay
+    cuffTime: 2
+    uncuffTime: 1
+    breakoutTime: 2
+  - type: TechnovoidToy
+    use: Cuff
+    actions:
+    - TechnovoidToySoftCuffs
+
+- type: entity
+  parent: TechnovoidCuffsBase
+  id: TechnovoidCuffsSoftPink
+  name: pink soft cuffs
+  description: Fluffy cuffs on a thin chain. Come off with one good tug.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/cuffs_soft_pink.rsi
+    state: icon
+  - type: Handcuff
+    cuffedRSI: _Technovoid/Objects/Toys/cuffs_soft_pink.rsi
+    bodyIconState: body-overlay
+    cuffTime: 2
+    uncuffTime: 1
+    breakoutTime: 2
+  - type: TechnovoidToy
+    use: Cuff
+    actions:
+    - TechnovoidToySoftCuffs
+
+- type: entity
+  parent: ClothingEyesBase
+  id: TechnovoidBlindfoldBase
+  abstract: true
+  components:
+  - type: Clothing
+    equipDelay: 1
+    unequipDelay: 1
+  - type: Blindfold
+  - type: TechnovoidToy
+    use: Equip
+    slot: eyes
+    actions:
+    - TechnovoidToyBlindfold
+  - type: TechnovoidWardrobePlace
+    shelf: adult
+
+- type: entity
+  parent: TechnovoidBlindfoldBase
+  id: TechnovoidBlindfoldBlack
+  name: black satin blindfold
+  description: A cool satin ribbon for the eyes. Everything else feels sharper.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Eyes/blindfold_black.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Eyes/blindfold_black.rsi
+
+- type: entity
+  parent: TechnovoidBlindfoldBase
+  id: TechnovoidBlindfoldRed
+  name: red satin blindfold
+  description: A cool satin ribbon for the eyes. Everything else feels sharper.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Eyes/blindfold_red.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Eyes/blindfold_red.rsi
+
+- type: entity
+  parent: TechnovoidBlindfoldBase
+  id: TechnovoidBlindfoldWhite
+  name: white satin blindfold
+  description: A cool satin ribbon for the eyes. Everything else feels sharper.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Eyes/blindfold_white.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Eyes/blindfold_white.rsi
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidFeatherBase
+  abstract: true
+  components:
+  - type: TechnovoidToy
+    actions:
+    - TechnovoidToyFeather
+    shiver: 1.5
+    emote: Laugh
+
+- type: entity
+  parent: TechnovoidFeatherBase
+  id: TechnovoidFeatherRed
+  name: red tickling feather
+  description: A soft feather on a short handle. Nobody is brave against it.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/feather_red.rsi
+    state: icon
+
+- type: entity
+  parent: TechnovoidFeatherBase
+  id: TechnovoidFeatherWhite
+  name: white tickling feather
+  description: A soft feather on a short handle. Nobody is brave against it.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/feather_white.rsi
+    state: icon
+
+- type: entity
+  parent: TechnovoidFeatherBase
+  id: TechnovoidFeatherBlack
+  name: black tickling feather
+  description: A soft feather on a short handle. Nobody is brave against it.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/feather_black.rsi
+    state: icon
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidMassageCandle
+  name: massage candle
+  description: Scented wax with a low melting point. Warm, but never burns.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/candle.rsi
+    layers:
+    - state: icon
+      map: [ "candle" ]
+  - type: Item
+    sprite: _Technovoid/Objects/Toys/candle.rsi
+  - type: ItemToggle
+    predictable: false
+    soundActivate:
+      collection: lighterOnSounds
+    soundDeactivate:
+      collection: lighterOffSounds
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.ToggleableVisuals.Enabled:
+        candle:
+          True: { state: lit-icon }
+          False: { state: icon }
+  - type: ToggleableVisuals
+    inhandVisuals:
+      left:
+      - state: lit-inhand-left
+      right:
+      - state: lit-inhand-right
+  - type: PointLight
+    enabled: false
+    netsync: false
+    radius: 1.6
+    energy: 1.2
+    color: "#ffb066"
+  - type: ItemTogglePointLight
+  - type: TechnovoidToy
+    actions:
+    - TechnovoidToyCandle
+    shiver: 0.5
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidCrop
+  name: riding crop
+  description: A thin crop with a soft leather tip. All sound, no bruises.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/crop.rsi
+    state: icon
+  - type: TechnovoidToy
+    actions:
+    - TechnovoidToyCrop
+    shiver: 0.4
+  - type: TechnovoidWardrobePlace
+    shelf: whip
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidPaddleBlack
+  name: black paddle
+  description: A flat paddle padded with leather. All sound, no bruises.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/paddle_black.rsi
+    state: icon
+  - type: TechnovoidToy
+    actions:
+    - TechnovoidToyPaddle
+    shiver: 0.4
+  - type: TechnovoidWardrobePlace
+    shelf: whip
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidPaddleRed
+  name: red paddle
+  description: A flat paddle padded with leather. All sound, no bruises.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/paddle_red.rsi
+    state: icon
+  - type: TechnovoidToy
+    actions:
+    - TechnovoidToyPaddle
+    shiver: 0.4
+  - type: TechnovoidWardrobePlace
+    shelf: whip
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidBullwhipBase
+  abstract: true
+  components:
+  - type: TechnovoidToy
+    actions:
+    - TechnovoidToyBullwhip
+    shiver: 0.4
+  - type: UseDelay
+    delay: 1
+  - type: EmitSoundOnUse
+    sound:
+      path: /Audio/Effects/snap.ogg
+      params:
+        volume: 4
+        variation: 0.1
+  - type: TechnovoidWardrobePlace
+    shelf: whip
+
+- type: entity
+  parent: TechnovoidBullwhipBase
+  id: TechnovoidBullwhipBlack
+  name: black bullwhip
+  description: A long braided whip. The crack is heard down the corridor, the touch is barely felt.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/bullwhip_black.rsi
+    state: icon
+
+- type: entity
+  parent: TechnovoidBullwhipBase
+  id: TechnovoidBullwhipBrown
+  name: brown bullwhip
+  description: A long braided whip. The crack is heard down the corridor, the touch is barely felt.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/bullwhip_brown.rsi
+    state: icon
+
+- type: entity
+  parent: TechnovoidBullwhipBase
+  id: TechnovoidBullwhipRed
+  name: red bullwhip
+  description: A long braided whip. The crack is heard down the corridor, the touch is barely felt.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/bullwhip_red.rsi
+    state: icon
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidPouchClassic
+  name: burgundy pouch
+  description: A closed velvet pouch. Adults know what is inside. A classic dildo.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/pouch_classic.rsi
+    state: icon
+  - type: TechnovoidToy
+    actions:
+    - TechnovoidToyClassic
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidPouchVibro
+  name: black pouch
+  description: A closed velvet pouch. Adults know what is inside. A dildo with three speeds, works with a remote.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/pouch_vibro.rsi
+    state: icon
+  - type: TechnovoidToy
+    use: Hold
+    actions:
+    - TechnovoidToyVibro
+  - type: TechnovoidVibrator
+    handheld: true
+    modes:
+    - name: toy-mode-low
+      lines: toy-feel-low
+      heat: 2
+      volume: -14
+      pitch: 0.8
+    - name: toy-mode-mid
+      lines: toy-feel-mid
+      heat: 3
+      volume: -11
+      pitch: 1
+    - name: toy-mode-high
+      lines: toy-feel-high
+      heat: 4.5
+      volume: -8
+      pitch: 1.25
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidPouchGlass
+  name: blue pouch
+  description: A closed velvet pouch. Adults know what is inside. A glass dildo, can be cooled or warmed.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/pouch_glass.rsi
+    state: icon
+  - type: TechnovoidToy
+    actions:
+    - TechnovoidToyGlassCold
+    - TechnovoidToyGlassWarm
+    shiver: 0.5
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidPouchSuction
+  name: purple pouch
+  description: A closed velvet pouch. Adults know what is inside. A dildo with a suction cup, sticks to a floor or a wall.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/pouch_suction.rsi
+    state: icon
+  - type: TechnovoidToy
+    actions:
+    - TechnovoidToySuction
+  - type: TechnovoidToySuction
+
+- type: entity
+  parent: TechnovoidToyBase
+  id: TechnovoidPouchDouble
+  name: pink pouch
+  description: A closed velvet pouch. Adults know what is inside. A double dildo, made to be shared.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/pouch_double.rsi
+    state: icon
+  - type: TechnovoidToy
+    actions:
+    - TechnovoidToyDouble
+    userHeat: 5

@@ -4,6 +4,7 @@ using System.Numerics;
 using Content.Server.Administration.Logs;
 using Content.Server.Chat.Managers;
 using Content.Server.Chat.Systems;
+using Content.Server._Technovoid.Toys; // Technovoid
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
 using Content.Shared.ActionBlocker;
@@ -97,7 +98,7 @@ public sealed partial class RpPanelSystem : EntitySystem
             return;
         }
 
-        if (!CanAct(user, target))
+        if (!CanOpen(user, target)) // Technovoid
             return;
 
         if (!_ui.TryOpenUi(user, key, user))
@@ -124,6 +125,9 @@ public sealed partial class RpPanelSystem : EntitySystem
             return;
 
         var mood = Enum.IsDefined(args.Mood) ? args.Mood : RpErpMood.Auto;
+        if (_toys.TryUse(args.Actor, target.Value, args.Interaction, new ToyStyle(args.PrivateMode, args.Dominance, mood))) // Technovoid
+            return;
+
         ProcessInteraction(args.Actor, target.Value, args.Interaction, args.PrivateMode, args.Dominance, mood, GetEntity(args.Spot));
     }
 
@@ -168,6 +172,8 @@ public sealed partial class RpPanelSystem : EntitySystem
 
     private void OnGetVerbs(Entity<RpPanelOwnerComponent> ent, ref GetVerbsEvent<Verb> args)
     {
+        AddOwnStopVerbs(args.User, ent.Owner, args); // Technovoid
+
         if (!IsValidUi(args.User, ent.Owner))
             return;
 
@@ -242,7 +248,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         if (interaction.Climax)
             return TryClimax(user, target, privateFilter, feel);
 
-        if (!CanRunInteraction(user, target, interaction.Range, out var userPanel))
+        if (!CanRunInteraction(user, target, interaction.Range, out var userPanel, interaction.Erp)) // Technovoid
             return false;
 
         if (interaction.Strip is { } slots && !slots.Any(slot => CanStrip(user, target, slot)))
@@ -383,7 +389,8 @@ public sealed partial class RpPanelSystem : EntitySystem
         EntityUid user,
         EntityUid target,
         float range,
-        [NotNullWhen(true)] out RpPanelOwnerComponent? userPanel)
+        [NotNullWhen(true)] out RpPanelOwnerComponent? userPanel,
+        bool erp = false) // Technovoid
     {
         if (!TryComp(user, out userPanel))
             return false;
@@ -397,7 +404,7 @@ public sealed partial class RpPanelSystem : EntitySystem
             return false;
         }
 
-        if (!CanAct(user, target))
+        if (!CanAct(user, target, erp)) // Technovoid
             return false;
 
         if (!_interaction.InRangeAndAccessible(user, target, range))
@@ -409,7 +416,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         return true;
     }
 
-    private bool CanAct(EntityUid user, EntityUid target)
+    private bool CanAct(EntityUid user, EntityUid target, bool erp = false) // Technovoid
     {
         if (!_actionBlocker.CanInteract(user, null) || !_actionBlocker.CanEmote(user))
         {
@@ -420,7 +427,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         if (user == target)
             return true;
 
-        if (!_actionBlocker.CanInteract(target, null))
+        if (!_actionBlocker.CanInteract(target, null) && !(erp && IsBoundPartner(user, target))) // Technovoid
         {
             Popup(user, $"rp-panel-blocked-target-{GetBlockReason(target)}");
             return false;

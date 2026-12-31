@@ -144,6 +144,7 @@ public sealed partial class WardrobeCatalogSystem : EntitySystem
             Shelf(LeashShelf, CollarGroup),
             Shelf("muzzle", CollarGroup, "mask"),
             Shelf("whip", CollarGroup),
+            Shelf("adult", CollarGroup),
         };
         var known = shelves.ToDictionary(shelf => shelf.Id);
         foreach (var prototype in _prototypes.EnumeratePrototypes<EntityPrototype>().OrderBy(prototype => prototype.ID, StringComparer.Ordinal))

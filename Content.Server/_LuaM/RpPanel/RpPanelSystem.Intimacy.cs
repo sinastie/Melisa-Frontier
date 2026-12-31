@@ -176,7 +176,7 @@ public sealed partial class RpPanelSystem
 
     private bool TryClimax(EntityUid user, EntityUid target, Filter? privateFilter, RpErpFeel feel)
     {
-        if (!CanRunInteraction(user, target, 1f, out var userPanel))
+        if (!CanRunInteraction(user, target, 1f, out var userPanel, true)) // Technovoid
             return false;
 
         if (!TryComp<RpArousalComponent>(user, out var arousal) || arousal.GetValue(_timing.CurTime) < RpArousalComponent.Edge)

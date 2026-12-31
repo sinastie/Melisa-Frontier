@@ -1,0 +1,328 @@
+- type: rpInteractionCategory
+  id: TechnovoidToys
+  icon: _LuaM/Interface/RpPanel/heart_icon.png
+  order: 18
+
+- type: rpInteraction
+  id: TechnovoidToyMassager
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyMassagerMessages
+  selfMessages: TechnovoidToyMassagerSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/massager.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyMassager
+
+- type: rpInteraction
+  id: TechnovoidToyCapsule
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.4
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyCapsuleMessages
+  selfMessages: TechnovoidToyCapsuleSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/capsule.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyCapsule
+
+- type: rpInteraction
+  id: TechnovoidToyUnderwear
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyUnderwearMessages
+  selfMessages: TechnovoidToyUnderwearSelfMessages
+  icon:
+    sprite: _Technovoid/Clothing/Pants/buzz_shorts.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyUnderwear
+
+- type: rpInteraction
+  id: TechnovoidToyCuffs
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyCuffsMessages
+  selfMessages: TechnovoidToyCuffsSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/cuffs_leather_black.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyCuffs
+
+- type: rpInteraction
+  id: TechnovoidToySoftCuffs
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToySoftCuffsMessages
+  selfMessages: TechnovoidToySoftCuffsSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/cuffs_soft_pink.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToySoftCuffs
+
+- type: rpInteraction
+  id: TechnovoidToyBlindfold
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyBlindfoldMessages
+  selfMessages: TechnovoidToyBlindfoldSelfMessages
+  icon:
+    sprite: _Technovoid/Clothing/Eyes/blindfold_red.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyBlindfold
+
+- type: rpInteraction
+  id: TechnovoidToyFeather
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.3
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyFeatherMessages
+  selfMessages: TechnovoidToyFeatherSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/feather_red.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyFeather
+
+- type: rpInteraction
+  id: TechnovoidToyCandle
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyCandleMessages
+  selfMessages: TechnovoidToyCandleSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/candle.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyCandle
+
+- type: rpInteraction
+  id: TechnovoidToyCrop
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  range: 1.5
+  sound:
+    collection: LuaMSpankHard
+  messages: TechnovoidToyCropMessages
+  selfMessages: TechnovoidToyCropSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/crop.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyCrop
+
+- type: rpInteraction
+  id: TechnovoidToyPaddle
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  range: 1.5
+  sound:
+    collection: LuaMSpankHard
+  messages: TechnovoidToyPaddleMessages
+  selfMessages: TechnovoidToyPaddleSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/paddle_red.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyPaddle
+
+- type: rpInteraction
+  id: TechnovoidToyBullwhip
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.5
+  range: 3
+  sound:
+    path: /Audio/Effects/snap.ogg
+    params:
+      volume: 4
+      variation: 0.1
+  messages: TechnovoidToyBullwhipMessages
+  selfMessages: TechnovoidToyBullwhipSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/bullwhip_black.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyBullwhip
+
+- type: rpInteraction
+  id: TechnovoidToyClassic
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.7
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyClassicMessages
+  selfMessages: TechnovoidToyClassicSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/pouch_classic.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyClassic
+
+- type: rpInteraction
+  id: TechnovoidToyVibro
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.7
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyVibroMessages
+  selfMessages: TechnovoidToyVibroSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/pouch_vibro.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyVibro
+
+- type: rpInteraction
+  id: TechnovoidToyGlassCold
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.6
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyGlassColdMessages
+  selfMessages: TechnovoidToyGlassColdSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/pouch_glass.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyGlassCold
+
+- type: rpInteraction
+  id: TechnovoidToyGlassWarm
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.6
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyGlassWarmMessages
+  selfMessages: TechnovoidToyGlassWarmSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/pouch_glass.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyGlassWarm
+
+- type: rpInteraction
+  id: TechnovoidToySuction
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.7
+  range: 1.5
+  sound:
+    collection: RpFriction
+  selfMessages: TechnovoidToySuctionSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/pouch_suction.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToySuction
+
+- type: rpInteraction
+  id: TechnovoidToyDouble
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.7
+  range: 1.5
+  sound:
+    collection: RpFriction
+  messages: TechnovoidToyDoubleMessages
+  selfMessages: TechnovoidToyDoubleSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/pouch_double.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyDouble
+
+- type: rpInteraction
+  id: TechnovoidToyRemote
+  category: TechnovoidToys
+  kind: Soft
+  erp: true
+  moanChance: 0.1
+  range: 1.5
+  messages: TechnovoidToyRemoteMessages
+  selfMessages: TechnovoidToyRemoteSelfMessages
+  icon:
+    sprite: _Technovoid/Objects/Toys/remote.rsi
+    state: icon
+  userRequirements:
+  - !type:TechnovoidToyRequirement
+    action: TechnovoidToyRemote

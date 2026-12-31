@@ -1,0 +1,209 @@
+- type: localizedDataset
+  id: TechnovoidToyMassagerMessages
+  values:
+    prefix: technovoid-toy-massager-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyMassagerSelfMessages
+  values:
+    prefix: technovoid-toy-massager-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyCapsuleMessages
+  values:
+    prefix: technovoid-toy-capsule-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyCapsuleSelfMessages
+  values:
+    prefix: technovoid-toy-capsule-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyUnderwearMessages
+  values:
+    prefix: technovoid-toy-underwear-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyUnderwearSelfMessages
+  values:
+    prefix: technovoid-toy-underwear-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyCuffsMessages
+  values:
+    prefix: technovoid-toy-cuffs-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyCuffsSelfMessages
+  values:
+    prefix: technovoid-toy-cuffs-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToySoftCuffsMessages
+  values:
+    prefix: technovoid-toy-soft-cuffs-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToySoftCuffsSelfMessages
+  values:
+    prefix: technovoid-toy-soft-cuffs-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyBlindfoldMessages
+  values:
+    prefix: technovoid-toy-blindfold-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyBlindfoldSelfMessages
+  values:
+    prefix: technovoid-toy-blindfold-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyFeatherMessages
+  values:
+    prefix: technovoid-toy-feather-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyFeatherSelfMessages
+  values:
+    prefix: technovoid-toy-feather-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyCandleMessages
+  values:
+    prefix: technovoid-toy-candle-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyCandleSelfMessages
+  values:
+    prefix: technovoid-toy-candle-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyCropMessages
+  values:
+    prefix: technovoid-toy-crop-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyCropSelfMessages
+  values:
+    prefix: technovoid-toy-crop-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyPaddleMessages
+  values:
+    prefix: technovoid-toy-paddle-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyPaddleSelfMessages
+  values:
+    prefix: technovoid-toy-paddle-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyBullwhipMessages
+  values:
+    prefix: technovoid-toy-bullwhip-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyBullwhipSelfMessages
+  values:
+    prefix: technovoid-toy-bullwhip-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyClassicMessages
+  values:
+    prefix: technovoid-toy-classic-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyClassicSelfMessages
+  values:
+    prefix: technovoid-toy-classic-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyVibroMessages
+  values:
+    prefix: technovoid-toy-vibro-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyVibroSelfMessages
+  values:
+    prefix: technovoid-toy-vibro-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyGlassColdMessages
+  values:
+    prefix: technovoid-toy-glass-cold-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyGlassColdSelfMessages
+  values:
+    prefix: technovoid-toy-glass-cold-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyGlassWarmMessages
+  values:
+    prefix: technovoid-toy-glass-warm-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyGlassWarmSelfMessages
+  values:
+    prefix: technovoid-toy-glass-warm-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToySuctionSelfMessages
+  values:
+    prefix: technovoid-toy-suction-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyDoubleMessages
+  values:
+    prefix: technovoid-toy-double-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyDoubleSelfMessages
+  values:
+    prefix: technovoid-toy-double-self-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyRemoteMessages
+  values:
+    prefix: technovoid-toy-remote-
+    count: 3
+
+- type: localizedDataset
+  id: TechnovoidToyRemoteSelfMessages
+  values:
+    prefix: technovoid-toy-remote-self-
+    count: 3

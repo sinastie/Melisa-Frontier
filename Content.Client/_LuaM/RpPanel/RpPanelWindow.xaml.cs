@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._Technovoid.Toys; // Technovoid
 using Content.Client.Stylesheets;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
@@ -46,6 +47,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
     private readonly MobStateSystem _mobState;
     private readonly RpPanelCatalogSystem _catalog;
     private readonly RpStateSystem _states;
+    private readonly ToySystem _toys; // Technovoid
 
     private readonly Dictionary<float, bool> _rangeCache = new();
     private readonly HashSet<string> _openedCategories = new();
@@ -89,6 +91,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
         _mobState = _entManager.System<MobStateSystem>();
         _catalog = _entManager.System<RpPanelCatalogSystem>();
         _states = _entManager.System<RpStateSystem>();
+        _toys = _entManager.System<ToySystem>(); // Technovoid
 
         TargetView.OverrideDirection = Direction.South;
 
@@ -529,7 +532,10 @@ public sealed partial class RpPanelWindow : DefaultWindow
                 grid.AddChild(PrepareCustomEmoteButton(emote, CustomCategoryId));
         }
 
-        foreach (var category in _catalog.Categories.OrderBy(category => category.Order))
+        if (!interactionsByCategory.ContainsKey(ToySystem.PanelCategory)) // Technovoid
+            _openedCategories.Add(ToySystem.PanelCategory);
+
+        foreach (var category in _catalog.Categories.OrderBy(category => category.ID != ToySystem.PanelCategory).ThenBy(category => category.Order)) // Technovoid
         {
             if (!interactionsByCategory.TryGetValue(category.ID, out var categoryInteractions))
                 continue;
@@ -538,6 +544,9 @@ public sealed partial class RpPanelWindow : DefaultWindow
 
             foreach (var interaction in categoryInteractions)
                 grid.AddChild(PrepareInteractionButton(interaction, category.ID));
+
+            if (category.ID == ToySystem.PanelCategory && _currentUser is { } user) // Technovoid
+                ToyModesBar.AddTo(grid, user);
         }
 
         _hasInitializedCategories = true;
@@ -601,7 +610,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
             $"{section}/{interaction.ID}",
             interaction.Name,
             interaction.Kind,
-            _sprite.Frame0(interaction.Icon),
+            (_currentUser is { } user ? _toys.GetIcon(user, interaction.ID) : null) ?? _sprite.Frame0(interaction.Icon), // Technovoid
             () => OnSendEmote?.Invoke(interaction.ID, PrivateModeToggle.Pressed, (int) MathF.Round(DominanceSlider.Value), MoodBar.Mood),
             _favorites.Contains(interaction.ID),
             () => ToggleFavorite(interaction.ID),

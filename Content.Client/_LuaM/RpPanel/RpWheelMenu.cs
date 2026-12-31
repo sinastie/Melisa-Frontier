@@ -1,6 +1,7 @@
 using System.Linq;
 using System.Numerics;
 using Content.Client._LuaM.UserInterface.Hud;
+using Content.Client._Technovoid.Toys; // Technovoid
 using Content.Client.Stylesheets;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
@@ -44,7 +45,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private const float SectorOuter = Radius - 15f;
     private const float SectorMiddle = (SectorInner + SectorOuter) / 2f;
     private const float SectorGap = 2f;
-    private const float StatusSpace = 80f;
+    private const float StatusSpace = 144f; // Technovoid
     private const float ArcStep = MathF.Tau / 96f;
 
     private static readonly Vector2 Middle = new(Edge + Radius, Edge + Radius);
@@ -63,6 +64,9 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private readonly RpPanelCatalogSystem _catalog;
     private readonly RpStateSystem _states;
     private readonly RpWheelSystem _wheel;
+    private readonly ToySystem _toys; // Technovoid
+    private readonly ToyModesBar _toyModes; // Technovoid
+    private readonly List<EntityUid> _held = new(); // Technovoid
 
     private readonly Font _font;
     private readonly Font _nameFont;
@@ -120,6 +124,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         _catalog = _entManager.System<RpPanelCatalogSystem>();
         _states = _entManager.System<RpStateSystem>();
         _wheel = _entManager.System<RpWheelSystem>();
+        _toys = _entManager.System<ToySystem>(); // Technovoid
 
         _font = LobbyHudStyles.UiFont(_resources, 12, "Medium");
         _nameFont = LobbyHudStyles.UiFont(_resources, 13);
@@ -167,6 +172,8 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         _status.AddChild(row);
         _moods = new RpMoodBar { HorizontalAlignment = HAlignment.Center, MouseFilter = MouseFilterMode.Stop, Visible = false };
 
+        _toyModes = new ToyModesBar(true) { HorizontalAlignment = HAlignment.Center, MouseFilter = MouseFilterMode.Stop, Visible = false }; // Technovoid
+
         var under = new BoxContainer
         {
             Orientation = BoxContainer.LayoutOrientation.Vertical,
@@ -177,6 +184,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         };
         under.AddChild(_status);
         under.AddChild(_moods);
+        under.AddChild(_toyModes); // Technovoid
         AddChild(under);
     }
 
@@ -192,6 +200,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     {
         var changed = _user != user || _target != target;
         _user = user;
+        _toyModes.User = user; // Technovoid
         _target = target;
         _targetErp = Self ? IsAdult(user) : erp;
 
@@ -286,7 +295,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
 
     private void Refresh()
     {
-        if (_entManager.Deleted(_user) || _entManager.Deleted(_target) || _states.GetScene(_user, _target) == _scene)
+        if (_entManager.Deleted(_user) || _entManager.Deleted(_target) || _states.GetScene(_user, _target) == _scene && !_toys.RefreshHeld(_user, _held)) // Technovoid
             UpdateReady();
         else
             Rebuild();
@@ -441,7 +450,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
                     _items.Add(new RpWheelItem(name, _sprite.Frame0(prototype), null, inside, spot));
             }
 
-            foreach (var category in _catalog.Categories.OrderBy(c => !_intimate || c.Order <= ErpCategoryOrder).ThenBy(c => c.Order))
+            foreach (var category in _catalog.Categories.OrderBy(c => c.ID != ToySystem.PanelCategory).ThenBy(c => !_intimate || c.Order <= ErpCategoryOrder).ThenBy(c => c.Order)) // Technovoid
             {
                 var inside = actions.Where(action => action.Category.ID == category.ID).ToList();
                 if (inside.Count > 0)
@@ -479,7 +488,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private void AddActions(IEnumerable<RpInteraction> actions)
     {
         foreach (var action in actions)
-            _items.Add(new RpWheelItem(action.Name, _sprite.Frame0(action.Icon), null, new List<RpInteraction> { action }));
+            _items.Add(new RpWheelItem(action.Name, _toys.GetIcon(_user, action.ID) ?? _sprite.Frame0(action.Icon), null, new List<RpInteraction> { action })); // Technovoid
     }
 
     private void AddCategory(string id, string name, SpriteSpecifier icon, List<RpInteraction> actions)
@@ -525,6 +534,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     {
         _status.Visible = _intimate;
         _moods.Visible = _intimate && enabled && _targetErp;
+        _toyModes.Visible = _moods.Visible; // Technovoid
         if (!_intimate)
             return;
 
