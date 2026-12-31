@@ -22,6 +22,7 @@ public sealed partial class TechnovoidAiCombatSystem : EntitySystem
     [Dependency] private TechnovoidAiPerceptionSystem _perception = default!;
     [Dependency] private TechnovoidAiGunSystem _guns = default!;
     [Dependency] private TechnovoidAiCoverSystem _cover = default!;
+    [Dependency] private TechnovoidAiMedicSystem _medic = default!;
     [Dependency] private NPCRetaliationSystem _retaliation = default!;
     [Dependency] private NpcFactionSystem _factions = default!;
     [Dependency] private MobStateSystem _mobs = default!;
@@ -102,7 +103,7 @@ public sealed partial class TechnovoidAiCombatSystem : EntitySystem
     private void OnThink(Entity<TechnovoidAiCombatComponent> ent, ref TechnovoidAiThinkEvent args)
     {
         if (!TryComp<TechnovoidAiComponent>(ent, out var ai) || HasComp<SleepingComponent>(ent) ||
-            HasComp<StunnedComponent>(ent) || HasComp<KnockedDownComponent>(ent))
+            HasComp<StunnedComponent>(ent) || HasComp<KnockedDownComponent>(ent) || _medic.Busy(ent))
             return;
 
         var actor = (ent.Owner, ai);

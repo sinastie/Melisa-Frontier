@@ -3,6 +3,7 @@
   name: mercenary
   abstract: true
   parent:
+  - TechnovoidFieldKitMercenary # Technovoid
   - BaseC3MobHuman
   - MobNonHumanHostileBase
   - MobHumanoidInvetorySimplified
@@ -351,7 +352,7 @@
 ## Tier 3
 - type: entity
   name: mercenary paramedic
-  parent: [ MobMercenaryBase, LuaMHostileGunner ] # LuaM
+  parent: [ TechnovoidFieldKitMedic, MobMercenaryBase, LuaMHostileGunner ] # LuaM, Technovoid
   id: MobMercenarySpecialistMedic
   description: Experienced mercenaries, specialists are practised and proficient in combat or support roles, possibly both.
   categories: [ HideSpawnMenu ]

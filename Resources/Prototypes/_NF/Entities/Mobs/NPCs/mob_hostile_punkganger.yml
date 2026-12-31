@@ -15,6 +15,7 @@
   name: punk
   abstract: true
   parent:
+  - TechnovoidFieldKitRough # Technovoid
   - MobHumanoidHostileBaseShade # Mono: MobHumanoidHostileBase -> MobHumanoidHostileBaseShade
   - MobVandalizer
   - MobHumanoidInvetory

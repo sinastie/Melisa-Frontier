@@ -2,6 +2,7 @@
   name: blood cultist
   abstract: true
   parent:
+  - TechnovoidFieldKitRough # Technovoid
   - MobHumanoidHostileBaseShade # Mono: MobHumanoidHostileBase -> MobHumanoidHostileBaseShade
   - MobHumanoidInvetory
   - NFMobRestrictions

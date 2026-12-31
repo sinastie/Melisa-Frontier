@@ -4,6 +4,7 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   parent:
+  - TechnovoidFieldKitAgent # Technovoid
   - MobHumanoidInvetory
   - MobHumanoidHostileAISimpleRanged
   - NFMobRestrictions
@@ -212,7 +213,7 @@
 # Look for darts here: /Resources/Prototypes/_NF/Entities/Objects/Weapons/Throwable/throwable_weapons.yml
 - type: entity
   name: wayward medic
-  parent: [ MobSyndicateNavalBase, LuaMHostileGunner ] # LuaM
+  parent: [ TechnovoidFieldKitMedic, MobSyndicateNavalBase, LuaMHostileGunner ] # LuaM, Technovoid
   id: MobSyndicateNavalMedicA
   description: Long gone from home, hollowed out from emissions. Expect a fight. Seems to have a pouch of darts.
   categories: [ HideSpawnMenu ]

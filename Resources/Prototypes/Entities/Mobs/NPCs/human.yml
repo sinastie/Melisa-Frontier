@@ -14,7 +14,7 @@
 
 - type: entity
   name: salvager
-  parent: BaseMobHuman
+  parent: [ TechnovoidFieldKitExplorer, BaseMobHuman ] # Technovoid
   id: MobSalvager
   components:
     - type: NpcFactionMember
@@ -31,7 +31,7 @@
 
 - type: entity
   name: spirate
-  parent: [ BaseMobHuman, LuaMHostileGunner ] # LuaM
+  parent: [ TechnovoidFieldKitRough, BaseMobHuman, LuaMHostileGunner ] # LuaM, Technovoid
   id: MobSpirate
   description: Yarr!
   components:
@@ -70,7 +70,7 @@
 
 - type: entity
   name: syndicate footsoldier
-  parent: BaseMobHuman
+  parent: [ TechnovoidFieldKitMercenary, BaseMobHuman ] # Technovoid
   id: MobSyndicateFootsoldier
   components:
     - type: NpcFactionMember

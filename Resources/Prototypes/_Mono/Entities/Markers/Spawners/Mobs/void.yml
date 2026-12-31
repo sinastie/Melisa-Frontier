@@ -8,6 +8,7 @@
   abstract: true
   categories: [ HideSpawnMenu ]
   parent:
+  - TechnovoidFieldKitRemnant # Technovoid
   - MobHumanoidInvetory
   - MobHumanoidHostileAISimpleRanged
   - NFMobRestrictions

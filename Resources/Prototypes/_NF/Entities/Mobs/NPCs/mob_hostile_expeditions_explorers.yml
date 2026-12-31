@@ -3,6 +3,7 @@
   name: explorer
   abstract: true
   parent:
+  - TechnovoidFieldKitExplorer # Technovoid
   - MobNonHumanHostileBase
   - MobHumanoidInvetory
   - NFMobRestrictions

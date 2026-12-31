@@ -1,0 +1,96 @@
+- type: entity
+  id: TechnovoidFieldKitMarine
+  abstract: true
+  components:
+  - type: TechnovoidAiMedic
+    supplies:
+      Tourniquet: 1
+      Gauze: 3
+      MedicatedSuture: 2
+      RegenerativeMesh: 2
+      BruteAutoInjector: 1
+
+- type: entity
+  id: TechnovoidFieldKitGuard
+  abstract: true
+  components:
+  - type: TechnovoidAiMedic
+    supplies:
+      Tourniquet: 1
+      Gauze: 3
+      Brutepack: 2
+      Ointment: 2
+      PunctAutoInjector: 1
+
+- type: entity
+  id: TechnovoidFieldKitAgent
+  abstract: true
+  components:
+  - type: TechnovoidAiMedic
+    supplies:
+      Tourniquet: 1
+      Gauze: 2
+      MedicatedSuture: 2
+      Ointment: 2
+      CombatMedipen: 1
+
+- type: entity
+  id: TechnovoidFieldKitMedic
+  abstract: true
+  components:
+  - type: TechnovoidAiMedic
+    supplies:
+      Tourniquet: 2
+      Gauze: 5
+      MedicatedSuture: 4
+      RegenerativeMesh: 4
+      BruteAutoInjector: 2
+
+- type: entity
+  id: TechnovoidFieldKitRemnant
+  abstract: true
+  components:
+  - type: TechnovoidAiMedic
+    supplies:
+      Tourniquet: 1
+      Gauze: 2
+      Brutepack: 1
+      BruteAutoInjector: 1
+
+- type: entity
+  id: TechnovoidFieldKitMercenary
+  abstract: true
+  components:
+  - type: TechnovoidAiMedic
+    supplies:
+      Gauze: 3
+      Brutepack: 2
+      Ointment: 1
+
+- type: entity
+  id: TechnovoidFieldKitExplorer
+  abstract: true
+  components:
+  - type: TechnovoidAiMedic
+    supplies:
+      Gauze: 2
+      Brutepack: 1
+      Ointment: 3
+
+- type: entity
+  id: TechnovoidFieldKitRough
+  abstract: true
+  components:
+  - type: TechnovoidAiMedic
+    supplies:
+      Gauze: 2
+      Brutepack: 1
+
+- type: entity
+  id: TechnovoidFieldKitMage
+  abstract: true
+  components:
+  - type: TechnovoidAiMedic
+    supplies:
+      Gauze: 1
+      RegenerativeMesh: 3

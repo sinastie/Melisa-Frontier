@@ -3,6 +3,7 @@
   name: Wizard
   abstract: true
   parent:
+  - TechnovoidFieldKitMage # Technovoid
   - MobHumanoidHostileBaseShade # Mono: MobHumanoidHostileBase -> MobHumanoidHostileBaseShadeHumanoidHostileBase
   - MobPassiveRegen
   - MobHumanoidInvetory
