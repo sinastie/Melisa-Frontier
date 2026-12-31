@@ -16,9 +16,10 @@ public sealed partial class HoverDomeTrailOverlay : Overlay
     [Dependency] private IGameTiming _timing = default!;
 
     private const float Strength = 0.22f;
+    private static readonly Vector2 Corner = new(-1f, -0.6875f);
     private static readonly TimeSpan Life = TimeSpan.FromSeconds(0.2);
     private static readonly SpriteSpecifier.Rsi Glass =
-        new(new ResPath("/Textures/_Technovoid/Objects/Vehicles/hover_dome.rsi"), "dome");
+        new(new ResPath("/Textures/_Technovoid/Objects/Vehicles/hover_dome_glass.rsi"), "dome");
 
     private readonly Queue<HoverDomeTrace> _traces = new();
 
@@ -59,7 +60,7 @@ public sealed partial class HoverDomeTrailOverlay : Overlay
 
             var left = 1f - (float) ((_timing.RealTime - trace.Born) / Life);
             handle.SetTransform(Matrix3Helpers.CreateTransform(spot.Position, turn));
-            handle.DrawTexture(texture, -Vector2.One, trace.Tint.WithAlpha(left * Strength));
+            handle.DrawTexture(texture, Corner, trace.Tint.WithAlpha(left * Strength));
         }
 
         handle.SetTransform(Matrix3x2.Identity);

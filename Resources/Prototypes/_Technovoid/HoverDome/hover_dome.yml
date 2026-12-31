@@ -130,17 +130,24 @@
   components:
   - type: Sprite
     noRot: true
-    drawdepth: OverMobs
-    sprite: _Technovoid/Objects/Vehicles/hover_dome.rsi
+    drawdepth: Mobs
+    sprite: _Technovoid/Objects/Vehicles/hover_dome_glass.rsi
     layers:
+    - state: anchor
+      map: [ "anchor" ]
+      offset: 0, 0.0625
     - state: dome
       map: [ "dome" ]
+      offset: 0, 0.0625
     - state: dome
       map: [ "thick" ]
+      offset: 0, 0.0625
       visible: false
     - state: gloss
       map: [ "gloss" ]
+      offset: 0, 0.0625
     - state: hit-s
       map: [ "hit" ]
+      offset: 0, 0.0625
       shader: unshaded
       visible: false

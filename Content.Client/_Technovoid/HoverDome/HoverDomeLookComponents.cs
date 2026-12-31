@@ -9,6 +9,12 @@ public sealed partial class HoverDomeLookComponent : Component
     public EntityUid Glass;
 
     [ViewVariables]
+    public bool High;
+
+    [ViewVariables]
+    public float Low = HoverDomeLookSystem.GlassLow;
+
+    [ViewVariables]
     public float Hit;
 
     [ViewVariables]
@@ -26,4 +32,7 @@ public sealed partial class HoverDomeSeatComponent : Component
 
     [ViewVariables]
     public int Depth;
+
+    [ViewVariables]
+    public int DepthWritten;
 }
