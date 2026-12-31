@@ -1,0 +1,6 @@
+- type: entity
+  parent: TechnovoidPouchVibro
+  id: TechnovoidDrawnDrakoniyEldak
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Toys/drawn_drakoniy_eldak.rsi
