@@ -27,15 +27,23 @@
 - type: entity
   parent: BaseItem
   id: TechnovoidWardrobeBag
-  name: garment bag
-  description: A roomy bag for a whole outfit. Takes nothing but clothes.
+  name: clothes bag
+  description: A big paper bag for a whole outfit. Takes nothing but clothes.
   components:
   - type: Sprite
-    sprite: _Technovoid/Objects/Specific/wardrobe.rsi
-    state: bag
+    sprite: _Technovoid/Objects/Specific/wardrobe_pack.rsi
+    layers:
+    - state: bag
+      scale: 0.5, 0.5
   - type: Item
-    sprite: Clothing/Back/Duffels/duffel.rsi
     size: Ginormous
+    inhandVisuals:
+      left:
+      - state: bag-inhand-left
+        scale: 0.5, 0.5
+      right:
+      - state: bag-inhand-right
+        scale: 0.5, 0.5
   - type: Storage
     maxItemSize: Ginormous
     grid:
@@ -62,11 +70,19 @@
   description: Click the floor and the thing inside takes its place, facing you.
   components:
   - type: Sprite
-    sprite: _Technovoid/Objects/Specific/wardrobe.rsi
-    state: parcel
+    sprite: _Technovoid/Objects/Specific/wardrobe_pack.rsi
+    layers:
+    - state: parcel
+      scale: 0.5, 0.5
   - type: Item
-    sprite: Objects/Storage/boxes.rsi
     size: Normal
+    inhandVisuals:
+      left:
+      - state: parcel-inhand-left
+        scale: 0.5, 0.5
+      right:
+      - state: parcel-inhand-right
+        scale: 0.5, 0.5
   - type: TechnovoidDecorParcel
   - type: StaticPrice
     price: 0

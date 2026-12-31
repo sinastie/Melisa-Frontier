@@ -37,10 +37,10 @@ public sealed class WardrobeWindow : BaseWindow
     private readonly WardrobeDoll _doll = new() { HorizontalAlignment = HAlignment.Center, VerticalAlignment = VAlignment.Center };
     private readonly SpriteView _big = new() { SetSize = new Vector2(192, 192), HorizontalAlignment = HAlignment.Center, VerticalAlignment = VAlignment.Center };
     private readonly BoxContainer _about = HudParts.Column();
-    private readonly Label _status = HudParts.Say(string.Empty, color: HudPalette.Fg);
+    private readonly RichTextLabel _status = HudParts.Tell(string.Empty);
     private readonly Control _left;
     private readonly Control _right;
-    private readonly Button _sex;
+    private readonly HudSegment _sex;
     private readonly Button _take;
     private readonly Button _wear;
 
@@ -73,10 +73,10 @@ public sealed class WardrobeWindow : BaseWindow
 
         _left = Turner(HudIconKind.RotateLeft, "wardrobe-turn-left", -1, HAlignment.Left);
         _right = Turner(HudIconKind.RotateRight, "wardrobe-turn-right", 1, HAlignment.Right);
-        _sex = HudParts.Press(string.Empty, LobbyHudStyles.Button, SwapSex);
-        _sex.HorizontalAlignment = HAlignment.Right;
-        _sex.VerticalAlignment = VAlignment.Top;
-        _sex.Margin = new Thickness(0, 6, 6, 0);
+        _sex = new HudSegment([Loc.GetString("wardrobe-body-female"), Loc.GetString("wardrobe-body-male")], PickSex)
+        {
+            Margin = new Thickness(12, 8, 12, 0),
+        };
         _take = HudParts.Press(string.Empty, LobbyHudStyles.Primary, Take);
         _wear = HudParts.Press(Loc.GetString("wardrobe-wear"), LobbyHudStyles.Button, () => Send(true));
 
@@ -107,7 +107,13 @@ public sealed class WardrobeWindow : BaseWindow
             WardrobeResult.WornAndBag => "wardrobe-said-worn-bag",
             _ => message.Count > 1 ? "wardrobe-said-taken-many" : "wardrobe-said-taken",
         };
-        _status.Text = Loc.GetString(key, ("count", message.Count));
+        Say(Loc.GetString(key, ("count", message.Count)));
+    }
+
+    private void Say(string text)
+    {
+        _status.SetMessage(text, HudPalette.Fg);
+        _status.Visible = text.Length > 0;
     }
 
     protected override void EnteredTree()
@@ -244,7 +250,7 @@ public sealed class WardrobeWindow : BaseWindow
             _doll.Dress(_outfit);
         }
 
-        _status.Text = string.Empty;
+        Say(string.Empty);
         Refresh();
     }
 
@@ -256,8 +262,11 @@ public sealed class WardrobeWindow : BaseWindow
         _outfit[cell.Shelf] = cell.Id;
     }
 
-    private void SwapSex()
+    private void PickSex(int index)
     {
+        if (_doll.Female == (index == 0))
+            return;
+
         _doll.SwapSex();
         _doll.Dress(_outfit);
         Refresh();
@@ -284,7 +293,7 @@ public sealed class WardrobeWindow : BaseWindow
         _left.Visible = !picked;
         _right.Visible = !picked;
         _sex.Visible = !picked && _doll.BothSexes;
-        _sex.Text = Loc.GetString(_doll.Female ? "wardrobe-body-female" : "wardrobe-body-male");
+        _sex.Pick(_doll.Female ? 0 : 1);
         _big.Visible = picked;
         _wear.Visible = !picked;
         _wear.Disabled = _outfit.Count == 0;
@@ -436,11 +445,10 @@ public sealed class WardrobeWindow : BaseWindow
         view.AddChild(_big);
         view.AddChild(_left);
         view.AddChild(_right);
-        view.AddChild(_sex);
 
         _about.Margin = new Thickness(14, 8, 10, 8);
         _status.Margin = new Thickness(14, 6);
-        _status.ClipText = true;
+        _status.Visible = false;
         _take.HorizontalExpand = true;
         _wear.HorizontalExpand = true;
         var foot = HudParts.Row();
@@ -453,6 +461,7 @@ public sealed class WardrobeWindow : BaseWindow
         column.SetWidth = SideWidth;
         column.AddChild(view);
         column.AddChild(HudParts.Line());
+        column.AddChild(_sex);
         column.AddChild(HudParts.Scroll(_about, false));
         column.AddChild(_status);
         column.AddChild(HudParts.Line());

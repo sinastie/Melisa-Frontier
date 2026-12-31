@@ -9,12 +9,6 @@
   "states": [
     {
       "name": "device"
-    },
-    {
-      "name": "bag"
-    },
-    {
-      "name": "parcel"
     }
   ]
 }

@@ -9,18 +9,18 @@ wardrobe-group-collars = Ошейники
 wardrobe-group-decor = Декор
 wardrobe-turn-left = Повернуть влево
 wardrobe-turn-right = Повернуть вправо
-wardrobe-body-female = Женское тело
-wardrobe-body-male = Мужское тело
+wardrobe-body-female = Женское
+wardrobe-body-male = Мужское
 wardrobe-empty = Щёлкни по вещи, и она наденется на куклу. Собери образ и забери его целиком.
 wardrobe-take-off = Снять
-wardrobe-take-bag = Взять в сумке
-wardrobe-wear = Надеть на себя
+wardrobe-take-bag = В пакет
+wardrobe-wear = Надеть
 wardrobe-take = Взять
 wardrobe-about-leash = Цепляется к ошейнику. В руке меняет длину.
 wardrobe-about-hand = Берётся в руки.
 wardrobe-about-parcel = Придёт в свёртке. Щёлкни свёртком по полу или стене, и вещь встанет туда.
 wardrobe-said-worn = Надето
-wardrobe-said-worn-bag = Надето. Старые вещи сложены в сумку
+wardrobe-said-worn-bag = Надето. Старые вещи сложены в пакет
 wardrobe-said-taken = Взято
 wardrobe-said-taken-many = Взято: {$count} шт.
 wardrobe-parcel-inside = Внутри: [color=#7FD1C7]{$item}[/color], осталось {$count}.
@@ -30,12 +30,12 @@ wardrobe-total = { $count ->
     [few] { $count } вещи
    *[other] { $count } вещей
 }
-wardrobe-said-bag = Сумка в руках, внутри { $count ->
+wardrobe-said-bag = Пакет в руках, внутри { $count ->
     [one] { $count } вещь
     [few] { $count } вещи
    *[other] { $count } вещей
 }
-wardrobe-said-floor = Руки заняты, сумка на полу. Внутри { $count ->
+wardrobe-said-floor = Руки заняты, пакет на полу. Внутри { $count ->
     [one] { $count } вещь
     [few] { $count } вещи
    *[other] { $count } вещей
