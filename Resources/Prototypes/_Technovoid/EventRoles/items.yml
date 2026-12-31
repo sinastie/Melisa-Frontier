@@ -406,8 +406,8 @@
   - type: SpawnItemsOnUse
     items:
     - id: Pickaxe
-    - id: TechnovoidChargeClamp
-    - id: TechnovoidEnergyCellSmall
+    - id: LuaMChargeClamp
+    - id: LuaMEnergyCellSmall
       amount: 3
     - id: FlashlightLantern
     - id: HandHeldMassScanner
