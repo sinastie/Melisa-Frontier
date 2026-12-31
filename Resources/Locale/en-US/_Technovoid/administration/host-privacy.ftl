@@ -1,0 +1,11 @@
+host-privacy-strip-close = Stripping me: forbid
+host-privacy-strip-open = Stripping me: allow
+host-privacy-strip-hint = Players cannot take your things or open the stripping window. Hosts still can.
+host-privacy-strip-closed = Nobody can strip you now.
+host-privacy-strip-opened = You can be stripped again.
+host-privacy-examine-close = Examining me: forbid
+host-privacy-examine-open = Examining me: allow
+host-privacy-examine-hint = Players cannot examine you. Hosts still can.
+host-privacy-examine-closed = Nobody can examine you now.
+host-privacy-examine-opened = You can be examined again.
+host-privacy-no-examine = You cannot make it out.

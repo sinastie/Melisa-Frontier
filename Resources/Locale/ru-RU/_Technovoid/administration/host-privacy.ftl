@@ -1,0 +1,11 @@
+host-privacy-strip-close = Раздевание меня: запретить
+host-privacy-strip-open = Раздевание меня: разрешить
+host-privacy-strip-hint = Запрет не даёт игрокам снимать с тебя вещи и открывать окно раздевания. Хостов не касается.
+host-privacy-strip-closed = Раздеть тебя больше нельзя.
+host-privacy-strip-opened = Тебя снова можно раздевать.
+host-privacy-examine-close = Осмотр меня: запретить
+host-privacy-examine-open = Осмотр меня: разрешить
+host-privacy-examine-hint = Запрет не даёт игрокам осматривать тебя. Хостов не касается.
+host-privacy-examine-closed = Осмотреть тебя больше нельзя.
+host-privacy-examine-opened = Тебя снова можно осматривать.
+host-privacy-no-examine = Не разглядеть.

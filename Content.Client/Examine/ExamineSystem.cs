@@ -2,11 +2,13 @@ using System.Linq;
 using System.Numerics;
 using System.Threading;
 using Content.Client.Verbs;
+using Content.Shared._Technovoid.HostPrivacy; // Technovoid
 using Content.Shared.Examine;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Input;
 using Content.Shared.Interaction.Events;
 using Content.Shared.Item;
+using Content.Shared.Popups; // Technovoid
 using Content.Shared.Verbs;
 using JetBrains.Annotations;
 using Robust.Client.GameObjects;
@@ -30,6 +32,8 @@ namespace Content.Client.Examine
         [Dependency] private IPlayerManager _playerManager = default!;
         [Dependency] private IEyeManager _eyeManager = default!;
         [Dependency] private VerbSystem _verbSystem = default!;
+        [Dependency] private HostPrivacySystem _privacy = default!; // Technovoid
+        [Dependency] private SharedPopupSystem _popups = default!; // Technovoid
 
         public const string StyleClassEntityTooltip = "entity-tooltip";
 
@@ -122,6 +126,14 @@ namespace Content.Client.Examine
             {
                 return false;
             }
+
+            // Technovoid-start
+            if (!_privacy.CanExamine(player, entity))
+            {
+                _popups.PopupCursor(Loc.GetString("host-privacy-no-examine"));
+                return true;
+            }
+            // Technovoid-end
 
             DoExamine(entity);
             return true;

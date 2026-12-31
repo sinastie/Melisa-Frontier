@@ -3,6 +3,7 @@ using Content.Server.Verbs;
 using Content.Shared.Examine;
 using Content.Shared.Verbs;
 using Content.Shared._Mono.Speech;
+using Content.Shared._Technovoid.HostPrivacy; // Technovoid
 using JetBrains.Annotations;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
@@ -13,6 +14,7 @@ namespace Content.Server.Examine
     public sealed partial class ExamineSystem : ExamineSystemShared
     {
         [Dependency] private VerbSystem _verbSystem = default!;
+        [Dependency] private HostPrivacySystem _privacy = default!; // Technovoid
 
         private readonly FormattedMessage _entityNotFoundMessage = new();
         private readonly FormattedMessage _entityOutOfRangeMessage = new();
@@ -59,7 +61,7 @@ namespace Content.Server.Examine
                 return;
             }
 
-            if (!CanExamine(playerEnt, entity))
+            if (!CanExamine(playerEnt, entity) || !_privacy.CanExamine(playerEnt, entity)) // Technovoid
             {
                 RaiseNetworkEvent(new ExamineSystemMessages.ExamineInfoResponseMessage(
                     request.NetEntity, request.Id, _entityOutOfRangeMessage, knowTarget: false), channel);
