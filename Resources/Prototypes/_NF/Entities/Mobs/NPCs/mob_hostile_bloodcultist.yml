@@ -102,7 +102,7 @@
     rechargeCooldown: 12
     rechargeSound:
       path: /Audio/_NF/Effects/silence.ogg
-  - type: LuaMAiGun # LuaM
+  - type: TechnovoidAiGun # LuaM
     range: 8 # LuaM
 
 # Blood Cult Acolyte, melee mob armed with eldritch sword (16 slash)

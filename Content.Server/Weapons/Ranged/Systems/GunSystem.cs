@@ -303,7 +303,7 @@ public sealed partial class GunSystem : SharedGunSystem
             gun.ProjectileSpeedModified,
             offset); // Mono - add offset
 
-        if (HasComp<FireControllableComponent>(gunUid) && !HasComp<Content.Server._LuaM.FireControl.AdminHeldShipGunComponent>(gunUid)) { // LuaM: AdminHeldShipGun
+        if (HasComp<FireControllableComponent>(gunUid) && !HasComp<Content.Server._Technovoid.FireControl.AdminHeldShipGunComponent>(gunUid)) { // LuaM: AdminHeldShipGun
             EnsureComp<ProjectileGridPhaseComponent>(uid);
         }
     }

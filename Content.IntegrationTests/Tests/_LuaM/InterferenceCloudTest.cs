@@ -1,5 +1,5 @@
 #nullable enable
-using Content.Server._LuaM.Interference;
+using Content.Server._Technovoid.Interference;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._Lua.SpaceHazards;
 using Content.Shared._LuaM.CCVar;

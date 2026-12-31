@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Shared._LuaM.Economy; // LuaM
+using Content.Shared._Technovoid.Economy; // LuaM
 using Content.Shared.Administration.Logs;
 using Content.Shared.Audio;
 using Content.Shared.Body.Components;

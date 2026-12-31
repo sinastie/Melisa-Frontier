@@ -102,6 +102,6 @@ public sealed partial class InfoUIController : UIController, IOnStateExited<Game
 
     public void OpenWindow()
     {
-        UIManager.GetUIController<Content.Client._LuaM.RulesEditor.RulesTextUIController>().OpenWindow(); // LuaM
+        UIManager.GetUIController<Content.Client._Technovoid.RulesEditor.RulesTextUIController>().OpenWindow(); // LuaM
     }
 }

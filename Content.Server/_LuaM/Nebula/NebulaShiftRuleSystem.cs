@@ -5,7 +5,7 @@ using Content.Server._Lua.SpaceHazards;
 using Content.Server._NF.Worldgen.Components.Debris;
 using Content.Server.Chat.Systems;
 using Content.Server.GameTicking.Rules;
-using Content.Server._LuaM.Interference;
+using Content.Server._Technovoid.Interference;
 using Content.Shared._Lua.AmbientSpaceEffects;
 using Content.Shared._Lua.SpaceHazards;
 using Content.Shared._LuaM.Nebula;

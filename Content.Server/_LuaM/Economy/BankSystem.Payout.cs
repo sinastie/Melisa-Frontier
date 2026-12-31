@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Economy;
+using Content.Shared._Technovoid.Economy;
 using Content.Shared._Mono.Traits.Physical;
 using Content.Shared.Stacks;
 using Robust.Shared.Map;
@@ -13,7 +13,7 @@ public sealed partial class BankSystem
     private const int PaySmallMax = 10000;
     private const int PayMediumMax = 100000;
 
-    private static readonly EntProtoId PayCellSmall = "LuaMEnergyCellSmall";
+    private static readonly EntProtoId PayCellSmall = "TechnovoidEnergyCellSmall";
     private static readonly EntProtoId PayCellMedium = "LuaMEnergyCellMedium";
     private static readonly EntProtoId PayCellLarge = "LuaMEnergyCellLarge";
 

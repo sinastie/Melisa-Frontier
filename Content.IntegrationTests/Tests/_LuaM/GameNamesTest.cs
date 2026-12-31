@@ -1,21 +1,21 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
-using Content.Client._LuaM.Lore;
-using Content.Client._LuaM.Names;
-using Content.Server._LuaM.Lore;
+using Content.Client._Technovoid.Lore;
+using Content.Client._Technovoid.Names;
+using Content.Server._Technovoid.Lore;
 using Content.Server._NF.GameRule;
 using Content.Server.Administration.Managers;
 using Content.Server.EUI;
-using Content.Shared._LuaM.Names;
+using Content.Shared._Technovoid.Names;
 using Content.Shared.Roles;
 using Robust.Client.UserInterface;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
 using Robust.Shared.Prototypes;
-using ServerEui = Content.Server._LuaM.Lore.LoreChangesEui;
-using ServerNames = Content.Server._LuaM.Names.GameNameSystem;
+using ServerEui = Content.Server._Technovoid.Lore.LoreChangesEui;
+using ServerNames = Content.Server._Technovoid.Names.GameNameSystem;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 

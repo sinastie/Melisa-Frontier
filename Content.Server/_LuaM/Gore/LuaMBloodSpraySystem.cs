@@ -7,6 +7,7 @@ using Content.Shared.FixedPoint;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared._Technovoid.Gore;
 
 namespace Content.Server._LuaM.Gore;
 
@@ -66,7 +67,7 @@ public sealed partial class LuaMBloodSpraySystem : EntitySystem
         power *= DryPower + (1f - DryPower) * blood;
         var artery = slash >= ArterySlash && blood > ArteryBlood && _random.Prob(ArteryChance);
         RaiseNetworkEvent(
-            new LuaMBloodSprayEvent(GetNetEntity(ent), GetHitAngle(body, args.Origin), power, through, artery, bloodstream.BloodReagent),
+            new TechnovoidBloodSprayEvent(GetNetEntity(ent), GetHitAngle(body, args.Origin), power, through, artery, bloodstream.BloodReagent),
             Filter.Pvs(ent, entityManager: EntityManager));
     }
 

@@ -1,0 +1,430 @@
+- type: entity
+  parent: ChemicalMedipen
+  id: TechnovoidMedipenWounds
+  name: rush injector, wounds
+  description: Omnizine with clotting agents. Closes cuts and fractures several times faster than a regular medipen.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    layers:
+    - state: stimpen
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: stimpen_empty
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 40
+        reagents:
+        - ReagentId: Omnizine
+          Quantity: 20
+        - ReagentId: PolypyryliumOligomers
+          Quantity: 8
+        - ReagentId: Bruizine
+          Quantity: 3
+        - ReagentId: Lacerinol
+          Quantity: 3
+        - ReagentId: Puncturase
+          Quantity: 3
+        - ReagentId: TranexamicAcid
+          Quantity: 3
+  - type: Hypospray
+    solutionName: pen
+    transferAmount: 40
+    onlyAffectsMobs: false
+    injectOnly: true
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: ChemicalMedipen
+  id: TechnovoidMedipenBurns
+  name: rush injector, burns
+  description: Omnizine with burn medicine. For fire, frost, shock and acid.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    layers:
+    - state: dermpen
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: dermpen_empty
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 30
+        reagents:
+        - ReagentId: Omnizine
+          Quantity: 20
+        - ReagentId: Dermaline
+          Quantity: 5
+        - ReagentId: Pyrazine
+          Quantity: 5
+  - type: Hypospray
+    solutionName: pen
+    transferAmount: 30
+    onlyAffectsMobs: false
+    injectOnly: true
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: ChemicalMedipen
+  id: TechnovoidMedipenBreath
+  name: rush injector, breath
+  description: Omnizine, oxygen carrier and saline. For suffocation, blood loss and critical condition.
+  components:
+  - type: Sprite
+    sprite: Objects/Specific/Medical/medipen.rsi
+    layers:
+    - state: dexpen
+      map: ["enum.SolutionContainerLayers.Fill"]
+  - type: SolutionContainerVisuals
+    maxFillLevels: 1
+    changeColor: false
+    emptySpriteName: dexpen_empty
+  - type: SolutionContainerManager
+    solutions:
+      pen:
+        maxVol: 45
+        reagents:
+        - ReagentId: Omnizine
+          Quantity: 20
+        - ReagentId: DexalinPlus
+          Quantity: 10
+        - ReagentId: Epinephrine
+          Quantity: 5
+        - ReagentId: Saline
+          Quantity: 10
+  - type: Hypospray
+    solutionName: pen
+    transferAmount: 45
+    onlyAffectsMobs: false
+    injectOnly: true
+  - type: StaticPrice
+    price: 200
+
+- type: entity
+  parent: BaseItem
+  id: TechnovoidDefibInjector
+  name: defib injector
+  description: One shot straight to the heart. Brings back the dead without a defibrillator, unless the body has started to rot.
+  components:
+  - type: Sprite
+    sprite: _Goobstation/Objects/Specific/Medical/medipen.rsi
+    state: ntstimpen
+  - type: Item
+    sprite: Objects/Specific/Medical/medipen.rsi
+    heldPrefix: medipen
+    size: Tiny
+  - type: DefibInjector
+    heal:
+      types:
+        Blunt: -40
+        Slash: -40
+        Piercing: -40
+        Heat: -40
+        Shock: -40
+        Cold: -40
+        Caustic: -40
+        Poison: -40
+        Radiation: -40
+        Asphyxiation: -100
+        Bloodloss: -60
+    dose:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 10
+      - ReagentId: Epinephrine
+        Quantity: 5
+  - type: StaticPrice
+    price: 500
+
+- type: entity
+  parent: ClothingOuterHardsuitERTMedical
+  id: TechnovoidRescueHardsuit
+  name: rescue medic hardsuit
+  description: A field medic hardsuit rebuilt for work under fire. Lighter than it looks, and injects omnizine on its own when the wearer goes down.
+  components:
+  - type: Armor
+    modifiers:
+      coefficients:
+        Blunt: 0.35
+        Slash: 0.35
+        Piercing: 0.35
+        Heat: 0.35
+        Radiation: 0.1
+        Caustic: 0.1
+  - type: ExplosionResistance
+    damageCoefficient: 0.3
+  - type: PressureProtection
+    highPressureMultiplier: 0.02
+    lowPressureMultiplier: 1000
+  - type: TemperatureProtection
+    heatingCoefficient: 0.001
+    coolingCoefficient: 0.001
+  - type: StaminaDamageResistance
+    coefficient: 0.3
+  - type: ClothingSpeedModifier
+    walkModifier: 1.0
+    sprintModifier: 1.0
+  - type: CritInjectorClothing
+    cooldown: 60
+    solution:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 25
+      - ReagentId: Epinephrine
+        Quantity: 5
+
+- type: entity
+  parent: ClothingOuterHardsuitDeathsquad
+  id: TechnovoidKeeperHardsuit
+  name: keeper hardsuit
+  description: The heaviest armor in the sector, and the wearer does not feel the weight. Injects omnizine on its own when the wearer goes down.
+  components:
+  - type: ClothingSpeedModifier
+    walkModifier: 1.0
+    sprintModifier: 1.0
+  - type: CritInjectorClothing
+    cooldown: 30
+    solution:
+      reagents:
+      - ReagentId: Omnizine
+        Quantity: 30
+      - ReagentId: Epinephrine
+        Quantity: 5
+
+- type: entity
+  parent: BaseItem
+  id: TechnovoidRescueCapsule
+  name: flyer capsule
+  description: A folded rescue flyer. Use it in hand and the flyer unfolds in front of you.
+  components:
+  - type: VehicleCapsule
+    vehicle: VehicleTechnovoidRescueFlyer
+  - type: Sprite
+    sprite: _Technovoid/Objects/Specific/flyer_capsule.rsi
+    state: icon
+  - type: Item
+    sprite: Objects/Specific/Medical/firstaidkits.rsi
+    heldPrefix: firstaid
+    size: Normal
+  - type: StaticPrice
+    price: 4000
+
+- type: entity
+  parent: LuaMHoverbikeBase
+  id: VehicleTechnovoidRescueFlyer
+  name: rescue flyer
+  description: A fast medical hoverbike. Needs no fuel and folds into a capsule.
+  components:
+  - type: FoldableVehicle
+    capsule: TechnovoidRescueCapsule
+  - type: Sprite
+    drawdepth: Objects
+    sprite: _NF/Objects/Vehicles/hoverbike.rsi
+    layers:
+    - map: [ base ]
+      state: hull
+      color: "#ebf2f4"
+    - state: engine
+    - state: mailtrim
+      color: "#ff5a5a"
+    - state: lights
+      shader: unshaded
+  - type: HoverVehicle
+    thrust: 9
+    maxSpeed: 24
+    brakeRate: 4
+    rotationSpeedDegrees: 220
+  - type: GridVehicleMover
+    maxSpeed: 20
+    weightClass: Weak
+    maxReverseSpeed: 5
+    acceleration: 14
+    reverseAcceleration: 6
+    deceleration: 16
+    maxRotationSpeedDegrees: 240
+    pivotRotationSpeedDegrees: 240
+    rotationAccelerationDegrees: 100000
+    rotationDecelerationDegrees: 100000
+    alignmentAssistDegrees: 8
+    ramMinSpeed: 6
+    ramStructureDamage: 0.1
+    ramHullDamage: 2
+    mobRamDamage: 0
+    mobRamSpeedMultiplier: 0.8
+    mobCollisionHullDamage: 0
+    mobThrowMaxDistance: 1
+    speedAtZeroIntegrity: 0.5
+    driftMinSpeed: 16
+    driftGripDegrees: 200
+    driftRecoverDegrees: 320
+    driftMaxDegrees: 30
+    driftDrag: 8
+  - type: VehicleFuel
+    enabled: false
+  - type: VehicleSound
+    hornSound: /Audio/Effects/Vehicle/ambulancesiren.ogg
+    collisionSound:
+      collection: LuaMVehicleCrash
+      params:
+        volume: 4
+    collisionSoundCooldown: 1
+    mobCollisionSound:
+      path: /Audio/Effects/hit_kick.ogg
+      params:
+        volume: 4
+  - type: VehicleSpotlight
+    radius: 14
+    energy: 3
+  - type: PointLight
+    enabled: false
+    color: "#dff4ff"
+    radius: 14
+    energy: 3
+
+- type: entity
+  parent: BaseItem
+  id: TechnovoidWarpMap
+  name: warp map
+  description: The whole sector and the planet on one screen, people included. Point at a spot and it takes you there, flyer or patient along with you.
+  components:
+  - type: WarpMap
+  - type: Sprite
+    sprite: Objects/Devices/gps.rsi
+    layers:
+    - state: icon
+    - state: active
+      shader: unshaded
+  - type: Item
+    sprite: Objects/Devices/gps.rsi
+    size: Small
+  - type: ActivatableUI
+    key: enum.WarpMapUiKey.Key
+    requiresComplex: true
+  - type: UserInterface
+    interfaces:
+      enum.WarpMapUiKey.Key:
+        type: WarpMapBoundUserInterface
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseItem
+  id: TechnovoidAidKitBase
+  abstract: true
+  components:
+  - type: SealedGift
+  - type: Sprite
+    sprite: Objects/Storage/boxes.rsi
+    layers:
+    - state: boxwide
+    - state: writing
+  - type: Item
+    sprite: Objects/Storage/boxes.rsi
+    size: Normal
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: TechnovoidAidKitBase
+  id: TechnovoidAidFood
+  name: aid kit, food
+  description: Rations and water for a couple of days. The seal opens only for the one it was given to.
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: BoxMRE
+      amount: 2
+    - id: FoodBoxDonut
+    - id: DrinkWaterBottleFull
+      amount: 2
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: TechnovoidAidKitBase
+  id: TechnovoidAidMedical
+  name: aid kit, medicine
+  description: A first aid kit, bandages and blood. The seal opens only for the one it was given to.
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: MedkitFilled
+    - id: MedicatedSuture
+    - id: RegenerativeMesh
+    - id: Bloodpack
+    - id: HandheldHealthAnalyzer
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: TechnovoidAidKitBase
+  id: TechnovoidAidFirstFlight
+  name: aid kit, first flight
+  description: Light, air, tools and a radio. Everything a newcomer forgets to take. The seal opens only for the one it was given to.
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: ClothingBeltUtilityFilled
+    - id: FlashlightLantern
+    - id: ExtendedEmergencyOxygenTankFilled
+    - id: ClothingOuterSuitEmergency
+    - id: RadioHandheldNF
+    - id: BoxMRE
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: TechnovoidAidKitBase
+  id: TechnovoidAidEngineer
+  name: aid kit, engineer
+  description: Tools and materials to patch a hull. The seal opens only for the one it was given to.
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: ToolboxMechanicalFilled
+    - id: ToolboxElectricalFilled
+    - id: SheetSteel
+    - id: SheetGlass
+    - id: CableApcStack
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: TechnovoidAidKitBase
+  id: TechnovoidAidProspector
+  name: aid kit, prospector
+  description: A pickaxe, a clamp and empty cells. The charge you find yourself. The seal opens only for the one it was given to.
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: Pickaxe
+    - id: TechnovoidChargeClamp
+    - id: TechnovoidEnergyCellSmall
+      amount: 3
+    - id: FlashlightLantern
+    - id: HandHeldMassScanner
+    sound:
+      path: /Audio/Effects/unwrap.ogg
+
+- type: entity
+  parent: TechnovoidAidKitBase
+  id: TechnovoidAidSpacewalk
+  name: aid kit, spacewalk
+  description: A basic hardsuit, a jetpack and air. The seal opens only for the one it was given to.
+  components:
+  - type: SpawnItemsOnUse
+    items:
+    - id: ClothingOuterHardsuitBasic
+    - id: JetpackMiniFilled
+    - id: OxygenTankFilled
+    - id: ClothingShoesBootsMag
+    sound:
+      path: /Audio/Effects/unwrap.ogg

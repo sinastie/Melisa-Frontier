@@ -1,3 +1,4 @@
+using Content.Server._Technovoid.Medical.Limbs; // Technovoid
 using Content.Server._LuaM.Traits; // LuaM
 using Content.Server.Body.Components;
 using Content.Server.EntityEffects.Effects;
@@ -27,6 +28,7 @@ using Robust.Shared.Player; // LuaM
 using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
+using Content.Shared._Technovoid.Gore;
 
 namespace Content.Server.Body.Systems;
 
@@ -192,12 +194,12 @@ public sealed partial class BloodstreamSystem : EntitySystem
         var share = bloodstream.BloodSolution is { } blood ? GetVisibleShare(blood.Comp.Solution.Volume) : 1f;
         var amount = MathF.Ceiling(bloodstream.BleedAmount * share * 4f) / 4f;
 
-        if (!TryComp<LuaMBleedingComponent>(uid, out var visuals))
+        if (!TryComp<TechnovoidBleedingComponent>(uid, out var visuals))
         {
             if (amount <= 0f || TerminatingOrDeleted(uid))
                 return;
 
-            visuals = AddComp<LuaMBleedingComponent>(uid);
+            visuals = AddComp<TechnovoidBleedingComponent>(uid);
         }
         else if (MathHelper.CloseTo(visuals.Amount, amount) && visuals.Reagent == bloodstream.BloodReagent)
         {
@@ -519,7 +521,11 @@ public sealed partial class BloodstreamSystem : EntitySystem
             _alertsSystem.ShowAlert(uid, component.BleedingAlert, severity);
         }
 
-        UpdateBleedingVisuals(uid, component); // LuaM
+        // Technovoid-start
+        UpdateBleedingVisuals(uid, component);
+        var changed = new BleedAmountChangedEvent(amount, component.BleedAmount);
+        RaiseLocalEvent(uid, ref changed);
+        // Technovoid-end
         return true;
     }
 

@@ -1,4 +1,4 @@
-using Content.Client._LuaM.Mapping.Assist; // LuaM
+using Content.Client._Technovoid.Mapping.Assist; // LuaM
 using Content.Client.Actions;
 using Content.Client.Mapping;
 using Content.Client.Markers;

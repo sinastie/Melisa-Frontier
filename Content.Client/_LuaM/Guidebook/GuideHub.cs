@@ -1,7 +1,7 @@
 /* LuaCorp - AGPLv3. See AGPLv3.txt. */
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using Content.Client._LuaM.Sections;
+using Content.Client._Technovoid.Sections;
 using Content.Client.Guidebook.Richtext;
 using Content.Client.Guidebook.RichText;
 using Content.Client.Guidebook.Controls;

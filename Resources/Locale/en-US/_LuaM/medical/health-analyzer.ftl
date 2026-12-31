@@ -16,3 +16,6 @@ health-analyzer-window-part-left-foot = Left foot
 health-analyzer-window-blood-chemicals-text = Chemicals in the blood
 health-analyzer-window-blood-chemical-text = { $reagent }: { $amount }u
 health-analyzer-window-no-blood-chemicals-text = No chemicals in the blood.
+health-analyzer-window-part-bleeding-text = Bleeding: { $amount }
+health-analyzer-window-part-tourniquet-text = Tourniquet, on for { $minutes } min
+health-analyzer-window-part-dressed-text = Bandaged, not sutured

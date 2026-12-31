@@ -1,7 +1,7 @@
 using System.IO;
 using System.Linq;
 using System.Numerics;
-using Content.Shared._LuaM.Tattoo; // LuaM
+using Content.Shared._Technovoid.Tattoo; // LuaM
 using Content.Shared.CCVar;
 using Content.Shared.Corvax.TTS; // Corvax-TTS
 using Content.Shared.Decals;

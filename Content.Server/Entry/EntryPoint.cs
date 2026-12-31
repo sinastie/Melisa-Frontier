@@ -1,5 +1,5 @@
 using Content.Server._LuaM.Mapping; // LuaM
-using Content.Server._LuaM.Mapping.Lab; // LuaM
+using Content.Server._Technovoid.Mapping.Lab; // LuaM
 using Content.Server._Mono.Company; // Mono
 using Content.Server._Mono.MonoCoins; // Mono
 using Content.Server._NF.Auth;
@@ -40,6 +40,7 @@ using Robust.Shared.ContentPack;
 using Robust.Shared.Prototypes;
 using Robust.Shared.Timing;
 using Robust.Shared.Utility;
+using Content.Server._Technovoid.Mapping;
 
 namespace Content.Server.Entry
 {

@@ -1,4 +1,6 @@
+using Content.Server._Technovoid.EventRoles; // Technovoid
 using Content.Server.Store.Components;
+using Content.Shared._Technovoid.EventRoles; // Technovoid
 using Content.Shared.UserInterface;
 using Content.Shared.FixedPoint;
 using Content.Shared.Implants.Components;
@@ -21,6 +23,7 @@ namespace Content.Server.Store.Systems;
 /// </summary>
 public sealed partial class StoreSystem : EntitySystem
 {
+    [Dependency] private EventFundSystem _fund = default!; // Technovoid
     [Dependency] private IPrototypeManager _proto = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private IGameTiming _timing = default!;
@@ -69,7 +72,7 @@ public sealed partial class StoreSystem : EntitySystem
 
     private void OnStoreOpenAttempt(EntityUid uid, StoreComponent component, ActivatableUIOpenAttemptEvent args)
     {
-        if (!component.OwnerOnly)
+        if (!component.OwnerOnly || HasComp<UplinkMasterComponent>(args.User)) // Technovoid: UplinkMasterComponent
             return;
 
         if (!_mind.TryGetMind(args.User, out var mind, out _))

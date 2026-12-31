@@ -12,6 +12,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Placement;
+using Content.Server._Technovoid.Mapping;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 

@@ -2,7 +2,7 @@
 using System.Linq;
 using Content.Server._NF.Bank;
 using Content.Server.Stack;
-using Content.Shared._LuaM.Economy;
+using Content.Shared._Technovoid.Economy;
 using Content.Shared.Interaction;
 using Content.Shared.Stacks;
 using Robust.Shared.Prototypes;

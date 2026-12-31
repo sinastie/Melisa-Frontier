@@ -2,9 +2,9 @@
   id: LuaMHostileGunner
   abstract: true
   components:
-  - type: LuaMAi
-  - type: LuaMAiCombat
-  - type: LuaMAiGun
+  - type: TechnovoidAi
+  - type: TechnovoidAiCombat
+  - type: TechnovoidAiGun
 
 - type: startingGear
   id: LuaMSpirateGear

@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.HitLocation; // LuaM
+using Content.Shared._Technovoid.HitLocation; // LuaM
 using Content.Shared._LuaM.Weapons; // LuaM
 using Content.Goobstation.Common.MartialArts; // LuaM
 using System.Diagnostics.CodeAnalysis;

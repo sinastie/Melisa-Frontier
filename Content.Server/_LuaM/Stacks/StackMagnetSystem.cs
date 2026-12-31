@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Economy;
+using Content.Shared._Technovoid.Economy;
 using Content.Shared._LuaM.Stacks;
 using Content.Shared.Conveyor;
 using Content.Shared.Interaction;

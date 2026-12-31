@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Server._LuaM.NPC.Combat;
+using Content.Server._Technovoid.NPC.Combat;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Shared.CCVar;
@@ -55,14 +55,14 @@ public sealed class HostileGunnerAiTest
             await pair.RunSeconds(0.25f);
             await server.WaitPost(() =>
             {
-                engaged |= entMan.GetComponent<LuaMAiCombatComponent>(gunner).Target == prey;
+                engaged |= entMan.GetComponent<TechnovoidAiCombatComponent>(gunner).Target == prey;
                 fired |= entMan.GetComponent<GunComponent>(gunner).NextFire > TimeSpan.Zero;
             });
         }
 
         await server.WaitAssertion(() =>
         {
-            var ai = entMan.GetComponent<LuaMAiComponent>(gunner);
+            var ai = entMan.GetComponent<TechnovoidAiComponent>(gunner);
             Assert.Multiple(() =>
             {
                 Assert.That(ai.Controlled, Is.True);
@@ -77,7 +77,7 @@ public sealed class HostileGunnerAiTest
 
         await server.WaitAssertion(() =>
         {
-            var ai = entMan.GetComponent<LuaMAiComponent>(gunner);
+            var ai = entMan.GetComponent<TechnovoidAiComponent>(gunner);
             Assert.That(ai.Decisions, Is.EqualTo(decisions));
             Assert.That(ai.Controlled, Is.False);
             npcs.WakeNPC(gunner);
@@ -86,7 +86,7 @@ public sealed class HostileGunnerAiTest
 
         await server.WaitAssertion(() =>
         {
-            Assert.That(entMan.GetComponent<LuaMAiComponent>(gunner).Controlled, Is.True);
+            Assert.That(entMan.GetComponent<TechnovoidAiComponent>(gunner).Controlled, Is.True);
             entMan.DeleteEntity(map);
             server.CfgMan.SetCVar(CCVars.NPCPauseWhenNoPlayersInRange, CCVars.NPCPauseWhenNoPlayersInRange.DefaultValue);
         });
@@ -99,14 +99,14 @@ public sealed class HostileGunnerAiTest
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
         var server = pair.Server;
         var entMan = server.EntMan;
-        var guns = entMan.System<LuaMAiGunSystem>();
+        var guns = entMan.System<TechnovoidAiGunSystem>();
         var map = await pair.CreateTestMap();
 
         await server.WaitAssertion(() =>
         {
             Assert.Multiple(() =>
             {
-                foreach (var (proto, _) in pair.GetPrototypesWithComponent<LuaMAiGunComponent>())
+                foreach (var (proto, _) in pair.GetPrototypesWithComponent<TechnovoidAiGunComponent>())
                 {
                     var uid = entMan.SpawnEntity(proto.ID, map.GridCoords);
                     Assert.That(entMan.HasComponent<HTNComponent>(uid), Is.True, proto.ID);

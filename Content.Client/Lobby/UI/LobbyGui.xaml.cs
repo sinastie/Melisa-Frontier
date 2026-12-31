@@ -22,7 +22,7 @@ namespace Content.Client.Lobby.UI
 // LuaM-start
             CallVoteButton.Text = null;
             LeaveIcon.IconColor = Color.FromHex("#DCE4EA");
-            RulesButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client._LuaM.RulesEditor.RulesTextUIController>().OpenWindow();
+            RulesButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client._Technovoid.RulesEditor.RulesTextUIController>().OpenWindow();
             GuideButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client.UserInterface.Systems.Guidebook.GuidebookUIController>().ToggleGuidebook();
             WorldButton.OnPressed += _ => _consoleHost.ExecuteCommand("lore world");
             FactionsButton.OnPressed += _ => _consoleHost.ExecuteCommand("lore faction");

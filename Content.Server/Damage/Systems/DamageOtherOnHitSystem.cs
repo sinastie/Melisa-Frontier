@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.HitLocation; // LuaM
+using Content.Shared._Technovoid.HitLocation; // LuaM
 using Content.Server.Administration.Logs;
 using Content.Server.Damage.Components;
 using Content.Server.Weapons.Ranged.Systems;

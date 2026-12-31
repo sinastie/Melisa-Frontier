@@ -26,6 +26,7 @@ public sealed partial class AdminMenuWindow : DefaultWindow
         MasterTabContainer.SetTabTitle((int) TabIndex.SectorBank, Loc.GetString("luam-admin-menu-bank-tab")); // LuaM
         MasterTabContainer.SetTabTitle((int) TabIndex.StationJobs, Loc.GetString("luam-admin-menu-jobs-tab")); // LuaM
         MasterTabContainer.SetTabTitle((int) TabIndex.RpPhrases, Loc.GetString("rp-phrase-editor-tab"));
+        MasterTabContainer.SetTabTitle((int) TabIndex.EventFunds, Loc.GetString("event-fund-tab")); // Technovoid
         MasterTabContainer.OnTabChanged += OnTabChanged;
     }
 
@@ -33,6 +34,7 @@ public sealed partial class AdminMenuWindow : DefaultWindow
     {
         base.Opened();
         MasterTabContainer.SetTabVisible((int) TabIndex.RpPhrases, IoCManager.Resolve<IClientAdminManager>().HasFlag(AdminFlags.Host));
+        MasterTabContainer.SetTabVisible((int) TabIndex.EventFunds, IoCManager.Resolve<IClientAdminManager>().HasFlag(AdminFlags.Host)); // Technovoid
     }
 
     private void OnTabChanged(int tabIndex)
@@ -56,5 +58,6 @@ public sealed partial class AdminMenuWindow : DefaultWindow
         SectorBank, // LuaM
         StationJobs, // LuaM
         RpPhrases,
+        EventFunds, // Technovoid
     }
 }

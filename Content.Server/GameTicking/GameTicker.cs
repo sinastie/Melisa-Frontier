@@ -1,4 +1,4 @@
-using Content.Server._LuaM.Mapping; // LuaM
+using Content.Server._Technovoid.Mapping; // Technovoid
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;
 using Content.Server.Chat.Managers;

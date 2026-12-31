@@ -16,3 +16,6 @@ health-analyzer-window-part-left-foot = Левая стопа
 health-analyzer-window-blood-chemicals-text = Химикаты в крови
 health-analyzer-window-blood-chemical-text = { $reagent }: { $amount } ед.
 health-analyzer-window-no-blood-chemicals-text = Химикатов в крови нет.
+health-analyzer-window-part-bleeding-text = Кровотечение: { $amount }
+health-analyzer-window-part-tourniquet-text = Жгут, держится { $minutes } мин
+health-analyzer-window-part-dressed-text = Перевязано, не зашито

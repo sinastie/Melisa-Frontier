@@ -9,6 +9,7 @@
     xmlns:panic="clr-namespace:Content.Client.Administration.UI.Tabs.PanicBunkerTab"
     xmlns:luamBank="clr-namespace:Content.Client._LuaM.Bank.UI"
     xmlns:luamJobs="clr-namespace:Content.Client._LuaM.Administration.UI"
+    xmlns:tvoid="clr-namespace:Content.Client._Technovoid.Administration.UI"
     xmlns:luamRp="clr-namespace:Content.Client._LuaM.RpPanel">
     <TabContainer Name="MasterTabContainer">
         <adminTab:AdminTab />
@@ -24,5 +25,6 @@
         <!-- LuaM: faction job slots -->
         <luamJobs:AdminStationJobsTab />
         <luamRp:RpPhraseEditorTab />
+        <tvoid:EventFundTab /> <!-- Technovoid -->
     </TabContainer>
 </DefaultWindow>

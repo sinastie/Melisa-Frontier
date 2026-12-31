@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Client._LuaM.Tattoo; // LuaM
+using Content.Client._Technovoid.Tattoo; // LuaM
 using Content.Client.DisplacementMap; // LuaM
 using Content.Shared.Humanoid;
 using Content.Shared.Humanoid.Markings;

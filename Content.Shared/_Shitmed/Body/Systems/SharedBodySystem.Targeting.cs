@@ -1,4 +1,5 @@
-using Content.Shared._LuaM.HitLocation; // LuaM
+using Content.Shared._Technovoid.HitLocation; // Technovoid
+using Content.Shared._Technovoid.Medical.Limbs; // Technovoid
 using Content.Shared._LuaM.Traits; // LuaM
 using Content.Shared.Body.Components;
 using Content.Shared.Body.Part;
@@ -222,6 +223,14 @@ public partial class SharedBodySystem
                 var damageResult = Damageable.TryChangeDamage(part.FirstOrDefault().Id, damage * partMultiplier, ignoreResistances, canSever: canSever);
                 if (damageResult != null && damageResult.GetTotal() != 0)
                     landed = true;
+
+                // Technovoid-start
+                if (damageResult is { Empty: false })
+                {
+                    var limbDamaged = new LimbDamagedEvent(target, damageResult);
+                    RaiseLocalEvent(entity, ref limbDamaged);
+                }
+                // Technovoid-end
             }
         }
 

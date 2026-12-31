@@ -13,6 +13,7 @@ using Robust.Shared.EntitySerialization.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Utility;
+using Content.Server._Technovoid.Mapping;
 
 namespace Content.Server.Mapping
 {

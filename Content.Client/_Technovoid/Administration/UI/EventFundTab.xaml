@@ -1,0 +1,16 @@
+<Control
+    xmlns="https://spacestation14.io"
+    Margin="4">
+    <BoxContainer Orientation="Vertical" SeparationOverride="6">
+        <BoxContainer Orientation="Horizontal">
+            <Label Text="{Loc event-fund-tab-header}" HorizontalExpand="True" />
+            <Button Name="RefreshButton" Text="{Loc event-fund-refresh}" />
+        </BoxContainer>
+        <Label Name="StatusLabel" Visible="False" />
+        <GridContainer Name="LimitsGrid" Columns="4" HSeparationOverride="8" VSeparationOverride="4" />
+        <Label Text="{Loc event-fund-spent-header}" Margin="0 8 0 0" />
+        <ScrollContainer VerticalExpand="True" HScrollEnabled="False">
+            <GridContainer Name="SpentGrid" Columns="4" HSeparationOverride="8" VSeparationOverride="4" />
+        </ScrollContainer>
+    </BoxContainer>
+</Control>

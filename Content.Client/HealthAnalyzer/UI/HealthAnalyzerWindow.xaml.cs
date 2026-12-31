@@ -5,6 +5,7 @@ using Content.Shared.Atmos;
 using Content.Client.UserInterface.Controls;
 using Content.Shared._Shitmed.Targeting; // Shitmed
 using Content.Shared._LuaM.Addiction; // LuaM
+using Content.Shared._Technovoid.Medical.Limbs; // Technovoid
 using Content.Shared.Alert;
 using Content.Shared.Chemistry.Reagent; // LuaM
 using Content.Shared.Damage;
@@ -352,20 +353,30 @@ namespace Content.Client.HealthAnalyzer.UI
             foreach (var part in PartOrder)
             {
                 msg.Body.TryGetValue(part, out var integrity);
+                LimbCareState? care = null;
+                msg.PartCare?.TryGetValue(part, out care);
 
                 if (integrity == TargetIntegrity.Severed)
                 {
-                    PartsContainer.AddChild(CreatePartEntry(part, integrity, null));
+                    PartsContainer.AddChild(CreatePartEntry(part, integrity, null, care));
                     shown = true;
                     continue;
                 }
 
+                var damaged = false;
                 foreach (var partDamage in msg.PartDamage)
                 {
                     if (partDamage.Part != part)
                         continue;
 
-                    PartsContainer.AddChild(CreatePartEntry(part, integrity, partDamage.Damage));
+                    PartsContainer.AddChild(CreatePartEntry(part, integrity, partDamage.Damage, care));
+                    shown = true;
+                    damaged = true;
+                }
+
+                if (!damaged && care != null)
+                {
+                    PartsContainer.AddChild(CreatePartEntry(part, integrity, new Dictionary<string, FixedPoint2>(), care));
                     shown = true;
                 }
             }
@@ -385,7 +396,7 @@ namespace Content.Client.HealthAnalyzer.UI
             };
         }
 
-        private Control CreatePartEntry(TargetBodyPart part, TargetIntegrity integrity, Dictionary<string, FixedPoint2>? damage)
+        private Control CreatePartEntry(TargetBodyPart part, TargetIntegrity integrity, Dictionary<string, FixedPoint2>? damage, LimbCareState? care)
         {
             var style = new StyleBoxFlat
             {
@@ -432,6 +443,9 @@ namespace Content.Client.HealthAnalyzer.UI
                 }
             }
 
+            if (care != null)
+                AddCareLines(content, care);
+
             var panel = new PanelContainer { PanelOverride = style };
             panel.AddChild(content);
 
@@ -452,6 +466,25 @@ namespace Content.Client.HealthAnalyzer.UI
             }
 
             return button;
+        }
+
+        private static void AddCareLines(BoxContainer content, LimbCareState care)
+        {
+            if (care.Bleed > 0f)
+                AddCareLine(content, Loc.GetString("health-analyzer-window-part-bleeding-text", ("amount", MathF.Round(care.Bleed, 1))), Color.FromHex("#ff4040"));
+
+            if (care.Tourniquet is { } minutes)
+                AddCareLine(content, Loc.GetString("health-analyzer-window-part-tourniquet-text", ("minutes", minutes)), Color.FromHex("#e8c547"));
+
+            if (care.Dressed)
+                AddCareLine(content, Loc.GetString("health-analyzer-window-part-dressed-text"), Color.FromHex("#8fc7ff"));
+        }
+
+        private static void AddCareLine(BoxContainer content, string text, Color color)
+        {
+            var line = new RichTextLabel { HorizontalExpand = true, MouseFilter = MouseFilterMode.Ignore };
+            line.SetMessage(ColoredText(" · " + text, color));
+            content.AddChild(line);
         }
 
         private void SelectBodyPart(TargetBodyPart part)

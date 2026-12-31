@@ -44,7 +44,7 @@ using Robust.Shared.Prototypes;
 using Robust.Shared.Random;
 using Robust.Shared.Timing;
 using Content.Server.Preferences.Managers;
-using Content.Server._LuaM.HostVeil; // LuaM
+using Content.Server._Technovoid.HostVeil; // LuaM
 using Content.Server._LuaM.Maps; // LuaM
 
 namespace Content.Server.Ghost

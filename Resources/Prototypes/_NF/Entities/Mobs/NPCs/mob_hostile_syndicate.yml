@@ -169,7 +169,7 @@
       availableModes:
       - SemiAuto
       soundGunshot: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
-    - type: LuaMAiGun # LuaM
+    - type: TechnovoidAiGun # LuaM
       range: 8 # LuaM
       near: 2 # LuaM
 
@@ -438,7 +438,7 @@
       availableModes:
         - SemiAuto
       soundGunshot: /Audio/Weapons/Guns/Gunshots/grenade_launcher.ogg
-    - type: LuaMAiGun # LuaM
+    - type: TechnovoidAiGun # LuaM
       near: 6 # LuaM
 
 # Syndicate Saboteur, "armed" with EMP Viper
@@ -709,7 +709,7 @@
     availableModes:
     - SemiAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/water_spray.ogg
-  - type: LuaMAiGun # LuaM
+  - type: TechnovoidAiGun # LuaM
     range: 6 # LuaM
     near: 2 # LuaM
 

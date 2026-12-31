@@ -89,6 +89,8 @@ public sealed partial class StoreSystem
         if (!Resolve(store, ref component))
             return;
 
+        _fund.Sync(store, component, user); // Technovoid
+
         //this is the person who will be passed into logic for all listing filtering.
         if (user != null) //if we have no "buyer" for this update, then don't update the listings
         {
@@ -140,6 +142,7 @@ public sealed partial class StoreSystem
         }
 
         var buyer = msg.Actor;
+        _fund.Sync(uid, component, buyer); // Technovoid
 
         //verify that we can actually buy this listing and it wasn't added
         if (!ListingHasCategory(listing, component.Categories))
@@ -182,6 +185,8 @@ public sealed partial class StoreSystem
 
             component.BalanceSpent[currency] += amount;
         }
+
+        _fund.Settle(uid, component, buyer); // Technovoid
 
         //spawn entity
         if (listing.ProductEntity != null)

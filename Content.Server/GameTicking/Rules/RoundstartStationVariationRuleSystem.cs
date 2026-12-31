@@ -1,4 +1,4 @@
-﻿using Content.Server._LuaM.Mapping; // LuaM
+﻿using Content.Server._Technovoid.Mapping; // Technovoid
 using Content.Server.GameTicking.Rules.Components;
 using Content.Server.Shuttles.Systems;
 using Content.Server.Station.Components;

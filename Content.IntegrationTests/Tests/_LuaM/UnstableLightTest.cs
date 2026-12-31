@@ -1,7 +1,7 @@
 #nullable enable
 using System.Collections.Generic;
 using System.Linq;
-using Content.Server._LuaM.Lighting;
+using Content.Server._Technovoid.Lighting;
 using Content.Shared._LuaM.Shuttles;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Timing;

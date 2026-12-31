@@ -1,19 +1,19 @@
 #nullable enable
 using System.Linq;
-using Content.Client._LuaM.Lore;
-using Content.Server._LuaM.Lore;
+using Content.Client._Technovoid.Lore;
+using Content.Server._Technovoid.Lore;
 using Content.Server.Administration.Managers;
 using Content.Server.EUI;
-using Content.Shared._LuaM.Lore;
+using Content.Shared._Technovoid.Lore;
 using Content.Shared._LuaM.Roadmap;
-using Content.Shared._LuaM.Sections;
+using Content.Shared._Technovoid.Sections;
 using Content.Shared.Guidebook;
 using Robust.Client.UserInterface;
 using Robust.Shared.Prototypes;
 using ClientRoadmap = Content.Client._LuaM.Roadmap.RoadmapSystem;
-using ClientSections = Content.Client._LuaM.Sections.PlayerSectionsSystem;
+using ClientSections = Content.Client._Technovoid.Sections.PlayerSectionsSystem;
 using GuidebookWindow = Content.Client.Guidebook.Controls.GuidebookWindow;
-using ServerEui = Content.Server._LuaM.Lore.LoreEditorEui;
+using ServerEui = Content.Server._Technovoid.Lore.LoreEditorEui;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 

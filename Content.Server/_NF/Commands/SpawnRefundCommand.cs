@@ -4,7 +4,7 @@ using Content.Server.Administration.Logs;
 using Content.Server.Hands.Systems;
 using Content.Server.Popups;
 using Content.Server.Stack;
-using Content.Shared._LuaM.Economy; // LuaM
+using Content.Shared._Technovoid.Economy; // LuaM
 using Content.Shared.Administration;
 using Content.Shared.Database;
 using Content.Shared.Ghost;

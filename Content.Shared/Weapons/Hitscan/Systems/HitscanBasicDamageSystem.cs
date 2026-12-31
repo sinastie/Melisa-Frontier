@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.HitLocation; // LuaM
+using Content.Shared._Technovoid.HitLocation; // LuaM
 using Content.Shared.Damage;
 using Content.Shared.Weapons.Hitscan.Components;
 using Content.Shared.Weapons.Hitscan.Events;

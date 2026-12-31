@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Client._LuaM.Explosion;
+using Content.Client._Technovoid.Explosion;
 using Robust.Client.Graphics;
 using Robust.Shared.Enums;
 using Robust.Shared.Prototypes;

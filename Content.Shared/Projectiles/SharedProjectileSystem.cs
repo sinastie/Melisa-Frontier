@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.HitLocation; // LuaM
+using Content.Shared._Technovoid.HitLocation; // LuaM
 using System.Numerics;
 using Content.Shared._RMC14.Weapons.Ranged.Prediction;
 using Content.Shared._LuaM.Throwing; // LuaM

@@ -20,6 +20,7 @@ using Robust.Shared.Containers;
 using Robust.Shared.Timing;
 using Content.Server._NF.Traits.Assorted; // Frontier
 using Content.Server._LuaM.Cyberware; // LuaM
+using Content.Server._Technovoid.Medical.Limbs; // Technovoid
 using Content.Shared._LuaM.Cyberware; // LuaM
 using Content.Shared._LuaM.Traits; // LuaM
 using Content.Shared._LuaM.Medical; // LuaM
@@ -46,6 +47,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     [Dependency] private TransformSystem _transformSystem = default!;
     [Dependency] private SharedPopupSystem _popupSystem = default!;
     [Dependency] private HumanitySystem _humanity = default!; // LuaM
+    [Dependency] private LimbBleedingSystem _limbs = default!; // Technovoid
 
     public override void Initialize()
     {
@@ -326,6 +328,8 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
         // damage of every damaged body part, so the window lists them without clicking each one
         if (body != null)
             message.PartDamage = GetPartDamage(target);
+
+        message.PartCare = _limbs.GetCare(target);
 
         // reagents in the bloodstream
         if (bloodstream != null

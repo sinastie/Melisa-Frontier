@@ -344,7 +344,7 @@
     availableModes:
     - SemiAuto
     soundGunshot: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
-  - type: LuaMAiGun # LuaM
+  - type: TechnovoidAiGun # LuaM
     range: 6 # LuaM
     near: 0 # LuaM
 

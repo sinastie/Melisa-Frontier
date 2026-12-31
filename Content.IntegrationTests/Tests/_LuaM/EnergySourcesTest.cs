@@ -9,6 +9,7 @@ using Content.Shared.Power.Components;
 using Content.Shared.Stacks;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Localization;
+using Content.Server._Technovoid.Economy;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 

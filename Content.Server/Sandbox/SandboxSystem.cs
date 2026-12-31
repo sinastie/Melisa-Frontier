@@ -1,6 +1,6 @@
 using System.Linq;
 using Content.Server._LuaM.Mapping; // LuaM
-using Content.Server._LuaM.Sandbox; // LuaM
+using Content.Server._Technovoid.Sandbox; // LuaM
 using Content.Server.GameTicking;
 using Content.Shared.Access;
 using Content.Shared.Access.Components;
@@ -17,6 +17,7 @@ using Robust.Server.Player;
 using Robust.Shared.Enums;
 using Robust.Shared.Player;
 using Robust.Shared.Prototypes;
+using Content.Server._Technovoid.Mapping;
 
 namespace Content.Server.Sandbox
 {

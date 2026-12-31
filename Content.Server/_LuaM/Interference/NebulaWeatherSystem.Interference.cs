@@ -1,4 +1,4 @@
-using Content.Server._LuaM.Interference;
+using Content.Server._Technovoid.Interference;
 using Content.Shared._Lua.SpaceHazards;
 using Robust.Shared.Prototypes;
 

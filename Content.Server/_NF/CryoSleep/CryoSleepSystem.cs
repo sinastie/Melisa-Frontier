@@ -6,8 +6,8 @@ using Content.Server.Interaction;
 using Content.Server.Mind;
 using Content.Server.Popups;
 using Content.Server._NF.Shipyard.Systems;
-using Content.Server._LuaM.Names; // LuaM
-using Content.Shared._LuaM.Names; // LuaM
+using Content.Server._Technovoid.Names; // LuaM
+using Content.Shared._Technovoid.Names; // LuaM
 using Content.Server.Radio.EntitySystems;
 using Content.Server.Roles.Jobs;
 using Content.Server.Station.Components;

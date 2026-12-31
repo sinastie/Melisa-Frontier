@@ -1,8 +1,8 @@
-using Content.Client._LuaM.Tattoo;
-using Content.Client._LuaM.Tattoo.Studio;
+using Content.Client._Technovoid.Tattoo;
+using Content.Client._Technovoid.Tattoo.Studio;
 using Content.Client._LuaM.UserInterface.Hud;
 using Content.Client.Stylesheets;
-using Content.Shared._LuaM.Tattoo;
+using Content.Shared._Technovoid.Tattoo;
 
 namespace Content.Client.Lobby.UI;
 

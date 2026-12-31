@@ -143,8 +143,8 @@ public sealed partial class DamageVisualsSystem : VisualizerSystem<DamageVisuals
         damageVisComp.Thresholds.Sort();
 
         // LuaM-start
-        if (HasComp<Content.Shared._LuaM.Breach.LuaMBreakableGlassComponent>(entity)
-            && Content.Client._LuaM.Breach.BreachVisualsSystem.OwnsCracks(damageVisComp))
+        if (HasComp<Content.Shared._Technovoid.Breach.TechnovoidBreakableGlassComponent>(entity)
+            && Content.Client._Technovoid.Breach.BreachVisualsSystem.OwnsCracks(damageVisComp))
         {
             damageVisComp.Valid = false;
             return;

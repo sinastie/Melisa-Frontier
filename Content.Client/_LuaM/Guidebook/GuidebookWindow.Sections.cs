@@ -1,5 +1,5 @@
-using Content.Client._LuaM.Sections;
-using Content.Shared._LuaM.Sections;
+using Content.Client._Technovoid.Sections;
+using Content.Shared._Technovoid.Sections;
 using Content.Shared.Guidebook;
 using Robust.Shared.Prototypes;
 

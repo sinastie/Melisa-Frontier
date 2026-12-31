@@ -22,6 +22,7 @@ using Robust.Shared.Map.Components;
 using Robust.Shared.Maths;
 using Robust.Shared.Spawners;
 using Robust.Shared.Utility;
+using Content.Server._Technovoid.Mapping;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 

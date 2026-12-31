@@ -73,7 +73,7 @@ namespace Content.Client.Lobby.UI
             Dock.PanelOverride = Content.Client._LuaM.UserInterface.Hud.StyleBoxHud.Frame(null, null, 4);
             CloseIcon.IconColor = Content.Client._LuaM.UserInterface.Hud.HudPalette.Bad;
 // LuaM-end
-            RulesButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client._LuaM.RulesEditor.RulesTextUIController>().OpenWindow(); // LuaM
+            RulesButton.OnPressed += _ => UserInterfaceManager.GetUIController<Content.Client._Technovoid.RulesEditor.RulesTextUIController>().OpenWindow(); // LuaM
 
             StatsButton.OnPressed += _ => new PlaytimeStatsWindow().OpenCentered();
 

@@ -1,4 +1,4 @@
-using Content.Server._LuaM.AdminArrival; // LuaM
+using Content.Server._Technovoid.AdminArrival; // LuaM
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;

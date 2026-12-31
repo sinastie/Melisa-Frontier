@@ -1,5 +1,5 @@
 #nullable enable
-using Content.Client._LuaM.RulesEditor;
+using Content.Client._Technovoid.RulesEditor;
 using Content.Server.Administration.Managers;
 using Content.Shared.Guidebook;
 using Robust.Client.UserInterface;

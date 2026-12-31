@@ -1,5 +1,5 @@
 using System.Numerics;
-using Content.Client._LuaM.Explosion;
+using Content.Client._Technovoid.Explosion;
 using Content.Client.Atmos.Components;
 using Content.Client.Shuttles;
 using Content.Shared._FarHorizons.Power.Generation.FissionGenerator;

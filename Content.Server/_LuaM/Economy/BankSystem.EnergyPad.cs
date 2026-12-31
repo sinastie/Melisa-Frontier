@@ -1,7 +1,7 @@
 using System.Numerics;
 using Content.Server._LuaM.Economy;
 using Content.Server.Stack;
-using Content.Shared._LuaM.Economy;
+using Content.Shared._Technovoid.Economy;
 using Content.Shared._NF.Bank;
 using Content.Shared._NF.Bank.Components;
 using Content.Shared.Maps;
@@ -11,6 +11,7 @@ using Content.Shared.UserInterface;
 using Content.Shared.Wall;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
+using Content.Server._Technovoid.Economy;
 
 namespace Content.Server._NF.Bank;
 

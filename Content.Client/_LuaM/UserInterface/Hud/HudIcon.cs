@@ -54,6 +54,9 @@ public enum HudIconKind : byte
     Pen,
     Fold,
     Unfold,
+    Closer,
+    Farther,
+    Locate,
 }
 
 public sealed class HudIcon : Control
@@ -129,6 +132,20 @@ public sealed class HudIcon : Control
                 Line(new Vector2(16, 4), new Vector2(16, 12));
                 Line(new Vector2(9.5f, 8), new Vector2(11.5f, 10), 1.8f);
                 Line(new Vector2(11.5f, 10), new Vector2(14.8f, 6), 1.8f);
+                break;
+            case HudIconKind.Closer:
+                Line(new Vector2(12, 5), new Vector2(12, 19));
+                Line(new Vector2(5, 12), new Vector2(19, 12));
+                break;
+            case HudIconKind.Farther:
+                Line(new Vector2(5, 12), new Vector2(19, 12));
+                break;
+            case HudIconKind.Locate:
+                Box(new Vector2(8, 8), new Vector2(16, 16));
+                Line(new Vector2(12, 2), new Vector2(12, 6));
+                Line(new Vector2(12, 18), new Vector2(12, 22));
+                Line(new Vector2(2, 12), new Vector2(6, 12));
+                Line(new Vector2(18, 12), new Vector2(22, 12));
                 break;
             case HudIconKind.Close:
                 Line(new Vector2(6, 6), new Vector2(18, 18), 2.6f);

@@ -1,10 +1,10 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using Content.Server._LuaM.Breach;
+using Content.Server._Technovoid.Breach;
 using Content.Server.Atmos.Components;
 using Content.Server.Explosion.EntitySystems;
-using Content.Shared._LuaM.Breach;
+using Content.Shared._Technovoid.Breach;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -54,7 +54,7 @@ public sealed class WallBreachTest
         await server.WaitAssertion(() =>
         {
             var left = walls.Where(wall => entMan.EntityExists(wall)).ToList();
-            var open = left.Where(wall => entMan.TryGetComponent<LuaMBreachComponent>(wall, out var breach) && breach.Open).ToList();
+            var open = left.Where(wall => entMan.TryGetComponent<TechnovoidBreachComponent>(wall, out var breach) && breach.Open).ToList();
             Assert.That(left, Has.Count.GreaterThan(5));
             Assert.That(open, Is.Not.Empty);
             Assert.That(entMan.EntityExists(pane), Is.False);
@@ -68,7 +68,7 @@ public sealed class WallBreachTest
             });
 
             foreach (var wall in open)
-                breaches.Patch((wall, entMan.GetComponent<LuaMBreachComponent>(wall)));
+                breaches.Patch((wall, entMan.GetComponent<TechnovoidBreachComponent>(wall)));
 
             walls = open;
         });
@@ -80,7 +80,7 @@ public sealed class WallBreachTest
             {
                 foreach (var wall in walls)
                 {
-                    Assert.That(entMan.HasComponent<LuaMBreachComponent>(wall), Is.False);
+                    Assert.That(entMan.HasComponent<TechnovoidBreachComponent>(wall), Is.False);
                     Assert.That(entMan.GetComponent<AirtightComponent>(wall).AirBlocked, Is.True);
                     Assert.That(entMan.GetComponent<FixturesComponent>(wall).Fixtures.Keys, Is.EquivalentTo(new[] { "fix1" }));
                 }

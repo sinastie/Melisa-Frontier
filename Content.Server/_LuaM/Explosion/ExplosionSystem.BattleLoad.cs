@@ -6,6 +6,7 @@ using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Physics;
 using Robust.Shared.Player;
+using Content.Shared._Technovoid.Explosion;
 
 namespace Content.Server.Explosion.EntitySystems;
 

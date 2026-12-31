@@ -1,6 +1,6 @@
 #nullable enable
 using System.Numerics;
-using Content.Shared._LuaM.HitLocation;
+using Content.Shared._Technovoid.HitLocation;
 using Content.Shared._Shitmed.Targeting;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;

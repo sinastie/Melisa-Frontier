@@ -1,4 +1,4 @@
-using Content.Client._LuaM.RestartNotice;
+using Content.Client._Technovoid.RestartNotice;
 using Content.Client._LuaM.RoundEnd;
 using Content.Client.Gameplay;
 using Content.Client.Lobby;

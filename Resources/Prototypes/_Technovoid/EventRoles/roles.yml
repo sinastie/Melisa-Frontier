@@ -1,0 +1,407 @@
+- type: eventRole
+  id: Guide
+  job: TechnovoidEventGuide
+  flags: [ Mapping, Admin, Host ]
+  order: 0
+
+- type: eventRole
+  id: Medic
+  job: TechnovoidEventMedic
+  flags: [ Host ]
+  order: 1
+
+- type: eventRole
+  id: Keeper
+  job: TechnovoidEventKeeper
+  flags: [ Host ]
+  order: 2
+
+- type: playTimeTracker
+  id: JobTechnovoidEventGuide
+
+- type: playTimeTracker
+  id: JobTechnovoidEventMedic
+
+- type: playTimeTracker
+  id: JobTechnovoidEventKeeper
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTechnovoidEventGuide
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Nanotrasen
+  jobName: job-name-technovoid-event-guide
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTechnovoidEventMedic
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Brigmedic
+  jobName: job-name-technovoid-event-medic
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTechnovoidEventKeeper
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Admin
+  jobName: job-name-technovoid-event-keeper
+  allowSelection: false
+
+- type: roleLoadout
+  id: JobTechnovoidEventGuide
+  groups:
+  - NFSpeciesSpecific
+  - ContractorBoxSurvival
+
+- type: roleLoadout
+  id: JobTechnovoidEventMedic
+  groups:
+  - NFSpeciesSpecific
+  - ContractorBoxSurvival
+
+- type: roleLoadout
+  id: JobTechnovoidEventKeeper
+  groups:
+  - NFSpeciesSpecific
+  - ContractorBoxSurvival
+
+- type: job
+  id: TechnovoidEventGuide
+  name: job-name-technovoid-event-guide
+  description: job-description-technovoid-event-guide
+  playTimeTracker: JobTechnovoidEventGuide
+  startingGear: TechnovoidEventGuideGear
+  icon: JobIconTechnovoidEventGuide
+  supervisors: job-supervisors-nobody
+  setPreference: false
+  hideConsoleVisibility: true
+  canBeAntag: false
+  applyTraits: false
+  accessGroups:
+  - GeneralAccess
+  access:
+  - Frontier
+  - Service
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: EventRole
+      uplinks: [ Guide ]
+      aid: true
+
+- type: job
+  id: TechnovoidEventMedic
+  name: job-name-technovoid-event-medic
+  description: job-description-technovoid-event-medic
+  playTimeTracker: JobTechnovoidEventMedic
+  startingGear: TechnovoidEventMedicGear
+  icon: JobIconTechnovoidEventMedic
+  supervisors: job-supervisors-nobody
+  setPreference: false
+  hideConsoleVisibility: true
+  canBeAntag: false
+  applyTraits: false
+  accessGroups:
+  - GeneralCommandAccess
+  - Medical
+  access:
+  - Frontier
+  - Service
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: EventRole
+      uplinks: [ Medic ]
+
+- type: job
+  id: TechnovoidEventKeeper
+  name: job-name-technovoid-event-keeper
+  description: job-description-technovoid-event-keeper
+  playTimeTracker: JobTechnovoidEventKeeper
+  startingGear: TechnovoidEventKeeperGear
+  icon: JobIconTechnovoidEventKeeper
+  supervisors: job-supervisors-nobody
+  setPreference: false
+  hideConsoleVisibility: true
+  canBeAntag: false
+  applyTraits: false
+  accessGroups:
+  - AllAccess
+  - AllAccessMono
+  - AllAccessSR
+  - USSPAA
+  - Mieyo
+  - Viper
+  - PDV
+  - TSF
+  - CC
+  access:
+  - CentralCommand
+  - NuclearOperative
+  - SyndicateAgent
+  - Wizard
+  - Pirate
+  - TsfmcEngineering
+  - GrandVizier
+  - PDVCommand
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: EventRole
+      uplinks: [ Guide, Medic, Keeper ]
+      aid: true
+
+- type: startingGear
+  id: TechnovoidEventGuideGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitLawyerGood
+    back: ClothingBackpackSatchelLeather
+    shoes: ClothingShoesBootsLaceup
+    ears: TechnovoidEventGuideHeadset
+    id: TechnovoidEventGuidePDA
+    pocket1: TechnovoidEventGuideUplink
+    pocket2: FlashlightLantern
+
+- type: startingGear
+  id: TechnovoidEventMedicGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitParamedic
+    outerClothing: TechnovoidRescueHardsuit
+    back: ClothingBackpackMedical
+    shoes: ClothingShoesBootsMagAdv
+    gloves: ClothingHandsGlovesNitrile
+    eyes: ClothingEyesHudMedical
+    belt: ClothingBeltMedicalEMTFilled
+    suitstorage: JetpackVoidFilled
+    ears: TechnovoidEventMedicHeadset
+    id: TechnovoidEventMedicPDA
+    pocket1: TechnovoidEventMedicUplink
+    pocket2: HandheldCrewMonitor
+  storage:
+    back:
+    - TechnovoidRescueCapsule
+    - TechnovoidWarpMap
+    - TechnovoidDefibInjector
+    - TechnovoidDefibInjector
+    - TechnovoidMedipenWounds
+    - TechnovoidMedipenBurns
+    - TechnovoidMedipenBreath
+
+- type: startingGear
+  id: TechnovoidEventKeeperGear
+  equipment:
+    jumpsuit: ClothingUniformJumpsuitDeathSquad
+    outerClothing: TechnovoidKeeperHardsuit
+    back: ClothingBackpackHolding
+    shoes: ClothingShoesBootsMagAdv
+    gloves: ClothingHandsGlovesCombat
+    eyes: ClothingEyesHudMultiversal
+    belt: ClothingBeltMilitaryWebbingMedFilled
+    suitstorage: JetpackVoidFilled
+    ears: TechnovoidEventKeeperHeadset
+    id: TechnovoidEventKeeperPDA
+    pocket1: TechnovoidEventKeeperUplink
+    pocket2: HandheldCrewMonitor
+  storage:
+    back:
+    - TechnovoidRescueCapsule
+    - TechnovoidWarpMap
+    - EnergyShield
+    - EnergySword
+    - WeaponPulsePistol
+    - TechnovoidDefibInjector
+    - TechnovoidDefibInjector
+    - TechnovoidMedipenWounds
+    - TechnovoidMedipenBurns
+    - TechnovoidMedipenBreath
+
+- type: entity
+  parent: IDCardStandard
+  id: TechnovoidEventGuideIDCard
+  categories: [ HideSpawnMenu ]
+  name: guide ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: silver
+    - state: idvisitor
+  - type: Item
+    heldPrefix: silver
+  - type: PresetIdCard
+    job: TechnovoidEventGuide
+
+- type: entity
+  parent: IDCardStandard
+  id: TechnovoidEventMedicIDCard
+  categories: [ HideSpawnMenu ]
+  name: rescue medic ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: gold
+    - state: ert_medic
+  - type: Item
+    heldPrefix: gold
+  - type: PresetIdCard
+    job: TechnovoidEventMedic
+
+- type: entity
+  parent: IDCardStandard
+  id: TechnovoidEventKeeperIDCard
+  categories: [ HideSpawnMenu ]
+  name: keeper ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: admin
+    - state: idadmin
+  - type: Item
+    heldPrefix: green
+  - type: PresetIdCard
+    job: TechnovoidEventKeeper
+
+- type: entity
+  parent: CentcomPDA
+  id: TechnovoidEventGuidePDA
+  name: guide PDA
+  components:
+  - type: Pda
+    id: TechnovoidEventGuideIDCard
+
+- type: entity
+  parent: ERTMedicPDA
+  id: TechnovoidEventMedicPDA
+  name: rescue medic PDA
+  components:
+  - type: Pda
+    id: TechnovoidEventMedicIDCard
+
+- type: entity
+  parent: AdminPDA
+  id: TechnovoidEventKeeperPDA
+  name: keeper PDA
+  components:
+  - type: Pda
+    id: TechnovoidEventKeeperIDCard
+
+- type: entity
+  parent: EncryptionKey
+  id: TechnovoidEncryptionKeyGuide
+  name: guide encryption key
+  components:
+  - type: EncryptionKey
+    channels:
+    - Common
+    - CentCom
+    - Service
+    - Supply
+    - Traffic
+    defaultChannel: Common
+  - type: Sprite
+    layers:
+    - state: crypt_gray
+    - state: service_label
+
+- type: entity
+  parent: EncryptionKey
+  id: TechnovoidEncryptionKeyMedic
+  name: rescue medic encryption key
+  components:
+  - type: EncryptionKey
+    channels:
+    - Common
+    - CentCom
+    - Medical
+    - Security
+    - Nfsd
+    - Traffic
+    defaultChannel: Medical
+  - type: Sprite
+    layers:
+    - state: crypt_blue
+    - state: med_label
+
+- type: entity
+  parent: EncryptionKey
+  id: TechnovoidEncryptionKeyKeeper
+  name: keeper encryption key
+  components:
+  - type: EncryptionKey
+    channels:
+    - Common
+    - CentCom
+    - Command
+    - Engineering
+    - Medical
+    - Science
+    - Security
+    - Service
+    - Supply
+    - Syndicate
+    - Freelance
+    - VanguardCommand
+    - Xenoborg
+    - Mothership
+    - Future
+    - Ussp
+    - Letoferol
+    - CorticalBorer
+    - Remnants
+    - Viper
+    - Freeport
+    - Mieyo
+    - MieyoCommand
+    - Traffic
+    - Nfsd
+    defaultChannel: CentCom
+  - type: Sprite
+    layers:
+    - state: crypt_gold
+    - state: cap_label
+
+- type: entity
+  parent: ClothingHeadsetAlt
+  id: TechnovoidEventGuideHeadset
+  name: guide headset
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - TechnovoidEncryptionKeyGuide
+  - type: Sprite
+    sprite: Clothing/Ears/Headsets/centcom.rsi
+  - type: Clothing
+    sprite: Clothing/Ears/Headsets/centcom.rsi
+
+- type: entity
+  parent: ClothingHeadsetAlt
+  id: TechnovoidEventMedicHeadset
+  name: rescue medic headset
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - TechnovoidEncryptionKeyMedic
+  - type: Sprite
+    sprite: Clothing/Ears/Headsets/medical.rsi
+  - type: Clothing
+    sprite: Clothing/Ears/Headsets/medical.rsi
+
+- type: entity
+  parent: ClothingHeadsetAlt
+  id: TechnovoidEventKeeperHeadset
+  name: keeper headset
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - TechnovoidEncryptionKeyKeeper
+  - type: Sprite
+    sprite: Clothing/Ears/Headsets/centcom.rsi
+  - type: Clothing
+    sprite: Clothing/Ears/Headsets/centcom.rsi

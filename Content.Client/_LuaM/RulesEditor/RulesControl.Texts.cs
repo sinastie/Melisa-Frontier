@@ -1,4 +1,4 @@
-using Content.Client._LuaM.RulesEditor;
+using Content.Client._Technovoid.RulesEditor;
 
 namespace Content.Client.Info;
 

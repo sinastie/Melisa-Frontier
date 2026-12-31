@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Economy; // LuaM
+using Content.Shared._Technovoid.Economy; // LuaM
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Numerics;

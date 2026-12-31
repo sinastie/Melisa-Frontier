@@ -4,7 +4,7 @@ using System.Net;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Content.Server._LuaM.Administration.RoleAccess; // LuaM
+using Content.Server._Technovoid.Administration.RoleAccess; // LuaM
 using Content.Server.Administration.Logs;
 using Content.Shared.Administration.Logs;
 using Content.Shared.CCVar;

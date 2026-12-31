@@ -1,6 +1,6 @@
 <roadmap:RoadmapWindow xmlns="https://spacestation14.io"
                        xmlns:roadmap="clr-namespace:Content.Client._LuaM.Roadmap"
-                       xmlns:sections="clr-namespace:Content.Client._LuaM.Sections"
+                       xmlns:sections="clr-namespace:Content.Client._Technovoid.Sections"
                        xmlns:hud="clr-namespace:Content.Client._LuaM.UserInterface.Hud"
                        MouseFilter="Stop"
                        MinSize="720 420"

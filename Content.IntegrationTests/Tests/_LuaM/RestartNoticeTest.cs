@@ -1,8 +1,8 @@
 #nullable enable
 using Content.Client._LuaM.HUD;
 using Robust.Server.Console;
-using ClientNotice = Content.Client._LuaM.RestartNotice.RestartNoticeSystem;
-using ServerNotice = Content.Server._LuaM.RestartNotice.RestartNoticeSystem;
+using ClientNotice = Content.Client._Technovoid.RestartNotice.RestartNoticeSystem;
+using ServerNotice = Content.Server._Technovoid.RestartNotice.RestartNoticeSystem;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 

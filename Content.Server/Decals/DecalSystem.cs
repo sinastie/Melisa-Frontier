@@ -23,6 +23,7 @@ using Robust.Shared.Timing;
 using Robust.Shared.Utility;
 using static Content.Shared.Decals.DecalGridComponent;
 using ChunkIndicesEnumerator = Robust.Shared.Map.Enumerators.ChunkIndicesEnumerator;
+using Content.Server._Technovoid.Mapping;
 
 namespace Content.Server.Decals
 {

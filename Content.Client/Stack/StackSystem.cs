@@ -1,7 +1,7 @@
 using System.Linq;
 using Content.Client.Items;
 using Content.Client.Storage.Systems;
-using Content.Shared._LuaM.Economy; // LuaM
+using Content.Shared._Technovoid.Economy; // LuaM
 using Content.Shared.Stacks;
 using Content.Shared.Stacks.Components;
 using JetBrains.Annotations;

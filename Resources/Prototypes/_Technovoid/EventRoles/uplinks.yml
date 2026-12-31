@@ -1,0 +1,648 @@
+- type: currency
+  id: TechnovoidAidCharge
+  displayName: store-currency-display-technovoid-aid
+  canWithdraw: false
+
+- type: currency
+  id: TechnovoidReserve
+  displayName: store-currency-display-technovoid-reserve
+  canWithdraw: false
+
+- type: storeCategory
+  id: TechnovoidAidKits
+  name: store-category-technovoid-aid
+
+- type: storeCategory
+  id: TechnovoidReserveInjectors
+  name: store-category-technovoid-injectors
+
+- type: storeCategory
+  id: TechnovoidReserveKits
+  name: store-category-technovoid-kits
+
+- type: storeCategory
+  id: TechnovoidReserveMedical
+  name: store-category-technovoid-medical
+
+- type: storeCategory
+  id: TechnovoidReserveRescue
+  name: store-category-technovoid-rescue
+
+- type: storeCategory
+  id: TechnovoidReserveWeapons
+  name: store-category-technovoid-weapons
+
+- type: storeCategory
+  id: TechnovoidReserveTools
+  name: store-category-technovoid-tools
+
+- type: entity
+  id: StorePresetTechnovoidEventGuide
+  abstract: true
+  components:
+  - type: Store
+    name: store-preset-name-technovoid-guide
+    categories:
+    - TechnovoidAidKits
+    currencyWhitelist:
+    - TechnovoidAidCharge
+    balance:
+      TechnovoidAidCharge: 0
+
+- type: entity
+  id: StorePresetTechnovoidEventMedic
+  abstract: true
+  components:
+  - type: Store
+    name: store-preset-name-technovoid-medic
+    categories:
+    - TechnovoidReserveInjectors
+    - TechnovoidReserveKits
+    - TechnovoidReserveMedical
+    - TechnovoidReserveRescue
+    currencyWhitelist:
+    - TechnovoidReserve
+    balance:
+      TechnovoidReserve: 300
+
+- type: entity
+  id: StorePresetTechnovoidEventKeeper
+  abstract: true
+  components:
+  - type: Store
+    name: store-preset-name-technovoid-keeper
+    categories:
+    - TechnovoidReserveWeapons
+    - TechnovoidReserveTools
+    - TechnovoidReserveInjectors
+    - TechnovoidReserveKits
+    - TechnovoidReserveMedical
+    - TechnovoidReserveRescue
+    - TechnovoidAidKits
+    currencyWhitelist:
+    - TechnovoidReserve
+    - TechnovoidAidCharge
+    balance:
+      TechnovoidReserve: 1000
+      TechnovoidAidCharge: 0
+
+- type: entity
+  parent: BaseItem
+  id: TechnovoidEventUplinkBase
+  abstract: true
+  components:
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+    layers:
+    - state: old-radio
+  - type: Item
+    sprite: Objects/Devices/communication.rsi
+    heldPrefix: old-radio
+    size: Small
+  - type: UserInterface
+    interfaces:
+      enum.StoreUiKey.Key:
+        type: StoreBoundUserInterface
+  - type: ActivatableUI
+    key: enum.StoreUiKey.Key
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: [ TechnovoidEventUplinkBase, StorePresetTechnovoidEventGuide ]
+  id: TechnovoidEventGuideUplink
+  name: guide uplink
+  description: Orders aid kits for newcomers. Paid from the shift fund, answers only to a guide.
+  components:
+  - type: EventUplink
+    kind: Guide
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+    layers:
+    - state: old-radio
+      color: "#8fd0a8"
+
+- type: entity
+  parent: [ TechnovoidEventUplinkBase, StorePresetTechnovoidEventMedic ]
+  id: TechnovoidEventMedicUplink
+  name: rescue uplink
+  description: Orders medical supplies from the reserve. Answers only to a rescue medic.
+  components:
+  - type: EventUplink
+    kind: Medic
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+    layers:
+    - state: old-radio
+      color: "#9fd3ff"
+
+- type: entity
+  parent: [ TechnovoidEventUplinkBase, StorePresetTechnovoidEventKeeper ]
+  id: TechnovoidEventKeeperUplink
+  name: keeper uplink
+  description: Weapons, medicine and aid kits on one terminal. Answers only to a keeper.
+  components:
+  - type: EventUplink
+    kind: Keeper
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+    layers:
+    - state: old-radio
+      color: "#e8c66a"
+
+- type: listing
+  id: TechnovoidEventAidFood
+  productEntity: TechnovoidAidFood
+  cost:
+    TechnovoidAidCharge: 500
+  categories: [ TechnovoidAidKits ]
+
+- type: listing
+  id: TechnovoidEventAidMedical
+  productEntity: TechnovoidAidMedical
+  cost:
+    TechnovoidAidCharge: 1500
+  categories: [ TechnovoidAidKits ]
+
+- type: listing
+  id: TechnovoidEventAidFirstFlight
+  productEntity: TechnovoidAidFirstFlight
+  cost:
+    TechnovoidAidCharge: 2000
+  categories: [ TechnovoidAidKits ]
+
+- type: listing
+  id: TechnovoidEventAidEngineer
+  productEntity: TechnovoidAidEngineer
+  cost:
+    TechnovoidAidCharge: 2500
+  categories: [ TechnovoidAidKits ]
+
+- type: listing
+  id: TechnovoidEventAidProspector
+  productEntity: TechnovoidAidProspector
+  cost:
+    TechnovoidAidCharge: 3000
+  categories: [ TechnovoidAidKits ]
+
+- type: listing
+  id: TechnovoidEventAidSpacewalk
+  productEntity: TechnovoidAidSpacewalk
+  cost:
+    TechnovoidAidCharge: 6000
+  categories: [ TechnovoidAidKits ]
+
+- type: listing
+  id: TechnovoidEventDefibInjector
+  productEntity: TechnovoidDefibInjector
+  cost:
+    TechnovoidReserve: 8
+  categories: [ TechnovoidReserveInjectors ]
+
+- type: listing
+  id: TechnovoidEventMedipenWounds
+  productEntity: TechnovoidMedipenWounds
+  cost:
+    TechnovoidReserve: 4
+  categories: [ TechnovoidReserveInjectors ]
+
+- type: listing
+  id: TechnovoidEventMedipenBurns
+  productEntity: TechnovoidMedipenBurns
+  cost:
+    TechnovoidReserve: 4
+  categories: [ TechnovoidReserveInjectors ]
+
+- type: listing
+  id: TechnovoidEventMedipenBreath
+  productEntity: TechnovoidMedipenBreath
+  cost:
+    TechnovoidReserve: 4
+  categories: [ TechnovoidReserveInjectors ]
+
+- type: listing
+  id: TechnovoidEventCombatMedipen
+  productEntity: CombatMedipen
+  cost:
+    TechnovoidReserve: 3
+  categories: [ TechnovoidReserveInjectors ]
+
+- type: listing
+  id: TechnovoidEventStasiziumAutoInjector
+  productEntity: StasiziumAutoInjector
+  cost:
+    TechnovoidReserve: 6
+  categories: [ TechnovoidReserveInjectors ]
+
+- type: listing
+  id: TechnovoidEventStimpack
+  productEntity: Stimpack
+  cost:
+    TechnovoidReserve: 6
+  categories: [ TechnovoidReserveInjectors ]
+
+- type: listing
+  id: TechnovoidEventStimpackMini
+  productEntity: StimpackMini
+  cost:
+    TechnovoidReserve: 3
+  categories: [ TechnovoidReserveInjectors ]
+
+- type: listing
+  id: TechnovoidEventCentCommHypo
+  productEntity: CentCommHypo
+  cost:
+    TechnovoidReserve: 15
+  categories: [ TechnovoidReserveInjectors ]
+
+- type: listing
+  id: TechnovoidEventOmnizineChemistryBottle
+  productEntity: OmnizineChemistryBottle
+  cost:
+    TechnovoidReserve: 8
+  categories: [ TechnovoidReserveInjectors ]
+
+- type: listing
+  id: TechnovoidEventJugOmnizine
+  productEntity: JugOmnizine
+  cost:
+    TechnovoidReserve: 30
+  categories: [ TechnovoidReserveInjectors ]
+
+- type: listing
+  id: TechnovoidEventMedkitFilled
+  productEntity: MedkitFilled
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventMedkitBruteFilled
+  productEntity: MedkitBruteFilled
+  cost:
+    TechnovoidReserve: 3
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventMedkitBurnFilled
+  productEntity: MedkitBurnFilled
+  cost:
+    TechnovoidReserve: 3
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventMedkitToxinFilled
+  productEntity: MedkitToxinFilled
+  cost:
+    TechnovoidReserve: 3
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventMedkitOxygenFilled
+  productEntity: MedkitOxygenFilled
+  cost:
+    TechnovoidReserve: 3
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventMedkitRadiationFilled
+  productEntity: MedkitRadiationFilled
+  cost:
+    TechnovoidReserve: 3
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventMedkitAdvancedFilled
+  productEntity: MedkitAdvancedFilled
+  cost:
+    TechnovoidReserve: 5
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventMedkitCombatFilled
+  productEntity: MedkitCombatFilled
+  cost:
+    TechnovoidReserve: 8
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventMedkitCombatStasiziumFilled
+  productEntity: MedkitCombatStasiziumFilled
+  cost:
+    TechnovoidReserve: 15
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventMedicalPouchFilledERT
+  productEntity: MedicalPouchFilledERT
+  cost:
+    TechnovoidReserve: 20
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventClothingBeltMedicalEMTFilled
+  productEntity: ClothingBeltMedicalEMTFilled
+  cost:
+    TechnovoidReserve: 5
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventClothingBeltMilitaryWebbingMedFilled
+  productEntity: ClothingBeltMilitaryWebbingMedFilled
+  cost:
+    TechnovoidReserve: 10
+  categories: [ TechnovoidReserveKits ]
+
+- type: listing
+  id: TechnovoidEventMedicatedSuture
+  productEntity: MedicatedSuture
+  cost:
+    TechnovoidReserve: 1
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventRegenerativeMesh
+  productEntity: RegenerativeMesh
+  cost:
+    TechnovoidReserve: 1
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventBloodpack
+  productEntity: Bloodpack
+  cost:
+    TechnovoidReserve: 1
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventBoxSyringe
+  productEntity: BoxSyringe
+  cost:
+    TechnovoidReserve: 1
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventBodyBagFolded
+  productEntity: BodyBagFolded
+  cost:
+    TechnovoidReserve: 1
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventRollerBedSpawnFolded
+  productEntity: RollerBedSpawnFolded
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventHandheldHealthAnalyzer
+  productEntity: HandheldHealthAnalyzer
+  cost:
+    TechnovoidReserve: 1
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventHandheldCrewMonitor
+  productEntity: HandheldCrewMonitor
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventDefibrillatorCompact
+  productEntity: DefibrillatorCompact
+  cost:
+    TechnovoidReserve: 5
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventDefibrillatorSyndicate
+  productEntity: DefibrillatorSyndicate
+  cost:
+    TechnovoidReserve: 10
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventClothingBackpackDuffelSurgeryFilled
+  productEntity: ClothingBackpackDuffelSurgeryFilled
+  cost:
+    TechnovoidReserve: 5
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventClothingBackpackDuffelSurgeryAdvancedFilled
+  productEntity: ClothingBackpackDuffelSurgeryAdvancedFilled
+  cost:
+    TechnovoidReserve: 15
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventOmnimedTool
+  productEntity: OmnimedTool
+  cost:
+    TechnovoidReserve: 15
+  categories: [ TechnovoidReserveMedical ]
+
+- type: listing
+  id: TechnovoidEventRescueCapsule
+  productEntity: TechnovoidRescueCapsule
+  cost:
+    TechnovoidReserve: 40
+  categories: [ TechnovoidReserveRescue ]
+
+- type: listing
+  id: TechnovoidEventWarpMap
+  productEntity: TechnovoidWarpMap
+  cost:
+    TechnovoidReserve: 20
+  categories: [ TechnovoidReserveRescue ]
+
+- type: listing
+  id: TechnovoidEventRescueHardsuit
+  productEntity: TechnovoidRescueHardsuit
+  cost:
+    TechnovoidReserve: 60
+  categories: [ TechnovoidReserveRescue ]
+
+- type: listing
+  id: TechnovoidEventJetpackVoidFilled
+  productEntity: JetpackVoidFilled
+  cost:
+    TechnovoidReserve: 8
+  categories: [ TechnovoidReserveRescue ]
+
+- type: listing
+  id: TechnovoidEventJawsOfLife
+  productEntity: JawsOfLife
+  cost:
+    TechnovoidReserve: 5
+  categories: [ TechnovoidReserveRescue ]
+
+- type: listing
+  id: TechnovoidEventHandHeldMassScanner
+  productEntity: HandHeldMassScanner
+  cost:
+    TechnovoidReserve: 3
+  categories: [ TechnovoidReserveRescue ]
+
+- type: listing
+  id: TechnovoidEventPinpointerUniversal
+  productEntity: PinpointerUniversal
+  cost:
+    TechnovoidReserve: 5
+  categories: [ TechnovoidReserveRescue ]
+
+- type: listing
+  id: TechnovoidEventBluespaceLifelineImplanter
+  productEntity: BluespaceLifelineImplanter
+  cost:
+    TechnovoidReserve: 10
+  categories: [ TechnovoidReserveRescue ]
+
+- type: listing
+  id: TechnovoidEventClothingShoesBootsMagAdv
+  productEntity: ClothingShoesBootsMagAdv
+  cost:
+    TechnovoidReserve: 5
+  categories: [ TechnovoidReserveRescue ]
+
+- type: listing
+  id: TechnovoidEventClothingEyesHudMedSec
+  productEntity: ClothingEyesHudMedSec
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveRescue ]
+
+- type: listing
+  id: TechnovoidEventWeaponPulsePistol
+  productEntity: WeaponPulsePistol
+  cost:
+    TechnovoidReserve: 20
+  categories: [ TechnovoidReserveWeapons ]
+
+- type: listing
+  id: TechnovoidEventWeaponPulseCarbine
+  productEntity: WeaponPulseCarbine
+  cost:
+    TechnovoidReserve: 35
+  categories: [ TechnovoidReserveWeapons ]
+
+- type: listing
+  id: TechnovoidEventWeaponPulseRifle
+  productEntity: WeaponPulseRifle
+  cost:
+    TechnovoidReserve: 50
+  categories: [ TechnovoidReserveWeapons ]
+
+- type: listing
+  id: TechnovoidEventWeaponLMGMR8B
+  productEntity: WeaponLMGMR8B
+  cost:
+    TechnovoidReserve: 30
+  categories: [ TechnovoidReserveWeapons ]
+
+- type: listing
+  id: TechnovoidEventMagazine8x65mmSKR
+  productEntity: Magazine8x65mmSKR
+  cost:
+    TechnovoidReserve: 3
+  categories: [ TechnovoidReserveWeapons ]
+
+- type: listing
+  id: TechnovoidEventEnergySword
+  productEntity: EnergySword
+  cost:
+    TechnovoidReserve: 20
+  categories: [ TechnovoidReserveWeapons ]
+
+- type: listing
+  id: TechnovoidEventEnergyShield
+  productEntity: EnergyShield
+  cost:
+    TechnovoidReserve: 20
+  categories: [ TechnovoidReserveWeapons ]
+
+- type: listing
+  id: TechnovoidEventArmorPlateStorageBlueSpace
+  productEntity: ArmorPlateStorageBlueSpace
+  cost:
+    TechnovoidReserve: 15
+  categories: [ TechnovoidReserveWeapons ]
+
+- type: listing
+  id: TechnovoidEventExGrenade
+  productEntity: ExGrenade
+  cost:
+    TechnovoidReserve: 4
+  categories: [ TechnovoidReserveWeapons ]
+
+- type: listing
+  id: TechnovoidEventGrenadeFlashBang
+  productEntity: GrenadeFlashBang
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveWeapons ]
+
+- type: listing
+  id: TechnovoidEventC4
+  productEntity: C4
+  cost:
+    TechnovoidReserve: 4
+  categories: [ TechnovoidReserveWeapons ]
+
+- type: listing
+  id: TechnovoidEventKeeperHardsuit
+  productEntity: TechnovoidKeeperHardsuit
+  cost:
+    TechnovoidReserve: 80
+  categories: [ TechnovoidReserveTools ]
+
+- type: listing
+  id: TechnovoidEventClothingEyesThermalVisionGoggles
+  productEntity: ClothingEyesThermalVisionGoggles
+  cost:
+    TechnovoidReserve: 10
+  categories: [ TechnovoidReserveTools ]
+
+- type: listing
+  id: TechnovoidEventRCD
+  productEntity: RCD
+  cost:
+    TechnovoidReserve: 10
+  categories: [ TechnovoidReserveTools ]
+
+- type: listing
+  id: TechnovoidEventRCDAmmo
+  productEntity: RCDAmmo
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveTools ]
+
+- type: listing
+  id: TechnovoidEventWelderExperimental
+  productEntity: WelderExperimental
+  cost:
+    TechnovoidReserve: 5
+  categories: [ TechnovoidReserveTools ]
+
+- type: listing
+  id: TechnovoidEventPowerDrill
+  productEntity: PowerDrill
+  cost:
+    TechnovoidReserve: 5
+  categories: [ TechnovoidReserveTools ]
+
+- type: listing
+  id: TechnovoidEventToolboxMechanicalFilled
+  productEntity: ToolboxMechanicalFilled
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveTools ]
+
+- type: listing
+  id: TechnovoidEventToolboxElectricalFilled
+  productEntity: ToolboxElectricalFilled
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveTools ]

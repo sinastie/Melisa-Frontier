@@ -162,7 +162,7 @@ public sealed partial class EscapeUIController : UIController, IOnStateEntered<G
         else
         {
 // LuaM-start
-            var sections = EntityManager.System<Content.Client._LuaM.Sections.PlayerSectionsSystem>();
+            var sections = EntityManager.System<Content.Client._Technovoid.Sections.PlayerSectionsSystem>();
             _escapeWindow.LoreButton.Visible = sections.CanSeeLore();
             _escapeWindow.RoadmapButton.Visible = sections.CanSeeRoadmap();
 // LuaM-end

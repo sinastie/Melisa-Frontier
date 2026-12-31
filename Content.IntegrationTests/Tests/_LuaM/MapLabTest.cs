@@ -4,14 +4,15 @@ using Content.Server._LuaM.Mapping;
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
 using Content.Server.Mind;
-using Content.Shared._LuaM.Mapping.Lab;
+using Content.Shared._Technovoid.Mapping.Lab;
 using Content.Shared.CCVar;
 using Robust.Shared.ContentPack;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Utility;
-using ClientLab = Content.Client._LuaM.Mapping.Lab.MapLabSystem;
-using ServerLab = Content.Server._LuaM.Mapping.Lab.MapLabSystem;
+using ClientLab = Content.Client._Technovoid.Mapping.Lab.MapLabSystem;
+using ServerLab = Content.Server._Technovoid.Mapping.Lab.MapLabSystem;
+using Content.Server._Technovoid.Mapping;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 

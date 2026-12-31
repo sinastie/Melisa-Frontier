@@ -260,7 +260,7 @@ public abstract partial class SharedShipRepairSystem : EntitySystem
                     if (!ev.Handled || !ev.Repairable)
                         continue; // LuaM: return > continue, skip only this entity, the rest of the batch is paid for
 
-                    if (HasComp<Content.Shared._LuaM.Breach.LuaMBreachComponent>(origUid.Value)) // LuaM
+                    if (HasComp<Content.Shared._Technovoid.Breach.TechnovoidBreachComponent>(origUid.Value)) // LuaM
                         Del(origUid.Value); // LuaM
                 }
 

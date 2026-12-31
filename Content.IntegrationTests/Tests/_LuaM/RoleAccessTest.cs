@@ -1,11 +1,11 @@
 #nullable enable
 using System.Linq;
 using System.Net;
-using Content.Server._LuaM.Administration.RoleAccess;
+using Content.Server._Technovoid.Administration.RoleAccess;
 using Content.Server.Administration.Managers;
 using Content.Server.Database;
 using Content.Server.EUI;
-using Content.Shared._LuaM.Administration.RoleAccess;
+using Content.Shared._Technovoid.Administration.RoleAccess;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared.Eui;
 using Robust.Shared.Network;

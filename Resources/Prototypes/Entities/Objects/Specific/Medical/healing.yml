@@ -208,6 +208,8 @@
   - type: Stack
     stackType: MedicatedSuture
     count: 15 #Was 10, Buffed due to surgery changes (Goobstation)
+  - type: WoundDressing # Technovoid
+    closes: true
   - type: StackPrice
     price: 80 # Mono - 40->80
 
@@ -267,7 +269,7 @@
   parent: BaseHealingItem
   id: Tourniquet
   name: tourniquet
-  description: Stops bleeding! Hopefully.
+  description: Squeezes the arm or leg picked on the body doll and stops its bleeding. Do not leave it on for more than five minutes. # Technovoid
   components:
     - type: Tag
       tags:
@@ -276,26 +278,10 @@
       state: tourniquet
     - type: Item
       heldPrefix: tourniquet
-    - type: Healing
-      damageContainers:
-        - Biological
-      damage:
-        groups:
-          Brute: 5 # Tourniquets HURT!
+    - type: LimbTourniquet # Technovoid: Healing > LimbTourniquet
+      painDamage:
         types:
-          Asphyxiation: 5 # Essentially Stopping all blood reaching a part of your body
-      bloodlossModifier: -10 # Tourniquets stop bleeding
-      delay: 0.5
-      healingBeginSound:
-        path: "/Audio/Items/Medical/brutepack_begin.ogg"
-        params:
-          volume: 1.0
-          variation: 0.125
-      healingEndSound:
-        path: "/Audio/Items/Medical/brutepack_end.ogg"
-        params:
-          volume: 1.0
-          variation: 0.125
+          Blunt: 2
 
 - type: entity
   name: roll of gauze
@@ -333,6 +319,7 @@
   - type: Stack
     stackType: Gauze
     count: 15 #Was 10, Buffed due to limb damage changes (Goobstation)
+  - type: WoundDressing # Technovoid
   - type: StackPrice
     price: 15 # Mono 10->15
 

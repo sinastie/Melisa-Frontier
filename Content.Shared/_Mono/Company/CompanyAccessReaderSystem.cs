@@ -1,3 +1,4 @@
+using Content.Shared._Technovoid.EventRoles; // Technovoid
 using Content.Shared.Ghost; // LuaM
 using Content.Shared.Item.ItemToggle.Components; // LuaM
 using Content.Shared.Popups;
@@ -11,6 +12,7 @@ namespace Content.Shared._Mono.Company;
 /// </summary>
 public sealed partial class CompanyAccessReaderSystem : EntitySystem
 {
+    [Dependency] private EventUplinkSystem _uplinks = default!; // Technovoid
     [Dependency] private SharedPopupSystem _popup = default!;
 
     public override void Initialize()
@@ -28,6 +30,9 @@ public sealed partial class CompanyAccessReaderSystem : EntitySystem
 
         // LuaM-start: the admin ghost ignores every company biocode, like the ship access readers
         if (TryComp<GhostComponent>(args.User, out var ghost) && ghost.CanGhostInteract)
+            return;
+
+        if (_uplinks.IsMaster(args.User, entity))
             return;
         // LuaM-end
 

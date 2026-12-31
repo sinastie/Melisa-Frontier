@@ -1,7 +1,7 @@
-using Content.Client._LuaM.Sections;
+using Content.Client._Technovoid.Sections;
 using Content.Client.Administration.Managers;
-using Content.Shared._LuaM.Lore;
-using Content.Shared._LuaM.Sections;
+using Content.Shared._Technovoid.Lore;
+using Content.Shared._Technovoid.Sections;
 
 namespace Content.Client.Lobby;
 

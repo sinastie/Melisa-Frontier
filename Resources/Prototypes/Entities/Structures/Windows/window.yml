@@ -8,7 +8,7 @@
     snap:
     - Window
   components:
-  - type: LuaMBreakableGlass # LuaM
+  - type: TechnovoidBreakableGlass # LuaM
   - type: RangedDamageSound # WOLFGATE - material bullet impacts
     soundGroups:
       Brute:
@@ -172,7 +172,7 @@
     snap:
     - Window
   components:
-  - type: LuaMBreakableGlass # LuaM
+  - type: TechnovoidBreakableGlass # LuaM
   - type: RangedDamageSound # WOLFGATE - material bullet impacts
     soundGroups:
       Brute:

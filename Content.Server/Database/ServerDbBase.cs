@@ -6,7 +6,7 @@ using System.Runtime.CompilerServices;
 using System.Text.Json;
 using System.Threading;
 using System.Threading.Tasks;
-using Content.Server._LuaM.Administration.RoleAccess; // LuaM
+using Content.Server._Technovoid.Administration.RoleAccess; // LuaM
 using Content.Server._Mono.Company;
 using Content.Server.Administration.Logs;
 using Content.Server.Administration.Managers;

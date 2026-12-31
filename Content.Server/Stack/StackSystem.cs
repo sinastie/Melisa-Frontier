@@ -1,4 +1,4 @@
-using Content.Shared._LuaM.Economy; // LuaM
+using Content.Shared._Technovoid.Economy; // LuaM
 using Content.Shared._LuaM.Stacks; // LuaM
 using Content.Shared.Popups;
 using Content.Shared.Stacks;

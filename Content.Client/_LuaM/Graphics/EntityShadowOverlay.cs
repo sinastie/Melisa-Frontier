@@ -4,7 +4,7 @@
  * See AGPLv3.txt for details.
  */
 using System.Numerics;
-using Content.Client._LuaM.Fluids.Liquid; // LuaM
+using Content.Client._Technovoid.Fluids.Liquid; // LuaM
 using Content.Shared.Buckle.Components;
 using Content.Shared.Light.Components;
 using Content.Shared.Light.EntitySystems;

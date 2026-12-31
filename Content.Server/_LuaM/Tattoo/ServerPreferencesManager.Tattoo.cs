@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using Content.Server._LuaM.Tattoo;
+using Content.Server._Technovoid.Tattoo;
 using Content.Shared.Preferences;
 using Robust.Shared.Network;
 using Robust.Shared.Player;

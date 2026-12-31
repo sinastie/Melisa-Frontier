@@ -1,5 +1,5 @@
 using System.Linq;
-using Content.Shared._LuaM.Tattoo; // LuaM
+using Content.Shared._Technovoid.Tattoo; // LuaM
 using Content.Shared.Humanoid.Markings;
 using Content.Shared.Humanoid.Prototypes;
 using Robust.Shared.Prototypes;

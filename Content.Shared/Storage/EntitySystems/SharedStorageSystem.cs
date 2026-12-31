@@ -1,7 +1,7 @@
 using System.Collections.Frozen;
 using System.Diagnostics.CodeAnalysis;
 using System.Linq;
-using Content.Shared._LuaM.Economy; // LuaM
+using Content.Shared._Technovoid.Economy; // LuaM
 using Content.Shared._LuaM.SafetyDepositBox; // LuaM
 using Content.Shared._WF.SafetyDepositBox.Components; // LuaM
 using Content.Shared.ActionBlocker;

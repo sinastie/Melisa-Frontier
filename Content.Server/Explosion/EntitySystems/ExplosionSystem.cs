@@ -51,7 +51,7 @@ namespace Content.Server.Explosion.EntitySystems;
 public sealed partial class ExplosionSystem : SharedExplosionSystem
 {
     [Dependency] private IRobustRandom _robustRandom = default!;
-    [Dependency] private Content.Server._LuaM.Breach.BreachSystem _breach = default!; // LuaM
+    [Dependency] private Content.Server._Technovoid.Breach.BreachSystem _breach = default!; // LuaM
     [Dependency] private ITileDefinitionManager _tileDefinitionManager = default!;
     [Dependency] private IPrototypeManager _prototypeManager = default!;
     [Dependency] private IConfigurationManager _cfg = default!;

@@ -102,6 +102,7 @@
       - id: Bloodpack
         amount: 1
       - id: Gauze
+      - id: Tourniquet # Technovoid
       - id: EmergencyMedipen #You never know what people are going to latejoin into
 
 - type: entity
@@ -115,6 +116,7 @@
       - id: Ointment
       - id: Bloodpack
       - id: Gauze
+      - id: Tourniquet # Technovoid
       - id: EmergencyMedipen #You never know what people are going to latejoin into
         amount: 3
 

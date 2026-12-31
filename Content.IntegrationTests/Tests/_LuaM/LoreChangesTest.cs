@@ -2,18 +2,18 @@
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
-using Content.Client._LuaM.Lore;
+using Content.Client._Technovoid.Lore;
 using Content.Client.UserInterface.Controls;
-using Content.Server._LuaM.Lore;
+using Content.Server._Technovoid.Lore;
 using Content.Server.Administration.Managers;
 using Content.Server.EUI;
-using Content.Shared._LuaM.Lore;
+using Content.Shared._Technovoid.Lore;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.ContentPack;
 using Robust.Shared.Serialization;
 using Robust.Shared.Utility;
-using ServerEui = Content.Server._LuaM.Lore.LoreChangesEui;
+using ServerEui = Content.Server._Technovoid.Lore.LoreChangesEui;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 

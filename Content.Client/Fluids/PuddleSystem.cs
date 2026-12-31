@@ -1,4 +1,4 @@
-using Content.Client._LuaM.Fluids.Liquid; // LuaM
+using Content.Client._Technovoid.Fluids.Liquid; // LuaM
 using Content.Client.IconSmoothing;
 using Content.Shared.Chemistry.Components;
 using Content.Shared.Fluids;

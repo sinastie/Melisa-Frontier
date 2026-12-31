@@ -36,6 +36,8 @@ public sealed class HealthAnalyzerScannedUserMessage : BoundUserInterfaceMessage
     // damage of every damaged body part
     public List<Content.Shared._LuaM.Medical.HealthAnalyzerPartDamage>? PartDamage;
 
+    public Dictionary<TargetBodyPart, Content.Shared._Technovoid.Medical.Limbs.LimbCareState>? PartCare;
+
     // reagents in the bloodstream and their amounts
     public Dictionary<string, Content.Shared.FixedPoint.FixedPoint2>? BloodChemicals;
     // LuaM-end

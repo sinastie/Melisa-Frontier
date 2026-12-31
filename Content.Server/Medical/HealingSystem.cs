@@ -1,5 +1,6 @@
 using Content.Server.Administration.Logs;
 using Content.Server._LuaM.Body; // LuaM
+using Content.Server._Technovoid.Medical.Limbs; // Technovoid
 using Content.Server.Body.Components;
 using Content.Server.Body.Systems;
 using Content.Server.Medical.Components;
@@ -38,6 +39,7 @@ public sealed partial class HealingSystem : EntitySystem
     [Dependency] private DamageableSystem _damageable = default!;
     [Dependency] private SharedTargetingSystem _targetingSystem = default!; // Shitmed Change
     [Dependency] private BloodstreamSystem _bloodstreamSystem = default!;
+    [Dependency] private LimbBleedingSystem _limbs = default!; // Technovoid
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private StackSystem _stacks = default!;
     [Dependency] private SharedInteractionSystem _interactionSystem = default!;
@@ -77,8 +79,12 @@ public sealed partial class HealingSystem : EntitySystem
             if (!TryComp<BloodstreamComponent>(entity.Owner, out var bloodstream))
                 return;
             var isBleeding = bloodstream.BleedAmount > 0;
-            _bloodstreamSystem.TryModifyBleedAmount(entity.Owner, healing.BloodlossModifier);
-            if (isBleeding != bloodstream.BleedAmount > 0)
+            // Technovoid-start
+            var dressed = _limbs.TryDress(args.Used.Value, args.User, entity.Owner);
+            if (!dressed)
+                _bloodstreamSystem.TryModifyBleedAmount(entity.Owner, healing.BloodlossModifier);
+            if (!dressed && isBleeding != bloodstream.BleedAmount > 0)
+            // Technovoid-end
             {
                 if (entity.Owner == args.User)
                     _popupSystem.PopupEntity(Loc.GetString("medical-item-stop-bleeding-self"), entity, args.User);
@@ -127,7 +133,8 @@ public sealed partial class HealingSystem : EntitySystem
         _audio.PlayPvs(healing.HealingEndSound, entity.Owner);
 
         // Logic to determine the whether or not to repeat the healing action
-        args.Repeat = HasDamage(entity.Comp, healing) && !dontRepeat || IsPartDamaged(args.User, entity); // Shitmed Change
+        args.Repeat = HasDamage(entity.Comp, healing) && !dontRepeat || IsPartDamaged(args.User, entity) // Shitmed Change
+            || !dontRepeat && _limbs.CanDress(args.Used.Value, args.User, entity.Owner); // Technovoid
         if (!args.Repeat && !dontRepeat)
             _popupSystem.PopupEntity(Loc.GetString("medical-item-finished-using", ("item", args.Used)), entity.Owner, args.User);
         args.Handled = true;
@@ -204,6 +211,7 @@ public sealed partial class HealingSystem : EntitySystem
         var anythingToDo =
             HasDamage(targetDamage, component) ||
             IsPartDamaged(user, target) || // Shitmed Change
+            _limbs.CanDress(uid, user, target) || // Technovoid
             component.ModifyBloodLevel > 0 // Special case if healing item can restore lost blood...
                 && TryComp<BloodstreamComponent>(target, out var bloodstream)
                 && _solutionContainerSystem.ResolveSolution(target, bloodstream.BloodSolutionName, ref bloodstream.BloodSolution, out var bloodSolution)

@@ -13,6 +13,7 @@ using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Network;
 using Robust.Shared.Network.Messages;
+using Content.Server._Technovoid.Mapping;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 

@@ -44,7 +44,7 @@ namespace Content.Server.Destructible
         [Dependency] public IPrototypeManager PrototypeManager = default!;
         [Dependency] public IAdminLogManager _adminLogger = default!;
         [Dependency] public SharedTransformSystem TransformSystem = default!;
-        [Dependency] private Content.Server._LuaM.Breach.BreachSystem _breach = default!; // LuaM
+        [Dependency] private Content.Server._Technovoid.Breach.BreachSystem _breach = default!; // LuaM
 
         // Mono
         private EntityQuery<DestructibleComponent> _destructibleQuery;

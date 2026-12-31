@@ -147,7 +147,7 @@ public sealed partial class GuidebookWindow : FancyWindow, ILinkClickHandler, IA
 
         SearchContainer.Visible = entry.FilterEnabled;
 
-        var text = entry.RuleEntry ? UserInterfaceManager.GetUIController<Content.Client._LuaM.RulesEditor.RulesTextUIController>().GetMarkup(entry.Id) : file.ReadToEnd(); // LuaM
+        var text = entry.RuleEntry ? UserInterfaceManager.GetUIController<Content.Client._Technovoid.RulesEditor.RulesTextUIController>().GetMarkup(entry.Id) : file.ReadToEnd(); // LuaM
         if (!_parsingMan.TryAddMarkup(EntryContainer, text)) // LuaM
         {
             // The guidebook will automatically display the in-guidebook error if it fails

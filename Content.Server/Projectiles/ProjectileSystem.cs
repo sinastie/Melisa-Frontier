@@ -5,7 +5,7 @@ using Content.Shared.Mobs.Components;
 using Content.Shared.Projectiles;
 using Content.Shared._Mono.ArmorPiercing; // LuaM
 using Content.Shared._Mono.SpaceArtillery; // LuaM
-using Content.Server._LuaM.Breach; // LuaM
+using Content.Server._Technovoid.Breach; // LuaM
 using Robust.Shared.Map;
 using Robust.Shared.Physics;
 using Robust.Shared.Physics.Components;
