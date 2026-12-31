@@ -15,9 +15,6 @@ public sealed partial class TechnovoidBeamPrototype : IPrototype
     public HashSet<ProtoId<LightMaskPrototype>> Replace = new();
 
     [DataField]
-    public float Reach = 110f;
-
-    [DataField]
     public float Stiffness = 55f;
 
     [DataField]
@@ -27,19 +24,19 @@ public sealed partial class TechnovoidBeamPrototype : IPrototype
     public float MaxTurn = 720f;
 
     [DataField]
-    public float SwayPerSpeed = 1.5f;
+    public float SwayPerSpeed = 0.4f;
 
     [DataField]
-    public float SwayLimit = 9f;
+    public float SwayLimit = 2f;
 
     [DataField]
     public float StepRate = 0.55f;
 
     [DataField]
-    public float StepRatePerSpeed = 0.2f;
+    public float StepRatePerSpeed = 0.1f;
 
     [DataField]
-    public float Tremor = 0.7f;
+    public float Tremor = 0.4f;
 
     [DataField]
     public float SendStep = 2f;

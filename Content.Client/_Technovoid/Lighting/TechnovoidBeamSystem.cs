@@ -44,6 +44,7 @@ public sealed partial class TechnovoidBeamSystem : EntitySystem
     public override void Initialize()
     {
         base.Initialize();
+        UpdatesAfter.Add(typeof(EyeSystem));
         SubscribeLocalEvent<TechnovoidGroundLightComponent, ComponentStartup>(OnStartup);
         SubscribeLocalEvent<TechnovoidGroundLightComponent, EntGotInsertedIntoContainerMessage>(OnInserted);
         SubscribeLocalEvent<TechnovoidGroundLightComponent, EntGotRemovedFromContainerMessage>(OnRemoved);
@@ -70,16 +71,15 @@ public sealed partial class TechnovoidBeamSystem : EntitySystem
                 continue;
             }
 
-            var body = _transform.GetWorldRotation(carrier.Holder);
-            var target = body;
+            var target = _transform.GetWorldRotation(carrier.Holder);
             if (_hands.IsHolding(carrier.Holder, carrier.Item) && GetAim(carrier.Holder) is { } aim)
             {
-                target = Limit(aim, body, beam.Reach);
+                target = aim;
                 if (carrier.Holder == _player.LocalEntity)
                     own = aim;
             }
 
-            motion.Update(beam, target, _transform.GetWorldPosition(carrier.Holder), frameTime);
+            motion.Update(beam, target, Transform(carrier.Holder).LocalPosition, frameTime);
             Turn(light, motion.Heading - _transform.GetWorldRotation(uid));
         }
 
@@ -172,12 +172,6 @@ public sealed partial class TechnovoidBeamSystem : EntitySystem
             _aim = offset.ToWorldAngle();
 
         return _aim;
-    }
-
-    private static Angle Limit(Angle aim, Angle body, float degrees)
-    {
-        var limit = MathHelper.DegreesToRadians(degrees);
-        return new Angle(body.Theta + Math.Clamp(Angle.ShortestDistance(body, aim).Theta, -limit, limit));
     }
 
     private void Send(TechnovoidBeamPrototype beam, Angle? own)
