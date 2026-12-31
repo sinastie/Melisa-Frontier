@@ -1,0 +1,178 @@
+- type: reagent
+  id: TechnovoidAntivirin
+  name: reagent-name-technovoid-antivirin
+  group: Medicine
+  desc: reagent-desc-technovoid-antivirin
+  physicalDesc: reagent-physical-desc-cloudy
+  flavor: medicine
+  color: "#7FA9C4"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.5
+      effects:
+      - !type:TechnovoidTreatDisease
+        kind: Virus
+
+- type: reagent
+  id: TechnovoidSpaceacillin
+  name: reagent-name-technovoid-spaceacillin
+  group: Medicine
+  desc: reagent-desc-technovoid-spaceacillin
+  physicalDesc: reagent-physical-desc-powdery
+  flavor: medicine
+  color: "#C9B26A"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.5
+      effects:
+      - !type:TechnovoidTreatDisease
+        kind: Bacteria
+
+- type: reagent
+  id: TechnovoidMycolysin
+  name: reagent-name-technovoid-mycolysin
+  group: Medicine
+  desc: reagent-desc-technovoid-mycolysin
+  physicalDesc: reagent-physical-desc-oily
+  flavor: medicine
+  color: "#A8743E"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.5
+      effects:
+      - !type:TechnovoidTreatDisease
+        kind: Fungus
+
+- type: reagent
+  id: TechnovoidStaticin
+  name: reagent-name-technovoid-staticin
+  group: Medicine
+  desc: reagent-desc-technovoid-staticin
+  physicalDesc: reagent-physical-desc-metallic
+  flavor: medicine
+  color: "#7C8794"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.5
+      effects:
+      - !type:TechnovoidTreatDisease
+        kind: Static
+
+- type: reagent
+  id: TechnovoidImmurin
+  name: reagent-name-technovoid-immurin
+  group: Medicine
+  desc: reagent-desc-technovoid-immurin
+  physicalDesc: reagent-physical-desc-milky
+  flavor: medicine
+  color: "#B9C9A2"
+  metabolisms:
+    Medicine:
+      metabolismRate: 0.5
+      effects:
+      - !type:TechnovoidBoostImmunity
+        seconds: 60
+
+- type: reagent
+  id: TechnovoidRustConverter
+  name: reagent-name-technovoid-rust-converter
+  group: Toxins
+  desc: reagent-desc-technovoid-rust-converter
+  physicalDesc: reagent-physical-desc-acrid
+  flavor: medicine
+  color: "#3E4A5C"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.5
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 1
+
+- type: reagent
+  id: TechnovoidInk
+  name: reagent-name-technovoid-ink
+  group: Toxins
+  desc: reagent-desc-technovoid-ink
+  physicalDesc: reagent-physical-desc-opaque
+  flavor: medicine
+  color: "#12161B"
+  metabolisms:
+    Poison:
+      metabolismRate: 0.5
+      effects:
+      - !type:HealthChange
+        damage:
+          types:
+            Poison: 0.5
+
+- type: reaction
+  id: TechnovoidAntivirin
+  reactants:
+    Ethanol:
+      amount: 1
+    Phosphorus:
+      amount: 1
+    Sugar:
+      amount: 1
+  products:
+    TechnovoidAntivirin: 3
+
+- type: reaction
+  id: TechnovoidSpaceacillin
+  reactants:
+    Cryptobiolin:
+      amount: 1
+    Epinephrine:
+      amount: 1
+  products:
+    TechnovoidSpaceacillin: 2
+
+- type: reaction
+  id: TechnovoidMycolysin
+  reactants:
+    Copper:
+      amount: 1
+    SulfuricAcid:
+      amount: 1
+    Water:
+      amount: 1
+  products:
+    TechnovoidMycolysin: 3
+
+- type: reaction
+  id: TechnovoidStaticin
+  reactants:
+    Lithium:
+      amount: 1
+    Aluminium:
+      amount: 1
+    Silicon:
+      amount: 1
+  products:
+    TechnovoidStaticin: 3
+
+- type: reaction
+  id: TechnovoidImmurin
+  reactants:
+    Inaprovaline:
+      amount: 1
+    Iron:
+      amount: 1
+    Phenol:
+      amount: 1
+  products:
+    TechnovoidImmurin: 3
+
+- type: reaction
+  id: TechnovoidRustConverter
+  reactants:
+    Phosphorus:
+      amount: 1
+    Phenol:
+      amount: 1
+    Water:
+      amount: 1
+  products:
+    TechnovoidRustConverter: 3

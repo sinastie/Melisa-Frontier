@@ -17,6 +17,7 @@
         Blunt: 0.9 # Mono
         Piercing: 0.9 # Mono
         Slash: 0.9 # Mono
+  - type: TechnovoidDiseaseGuard # Technovoid
   - type: StaticPrice
     vendPrice: 400
   - type: Tag # LuaM: ingredient of the chitinous hardsuit

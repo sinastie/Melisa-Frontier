@@ -1,3 +1,4 @@
+using Content.Shared._Technovoid.Diseases; // Technovoid
 using Content.Shared.Database;
 using Content.Shared.Fluids.Components;
 using Content.Shared.Interaction;
@@ -25,7 +26,7 @@ public abstract partial class SharedToolSystem
 
     private void OnToolTileAfterInteract(Entity<ToolTileCompatibleComponent> ent, ref AfterInteractEvent args)
     {
-        if (args.Handled || args.Target != null && !HasComp<PuddleComponent>(args.Target))
+        if (args.Handled || args.Target != null && !HasComp<PuddleComponent>(args.Target) && !HasComp<TechnovoidBlightComponent>(args.Target)) // Technovoid
             return;
 
         args.Handled = UseToolOnTile((ent, ent, null), args.User, args.ClickLocation);

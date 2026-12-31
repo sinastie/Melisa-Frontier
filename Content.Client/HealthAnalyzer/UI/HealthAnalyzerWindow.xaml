@@ -270,6 +270,10 @@
                     <RichTextLabel Name="DependencyLabel"
                                    MaxWidth="150"
                                    Visible="False"/>
+                    <!-- Technovoid -->
+                    <Label Name="DiseaseTextLabel" Text="{Loc 'technovoid-analyzer-disease'}" Visible="False"/>
+                    <RichTextLabel Name="DiseaseLabel" MaxWidth="150" Visible="False"/>
+                    <!-- Technovoid -->
                 </GridContainer>
                     </PanelContainer>
                 </PanelContainer>

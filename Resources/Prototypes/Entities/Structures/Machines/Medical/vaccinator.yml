@@ -15,6 +15,13 @@
       shader: unshaded
       map: ["enum.DiseaseMachineVisualLayers.IsOn"]
   - type: Appearance
+  - type: TechnovoidVaccinator # Technovoid
+  - type: GenericVisualizer # Technovoid
+    visuals: # Technovoid
+      enum.DiseaseMachineVisuals.Running: # Technovoid
+        enum.DiseaseMachineVisualLayers.IsRunning: # Technovoid
+          True: { state: running } # Technovoid
+          False: { state: icon } # Technovoid
   - type: DiseaseMachineVisuals
     idleState: icon
     runningState: running

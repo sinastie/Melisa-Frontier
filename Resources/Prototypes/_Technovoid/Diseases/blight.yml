@@ -1,0 +1,186 @@
+- type: entity
+  id: TechnovoidBlightBase
+  abstract: true
+  categories:
+  - HideSpawnMenu
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        hard: false
+        density: 7
+        shape: !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        layer:
+        - MidImpassable
+  - type: Clickable
+    bounds:
+      all: "-0.5,-0.5,0.5,0.5"
+  - type: InteractionOutline
+  - type: Reactive
+  - type: Sprite
+    drawdepth: HighFloorObjects
+    sprite: _Technovoid/Effects/blight.rsi
+    layers:
+    - state: blank
+  - type: TechnovoidBlight
+
+- type: entity
+  id: TechnovoidBlightWallBase
+  abstract: true
+  parent: TechnovoidBlightBase
+  components:
+  - type: WallMount
+    arc: 360
+  - type: Fixtures
+    fixtures:
+      fix1:
+        hard: false
+        density: 7
+        shape: !type:PhysShapeAabb
+          bounds: "-0.6,-0.6,0.6,0.6"
+        layer:
+        - MidImpassable
+  - type: Sprite
+    drawdepth: WallTops
+    sprite: _Technovoid/Effects/blight.rsi
+    layers:
+    - state: blank
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightRust
+  name: rust
+  description: Orange flakes over eaten metal.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainRust
+
+- type: entity
+  parent: TechnovoidBlightWallBase
+  id: TechnovoidBlightRustWall
+  name: rust
+  description: Orange flakes over eaten metal.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainRust
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightAcid
+  name: gnawer
+  description: A round sore in the floor. Its rim still hisses.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainAcid
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightMycelium
+  name: mycelium
+  description: Pale threads push up from under the plating.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainMycelium
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightGlass
+  name: glasscreep
+  description: Glassy facets have grown over the surface.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainGlass
+
+- type: entity
+  parent: TechnovoidBlightWallBase
+  id: TechnovoidBlightGlassWall
+  name: glasscreep
+  description: Glassy facets have grown over the surface.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainGlass
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightNoise
+  name: static
+  description: The surface jumps and tears like a bad picture.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainNoise
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightInk
+  name: ink vine
+  description: Thin black threads with dry scabs along them.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainInk
+
+- type: entity
+  parent: TechnovoidBlightWallBase
+  id: TechnovoidBlightInkWall
+  name: ink vine
+  description: Thin black threads with dry scabs along them.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainInk
+
+- type: entity
+  id: TechnovoidInkwell
+  name: inkwell
+  description: A squat clay pot, always full. Black threads crawl over its rim in every direction. Break it and they dry out.
+  categories:
+  - HideSpawnMenu
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Physics
+    bodyType: Static
+  - type: Fixtures
+    fixtures:
+      fix1:
+        density: 90
+        shape: !type:PhysShapeCircle
+          radius: 0.3
+        layer:
+        - BulletImpassable
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Sprite
+    drawdepth: Objects
+    sprite: _Technovoid/Effects/blight.rsi
+    state: inkwell
+  - type: SolutionContainerManager
+    solutions:
+      ink:
+        maxVol: 60
+        reagents:
+        - ReagentId: TechnovoidInk
+          Quantity: 60
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: Glass
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 60
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: GlassBreak
+      - !type:SpillBehavior
+        solution: ink
+      - !type:DoActsBehavior
+        acts:
+        - Destruction

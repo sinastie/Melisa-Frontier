@@ -230,6 +230,7 @@ public sealed class GuideHub : BoxContainer, IDocumentTag
         ["Cryogenics"] = "CryoPod",
         ["Cloning"] = "CloningPod",
         ["Letoferol"] = "SyringeLetoferol",
+        ["TechnovoidDiseases"] = "TechnovoidAmpouleStrainInk", // Technovoid
         ["MedicalBounties"] = "CrateMedical",
         ["ColossusCybernetics"] = "BasicCyberneticHeart",
         ["ColossusPrecursors"] = "PlayerBorgRedacted",

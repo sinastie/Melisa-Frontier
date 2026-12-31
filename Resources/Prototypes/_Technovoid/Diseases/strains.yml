@@ -1,0 +1,131 @@
+- type: technovoidStrain
+  id: TechnovoidStrainRust
+  key: rust
+  look: Rust
+  cap: 70
+  rate: 0.9
+  walls: true
+  weight: 3
+  tile: TechnovoidBlightRust
+  wallTile: TechnovoidBlightRustWall
+  ampoule: TechnovoidAmpouleStrainRust
+  tint: "#B56C38"
+  boost: Wet
+  weakensWalls: true
+  crackAge: 5
+  crackShare: 0.6
+  holeAge: 15
+  holeShare: 0.08
+  sickness:
+    TechnovoidDiseaseRustFever: 0.006
+  killers:
+    TechnovoidRustConverter: 0.3
+  tools:
+  - Welding
+
+- type: technovoidStrain
+  id: TechnovoidStrainAcid
+  key: acid
+  look: Acid
+  cap: 26
+  rate: 1.7
+  weight: 1.5
+  tile: TechnovoidBlightAcid
+  ampoule: TechnovoidAmpouleStrainAcid
+  tint: "#B5BD6A"
+  boost: Bare
+  crackAge: 1
+  crackShare: 1
+  holeAge: 9
+  holeShare: 0.3
+  killers:
+    Ammonia: 0.3
+    SoapReagent: 0.3
+  touch:
+    types:
+      Caustic: 1.5
+
+- type: technovoidStrain
+  id: TechnovoidStrainMycelium
+  key: mycelium
+  look: Mycelium
+  cap: 60
+  rate: 1
+  weight: 2
+  tile: TechnovoidBlightMycelium
+  ampoule: TechnovoidAmpouleStrainMycelium
+  tint: "#DED7C1"
+  boost: Warm
+  burns: true
+  crackAge: 9
+  crackShare: 0.18
+  sickness:
+    TechnovoidDiseaseBloom: 0.005
+    TechnovoidDiseaseSwarm: 0.004
+    TechnovoidDiseaseCocoon: 0.002
+    TechnovoidDiseaseRot: 0.0003
+  killers:
+    TechnovoidMycolysin: 0.3
+
+- type: technovoidStrain
+  id: TechnovoidStrainGlass
+  key: glass
+  look: Glass
+  cap: 55
+  rate: 0.8
+  walls: true
+  weight: 2
+  tile: TechnovoidBlightGlass
+  wallTile: TechnovoidBlightGlassWall
+  ampoule: TechnovoidAmpouleStrainGlass
+  tint: "#C2D3DA"
+  boost: Cold
+  weakensWalls: true
+  sickness:
+    TechnovoidDiseaseGlassSkin: 0.005
+  tools:
+  - Prying
+  - Welding
+
+- type: technovoidStrain
+  id: TechnovoidStrainNoise
+  key: noise
+  look: Noise
+  cap: 48
+  rate: 1.2
+  weight: 2
+  tile: TechnovoidBlightNoise
+  ampoule: TechnovoidAmpouleStrainNoise
+  tint: "#B1BABD"
+  boost: Power
+  blinks: true
+  sickness:
+    TechnovoidDiseaseJam: 0.006
+    TechnovoidDiseaseGauges: 0.004
+  killers:
+    TechnovoidStaticin: 0.3
+
+- type: technovoidStrain
+  id: TechnovoidStrainInk
+  key: ink
+  look: Ink
+  cap: 64
+  rate: 0.95
+  walls: true
+  weight: 1
+  tile: TechnovoidBlightInk
+  wallTile: TechnovoidBlightInkWall
+  source: TechnovoidInkwell
+  ampoule: TechnovoidAmpouleStrainInk
+  tint: "#28323B"
+  boost: Dark
+  burns: true
+  snares: true
+  crackAge: 22
+  crackShare: 0.1
+  sickness:
+    TechnovoidDiseaseInkBlight: 0.005
+    TechnovoidDiseaseGrasp: 0.002
+  killers:
+    PlantBGone: 0.3
+    TechnovoidMycolysin: 0.3

@@ -48,6 +48,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
     [Dependency] private SharedPopupSystem _popupSystem = default!;
     [Dependency] private HumanitySystem _humanity = default!; // LuaM
     [Dependency] private LimbBleedingSystem _limbs = default!; // Technovoid
+    [Dependency] private Content.Server._Technovoid.Diseases.DiseaseSystem _diseases = default!; // Technovoid
 
     public override void Initialize()
     {
@@ -330,6 +331,7 @@ public sealed partial class HealthAnalyzerSystem : EntitySystem
             message.PartDamage = GetPartDamage(target);
 
         message.PartCare = _limbs.GetCare(target);
+        message.Diseases = _diseases.GetReadout(target); // Technovoid
 
         // reagents in the bloodstream
         if (bloodstream != null

@@ -245,6 +245,12 @@
              Cellular: -4 # Frontier: -2<-4
             groups: # Frontier
                 Brute: 1 # Frontier
+        - !type:TechnovoidTreatDisease # Technovoid
+          conditions: # Technovoid
+          - !type:Temperature # Technovoid
+            max: 213.0 # Technovoid
+          kind: Cells # Technovoid
+          power: 0.04 # Technovoid
         - !type:GenericStatusEffect # Mono edit
           conditions:
           - !type:OrganType #

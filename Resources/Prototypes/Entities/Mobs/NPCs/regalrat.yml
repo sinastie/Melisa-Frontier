@@ -47,6 +47,8 @@
     thresholds:
       0: Alive
       200: Dead
+  - type: TechnovoidDiseaseBiter # Technovoid
+    disease: TechnovoidDiseaseRats # Technovoid
   - type: MeleeWeapon
     altDisarm: false
     soundHit:
@@ -260,6 +262,8 @@
       30: Dead
   - type: Stamina
     critThreshold: 60
+  - type: TechnovoidDiseaseBiter # Technovoid
+    disease: TechnovoidDiseaseRats # Technovoid
   - type: MeleeWeapon
     soundHit:
       path: /Audio/Weapons/bladeslice.ogg

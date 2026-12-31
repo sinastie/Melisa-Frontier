@@ -5,6 +5,8 @@
   description: A positronic brain in a metal body.
   components:
   - type: RpPanelOwner # LuaM
+  - type: TechnovoidDiseaseCarrier # Technovoid
+    machine: true # Technovoid
   - type: LanguageKnowledge # Einstein Engines - Languages
     speaks:
     - TauCetiBasic

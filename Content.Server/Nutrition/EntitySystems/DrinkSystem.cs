@@ -54,6 +54,7 @@ public sealed partial class DrinkSystem : SharedDrinkSystem
     [Dependency] private SharedSolutionContainerSystem _solutionContainer = default!;
     [Dependency] private StomachSystem _stomach = default!;
     [Dependency] private ForensicsSystem _forensics = default!;
+    [Dependency] private Content.Server._Technovoid.Diseases.DiseaseSystem _diseases = default!; // Technovoid
 
     public override void Initialize()
     {
@@ -338,6 +339,7 @@ public sealed partial class DrinkSystem : SharedDrinkSystem
         RaiseLocalEvent(args.Target.Value, ref speechEvent);
 
         _forensics.TransferDna(entity, args.Target.Value);
+        _diseases.Drink(args.Target.Value, entity); // Technovoid
 
         if (!forceDrink && solution.Volume > 0)
             args.Repeat = true;

@@ -226,6 +226,17 @@ namespace Content.Client.HealthAnalyzer.UI
             DependencyLabel.Visible = dependencies.Count > 0;
             if (dependencies.Count > 0)
                 DependencyLabel.SetMessage(ColoredText(string.Join(", ", dependencies), Color.FromHex("#ff9100"))); // wraps long names
+
+            // Technovoid-start
+            DiseaseTextLabel.Visible = msg.Diseases is { Count: > 0 };
+            DiseaseLabel.Visible = DiseaseTextLabel.Visible;
+            if (msg.Diseases is { Count: > 0 } diseases)
+            {
+                DiseaseLabel.SetMessage(ColoredText(string.Join(", ", diseases.Select(found => Loc.GetString("technovoid-analyzer-line",
+                    ("kind", Loc.GetString($"technovoid-kind-{found.Kind.ToString().ToLowerInvariant()}")),
+                    ("stage", Loc.GetString($"technovoid-stage-{found.Stage.ToString().ToLowerInvariant()}"))))), Color.FromHex("#ff9100")));
+            }
+            // Technovoid-end
             // LuaM-end
 
             // Alerts

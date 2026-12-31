@@ -84,6 +84,8 @@
   # - HotplateMachineCircuitboard # Frontier: dynamic # LuaM: thermobath disabled, hotplate restored
   - OperatingTableCircuitboard # Shitmed Change
   - OrganHarvesterMachineCircuitboard # :)
+  - DiagnoserMachineCircuitboard # Technovoid
+  - VaccinatorMachineCircuitboard # Technovoid
 
 # Shitmed
 - type: latheRecipePack

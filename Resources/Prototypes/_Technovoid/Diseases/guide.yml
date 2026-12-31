@@ -1,0 +1,5 @@
+- type: guideEntry
+  id: TechnovoidDiseases
+  name: guide-technovoid-diseases
+  text: "/ServerInfo/_Technovoid/Guidebook/Diseases.xml"
+  priority: 45

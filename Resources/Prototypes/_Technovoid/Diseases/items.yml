@@ -1,0 +1,57 @@
+- type: entity
+  parent: BaseItem
+  id: TechnovoidInfector
+  name: infector
+  description: A host tool. Pick an ampoule in the window, then click a person, a thing or a deck, even from a distance.
+  suffix: Admeme
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Medical/infector.rsi
+    state: icon
+  - type: Item
+    size: Small
+  - type: TechnovoidInfector
+  - type: ActivatableUI
+    key: enum.InfectorUiKey.Key
+  - type: UserInterface
+    interfaces:
+      enum.InfectorUiKey.Key:
+        type: InfectorBoundUserInterface
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseItem
+  id: TechnovoidIntimacyShield
+  name: foil packet
+  description: Protection for two. Tear it open in your hand and for the next forty minutes most intimate infections pass you by.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Medical/shield.rsi
+    state: icon
+  - type: Item
+    size: Tiny
+  - type: TechnovoidIntimacyShield
+  - type: TechnovoidWardrobePlace
+    shelf: adult
+
+- type: entity
+  id: TechnovoidDiseaseCloud
+  name: cloud
+  description: It hangs in the air and smells faintly of glass.
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    drawdepth: Effects
+    noRot: true
+    sprite: _Technovoid/Effects/disease_cloud.rsi
+    state: cloud
+  - type: TechnovoidDiseaseCloud
+  - type: TimedDespawn
+    lifetime: 6
+  - type: EmitSoundOnSpawn
+    sound:
+      path: /Audio/Effects/smoke.ogg
+      params:
+        volume: -6

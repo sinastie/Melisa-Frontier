@@ -280,6 +280,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         if (interaction.Erp)
             ApplyErp(user, target, interaction.MoanChance, feel, privateFilter);
 
+        SpreadDiseases(user, target, interaction); // Technovoid
         return true;
     }
 

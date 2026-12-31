@@ -1,0 +1,2124 @@
+- type: technovoidDisease
+  id: TechnovoidDiseaseFlu
+  key: flu
+  group: Common
+  kind: Virus
+  ways:
+  - Air
+  - Touch
+  - Things
+  strain: 1104
+  hide: 4
+  all: 25
+  weight: 10
+  ampoule: TechnovoidAmpouleFlu
+  tint: "#B9C2A6"
+  symptoms:
+  - !type:EmoteSymptom
+    emote: Sneeze
+    every: 45
+    spread: 3
+  - !type:EmoteSymptom
+    emote: Cough
+    from: Growth
+    every: 30
+    spread: 2.5
+    relief: Diphenhydramine
+  - !type:HeatSymptom
+    target: 311.6
+    pull: 0.06
+    from: Growth
+    to: Peak
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.35
+    from: Peak
+    to: Peak
+  - !type:VomitSymptom
+    from: Peak
+    to: Peak
+    every: 200
+  - !type:SpeedSymptom
+    speed: 0.92
+    from: Peak
+    to: Decline
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseFoodPoisoning
+  key: food
+  group: Common
+  kind: Bacteria
+  ways:
+  - Food
+  strain: 1201
+  hide: 1
+  all: 8
+  ampoule: TechnovoidAmpouleFoodPoisoning
+  tint: "#A89458"
+  symptoms:
+  - !type:VomitSymptom
+    from: Growth
+    to: Peak
+    every: 60
+  - !type:HarmSymptom
+    damage:
+      types:
+        Poison: 1
+    cap: 20
+    from: Growth
+    every: 30
+  - !type:SpeedSymptom
+    speed: 0.9
+    from: Peak
+    to: Peak
+  - !type:StatusSymptom
+    status: Slur
+    time: 8
+    from: Peak
+    to: Peak
+    every: 30
+  - !type:NeedSymptom
+    thirst: 8
+    from: Peak
+    every: 20
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseSepsis
+  key: sepsis
+  group: Common
+  kind: Bacteria
+  ways:
+  - Wound
+  strain: 1310
+  hide: 6
+  all: 60
+  hard: true
+  stay: true
+  ampoule: TechnovoidAmpouleSepsis
+  tint: "#B39C62"
+  symptoms:
+  - !type:HeatSymptom
+    target: 312.2
+    pull: 0.06
+    from: Growth
+    to: Decline
+  - !type:StatusSymptom
+    status: Jitter
+    time: 5
+    from: Growth
+    every: 50
+  - !type:HarmSymptom
+    damage:
+      types:
+        Poison: 1.2
+    cap: 45
+    from: Growth
+    every: 20
+  - !type:BleedSymptom
+    bleed: 0.4
+    from: Growth
+    every: 40
+  - !type:SpeedSymptom
+    speed: 0.85
+    from: Peak
+    to: Decline
+  - !type:FallSymptom
+    time: 3
+    from: Decline
+    every: 90
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseCells
+  key: cells
+  group: Common
+  kind: Cells
+  strain: 1402
+  hide: 10
+  all: 90
+  hard: true
+  stay: true
+  quiet: true
+  courses: 2
+  ampoule: TechnovoidAmpouleCells
+  tint: "#AD8290"
+  symptoms:
+  - !type:SpeedSymptom
+    speed: 0.93
+    from: Growth
+    to: Decline
+  - !type:HarmSymptom
+    damage:
+      types:
+        Cellular: 1
+    cap: 40
+    from: Peak
+    every: 40
+  - !type:StatusSymptom
+    status: Drowsy
+    time: 8
+    from: Peak
+    every: 90
+  - !type:FallSymptom
+    time: 2
+    from: Decline
+    every: 150
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseRats
+  key: rats
+  group: Common
+  kind: Virus
+  ways:
+  - Bite
+  - Air
+  strain: 1500
+  hide: 3
+  all: 30
+  rolls: 5
+  mutagen: UnstableMutagen
+  mutatesInto: TechnovoidDiseaseLively
+  ampoule: TechnovoidAmpouleRats
+  tint: "#8E5B44"
+  symptoms:
+  - !type:EmoteSymptom
+    emote: Cough
+    every: 30
+    spread: 2.5
+  - !type:EmoteSymptom
+    emote: Sneeze
+    every: 35
+    spread: 3
+  - !type:VomitSymptom
+    from: Growth
+    every: 110
+  - !type:HeatSymptom
+    target: 312
+    pull: 0.06
+    from: Growth
+    to: Peak
+  - !type:StatusSymptom
+    status: Jitter
+    time: 6
+    every: 45
+  - !type:StatusSymptom
+    status: Drowsy
+    time: 8
+    every: 70
+  - !type:StatusSymptom
+    status: Stutter
+    time: 20
+    every: 50
+  - !type:DropSymptom
+    from: Growth
+    every: 60
+  - !type:HarmSymptom
+    damage:
+      types:
+        Poison: 1
+    cap: 25
+    from: Growth
+    every: 35
+  - !type:SpeedSymptom
+    speed: 0.88
+    from: Growth
+    to: Peak
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.5
+    from: Growth
+  - !type:EmoteSymptom
+    emote: Yawn
+    every: 50
+    spread: 2
+  - !type:NeedSymptom
+    hunger: 10
+    from: Growth
+    every: 25
+  - !type:MutateSymptom
+    from: Growth
+    every: 420
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseGravitosis
+  key: gravitosis
+  group: Common
+  kind: Static
+  ways:
+  - Touch
+  strain: 1607
+  hide: 5
+  all: 20
+  weight: 3
+  ampoule: TechnovoidAmpouleGravitosis
+  tint: "#8497B8"
+  symptoms:
+  - !type:PullSymptom
+    pull: Shiver
+    speed: 2
+    range: 3
+    from: Onset
+    to: Onset
+    every: 18
+  - !type:PullSymptom
+    pull: Inward
+    speed: 3
+    range: 4
+    from: Growth
+    to: Growth
+    every: 16
+  - !type:PullSymptom
+    pull: Swirl
+    speed: 4
+    range: 4
+    from: Peak
+    to: Peak
+    every: 8
+  - !type:PullSymptom
+    pull: Outward
+    speed: 6
+    range: 5
+    from: Decline
+    to: Decline
+    every: 45
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseForge
+  key: forge
+  group: Fever
+  kind: Virus
+  ways:
+  - Air
+  - Touch
+  strain: 2101
+  hide: 3
+  all: 22
+  weight: 5
+  ampoule: TechnovoidAmpouleForge
+  tint: "#D07A3E"
+  symptoms:
+  - !type:HeatSymptom
+    target: 312.2
+    pull: 0.06
+    from: Onset
+    to: Growth
+  - !type:HeatSymptom
+    target: 314.6
+    pull: 0.09
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Heat
+    power: 0.6
+    from: Growth
+    relief: Leporazine
+  - !type:VisionSymptom
+    vision: Heat
+    power: 1
+    from: Peak
+    to: Peak
+    relief: Leporazine
+  - !type:EmoteSymptom
+    emote: Cough
+    every: 45
+    spread: 2.5
+  - !type:HarmSymptom
+    damage:
+      types:
+        Heat: 1.5
+    cap: 30
+    from: Peak
+    every: 25
+    relief: Leporazine
+  - !type:StatusSymptom
+    status: Slur
+    time: 10
+    from: Peak
+    to: Peak
+    every: 45
+    relief: Leporazine
+  - !type:NeedSymptom
+    thirst: 12
+    from: Growth
+    every: 20
+
+- type: technovoidDisease
+  id: TechnovoidDiseasePolar
+  key: polar
+  group: Fever
+  kind: Virus
+  ways:
+  - Air
+  strain: 2202
+  hide: 4
+  all: 22
+  weight: 5
+  ampoule: TechnovoidAmpoulePolar
+  tint: "#B4CBD4"
+  symptoms:
+  - !type:HeatSymptom
+    target: 307
+    pull: 0.06
+    from: Onset
+    to: Growth
+  - !type:HeatSymptom
+    target: 303
+    pull: 0.08
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Cold
+    power: 0.6
+    from: Growth
+    relief: Leporazine
+  - !type:VisionSymptom
+    vision: Cold
+    power: 1
+    from: Peak
+    to: Peak
+    relief: Leporazine
+  - !type:StatusSymptom
+    status: Jitter
+    time: 6
+    from: Growth
+    every: 35
+  - !type:StatusSymptom
+    status: Stutter
+    time: 20
+    from: Growth
+    every: 50
+  - !type:EmoteSymptom
+    emote: Sneeze
+    every: 45
+    spread: 3
+  - !type:DropSymptom
+    from: Peak
+    to: Peak
+    every: 55
+  - !type:HarmSymptom
+    damage:
+      types:
+        Cold: 1
+    cap: 20
+    from: Peak
+    every: 30
+    relief: Leporazine
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseRocking
+  key: rocking
+  group: Fever
+  kind: Bacteria
+  ways:
+  - Food
+  - Touch
+  strain: 2303
+  hide: 5
+  all: 30
+  weight: 4
+  ampoule: TechnovoidAmpouleRocking
+  tint: "#7FA9A2"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Sway
+    power: 0.4
+    from: Onset
+    to: Onset
+  - !type:VisionSymptom
+    vision: Sway
+    power: 0.8
+    from: Growth
+    to: Growth
+  - !type:VisionSymptom
+    vision: Sway
+    power: 1.2
+    from: Peak
+    to: Peak
+  - !type:StatusSymptom
+    status: Slur
+    time: 25
+    from: Growth
+    every: 120
+  - !type:VomitSymptom
+    from: Peak
+    to: Peak
+    every: 170
+  - !type:FallSymptom
+    time: 2
+    from: Peak
+    to: Peak
+    every: 160
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseLull
+  key: lull
+  group: Fever
+  kind: Virus
+  ways:
+  - Air
+  strain: 2404
+  hide: 6
+  all: 30
+  weight: 5
+  sleepHeals: true
+  ampoule: TechnovoidAmpouleLull
+  tint: "#9A97B4"
+  symptoms:
+  - !type:EmoteSymptom
+    emote: Yawn
+    every: 30
+    spread: 4
+  - !type:SpeedSymptom
+    speed: 0.85
+    from: Growth
+    to: Peak
+    relief: Synaptizine
+  - !type:StatusSymptom
+    status: Drowsy
+    time: 12
+    from: Growth
+    every: 55
+    relief: Synaptizine
+  - !type:SleepSymptom
+    time: 12
+    from: Peak
+    to: Peak
+    every: 150
+    relief: Synaptizine
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.5
+    from: Growth
+    relief: Synaptizine
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseRustFever
+  key: rustfever
+  group: Fever
+  kind: Bacteria
+  ways:
+  - Ship
+  - Wound
+  - Blood
+  strain: 2505
+  hide: 5
+  all: 35
+  ampoule: TechnovoidAmpouleRustFever
+  tint: "#A9602F"
+  symptoms:
+  - !type:HeatSymptom
+    target: 311.8
+    pull: 0.06
+    from: Growth
+    to: Peak
+  - !type:BleedSymptom
+    bleed: 0.6
+    blood: 1
+    floor: 0.7
+    from: Growth
+    to: Peak
+    every: 30
+  - !type:HarmSymptom
+    damage:
+      types:
+        Poison: 1
+    cap: 25
+    from: Growth
+    every: 35
+  - !type:SpeedSymptom
+    speed: 0.92
+    from: Peak
+    to: Peak
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseEther
+  key: ether
+  group: Vision
+  kind: Static
+  ways:
+  - Touch
+  - Things
+  strain: 3101
+  hide: 6
+  all: 30
+  weight: 3
+  ampoule: TechnovoidAmpouleEther
+  tint: "#97A3A8"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Radio
+    power: 0.5
+    from: Onset
+    relief: Haloperidol
+  - !type:VisionSymptom
+    vision: Radio
+    power: 1
+    from: Growth
+    to: Peak
+    relief: Haloperidol
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseGuest
+  key: guest
+  group: Vision
+  kind: Static
+  ways:
+  - Air
+  strain: 3202
+  hide: 8
+  all: 35
+  weight: 2
+  ampoule: TechnovoidAmpouleGuest
+  tint: "#5E666F"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Guest
+    power: 1
+    from: Growth
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.35
+    from: Growth
+  - !type:VisionSymptom
+    vision: Radio
+    power: 0.3
+    from: Peak
+    to: Peak
+    relief: Haloperidol
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseBloom
+  key: bloom
+  group: Vision
+  kind: Fungus
+  ways:
+  - Air
+  - Ship
+  strain: 3303
+  hide: 4
+  all: 20
+  weight: 4
+  ampoule: TechnovoidAmpouleBloom
+  tint: "#C7CF8E"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Bloom
+    power: 0.4
+    from: Onset
+  - !type:VisionSymptom
+    vision: Bloom
+    power: 0.75
+    from: Growth
+  - !type:VisionSymptom
+    vision: Bloom
+    power: 1
+    from: Peak
+    to: Peak
+  - !type:SpeedSymptom
+    speed: 0.88
+    from: Peak
+    to: Peak
+  - !type:EmoteSymptom
+    emote: Sneeze
+    every: 50
+    spread: 3
+  - !type:EmoteSymptom
+    emote: Sigh
+    from: Growth
+    every: 80
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseGauges
+  key: gauges
+  group: Vision
+  kind: Static
+  ways:
+  - Things
+  - Ship
+  strain: 3404
+  hide: 5
+  all: 25
+  weight: 3
+  ampoule: TechnovoidAmpouleGauges
+  tint: "#86B8AE"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Gauge
+    power: 0.5
+    from: Onset
+  - !type:VisionSymptom
+    vision: Gauge
+    power: 1
+    from: Growth
+    to: Peak
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseSwarm
+  key: swarm
+  group: Vision
+  kind: Fungus
+  ways:
+  - Touch
+  - Ship
+  strain: 3505
+  hide: 4
+  all: 20
+  weight: 3
+  ampoule: TechnovoidAmpouleSwarm
+  tint: "#2E2417"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Swarm
+    power: 0.2
+    from: Growth
+  - !type:VisionSymptom
+    vision: Swarm
+    power: 1
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-itch
+    every: 70
+    relief: Diphenhydramine
+  - !type:StatusSymptom
+    status: Jitter
+    time: 4
+    from: Peak
+    every: 60
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseJam
+  key: jam
+  group: Void
+  kind: Static
+  ways:
+  - Touch
+  - Ship
+  strain: 4101
+  hide: 5
+  all: 30
+  weight: 2
+  garbled: true
+  ampoule: TechnovoidAmpouleJam
+  tint: "#8F9BA1"
+  symptoms:
+  - !type:LampSymptom
+    range: 4
+    from: Growth
+    every: 14
+  - !type:SoundSymptom
+    sound:
+      path: /Audio/Effects/sparks4.ogg
+    from: Growth
+    every: 45
+  - !type:VisionSymptom
+    vision: Gauge
+    power: 0.3
+    from: Peak
+    to: Peak
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseInkBlight
+  key: inkblight
+  group: Void
+  kind: Fungus
+  ways:
+  - Ship
+  - Touch
+  - Blood
+  strain: 4202
+  hide: 6
+  all: 45
+  hard: true
+  stay: true
+  ampoule: TechnovoidAmpouleInkBlight
+  tint: "#2F3B45"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Ink
+    power: 0.35
+    from: Growth
+  - !type:VisionSymptom
+    vision: Ink
+    power: 0.75
+    from: Peak
+  - !type:EmoteSymptom
+    emote: Cough
+    from: Growth
+    every: 30
+  - !type:BlotSymptom
+    seed: 0.02
+    from: Peak
+    every: 70
+  - !type:HarmSymptom
+    damage:
+      types:
+        Asphyxiation: 2
+    cap: 35
+    from: Peak
+    every: 25
+  - !type:SpeedSymptom
+    speed: 0.88
+    from: Peak
+    to: Decline
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseEcho
+  key: echo
+  group: Void
+  kind: Static
+  ways:
+  - Air
+  strain: 4303
+  hide: 4
+  all: 20
+  weight: 3
+  byVoice: true
+  ampoule: TechnovoidAmpouleEcho
+  tint: "#86A5C6"
+  symptoms:
+  - !type:SpeechSymptom
+    speech: Echo
+    from: Onset
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseGlassSkin
+  key: glassskin
+  group: Void
+  kind: Static
+  ways:
+  - Ship
+  strain: 4404
+  hide: 6
+  all: 35
+  ampoule: TechnovoidAmpouleGlassSkin
+  tint: "#A5BBC4"
+  symptoms:
+  - !type:SoundSymptom
+    sound:
+      path: /Audio/Effects/glass_step.ogg
+    moving: true
+    from: Growth
+    every: 4
+  - !type:BrittleSymptom
+    modifiers:
+      coefficients:
+        Slash: 0.6
+        Piercing: 0.8
+        Blunt: 1.4
+    from: Peak
+  - !type:VisionSymptom
+    vision: Cold
+    power: 0.3
+    from: Growth
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseLively
+  key: lively
+  group: Void
+  kind: Virus
+  ways:
+  - Blood
+  strain: 4505
+  hide: 8
+  all: 60
+  beneficial: true
+  ampoule: TechnovoidAmpouleLively
+  tint: "#B0C878"
+  symptoms:
+  - !type:MendSymptom
+    damage:
+      groups:
+        Brute: -1
+        Burn: -1
+    from: Growth
+    to: Peak
+    every: 8
+  - !type:NeedSymptom
+    hunger: 9
+    from: Peak
+    every: 12
+  - !type:SpeedSymptom
+    speed: 1.05
+    from: Onset
+    to: Peak
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseBlush
+  key: blush
+  group: Charm
+  kind: Virus
+  ways:
+  - Touch
+  - Kiss
+  strain: 5101
+  hide: 4
+  all: 25
+  weight: 1.5
+  adult: true
+  ampoule: TechnovoidAmpouleBlush
+  tint: "#DB9C98"
+  symptoms:
+  - !type:WarmthSymptom
+    floor: 50
+    from: Growth
+    to: Peak
+    every: 6
+  - !type:VisionSymptom
+    vision: Blush
+    power: 0.6
+    from: Growth
+  - !type:EmoteSymptom
+    emote: Sigh
+    from: Growth
+    to: Peak
+    every: 60
+  - !type:HeatSymptom
+    target: 310.7
+    pull: 0.06
+    from: Growth
+    to: Peak
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseTender
+  key: tender
+  group: Charm
+  kind: Virus
+  ways:
+  - Touch
+  strain: 5202
+  hide: 5
+  all: 30
+  weight: 1.5
+  adult: true
+  ampoule: TechnovoidAmpouleTender
+  tint: "#EBC6AC"
+  symptoms:
+  - !type:KeenSymptom
+    from: Growth
+  - !type:LineSymptom
+    line: technovoid-line-tender
+    from: Onset
+    every: 110
+  - !type:StatusSymptom
+    status: Jitter
+    time: 3
+    from: Peak
+    to: Peak
+    every: 90
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseLanguor
+  key: languor
+  group: Charm
+  kind: Virus
+  ways:
+  - Kiss
+  - Intimacy
+  strain: 5303
+  hide: 6
+  all: 25
+  weight: 1
+  adult: true
+  sleepHeals: true
+  ampoule: TechnovoidAmpouleLanguor
+  tint: "#C99DAC"
+  symptoms:
+  - !type:SpeedSymptom
+    speed: 0.85
+    from: Growth
+    to: Peak
+  - !type:WarmthSymptom
+    floor: 25
+    from: Growth
+    to: Peak
+    every: 8
+  - !type:EmoteSymptom
+    emote: Yawn
+    every: 90
+  - !type:EmoteSymptom
+    emote: Sigh
+    from: Growth
+    every: 70
+  - !type:StatusSymptom
+    status: Drowsy
+    time: 6
+    from: Peak
+    to: Peak
+    every: 120
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseSighs
+  key: sighs
+  group: Charm
+  kind: Virus
+  ways:
+  - Kiss
+  strain: 5404
+  hide: 4
+  all: 20
+  weight: 1
+  adult: true
+  ampoule: TechnovoidAmpouleSighs
+  tint: "#C9A0C2"
+  symptoms:
+  - !type:SpeechSymptom
+    speech: Falter
+    from: Growth
+  - !type:EmoteSymptom
+    emote: Sigh
+    from: Growth
+    every: 60
+  - !type:WarmthSymptom
+    floor: 20
+    from: Peak
+    every: 8
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseTether
+  key: tether
+  group: Charm
+  kind: Static
+  ways:
+  - Intimacy
+  strain: 5505
+  hide: 3
+  all: 40
+  adult: true
+  bond: true
+  ampoule: TechnovoidAmpouleTether
+  tint: "#D6A2AC"
+  symptoms:
+  - !type:BondSymptom
+    every: 80
+  - !type:VisionSymptom
+    vision: Blush
+    power: 0.25
+    from: Growth
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseDreams
+  key: dreams
+  group: Charm
+  kind: Static
+  ways:
+  - Things
+  - Kiss
+  strain: 5606
+  hide: 6
+  all: 30
+  weight: 1
+  adult: true
+  ampoule: TechnovoidAmpouleDreams
+  tint: "#B9A9D0"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Dreams
+    power: 0.6
+    from: Onset
+  - !type:VisionSymptom
+    vision: Dreams
+    power: 1
+    from: Growth
+    to: Peak
+  - !type:VisionSymptom
+    vision: Blush
+    power: 0.35
+    from: Growth
+  - !type:WarmthSymptom
+    floor: 30
+    from: Peak
+    to: Peak
+    every: 10
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseBurning
+  key: burning
+  group: Intimate
+  kind: Bacteria
+  ways:
+  - Intimacy
+  strain: 6101
+  hide: 8
+  all: 40
+  weight: 0.6
+  adult: true
+  ampoule: TechnovoidAmpouleBurning
+  tint: "#DDB55A"
+  symptoms:
+  - !type:LineSymptom
+    line: technovoid-line-burn
+    every: 90
+  - !type:NeedSymptom
+    thirst: 14
+    from: Growth
+    every: 20
+  - !type:HeatSymptom
+    target: 311.3
+    pull: 0.06
+    from: Peak
+    to: Peak
+  - !type:SpeedSymptom
+    speed: 0.9
+    from: Peak
+    to: Peak
+  - !type:StatusSymptom
+    status: Jitter
+    time: 4
+    from: Growth
+    every: 70
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseLace
+  key: lace
+  group: Intimate
+  kind: Virus
+  ways:
+  - Intimacy
+  - Touch
+  strain: 6202
+  hide: 10
+  all: 60
+  weight: 0.6
+  stay: true
+  cycle: true
+  adult: true
+  courses: 2
+  ampoule: TechnovoidAmpouleLace
+  tint: "#E0A7A2"
+  symptoms:
+  - !type:LineSymptom
+    line: technovoid-line-itch
+    from: Growth
+    every: 80
+    relief: Diphenhydramine
+  - !type:StatusSymptom
+    status: Jitter
+    time: 3
+    from: Peak
+    to: Peak
+    every: 120
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseHush
+  key: hush
+  group: Intimate
+  kind: Bacteria
+  ways:
+  - Intimacy
+  strain: 6303
+  hide: 20
+  all: 90
+  weight: 0.6
+  stay: true
+  quiet: true
+  adult: true
+  ampoule: TechnovoidAmpouleHush
+  tint: "#D5DEDC"
+  symptoms:
+  - !type:SpeedSymptom
+    speed: 0.93
+    from: Peak
+    to: Decline
+  - !type:BrittleSymptom
+    modifiers:
+      coefficients:
+        Blunt: 1.15
+        Slash: 1.15
+        Piercing: 1.15
+    from: Peak
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseTingle
+  key: tingle
+  group: Intimate
+  kind: Fungus
+  ways:
+  - Intimacy
+  - Things
+  strain: 6404
+  hide: 5
+  all: 30
+  weight: 0.6
+  adult: true
+  ampoule: TechnovoidAmpouleTingle
+  tint: "#46331F"
+  symptoms:
+  - !type:LineSymptom
+    line: technovoid-line-itch
+    every: 55
+    relief: Diphenhydramine
+  - !type:DropSymptom
+    from: Growth
+    to: Peak
+    every: 80
+    relief: Diphenhydramine
+  - !type:StatusSymptom
+    status: Jitter
+    time: 4
+    from: Growth
+    to: Peak
+    every: 80
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseKissFever
+  key: kissfever
+  group: Intimate
+  kind: Virus
+  ways:
+  - Kiss
+  - Food
+  strain: 6505
+  hide: 6
+  all: 35
+  weight: 0.8
+  adult: true
+  sleepHeals: true
+  ampoule: TechnovoidAmpouleKissFever
+  tint: "#E2C3AC"
+  symptoms:
+  - !type:HeatSymptom
+    target: 311.4
+    pull: 0.06
+    from: Growth
+    to: Peak
+  - !type:SpeechSymptom
+    speech: Whisper
+    from: Peak
+    to: Peak
+  - !type:StatusSymptom
+    status: Drowsy
+    time: 8
+    from: Peak
+    to: Peak
+    every: 90
+  - !type:EmoteSymptom
+    emote: Yawn
+    from: Growth
+    every: 70
+  - !type:EmoteSymptom
+    emote: Cough
+    from: Growth
+    every: 70
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseGunemia
+  key: gunemia
+  group: Rare
+  kind: Virus
+  ways:
+  - Blood
+  - Air
+  strain: 7101
+  hide: 5
+  all: 25
+  ampoule: TechnovoidAmpouleGunemia
+  tint: "#C9A24B"
+  symptoms:
+  - !type:ShotSymptom
+    speed: 18
+    projectile: Bullet9x19mmPractice
+    from: Growth
+    every: 60
+  - !type:EmoteSymptom
+    emote: Cough
+    every: 40
+    spread: 2.5
+  - !type:HarmSymptom
+    damage:
+      types:
+        Piercing: 2
+    cap: 25
+    from: Peak
+    every: 60
+
+- type: technovoidDisease
+  id: TechnovoidDiseasePurr
+  key: purr
+  group: Rare
+  kind: Virus
+  ways:
+  - Air
+  - Touch
+  strain: 7202
+  hide: 4
+  all: 20
+  weight: 2
+  ampoule: TechnovoidAmpoulePurr
+  tint: "#D8CBDD"
+  symptoms:
+  - !type:GrantSymptom
+    components:
+    - type: OwOAccent
+    from: Growth
+  - !type:EmoteSymptom
+    emote: CatMeow
+    every: 40
+    spread: 2.5
+  - !type:EmoteSymptom
+    emote: CatHisses
+    from: Growth
+    every: 110
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseHonker
+  key: honker
+  group: Rare
+  kind: Virus
+  ways:
+  - Air
+  - Things
+  strain: 7303
+  hide: 4
+  all: 20
+  weight: 2
+  ampoule: TechnovoidAmpouleHonker
+  tint: "#E8C65A"
+  symptoms:
+  - !type:EmoteSymptom
+    emote: Honk
+    every: 35
+    spread: 3
+  - !type:StatusSymptom
+    status: Rainbow
+    time: 10
+    from: Peak
+    to: Peak
+    every: 120
+  - !type:FallSymptom
+    time: 1.5
+    from: Peak
+    to: Peak
+    every: 160
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseNightBlind
+  key: nightblind
+  group: Rare
+  kind: Virus
+  ways:
+  - Food
+  - Blood
+  strain: 7404
+  hide: 6
+  all: 30
+  weight: 1
+  ampoule: TechnovoidAmpouleNightBlind
+  tint: "#4A5872"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.5
+    from: Onset
+    to: Onset
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.8
+    from: Growth
+    to: Growth
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 1
+    from: Decline
+  - !type:GrantSymptom
+    components:
+    - type: PermanentBlindness
+    from: Peak
+    to: Peak
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseNumb
+  key: numb
+  group: Rare
+  kind: Bacteria
+  ways:
+  - Wound
+  - Touch
+  strain: 7505
+  hide: 5
+  all: 30
+  weight: 2
+  ampoule: TechnovoidAmpouleNumb
+  tint: "#AFC0C4"
+  symptoms:
+  - !type:GrantSymptom
+    components:
+    - type: PainNumbness
+    from: Growth
+  - !type:DropSymptom
+    from: Growth
+    every: 70
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseCottonEars
+  key: cottonears
+  group: Rare
+  kind: Bacteria
+  ways:
+  - Air
+  - Things
+  strain: 7606
+  hide: 5
+  all: 25
+  weight: 2
+  ampoule: TechnovoidAmpouleCottonEars
+  tint: "#D9D3C4"
+  symptoms:
+  - !type:GrantSymptom
+    components:
+    - type: Deaf
+      soundVolume: 0.15
+      partialSpeech: true
+    from: Growth
+    to: Peak
+  - !type:EmoteSymptom
+    emote: Sneeze
+    every: 60
+    spread: 2.5
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseLoner
+  key: loner
+  group: Rare
+  kind: Virus
+  ways:
+  - Touch
+  strain: 7707
+  hide: 5
+  all: 25
+  weight: 1
+  ampoule: TechnovoidAmpouleLoner
+  tint: "#9DB09A"
+  symptoms:
+  - !type:LineSymptom
+    line: technovoid-line-loner
+    every: 60
+  - !type:StatusSymptom
+    status: Jitter
+    time: 4
+    from: Peak
+    to: Peak
+    every: 70
+  - !type:EmoteSymptom
+    emote: Gasp
+    from: Peak
+    to: Peak
+    every: 90
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseGiggles
+  key: giggles
+  group: Rare
+  kind: Virus
+  ways:
+  - Air
+  strain: 7808
+  hide: 4
+  all: 20
+  weight: 2
+  ampoule: TechnovoidAmpouleGiggles
+  tint: "#EAD98A"
+  symptoms:
+  - !type:EmoteSymptom
+    emote: Laugh
+    every: 30
+    spread: 3
+  - !type:StatusSymptom
+    status: Rainbow
+    time: 15
+    from: Growth
+    every: 90
+  - !type:DropSymptom
+    from: Peak
+    to: Peak
+    every: 110
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseGreyness
+  key: greyness
+  group: Rare
+  kind: Static
+  ways:
+  - Air
+  - Things
+  strain: 7909
+  hide: 6
+  all: 30
+  weight: 2
+  ampoule: TechnovoidAmpouleGreyness
+  tint: "#A7ABAC"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Grey
+    power: 0.4
+    from: Onset
+    to: Onset
+  - !type:VisionSymptom
+    vision: Grey
+    power: 0.75
+    from: Growth
+    to: Growth
+  - !type:VisionSymptom
+    vision: Grey
+    power: 1
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Grey
+    power: 0.4
+    from: Decline
+  - !type:SpeedSymptom
+    speed: 0.95
+    from: Peak
+    to: Peak
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseBlinkSneeze
+  key: blinksneeze
+  group: Rare
+  kind: Static
+  ways:
+  - Air
+  - Touch
+  strain: 7110
+  hide: 5
+  all: 20
+  weight: 1
+  ampoule: TechnovoidAmpouleBlinkSneeze
+  tint: "#9FB4F0"
+  symptoms:
+  - !type:EmoteSymptom
+    emote: Sneeze
+    every: 45
+    spread: 3
+  - !type:JumpSymptom
+    range: 3
+    from: Growth
+    to: Growth
+    every: 70
+  - !type:JumpSymptom
+    range: 5
+    from: Peak
+    to: Peak
+    every: 40
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseNecrosis
+  key: necrosis
+  group: Rare
+  kind: Bacteria
+  ways:
+  - Wound
+  - Blood
+  strain: 7211
+  hide: 7
+  all: 60
+  hard: true
+  stay: true
+  ampoule: TechnovoidAmpouleNecrosis
+  tint: "#7C8458"
+  symptoms:
+  - !type:HarmSymptom
+    damage:
+      types:
+        Poison: 1
+        Cellular: 0.3
+    cap: 45
+    from: Growth
+    every: 30
+  - !type:BleedSymptom
+    bleed: 0.4
+    from: Peak
+    every: 60
+  - !type:SpeedSymptom
+    speed: 0.82
+    from: Peak
+    to: Decline
+  - !type:DropSymptom
+    from: Peak
+    every: 80
+
+- type: technovoidDisease
+  id: TechnovoidDiseasePneumonia
+  key: pneumonia
+  group: Rare
+  kind: Bacteria
+  ways:
+  - Air
+  strain: 7312
+  hide: 5
+  all: 35
+  weight: 2
+  ampoule: TechnovoidAmpoulePneumonia
+  tint: "#A9BCC4"
+  symptoms:
+  - !type:EmoteSymptom
+    emote: Cough
+    every: 25
+    spread: 2.5
+  - !type:HeatSymptom
+    target: 312
+    pull: 0.06
+    from: Growth
+    to: Peak
+  - !type:HarmSymptom
+    damage:
+      types:
+        Asphyxiation: 2
+    cap: 35
+    from: Growth
+    every: 20
+  - !type:EmoteSymptom
+    emote: Gasp
+    from: Peak
+    every: 70
+  - !type:SpeedSymptom
+    speed: 0.85
+    from: Peak
+    to: Decline
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseAnemia
+  key: anemia
+  group: Rare
+  kind: Virus
+  ways:
+  - Blood
+  - Food
+  strain: 7413
+  hide: 6
+  all: 40
+  weight: 1
+  ampoule: TechnovoidAmpouleAnemia
+  tint: "#F0D5CF"
+  symptoms:
+  - !type:BleedSymptom
+    blood: 2
+    floor: 0.65
+    from: Growth
+    to: Peak
+    every: 20
+  - !type:SpeedSymptom
+    speed: 0.9
+    from: Growth
+    to: Decline
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.4
+    from: Peak
+  - !type:FallSymptom
+    time: 2
+    from: Peak
+    to: Peak
+    every: 180
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseUlcers
+  key: ulcers
+  group: Rare
+  kind: Bacteria
+  ways:
+  - Touch
+  - Things
+  strain: 7514
+  hide: 5
+  all: 30
+  weight: 1
+  ampoule: TechnovoidAmpouleUlcers
+  tint: "#D9A08C"
+  symptoms:
+  - !type:HarmSymptom
+    damage:
+      types:
+        Caustic: 1
+        Slash: 0.5
+    cap: 30
+    from: Growth
+    every: 30
+  - !type:BleedSymptom
+    bleed: 0.3
+    from: Peak
+    to: Peak
+    every: 70
+  - !type:LineSymptom
+    line: technovoid-line-itch
+    every: 80
+    relief: Diphenhydramine
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseChameleon
+  key: chameleon
+  group: Rare
+  kind: Virus
+  ways:
+  - Air
+  - Touch
+  strain: 7615
+  hide: 4
+  all: 35
+  weight: 1
+  rolls: 4
+  ampoule: TechnovoidAmpouleChameleon
+  tint: "#B07AB8"
+  symptoms:
+  - !type:MutateSymptom
+    every: 240
+  - !type:EmoteSymptom
+    emote: Cough
+    every: 45
+    spread: 2.5
+  - !type:EmoteSymptom
+    emote: Sneeze
+    every: 50
+    spread: 3
+  - !type:StatusSymptom
+    status: Jitter
+    time: 5
+    from: Growth
+    every: 60
+  - !type:StatusSymptom
+    status: Drowsy
+    time: 8
+    from: Growth
+    every: 90
+  - !type:HeatSymptom
+    target: 311.6
+    pull: 0.06
+    from: Growth
+    to: Peak
+  - !type:VomitSymptom
+    from: Peak
+    to: Peak
+    every: 170
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseFidget
+  key: fidget
+  group: Rare
+  kind: Virus
+  ways:
+  - Air
+  strain: 7716
+  hide: 4
+  all: 20
+  weight: 2
+  ampoule: TechnovoidAmpouleFidget
+  tint: "#F0B768"
+  symptoms:
+  - !type:SpeedSymptom
+    speed: 1.12
+    from: Growth
+    to: Peak
+  - !type:StatusSymptom
+    status: Jitter
+    time: 8
+    from: Growth
+    every: 40
+  - !type:StatusSymptom
+    status: Stutter
+    time: 20
+    from: Growth
+    every: 45
+  - !type:NeedSymptom
+    hunger: 8
+    from: Growth
+    every: 20
+  - !type:FallSymptom
+    time: 1.5
+    from: Peak
+    to: Peak
+    every: 170
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseMigraine
+  key: migraine
+  group: Rare
+  kind: Virus
+  ways:
+  - Things
+  strain: 7817
+  hide: 5
+  all: 25
+  weight: 2
+  ampoule: TechnovoidAmpouleMigraine
+  tint: "#E6E2EA"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Flash
+    power: 0.4
+    from: Onset
+    to: Onset
+  - !type:VisionSymptom
+    vision: Flash
+    power: 0.7
+    from: Growth
+    to: Growth
+  - !type:VisionSymptom
+    vision: Flash
+    power: 1
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.4
+    from: Growth
+  - !type:VomitSymptom
+    from: Peak
+    to: Peak
+    every: 190
+  - !type:SpeedSymptom
+    speed: 0.93
+    from: Peak
+    to: Peak
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseCollapse
+  key: collapse
+  group: Doom
+  kind: Cells
+  strain: 8101
+  hide: 2
+  all: 40
+  hard: true
+  stay: true
+  courses: 3
+  ampoule: TechnovoidAmpouleCollapse
+  tint: "#C2566F"
+  symptoms:
+  - !type:HarmSymptom
+    damage:
+      types:
+        Cellular: 1.5
+    cap: 70
+    from: Onset
+    every: 12
+  - !type:SpeedSymptom
+    speed: 0.8
+    from: Growth
+    to: Decline
+  - !type:VomitSymptom
+    from: Growth
+    every: 70
+  - !type:FallSymptom
+    time: 3
+    from: Peak
+    every: 80
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseRot
+  key: rot
+  group: Doom
+  kind: Fungus
+  ways:
+  - Touch
+  - Ship
+  - Air
+  strain: 8202
+  hide: 3
+  all: 60
+  hard: true
+  stay: true
+  ampoule: TechnovoidAmpouleRot
+  tint: "#A3B06A"
+  symptoms:
+  - !type:CrumbleSymptom
+    range: 1.5
+    from: Growth
+    every: 35
+  - !type:CrumbleSymptom
+    range: 2.5
+    from: Peak
+    every: 20
+  - !type:HarmSymptom
+    damage:
+      types:
+        Poison: 1
+    cap: 45
+    from: Growth
+    every: 25
+  - !type:EmoteSymptom
+    emote: Cough
+    every: 40
+    spread: 2.5
+  - !type:SpeedSymptom
+    speed: 0.88
+    from: Peak
+    to: Decline
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseRatDoom
+  key: ratdoom
+  group: Doom
+  kind: Virus
+  ways:
+  - Bite
+  - Air
+  - Touch
+  strain: 8300
+  hide: 1
+  all: 45
+  chance: 1.3
+  rolls: 5
+  ampoule: TechnovoidAmpouleRatDoom
+  tint: "#A23C2E"
+  symptoms:
+  - !type:EmoteSymptom
+    emote: Cough
+    every: 18
+    spread: 3.5
+  - !type:EmoteSymptom
+    emote: Sneeze
+    every: 22
+    spread: 4
+  - !type:VomitSymptom
+    every: 60
+  - !type:HeatSymptom
+    target: 313
+    pull: 0.06
+    from: Onset
+    to: Decline
+  - !type:StatusSymptom
+    status: Jitter
+    time: 8
+    every: 30
+  - !type:BleedSymptom
+    bleed: 0.6
+    every: 40
+  - !type:HarmSymptom
+    damage:
+      types:
+        Poison: 1.5
+    cap: 45
+    from: Onset
+    every: 15
+  - !type:DropSymptom
+    every: 40
+  - !type:SpeedSymptom
+    speed: 0.8
+    from: Onset
+    to: Decline
+  - !type:FallSymptom
+    time: 2.5
+    every: 80
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.7
+    from: Onset
+  - !type:MutateSymptom
+    every: 300
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseGrasp
+  key: grasp
+  group: Dark
+  kind: Fungus
+  ways:
+  - Ship
+  - Touch
+  - Intimacy
+  strain: 9101
+  hide: 6
+  all: 40
+  weight: 0.3
+  adult: true
+  dark: true
+  ampoule: TechnovoidAmpouleGrasp
+  tint: "#7A4E63"
+  symptoms:
+  - !type:LineSymptom
+    line: technovoid-line-grasp
+    every: 80
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.6
+    from: Growth
+  - !type:VisionSymptom
+    vision: Ink
+    power: 0.3
+    from: Peak
+    to: Peak
+  - !type:EmbraceSymptom
+    scene: grasp
+    hold: 14
+    longest: 40
+    beat: 4
+    gain: 14
+    from: Growth
+    to: Peak
+    every: 260
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseCocoon
+  key: cocoon
+  group: Dark
+  kind: Fungus
+  ways:
+  - Ship
+  - Things
+  - Intimacy
+  strain: 9202
+  hide: 7
+  all: 45
+  weight: 0.3
+  adult: true
+  dark: true
+  ampoule: TechnovoidAmpouleCocoon
+  tint: "#E9E2DC"
+  symptoms:
+  - !type:LineSymptom
+    line: technovoid-line-cocoon
+    every: 90
+  - !type:SpeedSymptom
+    speed: 0.88
+    from: Growth
+    to: Peak
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Blush
+    power: 0.4
+    from: Peak
+    to: Peak
+  - !type:EmbraceSymptom
+    scene: cocoon
+    hold: 18
+    longest: 46
+    beat: 4
+    gain: 12
+    from: Growth
+    to: Peak
+    every: 300
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseHungerShade
+  key: hungershade
+  group: Dark
+  kind: Static
+  ways:
+  - Air
+  - Intimacy
+  strain: 9303
+  hide: 8
+  all: 45
+  weight: 0.3
+  adult: true
+  dark: true
+  ampoule: TechnovoidAmpouleHungerShade
+  tint: "#5B3550"
+  symptoms:
+  - !type:VisionSymptom
+    vision: Guest
+    power: 1
+    from: Growth
+  - !type:VisionSymptom
+    vision: Dusk
+    power: 0.7
+    from: Growth
+  - !type:LineSymptom
+    line: technovoid-line-shade
+    every: 90
+  - !type:HarmSymptom
+    damage:
+      types:
+        Cold: 1
+    cap: 25
+    from: Peak
+    every: 40
+  - !type:EmbraceSymptom
+    thirst: 10
+    scene: hungershade
+    hold: 14
+    longest: 40
+    beat: 4
+    gain: 14
+    from: Growth
+    to: Peak
+    every: 280
+
+- type: technovoidDisease
+  id: TechnovoidDiseasePuppeteer
+  key: puppeteer
+  group: Dark
+  kind: Virus
+  ways:
+  - Touch
+  - Kiss
+  - Intimacy
+  strain: 9404
+  hide: 6
+  all: 40
+  weight: 0.3
+  adult: true
+  dark: true
+  ampoule: TechnovoidAmpoulePuppeteer
+  tint: "#D9B7A6"
+  symptoms:
+  - !type:StatusSymptom
+    status: Jitter
+    time: 5
+    from: Growth
+    every: 60
+  - !type:DropSymptom
+    from: Growth
+    every: 100
+  - !type:LineSymptom
+    line: technovoid-line-puppet
+    every: 85
+  - !type:VisionSymptom
+    vision: Blush
+    power: 0.4
+    from: Growth
+  - !type:EmbraceSymptom
+    scene: puppeteer
+    hold: 14
+    longest: 40
+    beat: 4
+    gain: 14
+    from: Growth
+    to: Peak
+    every: 270
+
+- type: technovoidDisease
+  id: TechnovoidDiseaseOoze
+  key: ooze
+  group: Dark
+  kind: Bacteria
+  ways:
+  - Things
+  - Touch
+  - Intimacy
+  strain: 9505
+  hide: 5
+  all: 40
+  weight: 0.3
+  adult: true
+  dark: true
+  ampoule: TechnovoidAmpouleOoze
+  tint: "#8FD0BE"
+  symptoms:
+  - !type:EmoteSymptom
+    emote: Squish
+    from: Growth
+    every: 80
+  - !type:LineSymptom
+    line: technovoid-line-ooze
+    every: 80
+  - !type:SpeedSymptom
+    speed: 0.9
+    from: Growth
+    to: Peak
+  - !type:VisionSymptom
+    vision: Blush
+    power: 0.35
+    from: Growth
+  - !type:EmbraceSymptom
+    thirst: 6
+    scene: ooze
+    hold: 14
+    longest: 40
+    beat: 4
+    gain: 15
+    from: Growth
+    to: Peak
+    every: 250

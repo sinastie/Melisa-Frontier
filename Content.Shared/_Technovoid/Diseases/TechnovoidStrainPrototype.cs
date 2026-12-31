@@ -1,0 +1,114 @@
+using Content.Shared.Chemistry.Reagent;
+using Content.Shared.Damage;
+using Content.Shared.Tools;
+using Robust.Shared.Prototypes;
+using Robust.Shared.Serialization;
+
+namespace Content.Shared._Technovoid.Diseases;
+
+[Serializable, NetSerializable]
+public enum StrainLook : byte
+{
+    Rust,
+    Acid,
+    Mycelium,
+    Glass,
+    Noise,
+    Ink,
+}
+
+public enum StrainBoost : byte
+{
+    Wet,
+    Bare,
+    Warm,
+    Cold,
+    Dark,
+    Power,
+}
+
+[Prototype]
+public sealed partial class TechnovoidStrainPrototype : IPrototype
+{
+    [IdDataField]
+    public string ID { get; private set; } = default!;
+
+    [DataField(required: true)]
+    public string Key = string.Empty;
+
+    [DataField(required: true)]
+    public StrainLook Look;
+
+    [DataField]
+    public int Cap = 60;
+
+    [DataField]
+    public float Rate = 1f;
+
+    [DataField]
+    public bool Walls;
+
+    [DataField]
+    public float Weight = 1f;
+
+    [DataField(required: true)]
+    public EntProtoId Tile;
+
+    [DataField]
+    public EntProtoId? WallTile;
+
+    [DataField]
+    public EntProtoId? Source;
+
+    [DataField(required: true)]
+    public EntProtoId Ampoule;
+
+    [DataField]
+    public Color Tint = Color.White;
+
+    [DataField]
+    public StrainBoost Boost;
+
+    [DataField]
+    public Dictionary<ProtoId<TechnovoidDiseasePrototype>, float> Sickness = new();
+
+    [DataField]
+    public Dictionary<ProtoId<ReagentPrototype>, float> Killers = new();
+
+    [DataField]
+    public List<ProtoId<ToolQualityPrototype>> Tools = new();
+
+    [DataField]
+    public bool Burns;
+
+    [DataField]
+    public bool Snares;
+
+    [DataField]
+    public bool Blinks;
+
+    [DataField]
+    public bool WeakensWalls;
+
+    [DataField]
+    public float CrackAge;
+
+    [DataField]
+    public float CrackShare;
+
+    [DataField]
+    public float HoleAge;
+
+    [DataField]
+    public float HoleShare;
+
+    [DataField]
+    public DamageSpecifier? Touch;
+
+    public string LocalizedName => Loc.GetString($"technovoid-strain-{Key}-name");
+
+    public string Line(string part)
+    {
+        return Loc.GetString($"technovoid-strain-{Key}-{part}");
+    }
+}

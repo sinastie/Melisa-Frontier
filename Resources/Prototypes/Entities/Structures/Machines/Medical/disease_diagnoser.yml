@@ -15,6 +15,13 @@
       shader: unshaded
       map: ["enum.DiseaseMachineVisualLayers.IsOn"]
   - type: Appearance
+  - type: TechnovoidDiagnoser # Technovoid
+  - type: GenericVisualizer # Technovoid
+    visuals: # Technovoid
+      enum.DiseaseMachineVisuals.Running: # Technovoid
+        enum.DiseaseMachineVisualLayers.IsRunning: # Technovoid
+          True: { state: running } # Technovoid
+          False: { state: icon } # Technovoid
   - type: Machine
     board: DiagnoserMachineCircuitboard
 

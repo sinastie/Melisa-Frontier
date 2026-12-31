@@ -1,0 +1,725 @@
+- type: entity
+  parent: BaseItem
+  id: TechnovoidAmpouleBase
+  abstract: true
+  name: ampoule
+  description: A sealed glass ampoule.
+  components:
+  - type: Item
+    size: Tiny
+  - type: Sprite
+    sprite: _Technovoid/Objects/Medical/ampoules.rsi
+    scale: 0.5, 0.5
+  - type: TechnovoidAmpoule
+  - type: StaticPrice
+    price: 0
+  - type: GuideHelp
+    guides:
+    - TechnovoidDiseases
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleFlu
+  name: "ampoule: space flu"
+  description: Cloudy, like chalk in water.
+  components:
+  - type: Sprite
+    state: flu
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseFlu
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleFoodPoisoning
+  name: "ampoule: food poisoning"
+  description: Brown, flakes drift from wall to wall.
+  components:
+  - type: Sprite
+    state: food
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseFoodPoisoning
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleSepsis
+  name: "ampoule: sepsis"
+  description: "Split in layers: dark below, murky above."
+  components:
+  - type: Sprite
+    state: sepsis
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseSepsis
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleCells
+  name: "ampoule: cell failure"
+  description: A jelly with bubbles frozen inside.
+  components:
+  - type: Sprite
+    state: cells
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseCells
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleRats
+  name: "ampoule: rat plague"
+  description: Two liquids swirl and never mix.
+  components:
+  - type: Sprite
+    state: rats
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseRats
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleGravitosis
+  name: "ampoule: gravitosis"
+  description: Hangs in beads and never touches the bottom.
+  components:
+  - type: Sprite
+    state: gravitosis
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseGravitosis
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleForge
+  name: "ampoule: forge fever"
+  description: Boils with no fire.
+  components:
+  - type: Sprite
+    state: forge
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseForge
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpoulePolar
+  name: "ampoule: polar fever"
+  description: Half frozen, frost grows from the bottom.
+  components:
+  - type: Sprite
+    state: polar
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseasePolar
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleRocking
+  name: "ampoule: rocking"
+  description: Sways by itself, even on a table.
+  components:
+  - type: Sprite
+    state: rocking
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseRocking
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleLull
+  name: "ampoule: lull"
+  description: Milky, barely crawls.
+  components:
+  - type: Sprite
+    state: lull
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseLull
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleRustFever
+  name: "ampoule: rust fever"
+  description: Ruddy, with scales of rust.
+  components:
+  - type: Sprite
+    state: rustfever
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseRustFever
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleEther
+  name: "ampoule: quiet air"
+  description: Ripples spread as if a speaker hums nearby.
+  components:
+  - type: Sprite
+    state: ether
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseEther
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleGuest
+  name: "ampoule: the guest"
+  description: Clear, dark smoke wanders inside.
+  components:
+  - type: Sprite
+    state: guest
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseGuest
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleBloom
+  name: "ampoule: blooming"
+  description: Green, full of pollen.
+  components:
+  - type: Sprite
+    state: bloom
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseBloom
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleGauges
+  name: "ampoule: crooked gauges"
+  description: Tears into stripes and gathers again.
+  components:
+  - type: Sprite
+    state: gauges
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseGauges
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleSwarm
+  name: "ampoule: the swarm"
+  description: Amber, the specks run on their own.
+  components:
+  - type: Sprite
+    state: swarm
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseSwarm
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleJam
+  name: "ampoule: jammer"
+  description: Grey ripple, like a screen with no signal.
+  components:
+  - type: Sprite
+    state: jam
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseJam
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleInkBlight
+  name: "ampoule: ink blight"
+  description: Thick, clings to the glass and never runs.
+  components:
+  - type: Sprite
+    state: inkblight
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseInkBlight
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleEcho
+  name: "ampoule: echo"
+  description: Rings spread out and return.
+  components:
+  - type: Sprite
+    state: echo
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseEcho
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleGlassSkin
+  name: "ampoule: glass skin"
+  description: Half frozen into facets.
+  components:
+  - type: Sprite
+    state: glassskin
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseGlassSkin
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleLively
+  name: "ampoule: lively"
+  description: Fresh green, tiny bubbles.
+  components:
+  - type: Sprite
+    state: lively
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseLively
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleBlush
+  name: "ampoule: flush"
+  description: Warm, a pink haze.
+  components:
+  - type: Sprite
+    state: blush
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseBlush
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleTender
+  name: "ampoule: tender skin"
+  description: Thin, like a tincture.
+  components:
+  - type: Sprite
+    state: tender
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseTender
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleLanguor
+  name: "ampoule: languor"
+  description: A soft jelly, settles slowly.
+  components:
+  - type: Sprite
+    state: languor
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseLanguor
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleSighs
+  name: "ampoule: little voice"
+  description: Trembles in answer to a voice.
+  components:
+  - type: Sprite
+    state: sighs
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseSighs
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleTether
+  name: "ampoule: tether"
+  description: Two streams wind around each other.
+  components:
+  - type: Sprite
+    state: tether
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseTether
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleDreams
+  name: "ampoule: sweet dreams"
+  description: A lilac haze in clear liquid.
+  components:
+  - type: Sprite
+    state: dreams
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseDreams
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleBurning
+  name: "ampoule: scorch"
+  description: Acrid yellow, bubbles along the glass.
+  components:
+  - type: Sprite
+    state: burning
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseBurning
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleLace
+  name: "ampoule: lacework"
+  description: Threads weave into a pattern.
+  components:
+  - type: Sprite
+    state: lace
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseLace
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleHush
+  name: "ampoule: hush"
+  description: Almost water. That is the danger.
+  components:
+  - type: Sprite
+    state: hush
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseHush
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleTingle
+  name: "ampoule: tingle"
+  description: Cloudy, specks rise from the bottom.
+  components:
+  - type: Sprite
+    state: tingle
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseTingle
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleKissFever
+  name: "ampoule: kissing fever"
+  description: Two layers with a breathing border.
+  components:
+  - type: Sprite
+    state: kissfever
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseKissFever
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleGunemia
+  name: "ampoule: gunemia"
+  description: Cloudy, tiny casings lie on the bottom.
+  components:
+  - type: Sprite
+    state: gunemia
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseGunemia
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpoulePurr
+  name: "ampoule: purr"
+  description: Milky, seems to purr under your fingers.
+  components:
+  - type: Sprite
+    state: purr
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseasePurr
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleHonker
+  name: "ampoule: honker"
+  description: Coloured balls jostle inside.
+  components:
+  - type: Sprite
+    state: honker
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseHonker
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleNightBlind
+  name: "ampoule: night blindness"
+  description: Dark, light does not pass through.
+  components:
+  - type: Sprite
+    state: nightblind
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseNightBlind
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleNumb
+  name: "ampoule: numbness"
+  description: A jelly that swallows your finger.
+  components:
+  - type: Sprite
+    state: numb
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseNumb
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleCottonEars
+  name: "ampoule: cotton ears"
+  description: Cloudy, like wet cotton.
+  components:
+  - type: Sprite
+    state: cottonears
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseCottonEars
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleLoner
+  name: "ampoule: loner"
+  description: The beads keep apart.
+  components:
+  - type: Sprite
+    state: loner
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseLoner
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleGiggles
+  name: "ampoule: giggles"
+  description: Sparkles and pops with bubbles.
+  components:
+  - type: Sprite
+    state: giggles
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseGiggles
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleGreyness
+  name: "ampoule: greyness"
+  description: Grey, and everything near it looks grey.
+  components:
+  - type: Sprite
+    state: greyness
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseGreyness
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleBlinkSneeze
+  name: "ampoule: bluespace sneeze"
+  description: The smoke is there, then it is not.
+  components:
+  - type: Sprite
+    state: blinksneeze
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseBlinkSneeze
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleNecrosis
+  name: "ampoule: necrosis"
+  description: A dark sediment under cloudy green.
+  components:
+  - type: Sprite
+    state: necrosis
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseNecrosis
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpoulePneumonia
+  name: "ampoule: pneumonia"
+  description: A heavy haze, bubbles get stuck.
+  components:
+  - type: Sprite
+    state: pneumonia
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseasePneumonia
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleAnemia
+  name: "ampoule: anemia"
+  description: Pale, almost colourless.
+  components:
+  - type: Sprite
+    state: anemia
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseAnemia
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleUlcers
+  name: "ampoule: ulcers"
+  description: Reddish, the flakes never settle.
+  components:
+  - type: Sprite
+    state: ulcers
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseUlcers
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleChameleon
+  name: "ampoule: chameleon"
+  description: Changes colour as you watch.
+  components:
+  - type: Sprite
+    state: chameleon
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseChameleon
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleFidget
+  name: "ampoule: fidget"
+  description: Splashes even when left alone.
+  components:
+  - type: Sprite
+    state: fidget
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseFidget
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleMigraine
+  name: "ampoule: migraine"
+  description: Sharp glitter that hurts to look at.
+  components:
+  - type: Sprite
+    state: migraine
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseMigraine
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleCollapse
+  name: "ampoule: rapid collapse"
+  description: A crimson jelly that keeps growing.
+  components:
+  - type: Sprite
+    state: collapse
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseCollapse
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleRot
+  name: "ampoule: the rot"
+  description: Rotten threads stir against the light.
+  components:
+  - type: Sprite
+    state: rot
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseRot
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleRatDoom
+  name: "ampoule: rat doom"
+  description: Two liquids fight, the glass shivers.
+  components:
+  - type: Sprite
+    state: ratdoom
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseRatDoom
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleGrasp
+  name: "ampoule: the grasp"
+  description: Dark threads reach for your fingers through the glass.
+  components:
+  - type: Sprite
+    state: grasp
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseGrasp
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleCocoon
+  name: "ampoule: cocoon"
+  description: Whitish, silk threads settle in layers.
+  components:
+  - type: Sprite
+    state: cocoon
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseCocoon
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleHungerShade
+  name: "ampoule: the hungry shade"
+  description: Black smoke that looks back.
+  components:
+  - type: Sprite
+    state: hungershade
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseHungerShade
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpoulePuppeteer
+  name: "ampoule: puppeteer"
+  description: Red threads pulled tight, as if someone holds them.
+  components:
+  - type: Sprite
+    state: puppeteer
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseasePuppeteer
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleOoze
+  name: "ampoule: living ooze"
+  description: Warm ooze that climbs the glass.
+  components:
+  - type: Sprite
+    state: ooze
+  - type: TechnovoidAmpoule
+    disease: TechnovoidDiseaseOoze
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainRust
+  name: "strain ampoule: rust"
+  description: Orange flakes sink and never reach the bottom.
+  components:
+  - type: Sprite
+    state: rust
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainRust
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainAcid
+  name: "strain ampoule: gnawer"
+  description: Olive liquid that eats bubbles into its own surface.
+  components:
+  - type: Sprite
+    state: acid
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainAcid
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainMycelium
+  name: "strain ampoule: mycelium"
+  description: Pale threads reach for the glass.
+  components:
+  - type: Sprite
+    state: mycelium
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainMycelium
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainGlass
+  name: "strain ampoule: glasscreep"
+  description: Facets grow from the bottom while you look.
+  components:
+  - type: Sprite
+    state: glass
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainGlass
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainNoise
+  name: "strain ampoule: static"
+  description: Lines tear across it. Looking too long hurts.
+  components:
+  - type: Sprite
+    state: noise
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainNoise
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainInk
+  name: "strain ampoule: ink vine"
+  description: Black and thick, it climbs the glass on its own.
+  components:
+  - type: Sprite
+    state: ink
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainInk
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleOwn
+  categories:
+  - HideSpawnMenu
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Medical/ampoules.rsi
+    layers:
+    - state: cloudy-one
+    - state: cloudy-two
+    - state: cloudy-glass
+  - type: TechnovoidAmpouleLook

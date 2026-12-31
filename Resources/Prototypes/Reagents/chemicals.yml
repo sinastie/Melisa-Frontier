@@ -48,6 +48,9 @@
             Poison: -1
       - !type:ChemCleanBloodstream
         cleanseRate: 3
+      - !type:TechnovoidTreatDisease # Technovoid
+        kind: Bacteria # Technovoid
+        only: TechnovoidDiseaseFoodPoisoning # Technovoid
 
 - type: reagent
   id: Ash

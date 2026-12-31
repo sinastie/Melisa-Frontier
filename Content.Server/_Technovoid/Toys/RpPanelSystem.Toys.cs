@@ -93,6 +93,7 @@ public sealed partial class RpPanelSystem
 
         RunInteraction(user, target, panel, interaction.Sound, Dress(message, (user, panel), self, feel), style.Private);
         ApplyErp(user, target, interaction.MoanChance, feel, style.Private ? Filter.Entities(user, target) : null);
+        SpreadDiseases(user, target, interaction);
         return true;
     }
 

@@ -254,6 +254,7 @@
   - type: SurgeryTarget # Shitmed Change
   - type: ExaminableCharacter # WWDP
   - type: RpPanelOwner # LuaM
+  - type: TechnovoidDiseaseCarrier # Technovoid
   # Mono
   - type: ShipNpcTarget # Commented by LuaM
     needGrid: NoGrid

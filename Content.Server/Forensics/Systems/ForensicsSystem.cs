@@ -252,6 +252,8 @@ namespace Content.Server.Forensics
             if (args.Handled || args.Cancelled || args.Args.Target == null)
                 return;
 
+            RemComp<Content.Server._Technovoid.Diseases.TechnovoidDiseaseSmearComponent>(args.Args.Target.Value); // Technovoid
+
             if (!TryComp<ForensicsComponent>(args.Target, out var targetComp))
                 return;
 
