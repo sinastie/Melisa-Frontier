@@ -379,6 +379,7 @@
           True: { state: lit-icon }
           False: { state: icon }
   - type: ToggleableVisuals
+    spriteLayer: null
     inhandVisuals:
       left:
       - state: lit-inhand-left
@@ -453,6 +454,22 @@
     actions:
     - TechnovoidToyBullwhip
     shiver: 0.4
+  - type: MeleeWeapon
+    range: 3
+    attackRate: 1
+    angle: 20
+    animation: TechnovoidWhipLashBlack
+    wideAnimation: TechnovoidWhipLashBlack
+    damage:
+      types:
+        Blunt: 1
+    soundSwing:
+      path: /Audio/Effects/snap.ogg
+      params:
+        volume: 4
+        variation: 0.1
+    soundHit:
+      collection: LuaMSpankHard
   - type: UseDelay
     delay: 1
   - type: EmitSoundOnUse
@@ -483,6 +500,9 @@
   - type: Sprite
     sprite: _Technovoid/Objects/Toys/bullwhip_brown.rsi
     state: icon
+  - type: MeleeWeapon
+    animation: TechnovoidWhipLashBrown
+    wideAnimation: TechnovoidWhipLashBrown
 
 - type: entity
   parent: TechnovoidBullwhipBase
@@ -493,6 +513,9 @@
   - type: Sprite
     sprite: _Technovoid/Objects/Toys/bullwhip_red.rsi
     state: icon
+  - type: MeleeWeapon
+    animation: TechnovoidWhipLashRed
+    wideAnimation: TechnovoidWhipLashRed
 
 - type: entity
   parent: TechnovoidToyBase

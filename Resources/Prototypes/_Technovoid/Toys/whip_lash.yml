@@ -1,0 +1,43 @@
+- type: entity
+  id: TechnovoidWhipLashBase
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+  - type: WeaponArcVisuals
+    fadeOut: false
+  - type: TimedDespawn
+    lifetime: 0.5
+  - type: Tag
+    tags:
+    - HideContextMenu
+
+- type: entity
+  parent: TechnovoidWhipLashBase
+  id: TechnovoidWhipLashBlack
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TechnovoidWhipLashVisuals
+    edge: "#141316"
+    body: "#4C4757"
+    shine: "#73748A"
+
+- type: entity
+  parent: TechnovoidWhipLashBase
+  id: TechnovoidWhipLashBrown
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TechnovoidWhipLashVisuals
+    edge: "#20140F"
+    body: "#894F33"
+    shine: "#C48459"
+
+- type: entity
+  parent: TechnovoidWhipLashBase
+  id: TechnovoidWhipLashRed
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: TechnovoidWhipLashVisuals
+    edge: "#260D10"
+    body: "#A92B3A"
+    shine: "#D24A5C"

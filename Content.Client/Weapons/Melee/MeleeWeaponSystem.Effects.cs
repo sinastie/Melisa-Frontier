@@ -44,6 +44,8 @@ public sealed partial class MeleeWeaponSystem
             return;
         }
 
+        arcComponent.User = user; // Technovoid
+
 // LuaM-start:
         var length = 1f;
         var offset = 1f;

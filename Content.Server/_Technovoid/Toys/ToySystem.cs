@@ -18,6 +18,7 @@ using Content.Shared.Item.ItemToggle;
 using Content.Shared.Jittering;
 using Content.Shared.Players.RateLimiting;
 using Content.Shared.Verbs;
+using Content.Shared.Weapons.Melee;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Containers;
 using Robust.Shared.Physics.Systems;
@@ -42,6 +43,7 @@ public sealed partial class ToySystem : SharedToySystem
     [Dependency] private SharedHandsSystem _hands = default!;
     [Dependency] private SharedInteractionSystem _interaction = default!;
     [Dependency] private SharedJitteringSystem _jitter = default!;
+    [Dependency] private SharedMeleeWeaponSystem _melee = default!;
     [Dependency] private SharedPhysicsSystem _physics = default!;
     [Dependency] private SharedPlayerRateLimitManager _rateLimit = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
@@ -239,6 +241,9 @@ public sealed partial class ToySystem : SharedToySystem
         if (TryComp(ent, out TechnovoidVibratorComponent? vibro))
             vibro.Private = style.Private;
 
+        if (!style.Private && user != target && TryComp(ent, out MeleeWeaponComponent? weapon))
+            Lash((ent.Owner, weapon), user, target);
+
         switch (ent.Comp.Use)
         {
             case ToyUse.Hold:
@@ -269,6 +274,13 @@ public sealed partial class ToySystem : SharedToySystem
 
         if (ent.Comp.UserHeat > 0f && user != target)
             _panel.Thrill(user, ent.Comp.UserHeat, null, style.Private ? target : null);
+    }
+
+    private void Lash(Entity<MeleeWeaponComponent> weapon, EntityUid user, EntityUid target)
+    {
+        var turn = _transform.GetWorldRotation(user) - Transform(user).LocalRotation;
+        var reach = (-turn).RotateVec(_transform.GetWorldPosition(target) - _transform.GetWorldPosition(user));
+        _melee.DoLunge(user, weapon, Angle.Zero, reach, weapon.Comp.Animation, false);
     }
 
     private string? GetRefusal(Entity<TechnovoidToyComponent> ent, EntityUid user, EntityUid target)
@@ -334,7 +346,7 @@ public sealed partial class ToySystem : SharedToySystem
     private void OnWearerVerbs(Entity<TechnovoidToyWearerComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         var user = args.User;
-        if (user != ent.Owner && (!args.CanAccess || !args.CanInteract || !_panel.HasConsent(user, ent))
+        if (user != ent.Owner && (!args.CanAccess || !args.CanInteract || !_panel.IsWilling(user, ent))
             || GetCapsule(ent) is not { } capsule)
         {
             return;
