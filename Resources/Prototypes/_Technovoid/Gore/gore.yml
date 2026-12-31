@@ -1,0 +1,15 @@
+- type: shader
+  id: TechnovoidGore
+  kind: source
+  path: "/Textures/_Technovoid/Shaders/gore.swsl"
+
+- type: entity
+  id: TechnovoidGoreBit
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: FloorObjects
+    noRot: true
+    layers:
+    - sprite: Mobs/Species/Human/parts.rsi
+      state: l_hand

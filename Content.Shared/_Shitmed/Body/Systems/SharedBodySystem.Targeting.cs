@@ -1,3 +1,4 @@
+using Content.Shared._Technovoid.Gore; // Technovoid
 using Content.Shared._Technovoid.HitLocation; // Technovoid
 using Content.Shared._Technovoid.Medical.Limbs; // Technovoid
 using Content.Shared._LuaM.Traits; // LuaM
@@ -267,6 +268,15 @@ public partial class SharedBodySystem
             && damageable.TotalDamage >= severIntegrity // LuaM: SeverIntegrity > GetSeverIntegrity
             && _severingDamageTypes.Any(damageType => delta.DamageDict.TryGetValue(damageType, out var value) && value > 0))
             severed = true;
+
+        // Technovoid-start
+        if (partEnt.Comp.Body is { } wounded)
+        {
+            var hurt = new LimbHurtEvent(partEnt, delta, severed);
+            RaiseLocalEvent(wounded, ref hurt);
+            severed = hurt.Severed;
+        }
+        // Technovoid-end
 
         CheckBodyPart(partEnt, GetTargetBodyPart(partEnt), severed, damageable);
 

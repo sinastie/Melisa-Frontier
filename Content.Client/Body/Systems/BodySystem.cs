@@ -6,6 +6,7 @@ using Content.Shared.Humanoid.Markings;
 using Robust.Client.GameObjects;
 using Robust.Shared.Utility;
 using Content.Shared.Body.Components;
+using Content.Client._Technovoid.Gore; // Technovoid
 // Shitmed Change End
 
 namespace Content.Client.Body.Systems;
@@ -53,7 +54,7 @@ public sealed partial class BodySystem : SharedBodySystem
 
     protected override void ApplyPartMarkings(EntityUid target, BodyPartAppearanceComponent component)
     {
-        if (!TryComp(target, out SpriteComponent? sprite))
+        if (!TryComp(target, out SpriteComponent? sprite) || HasComp<TechnovoidFlyingBitComponent>(target)) // Technovoid
             return;
 
         if (component.Color != null)

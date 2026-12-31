@@ -52,6 +52,7 @@ public sealed partial class HitLocationSystem : EntitySystem
     private EntityUid _target;
     private TargetBodyPart _part;
     private float _scale;
+    private Vector2 _direction;
     private GameTick _tick;
 
     public void Shoot(EntityUid target, EntityUid? shooter, MapCoordinates point, Vector2 direction)
@@ -63,7 +64,7 @@ public sealed partial class HitLocationSystem : EntitySystem
             direction = frame.Position - point.Position;
 
         var part = Trace(target, frame, point.Position, direction, GetChosen(shooter));
-        Remember(target, part, GetScale(part));
+        Remember(target, part, GetScale(part), direction);
     }
 
     public void Strike(EntityUid target, EntityUid attacker, EntityCoordinates aim)
@@ -71,11 +72,12 @@ public sealed partial class HitLocationSystem : EntitySystem
         if (!TryGetFrame(target, out var frame))
             return;
 
+        var away = frame.Position - _transform.GetWorldPosition(attacker);
         var chosen = GetChosen(attacker);
         if (chosen is { } wanted && wanted != TargetBodyPart.Torso && HasPart(target, wanted))
-            Remember(target, wanted, 1f);
+            Remember(target, wanted, 1f, away);
         else if (HasComp<ActorComponent>(attacker) && aim.IsValid(EntityManager))
-            Remember(target, Touch(target, frame, _transform.ToMapCoordinates(aim).Position), 1f);
+            Remember(target, Touch(target, frame, _transform.ToMapCoordinates(aim).Position), 1f, away);
         else
             Swing(target, attacker);
     }
@@ -86,7 +88,7 @@ public sealed partial class HitLocationSystem : EntitySystem
             return;
 
         var from = _transform.GetWorldPosition(attacker);
-        Remember(target, Trace(target, frame, from, frame.Position - from, GetChosen(attacker)), 1f);
+        Remember(target, Trace(target, frame, from, frame.Position - from, GetChosen(attacker)), 1f, frame.Position - from);
     }
 
     public void Clear()
@@ -101,11 +103,19 @@ public sealed partial class HitLocationSystem : EntitySystem
         return target.Valid && target == _target && _tick == _timing.CurTick;
     }
 
-    private void Remember(EntityUid target, TargetBodyPart part, float scale)
+    public bool TryGetDirection(EntityUid target, out Vector2 direction)
+    {
+        var known = target.Valid && target == _target && _tick == _timing.CurTick && _direction.LengthSquared() > 0.0001f;
+        direction = known ? Vector2.Normalize(_direction) : Vector2.Zero;
+        return known;
+    }
+
+    private void Remember(EntityUid target, TargetBodyPart part, float scale, Vector2 direction)
     {
         _target = target;
         _part = part;
         _scale = scale;
+        _direction = direction;
         _tick = _timing.CurTick;
     }
 

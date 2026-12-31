@@ -88,6 +88,8 @@ public sealed partial class BreachSystem : EntitySystem
 
     private readonly record struct Face(EntityUid Grid, MapGridComponent Map, Vector2i Tile, Vector2i Axis, Vector2 Direction, float Lateral);
 
+    public MapCoordinates? Blast => _impact is { Shell: false } impact && impact.Velocity == Vector2.Zero ? impact.Origin : null;
+
     public override void Initialize()
     {
         base.Initialize();

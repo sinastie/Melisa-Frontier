@@ -1,0 +1,50 @@
+light_mode unshaded;
+
+uniform sampler2D gore_map;
+uniform sampler2D gore_light;
+uniform highp vec2 gore_origin;
+uniform highp vec4 gore_inverse;
+uniform highp vec4 gore_forward;
+uniform highp float gore_side;
+uniform highp vec3 soak_dark;
+uniform highp vec3 soak_lit;
+
+highp vec2 map_uv(highp vec2 pixel, highp float block) {
+    return vec2((gore_side * 32.0 + pixel.x + 0.5) / 128.0, 1.0 - (block * 32.0 + pixel.y + 0.5) / 96.0);
+}
+
+void fragment() {
+    highp vec2 screen = SCREEN_UV / SCREEN_PIXEL_SIZE - gore_origin;
+    highp vec2 local = vec2(dot(gore_inverse.xy, screen), dot(gore_inverse.zw, screen));
+    highp vec2 pixel = floor(vec2(local.x + 0.5, 0.5 - local.y) * 32.0);
+    highp vec4 body = zTexture(UV);
+    if (pixel.x >= 0.0 && pixel.y >= 0.0 && pixel.x < 32.0 && pixel.y < 32.0) {
+        highp float bend = floor(zTextureSpec(gore_map, map_uv(pixel, 2.0)).a * 255.0 + 0.5) - 8.0;
+        if (bend != 0.0) {
+            highp vec2 back = gore_forward.xy * (-bend / 32.0);
+            body = zTexture(UV + back * TEXTURE_PIXEL_SIZE);
+        }
+        highp vec3 light = zTextureSpec(gore_light, SCREEN_UV).rgb;
+        highp vec4 tone = zTextureSpec(gore_map, map_uv(pixel, 1.0));
+        highp vec4 paint = zTextureSpec(gore_map, map_uv(pixel, 0.0));
+        highp float code = floor(paint.a * 255.0 + 0.5);
+        highp vec3 lit = body.rgb * tone.rgb;
+        highp float bright = dot(body.rgb, vec3(0.2126, 0.7152, 0.0722));
+        body.rgb = mix(lit, (light * soak_dark + bright * soak_lit) * body.a, tone.a);
+        if (code == 1.0) {
+            body = vec4(0.0);
+        } else if (code == 2.0) {
+            if (body.a < 0.1) {
+                body = vec4(paint.rgb * light, 1.0);
+            }
+        } else if (code == 128.0) {
+            body.rgb = paint.rgb * light * body.a;
+        } else if (code == 255.0) {
+            body = vec4(paint.rgb * light, 1.0);
+        }
+    }
+    if (body.a == 0.0) {
+        discard;
+    }
+    COLOR = body;
+}
