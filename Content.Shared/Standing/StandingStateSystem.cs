@@ -6,6 +6,7 @@ using System.Xml.Schema;
 using Content.Shared._White;
 using Content.Shared.Buckle;
 using Content.Shared.Buckle.Components;
+using Content.Shared.Climbing.Systems; // Technovoid
 using Content.Shared.Hands.Components;
 using Content.Shared.Movement.Events; // LuaM
 using Content.Shared.Movement.Systems;
@@ -152,7 +153,7 @@ public sealed partial class StandingStateSystem : EntitySystem
         {
             foreach (var (key, fixture) in fixtureComponent.Fixtures)
             {
-                if ((fixture.CollisionMask & StandingCollisionLayer) == 0)
+                if (key == ClimbSystem.ClimbingFixtureName || (fixture.CollisionMask & StandingCollisionLayer) == 0) // Technovoid
                     continue;
 
                 standingState.ChangedFixtures.Add(key);
