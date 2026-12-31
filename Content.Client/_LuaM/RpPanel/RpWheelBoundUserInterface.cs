@@ -39,6 +39,6 @@ public sealed partial class RpWheelBoundUserInterface(EntityUid owner, Enum uiKe
             return;
 
         _menu.SetTarget(EntMan.GetEntity(newState.User), EntMan.GetEntity(newState.Target), newState.Erp);
-        _menu.SetConsent(newState.Consent, newState.ConsentUntil);
+        _menu.SetConsent(newState.Consent, newState.ConsentUntil, newState.Open, newState.CanStop); // Technovoid
     }
 }

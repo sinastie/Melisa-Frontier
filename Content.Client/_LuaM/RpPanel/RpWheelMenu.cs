@@ -5,6 +5,7 @@ using Content.Client._Technovoid.Toys; // Technovoid
 using Content.Client.Stylesheets;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
+using Content.Shared._Technovoid.Consent; // Technovoid
 using Content.Shared.Humanoid;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Input;
@@ -89,6 +90,8 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private bool _intimate;
     private RpConsentStatus _consent;
     private TimeSpan _consentUntil;
+    private ConsentGroup _open; // Technovoid
+    private bool _canStop; // Technovoid
     private string? _category;
     private List<string> _title = new();
     private int _page;
@@ -109,6 +112,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     public Vector2 IntimatePoint => Middle + new Vector2(0f, (CoreRadius + CapHeight) / 2f);
 
     private bool Self => _user == _target;
+    private bool Agreed => _consent == RpConsentStatus.Granted || _consent == RpConsentStatus.None && _open == ConsentGroup.All; // Technovoid
     private int Pages => Math.Max(1, (_items.Count + PageSize - 1) / PageSize);
     private int Sectors => Pages > 1 ? PageSize : Math.Max(MinSectors, _items.Count);
     private float SectorAngle => MathF.Tau / Sectors;
@@ -214,8 +218,10 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         OpenCategory(null);
     }
 
-    public void SetConsent(RpConsentStatus status, TimeSpan until)
+    public void SetConsent(RpConsentStatus status, TimeSpan until, ConsentGroup open, bool canStop) // Technovoid
     {
+        _open = open; // Technovoid
+        _canStop = canStop; // Technovoid
         var answered = _consent == RpConsentStatus.Waiting && status == RpConsentStatus.Granted;
         _consent = status;
         _consentUntil = until;
@@ -374,7 +380,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
             return;
 
         OnAction?.Invoke(item.Actions[0].ID, Spot);
-        if (_intimate && !Self && _consent != RpConsentStatus.Granted)
+        if (_intimate && !Self && !Agreed && !ErpConsent.Covers(_open, ErpConsent.GetNeed(item.Actions[0]))) // Technovoid
             return;
 
         _wheel.CooldownEnd = _timing.CurTime + RpPanelOwnerComponent.Cooldown;
@@ -389,8 +395,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
             return;
         }
 
-        _cfg.SetCVar(LuaMCVars.RpErpEnabled, true);
-        _cfg.SaveToFile();
+        ErpConsent.Choose(_cfg, ConsentMode.Partial); // Technovoid
         UpdateReady();
     }
 
@@ -549,12 +554,13 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
             {
                 RpConsentStatus.Waiting => Loc.GetString("rp-consent-status-waiting", ("seconds", (int) Math.Ceiling(left.TotalSeconds))),
                 RpConsentStatus.Refused => Loc.GetString("rp-consent-status-refused", ("time", left.ToString(@"m\:ss"))),
-                RpConsentStatus.Granted => Loc.GetString("rp-wheel-level-both", ("user", Stage(level)), ("target", Stage(GetArousal(_target)))),
+                _ when Agreed => Loc.GetString("rp-wheel-level-both", ("user", Stage(level)), ("target", Stage(GetArousal(_target)))), // Technovoid
+                _ when _open != ConsentGroup.None => Loc.GetString("technovoid-consent-status-partial"), // Technovoid
                 _ => Loc.GetString("rp-consent-status-none"),
             };
         _statusStyle.BorderColor = RpPanelStyles.ErpHeaderBorder;
 
-        _statusButton.Visible = !enabled || !Self && _targetErp && _consent == RpConsentStatus.Granted;
+        _statusButton.Visible = !enabled || !Self && _targetErp && _canStop; // Technovoid
         _statusButton.Text = Loc.GetString(enabled ? "rp-consent-stop" : "rp-wheel-erp-enable");
         _statusButton.RemoveStyleClass(enabled ? RpPanelStyles.ButtonErp : DeadSpaceAHelpStyles.ProfileControlDanger);
         _statusButton.AddStyleClass(enabled ? DeadSpaceAHelpStyles.ProfileControlDanger : RpPanelStyles.ButtonErp);

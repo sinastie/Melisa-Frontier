@@ -1,6 +1,5 @@
 rp-panel-erp-label = 18+
 rp-panel-erp-tooltip = Разрешить откровенные действия. Работают, только если у цели тоже включено 18+ и оба персонажа взрослые.
-rp-panel-erp-unavailable = Цель не разрешила 18+ действия.
 rp-panel-category-intimacy-name = Близость
 
 rp-panel-category-spanks-name = Шлепки
@@ -24,7 +23,7 @@ rp-panel-mode-intimate = Близость
 rp-panel-mode-intimate-tooltip = Только 18+ действия. Включается галочкой 18+ внизу окна.
 rp-panel-arousal-self = Вы
 rp-panel-arousal-target = Партнёр
-rp-panel-empty-erp-target = Цель не включила 18+ или кто-то из вас младше 18 лет.
+rp-panel-empty-erp-target = Персонаж не даёт согласия на ERP или кому-то из вас меньше 18 лет.
 rp-panel-climax-not-ready = Ещё рано: шкала должна быть заполнена хотя бы на 60%.
 rp-panel-verb-category-intimacy = Близость
 rp-panel-verb-undress = Раздеть

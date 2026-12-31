@@ -1777,6 +1777,7 @@ namespace Content.Client.Lobby.UI
         private void SetAge(int newAge)
         {
             Profile = Profile?.WithAge(newAge);
+            ConsentPick.SetAge(newAge); // Technovoid
             ReloadPreview();
         }
 
@@ -1957,6 +1958,7 @@ namespace Content.Client.Lobby.UI
         private void UpdateAgeEdit()
         {
             AgeEdit.Text = Profile?.Age.ToString() ?? "";
+            ConsentPick.SetAge(Profile?.Age ?? 18); // Technovoid
         }
 
         /// <summary>

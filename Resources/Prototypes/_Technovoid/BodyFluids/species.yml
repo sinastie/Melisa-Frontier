@@ -1,0 +1,34 @@
+- type: technovoidBodyFluids
+  id: TechnovoidFluidsCommon
+  species: [ Human, Dwarf, Felinid, Oni, Reptilian, Feroxi, Rodentia, Vulpkanin, Tajaran, Yowie, Ariral, Shark, Asakim, Protogen, Goblin, Kobold, Monkey ]
+  urine: TechnovoidUrine
+  semen: TechnovoidSemen
+  lubricant: TechnovoidLubricant
+
+- type: technovoidBodyFluids
+  id: TechnovoidFluidsBird
+  species: [ Vox, Harpy, Avali, Resomi, Hydrakin ]
+  urine: TechnovoidUrinePale
+  semen: TechnovoidSemen
+  lubricant: TechnovoidLubricant
+
+- type: technovoidBodyFluids
+  id: TechnovoidFluidsDark
+  species: [ Arachnid, Moth, Chitinid, Demon ]
+  urine: TechnovoidUrineDark
+  semen: TechnovoidSemen
+  lubricant: TechnovoidLubricant
+
+- type: technovoidBodyFluids
+  id: TechnovoidFluidsSlime
+  species: [ SlimePerson ]
+  urine: Slime
+  semen: Slime
+  lubricant: Slime
+
+- type: technovoidBodyFluids
+  id: TechnovoidFluidsPlant
+  species: [ Diona ]
+  urine: Sap
+  semen: Sap
+  lubricant: Sap

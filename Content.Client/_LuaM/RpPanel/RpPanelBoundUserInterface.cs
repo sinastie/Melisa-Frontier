@@ -37,6 +37,6 @@ public sealed class RpPanelBoundUserInterface(EntityUid owner, Enum uiKey) : Bou
             _menu.SetTarget(newState.User, newState.Target, newState.Erp);
         }
 
-        _menu.SetConsent(newState.Consent, newState.ConsentUntil);
+        _menu.SetConsent(newState.Consent, newState.ConsentUntil, newState.Open, newState.CanStop); // Technovoid
     }
 }

@@ -1,0 +1,11 @@
+technovoid-relieve-verb = Use the toilet
+technovoid-relieve-verb-floor = Relieve yourself
+technovoid-relieve-empty = You don't need to go yet.
+technovoid-relieve-urge = You need to use the toilet.
+technovoid-relieve-full = You can't hold it any longer!
+reagent-name-technovoid-urine = urine
+reagent-desc-technovoid-urine = Someone did not make it to the toilet.
+reagent-name-technovoid-semen = semen
+reagent-desc-technovoid-semen = A whitish, viscous fluid. Better not tell the janitor where it came from.
+reagent-name-technovoid-lubricant = natural lubricant
+reagent-desc-technovoid-lubricant = A clear, slippery fluid produced by the body.

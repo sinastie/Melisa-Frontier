@@ -1,9 +1,12 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._Technovoid.Consent; // Technovoid
 using Content.Client._Technovoid.Toys; // Technovoid
 using Content.Client.Stylesheets;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
+using Content.Shared._Technovoid.Consent; // Technovoid
+using Content.Shared.Humanoid; // Technovoid
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Systems;
@@ -74,6 +77,9 @@ public sealed partial class RpPanelWindow : DefaultWindow
     private bool _intimate;
     private RpConsentStatus _consent;
     private TimeSpan _consentUntil;
+    private ConsentGroup _open; // Technovoid
+    private bool _canStop; // Technovoid
+    private ConsentWindow? _choice; // Technovoid
     private RpCustomEmoteWindow? _editor;
 
     public event Action<string, bool, int, RpErpMood>? OnSendEmote;
@@ -109,10 +115,10 @@ public sealed partial class RpPanelWindow : DefaultWindow
         ErpToggle.Pressed = _cfg.GetCVar(LuaMCVars.RpErpEnabled);
         ErpToggle.OnToggled += args =>
         {
-            _cfg.SetCVar(LuaMCVars.RpErpEnabled, args.Pressed);
-            _cfg.SaveToFile();
+            ErpConsent.Choose(_cfg, args.Pressed ? ConsentMode.Partial : ConsentMode.None); // Technovoid
             SetMode(_intimate);
         };
+        ConsentButton.OnPressed += _ => OpenChoice(); // Technovoid
 
         StopConsentButton.OnPressed += _ => OnStopConsent?.Invoke();
 
@@ -168,11 +174,49 @@ public sealed partial class RpPanelWindow : DefaultWindow
         UpdateCreateEmoteButton();
     }
 
+    // Technovoid-start
+    protected override void EnteredTree()
+    {
+        base.EnteredTree();
+        _cfg.OnValueChanged(LuaMCVars.RpErpEnabled, OnErpChanged);
+    }
+
+    private void OnErpChanged(bool enabled)
+    {
+        if (ErpToggle.Pressed == enabled)
+            return;
+
+        ErpToggle.Pressed = enabled;
+        SetMode(_intimate);
+    }
+
+    private void OpenChoice()
+    {
+        if (_choice is { IsOpen: true })
+        {
+            _choice.MoveToFront();
+            return;
+        }
+
+        var age = _entManager.TryGetComponent<HumanoidAppearanceComponent>(_currentUser, out var humanoid) ? humanoid.Age : 0;
+        _choice = new ConsentWindow(age);
+        _choice.OpenCentered();
+    }
+
+    private string DescribeOpen()
+    {
+        return Loc.GetString("technovoid-consent-status-partial-hint",
+            ("groups", string.Join(", ", ErpConsent.Groups.Where(group => (_open & group) != 0).Select(ConsentPicker.GetName))));
+    }
+    // Technovoid-end
+
     protected override void ExitedTree()
     {
         base.ExitedTree();
         SaveDominance((int) MathF.Round(DominanceSlider.Value));
         _editor?.Close();
+        _choice?.Close(); // Technovoid
+        _cfg.UnsubValueChanged(LuaMCVars.RpErpEnabled, OnErpChanged); // Technovoid
     }
 
     public void SetTarget(NetEntity user, NetEntity target, bool erp)
@@ -209,8 +253,10 @@ public sealed partial class RpPanelWindow : DefaultWindow
         ReloadInteractionsIfNeeded(true);
     }
 
-    public void SetConsent(RpConsentStatus status, TimeSpan until)
+    public void SetConsent(RpConsentStatus status, TimeSpan until, ConsentGroup open, bool canStop) // Technovoid
     {
+        _open = open; // Technovoid
+        _canStop = canStop; // Technovoid
         _consent = status;
         _consentUntil = until;
         UpdateCooldowns(true);
@@ -390,19 +436,25 @@ public sealed partial class RpPanelWindow : DefaultWindow
             _consent = RpConsentStatus.None;
 
         var left = _consentUntil > now ? _consentUntil - now : TimeSpan.Zero;
-        StopConsentButton.Visible = _consent == RpConsentStatus.Granted;
+        StopConsentButton.Visible = _canStop; // Technovoid
         ConsentLabel.Text = _consent switch
         {
             RpConsentStatus.Waiting => Loc.GetString("rp-consent-status-waiting", ("seconds", (int) Math.Ceiling(left.TotalSeconds))),
             RpConsentStatus.Refused => Loc.GetString("rp-consent-status-refused", ("time", left.ToString(@"m\:ss"))),
             RpConsentStatus.Granted => Loc.GetString("rp-consent-status-granted"),
+            // Technovoid-start
+            _ when _open == ConsentGroup.All => Loc.GetString("technovoid-consent-status-full"),
+            _ when _open != ConsentGroup.None => Loc.GetString("technovoid-consent-status-partial"),
+            // Technovoid-end
             _ => Loc.GetString("rp-consent-status-none"),
         };
+        ConsentLabel.ToolTip = _consent == RpConsentStatus.None && _open is not (ConsentGroup.None or ConsentGroup.All) ? DescribeOpen() : null; // Technovoid
         ConsentLabel.FontColorOverride = _consent switch
         {
             RpConsentStatus.Waiting => RpPanelStyles.WaitColor,
             RpConsentStatus.Refused => RpPanelStyles.DangerColor,
             RpConsentStatus.Granted => RpPanelStyles.AllowColor,
+            _ when _open != ConsentGroup.None => RpPanelStyles.AllowColor, // Technovoid
             _ => RpPanelStyles.TextMuted,
         };
     }

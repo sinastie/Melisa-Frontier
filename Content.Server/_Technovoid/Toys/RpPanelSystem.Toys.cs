@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Server._Technovoid.Toys;
 using Content.Shared._LuaM.RpPanel;
+using Content.Shared._Technovoid.Consent;
 using Content.Shared.Bed.Sleep;
 using Robust.Shared.Player;
 using Robust.Shared.Random;
@@ -15,7 +16,7 @@ public sealed partial class RpPanelSystem
 
     public bool IsWilling(EntityUid user, EntityUid target)
     {
-        return CanErp(user, target) && HasConsent(user, target);
+        return CanErp(user, target) && MayAct(user, target, ConsentGroup.Toys);
     }
 
     public bool AllowsToy(EntityUid user, EntityUid target)
@@ -41,11 +42,11 @@ public sealed partial class RpPanelSystem
     {
         if (!CanErp(user, target))
         {
-            Popup(user, "rp-panel-erp-unavailable");
+            Popup(user, GetErpRefusal(user, target));
             return false;
         }
 
-        if (HasConsent(user, target))
+        if (MayAct(user, target, ConsentGroup.Toys))
         {
             Popup(user, "rp-panel-target-unavailable");
             return false;

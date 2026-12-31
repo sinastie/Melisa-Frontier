@@ -200,6 +200,12 @@
                           Text="{Loc rp-panel-erp-label}"
                           ToolTip="{Loc rp-panel-erp-tooltip}"/>
                 <Control HorizontalExpand="True"/>
+                <!-- Technovoid-start -->
+                <Button Name="ConsentButton"
+                        StyleClasses="RpPanelButtonErp"
+                        Text="{Loc technovoid-consent-button}"
+                        ToolTip="{Loc technovoid-consent-button-hint}"/>
+                <!-- Technovoid-end -->
             </BoxContainer>
         </BoxContainer>
     </PanelContainer>

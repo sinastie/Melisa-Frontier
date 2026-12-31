@@ -1,0 +1,11 @@
+technovoid-relieve-verb = Сходить в туалет
+technovoid-relieve-verb-floor = Справить нужду
+technovoid-relieve-empty = Пока не хочется.
+technovoid-relieve-urge = Хочется в туалет.
+technovoid-relieve-full = Терпеть уже нет сил!
+reagent-name-technovoid-urine = моча
+reagent-desc-technovoid-urine = Кто-то не дотерпел до туалета.
+reagent-name-technovoid-semen = семя
+reagent-desc-technovoid-semen = Белёсая вязкая жидкость. Уборщику лучше не рассказывать, откуда она здесь.
+reagent-name-technovoid-lubricant = естественная смазка
+reagent-desc-technovoid-lubricant = Прозрачная скользкая жидкость, которую выделяет тело.

@@ -136,15 +136,16 @@ public sealed partial class RpPanelSystem
         var gain = (BaseHeat + heat) * chemistry * (feel.Mood is RpErpMood.Passionate or RpErpMood.Rough ? 1.15f : 0.9f);
         var warmth = 0.6f + 0.85f * GetCurrentArousal(target) / RpArousalComponent.Max;
 
-        var reacted = AddArousal(target, (self ? ArousalSelfGain : ArousalTargetGain) * gain, privateFilter);
+        NoteOpenConsent(user, target); // Technovoid
+        var reacted = AddArousal(target, (self ? ArousalSelfGain : ArousalTargetGain) * gain, privateFilter, partner: user); // Technovoid
         if (!reacted && _random.Prob(Math.Clamp(heat * warmth * chemistry, 0f, 0.95f)))
             Moan(target, "rp-erp-moan", privateFilter);
 
         if (!self)
-            AddArousal(user, ArousalUserGain * gain, privateFilter, false);
+            AddArousal(user, ArousalUserGain * gain, privateFilter, false, target); // Technovoid
     }
 
-    private bool AddArousal(EntityUid uid, float amount, Filter? privateFilter, bool react = true)
+    private bool AddArousal(EntityUid uid, float amount, Filter? privateFilter, bool react = true, EntityUid? partner = null) // Technovoid
     {
         var arousal = EnsureComp<RpArousalComponent>(uid);
         var now = _timing.CurTime;
@@ -158,7 +159,7 @@ public sealed partial class RpPanelSystem
 
         if (arousal.Value >= RpArousalComponent.Max)
         {
-            Climax((uid, arousal), privateFilter, GetErpFeel(uid));
+            Climax((uid, arousal), privateFilter, GetErpFeel(uid), partner); // Technovoid
             return true;
         }
 
@@ -186,11 +187,11 @@ public sealed partial class RpPanelSystem
         }
 
         userPanel.LastInteraction = _timing.CurTime;
-        Climax((user, arousal), privateFilter, feel);
+        Climax((user, arousal), privateFilter, feel, target); // Technovoid
         return true;
     }
 
-    private void Climax(Entity<RpArousalComponent> ent, Filter? privateFilter, RpErpFeel feel)
+    private void Climax(Entity<RpArousalComponent> ent, Filter? privateFilter, RpErpFeel feel, EntityUid? partner) // Technovoid
     {
         var now = _timing.CurTime;
         ent.Comp.Value = 0f;
@@ -203,5 +204,6 @@ public sealed partial class RpPanelSystem
             SendEmote(ent, message, privateFilter);
 
         PlaySound(ent, GetMoanSound(ent), privateFilter);
+        LeaveTraces(ent, privateFilter, partner); // Technovoid
     }
 }

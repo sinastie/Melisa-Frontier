@@ -5,6 +5,7 @@
          xmlns:cc="clr-namespace:Content.Client.Administration.UI.CustomControls"
          xmlns:ui="clr-namespace:Content.Client.Lobby.UI"
          xmlns:hud="clr-namespace:Content.Client._LuaM.UserInterface.Hud"
+         xmlns:consent="clr-namespace:Content.Client._Technovoid.Consent"
          HorizontalExpand="True" Orientation="Vertical" SeparationOverride="12">
     <BoxContainer Name="TabStripSlot" Orientation="Horizontal" HorizontalExpand="True" Margin="0 0 206 0" />
     <BoxContainer Orientation="Horizontal" HorizontalExpand="True" VerticalExpand="True" SeparationOverride="16">
@@ -112,6 +113,14 @@
                         </BoxContainer>
                         </PanelContainer>
                         <!-- LuaM-end -->
+                        <!-- Technovoid-start -->
+                        <PanelContainer Name="ConsentPanel" StyleClasses="LuaMHudWindow">
+                        <BoxContainer Orientation="Vertical">
+                            <hud:HudHeader Id="18+" Title="{Loc 'technovoid-consent-title'}" />
+                            <consent:ConsentPicker Name="ConsentPick" Margin="0 6 0 0" />
+                        </BoxContainer>
+                        </PanelContainer>
+                        <!-- Technovoid-end -->
                     </BoxContainer>
                 </ScrollContainer>
             </BoxContainer>

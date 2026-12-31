@@ -137,4 +137,4 @@ rp-wheel-spot-on-bed = On the bed
 rp-wheel-spot-on-table = On the table
 rp-wheel-spot-sitting = On the seat
 rp-wheel-spot-fail = Can't do that. The spot has to be free and you have to be on your feet.
-rp-panel-empty-erp-target = They haven't turned on 18+, or one of you is under 18.
+rp-panel-empty-erp-target = This character doesn't consent to ERP, or one of you is under 18.

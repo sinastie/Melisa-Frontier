@@ -35,7 +35,7 @@ public sealed partial class RpWheelMenu
         DrawCore(handle);
         DrawTimers(handle);
 
-        if (!_intimate || !Self && _consent != RpConsentStatus.Granted)
+        if (!_intimate || !Self && !Agreed) // Technovoid
             return;
 
         var level = GetArousal(_user);

@@ -1,0 +1,56 @@
+- type: reagent
+  id: TechnovoidUrine
+  name: reagent-name-technovoid-urine
+  group: Biological
+  desc: reagent-desc-technovoid-urine
+  physicalDesc: reagent-physical-desc-pungent
+  flavor: bitter
+  color: "#D9BE4A"
+  evaporationSpeed: 0.05
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 1
+
+- type: reagent
+  parent: TechnovoidUrine
+  id: TechnovoidUrineDark
+  color: "#B07A2A"
+
+- type: reagent
+  parent: TechnovoidUrine
+  id: TechnovoidUrinePale
+  color: "#E4E0C4"
+
+- type: reagent
+  id: TechnovoidSemen
+  name: reagent-name-technovoid-semen
+  group: Biological
+  desc: reagent-desc-technovoid-semen
+  physicalDesc: reagent-physical-desc-viscous
+  flavor: salty
+  color: "#ECE9E0"
+  viscosity: 0.2
+  evaporationSpeed: 0.01
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 1
+
+- type: reagent
+  id: TechnovoidLubricant
+  name: reagent-name-technovoid-lubricant
+  group: Biological
+  desc: reagent-desc-technovoid-lubricant
+  physicalDesc: reagent-physical-desc-slimy
+  flavor: salty
+  color: "#D8E2E4"
+  viscosity: 0.1
+  evaporationSpeed: 0.01
+  metabolisms:
+    Drink:
+      effects:
+      - !type:SatiateThirst
+        factor: 1

@@ -7,6 +7,7 @@ using Content.Server.Chat.Systems;
 using Content.Server._Technovoid.Toys; // Technovoid
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
+using Content.Shared._Technovoid.Consent; // Technovoid
 using Content.Shared.ActionBlocker;
 using Content.Shared.Bed.Sleep;
 using Content.Shared.Chat;
@@ -213,7 +214,7 @@ public sealed partial class RpPanelSystem : EntitySystem
 
         if (interaction.Erp && !CanErp(user, target))
         {
-            Popup(user, "rp-panel-erp-unavailable");
+            Popup(user, GetErpRefusal(user, target)); // Technovoid
             return false;
         }
 
@@ -239,7 +240,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         var mood = moodOverride ?? GetErpMood(user);
         var feel = RpErpFeel.Create(dominance, mood, GetCurrentArousal(user));
 
-        if (interaction.Erp && !HasConsent(user, target))
+        if (interaction.Erp && !MayAct(user, target, ErpConsent.GetNeed(interaction))) // Technovoid
         {
             AskConsent(user, target, interaction, privateMode, dominance, mood);
             return false;

@@ -1,6 +1,6 @@
-using System.Linq;
 using Content.Shared._Goobstation.ChronoLegionnaire.Components;
 using Content.Shared._LuaM.RpPanel;
+using Content.Shared._Technovoid.Consent;
 using Content.Shared.Administration;
 using Content.Shared.Cuffs.Components;
 using Content.Shared.IdentityManagement;
@@ -14,12 +14,12 @@ public sealed partial class RpPanelSystem
 {
     private bool CanOpen(EntityUid user, EntityUid target)
     {
-        return user != target && HasConsent(user, target) && IsOnlyBound(user) || CanAct(user, target, true);
+        return user != target && ArePartners(user, target) && IsOnlyBound(user) || CanAct(user, target, true);
     }
 
     private bool IsBoundPartner(EntityUid user, EntityUid target)
     {
-        return HasConsent(user, target) && IsOnlyBound(target);
+        return MayAct(user, target, ConsentGroup.Dominance) && IsOnlyBound(target);
     }
 
     private bool IsOnlyBound(EntityUid uid)
@@ -38,7 +38,7 @@ public sealed partial class RpPanelSystem
         if (user != clicked || !TryComp<RpPanelOwnerComponent>(user, out var panel))
             return;
 
-        foreach (var partner in panel.Consents.Keys.Where(partner => !TerminatingOrDeleted(partner) && HasConsent(user, partner)))
+        foreach (var partner in GetPartners((user, panel)))
         {
             args.Verbs.Add(new Verb
             {

@@ -1,6 +1,7 @@
 using System.Linq;
 using Content.Server.EUI;
 using Content.Shared._LuaM.RpPanel;
+using Content.Shared._Technovoid.Consent; // Technovoid
 using Content.Shared.Database;
 using Content.Shared.IdentityManagement;
 using Content.Shared.Verbs;
@@ -27,6 +28,8 @@ public sealed partial class RpPanelSystem
             return;
 
         var stopped = panel.Consents.Remove(other);
+        stopped |= GetOpenConsent(by, other) != ConsentGroup.None; // Technovoid
+        ForgetOpenConsent(by, other); // Technovoid
         if (TryComp<RpPanelOwnerComponent>(other, out var otherPanel))
             stopped |= otherPanel.Consents.Remove(by);
 
@@ -156,7 +159,8 @@ public sealed partial class RpPanelSystem
             return;
 
         var (status, until) = GetConsentStatus(uid, target);
-        var state = new RpPanelBuiState(GetNetEntity(uid), GetNetEntity(target), TargetAllowsErp(uid, target), status, until);
+        var state = new RpPanelBuiState(GetNetEntity(uid), GetNetEntity(target), TargetAllowsErp(uid, target), status, until,
+            GetChosenConsent(target, uid), CanStopConsent(uid, target)); // Technovoid
         _ui.SetUiState(uid, RpPanelKey.Key, state);
         _ui.SetUiState(uid, RpPanelKey.Wheel, state);
     }
@@ -177,7 +181,7 @@ public sealed partial class RpPanelSystem
 
     private void AddConsentVerb(EntityUid user, EntityUid target, GetVerbsEvent<Verb> args)
     {
-        if (user == target || !HasConsent(user, target))
+        if (user == target || !ArePartners(user, target)) // Technovoid
             return;
 
         args.Verbs.Add(new Verb

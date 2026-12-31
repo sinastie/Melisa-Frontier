@@ -1,3 +1,4 @@
+using Content.Shared._Technovoid.Consent; // Technovoid
 using Robust.Shared.Serialization;
 
 namespace Content.Shared._LuaM.RpPanel;
@@ -25,13 +26,17 @@ public sealed class RpPanelBuiState(
     NetEntity target,
     bool erp,
     RpConsentStatus consent,
-    TimeSpan consentUntil) : BoundUserInterfaceState
+    TimeSpan consentUntil,
+    ConsentGroup open, // Technovoid
+    bool canStop) : BoundUserInterfaceState // Technovoid
 {
     public NetEntity User { get; } = user;
     public NetEntity Target { get; } = target;
     public bool Erp { get; } = erp;
     public RpConsentStatus Consent { get; } = consent;
     public TimeSpan ConsentUntil { get; } = consentUntil;
+    public ConsentGroup Open { get; } = open; // Technovoid
+    public bool CanStop { get; } = canStop; // Technovoid
 }
 
 [Serializable, NetSerializable]

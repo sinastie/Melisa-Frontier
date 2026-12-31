@@ -1,0 +1,15 @@
+- type: liquidLook
+  id: TechnovoidLiquidUrine
+  reagents: [ TechnovoidUrine, TechnovoidUrineDark, TechnovoidUrinePale ]
+  density: 0.7
+
+- type: liquidLook
+  id: TechnovoidLiquidSemen
+  reagents: [ TechnovoidSemen ]
+  density: 2.4
+  drying: 0.4
+
+- type: liquidLook
+  id: TechnovoidLiquidLubricant
+  reagents: [ TechnovoidLubricant ]
+  density: 0.6
