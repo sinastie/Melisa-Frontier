@@ -15,6 +15,9 @@ public sealed partial class EnergyConverterComponent : Component
     public float Efficiency;
 
     [DataField]
+    public bool UsesPlatform;
+
+    [DataField]
     public float HeatShare = 0.15f;
 
     [DataField]
@@ -31,6 +34,9 @@ public sealed partial class EnergyConverterComponent : Component
 
     [ViewVariables]
     public bool On;
+
+    [ViewVariables]
+    public EntityUid? Platform;
 
     [ViewVariables]
     public float Buffer;

@@ -24,6 +24,7 @@ public sealed partial class EnergyConverterSystem : EntitySystem
     [Dependency] private AudioSystem _audio = default!;
     [Dependency] private ChargeClampSystem _clamp = default!;
     [Dependency] private EnergyCellSystem _cells = default!;
+    [Dependency] private EntityLookupSystem _lookup = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private ItemSlotsSystem _slots = default!;
     [Dependency] private PointLightSystem _light = default!;
@@ -36,6 +37,7 @@ public sealed partial class EnergyConverterSystem : EntitySystem
     private const float JoulesPerUnit = 1000f;
     private const float MinShare = 0.02f;
 
+    private readonly HashSet<EntityUid> _lying = new();
     private TimeSpan _nextStep;
 
     public override void Initialize()
@@ -43,6 +45,7 @@ public sealed partial class EnergyConverterSystem : EntitySystem
         base.Initialize();
 
         SubscribeLocalEvent<EnergyConverterComponent, MapInitEvent>(OnMapInit);
+        SubscribeLocalEvent<EnergyConverterComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<EnergyConverterComponent, ActivateInWorldEvent>(OnActivate);
         SubscribeLocalEvent<EnergyConverterComponent, AnchorStateChangedEvent>(OnAnchorChanged);
         SubscribeLocalEvent<EnergyConverterComponent, ExaminedEvent>(OnExamined);
@@ -84,6 +87,8 @@ public sealed partial class EnergyConverterSystem : EntitySystem
             return;
         }
 
+        var cell = GetCell(ent, out var platform);
+        SetPlatform(ent, platform);
         var seconds = (float) Step.TotalSeconds;
         var received = GetReceived(ent);
         TryGetFuelPower(Transform(ent).GridUid, out var fuel);
@@ -97,8 +102,8 @@ public sealed partial class EnergyConverterSystem : EntitySystem
 
         ent.Comp.Buffer += ent.Comp.Received * ent.Comp.Efficiency * seconds / JoulesPerUnit;
         var units = (int) ent.Comp.Buffer;
-        if (units > 0 && _slots.GetItemOrNull(ent, ent.Comp.Slot) is { } cell)
-            ent.Comp.Buffer -= _cells.Fill(cell, units);
+        if (units > 0 && cell != null)
+            ent.Comp.Buffer -= _cells.Fill(cell.Value, units);
     }
 
     private LocId? GetObstacle(Entity<EnergyConverterComponent> ent)
@@ -127,13 +132,73 @@ public sealed partial class EnergyConverterSystem : EntitySystem
         if (!TryGetFuelPower(grid, out _))
             return "luam-converter-eternal";
 
-        if (_slots.GetItemOrNull(ent, ent.Comp.Slot) is not { } cell || !_cells.IsCell(cell))
+        if (GetCell(ent, out _) is not { } cell)
             return "luam-converter-no-cell";
 
         if (_cells.GetRoom(cell) <= 0)
             return "luam-converter-full";
 
         return null;
+    }
+
+    private EntityUid? GetCell(Entity<EnergyConverterComponent> ent, out EntityUid? platform)
+    {
+        platform = null;
+        EntityUid? full = null;
+        if (_slots.GetItemOrNull(ent, ent.Comp.Slot) is { } slotted && _cells.IsCell(slotted))
+        {
+            if (_cells.GetRoom(slotted) > 0)
+                return slotted;
+
+            full = slotted;
+        }
+
+        if (!ent.Comp.UsesPlatform)
+            return full;
+
+        var xform = Transform(ent);
+        var spot = Vector2Helpers.Floored(xform.LocalPosition);
+        var query = EntityQueryEnumerator<TechnovoidChargePlatformComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out _, out var other))
+        {
+            var tile = Vector2Helpers.Floored(other.LocalPosition);
+            if (!other.Anchored
+                || other.ParentUid != xform.ParentUid
+                || Math.Abs(tile.X - spot.X) + Math.Abs(tile.Y - spot.Y) != 1)
+                continue;
+
+            _lying.Clear();
+            _lookup.GetEntitiesIntersecting(uid, _lying, LookupFlags.Dynamic | LookupFlags.Sundries);
+            foreach (var lying in _lying)
+            {
+                var place = Transform(lying);
+                if (!_cells.IsCell(lying) || place.ParentUid != other.ParentUid || Vector2Helpers.Floored(place.LocalPosition) != tile)
+                    continue;
+
+                if (_cells.GetRoom(lying) > 0)
+                {
+                    platform = uid;
+                    return lying;
+                }
+
+                full ??= lying;
+            }
+        }
+
+        return full;
+    }
+
+    private void SetPlatform(Entity<EnergyConverterComponent> ent, EntityUid? platform)
+    {
+        if (ent.Comp.Platform == platform)
+            return;
+
+        if (ent.Comp.Platform is { } old && !TerminatingOrDeleted(old))
+            _appearance.SetData(old, EnergyConverterVisuals.Running, false);
+
+        ent.Comp.Platform = platform;
+        if (platform != null)
+            _appearance.SetData(platform.Value, EnergyConverterVisuals.Running, true);
     }
 
     public bool TryGetFuelPower(EntityUid? grid, out float power)
@@ -173,6 +238,9 @@ public sealed partial class EnergyConverterSystem : EntitySystem
         ent.Comp.On = on;
         ent.Comp.Received = 0f;
         ent.Comp.Rejected = 0f;
+        if (!on)
+            SetPlatform(ent, null);
+
         var load = on ? ent.Comp.Load : 0f;
         if (TryComp<PowerConsumerComponent>(ent, out var consumer))
             consumer.DrawRate = load;
@@ -192,6 +260,11 @@ public sealed partial class EnergyConverterSystem : EntitySystem
     private void OnMapInit(Entity<EnergyConverterComponent> ent, ref MapInitEvent args)
     {
         SetOn(ent, false, true);
+    }
+
+    private void OnShutdown(Entity<EnergyConverterComponent> ent, ref ComponentShutdown args)
+    {
+        SetPlatform(ent, null);
     }
 
     private void OnActivate(Entity<EnergyConverterComponent> ent, ref ActivateInWorldEvent args)
@@ -227,7 +300,7 @@ public sealed partial class EnergyConverterSystem : EntitySystem
         args.PushMarkup(Loc.GetString("luam-converter-examine-rate",
             ("load", (int) (ent.Comp.Load / JoulesPerUnit)),
             ("efficiency", (int) (ent.Comp.Efficiency * 100f))));
-        if (_slots.GetItemOrNull(ent, ent.Comp.Slot) is { } cell && _cells.IsCell(cell))
+        if (GetCell(ent, out _) is { } cell)
             args.PushMarkup(Loc.GetString("luam-converter-examine-cell", ("units", _cells.GetCharge(cell)), ("capacity", _cells.GetCapacity(cell))));
     }
 }

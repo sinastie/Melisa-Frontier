@@ -161,6 +161,7 @@
   - type: EnergyConverter
     load: 12000
     efficiency: 0.65
+    usesPlatform: true # Technovoid
   - type: PowerConsumer
     voltage: High
     drawRate: 0

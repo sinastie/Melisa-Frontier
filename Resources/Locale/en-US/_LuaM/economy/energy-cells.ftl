@@ -15,7 +15,7 @@ luam-converter-rival = Another converter is already running on board. Two at onc
 luam-converter-vacuum = The converter would burn out without air. It needs a normal atmosphere.
 luam-converter-hot = It's too hot around, the converter shut itself down.
 luam-converter-no-cell = The slot is empty. Without an energy cell the converter has nowhere to pour the charge.
-luam-converter-full = The cell in the slot is full, there's nowhere to pour the charge. Put in an empty one.
+luam-converter-full = The cell is full, there's nowhere to pour the charge. Put in an empty one.
 luam-converter-examine-on = Running: draws { $input } kW, gives [color=#35c9e6]{ $output } kJ[/color] per minute.
 luam-converter-examine-off = Switched off.
 luam-converter-examine-rate = Needs { $load } kW, { $efficiency }% of the energy goes into the cell.

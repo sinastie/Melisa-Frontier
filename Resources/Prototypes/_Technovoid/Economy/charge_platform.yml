@@ -1,0 +1,124 @@
+- type: entity
+  parent: BaseStructure
+  id: TechnovoidChargePlatform
+  name: charging platform
+  description: A cradle for a large energy cell. Set it right next to an industrial converter, drag the tank on top and the charge goes straight into it.
+  components:
+  - type: GuideHelp
+    guides:
+    - LuaMEnergyCells
+  - type: TechnovoidChargePlatform
+  - type: InteractionOutline
+  - type: Anchorable
+    delay: 2
+  - type: Damageable
+    damageContainer: StructuralInorganic
+    damageModifierSet: StructuralMetallic
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
+      - !type:DoActsBehavior
+        acts: [ "Destruction" ]
+  - type: Physics
+    canCollide: false
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.45,-0.45,0.45,0.45"
+        density: 60
+        mask:
+        - MachineMask
+  - type: Sprite
+    drawdepth: FloorObjects
+    sprite: _Technovoid/Structures/Machines/charge_platform.rsi
+    layers:
+    - state: base
+    - state: running
+      map: [ "lamp" ]
+      shader: unshaded
+      visible: false
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.EnergyConverterVisuals.Running:
+        lamp:
+          True: { visible: true }
+          False: { visible: false }
+  - type: StaticPrice
+    price: 100
+  - type: Construction
+    graph: TechnovoidChargePlatform
+    node: platform
+
+- type: construction
+  name: charging platform
+  id: TechnovoidChargePlatform
+  graph: TechnovoidChargePlatform
+  startNode: start
+  targetNode: platform
+  category: construction-category-machines
+  description: A cradle for a large energy cell. Stands right next to an industrial converter.
+  icon:
+    sprite: _Technovoid/Structures/Machines/charge_platform.rsi
+    state: base
+  objectType: Structure
+  placementMode: SnapgridCenter
+  canBuildInImpassable: false
+  canRotate: false
+  conditions:
+  - !type:TileNotBlocked
+
+- type: constructionGraph
+  id: TechnovoidChargePlatform
+  start: start
+  graph:
+  - node: start
+    edges:
+    - to: platform
+      completed:
+      - !type:SnapToGrid { }
+      steps:
+      - material: Steel
+        amount: 10
+        doAfter: 3
+      - material: Plasteel
+        amount: 4
+        doAfter: 2
+      - material: Cable
+        amount: 15
+        doAfter: 3
+      - material: Capacitor
+        amount: 2
+        doAfter: 2
+  - node: platform
+    entity: TechnovoidChargePlatform
+    edges:
+    - to: start
+      conditions:
+      - !type:EntityAnchored
+        anchored: false
+      completed:
+      - !type:SpawnPrototype
+        prototype: SheetSteel1
+        amount: 10
+      - !type:SpawnPrototype
+        prototype: SheetPlasteel1
+        amount: 4
+      - !type:SpawnPrototype
+        prototype: CableApcStack1
+        amount: 15
+      - !type:SpawnPrototype
+        prototype: CapacitorStockPart
+        amount: 2
+      - !type:DeleteEntity { }
+      steps:
+      - tool: Screwing
+        doAfter: 4

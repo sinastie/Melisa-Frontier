@@ -15,7 +15,7 @@ luam-converter-rival = На борту уже работает другой ко
 luam-converter-vacuum = Без воздуха конвертер сгорит. Нужна нормальная атмосфера.
 luam-converter-hot = Вокруг слишком жарко, конвертер отключился.
 luam-converter-no-cell = В слоте пусто. Без энергоячейки конвертеру некуда лить заряд.
-luam-converter-full = Ячейка в слоте полна, заряд лить некуда. Поставьте пустую.
+luam-converter-full = Ячейка полна, заряд лить некуда. Поставьте пустую.
 luam-converter-examine-on = Работает: берёт { $input } кВт, выдаёт [color=#35c9e6]{ $output } кДж[/color] в минуту.
 luam-converter-examine-off = Выключен.
 luam-converter-examine-rate = Нужно { $load } кВт, в ячейку уходит { $efficiency }% энергии.
