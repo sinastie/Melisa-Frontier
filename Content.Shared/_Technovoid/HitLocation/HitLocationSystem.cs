@@ -19,6 +19,8 @@ public sealed partial class HitLocationSystem : EntitySystem
     [Dependency] private SharedTransformSystem _transform = default!;
 
     private const float ChosenWeight = 4f;
+    private const float ChosenChord = 0.15f;
+    private const float Spread = 0.12f;
 
     private static readonly Zone[] Back =
     [
@@ -150,16 +152,18 @@ public sealed partial class HitLocationSystem : EntitySystem
             return Touch(target, frame, point);
 
         ray = Vector2.Normalize(ray);
+        local += new Vector2(-ray.Y, ray.X) * (float) _random.NextGaussian(0, Spread);
         var total = 0f;
         for (var i = 0; i < frame.Zones.Length; i++)
         {
             var zone = frame.Zones[i];
             var part = frame.PartOf(zone);
-            var odds = GetChord(zone.Box, local, ray) * zone.Weight;
-            if (odds > 0f && !HasPart(target, part))
-                odds = 0f;
-            else if (part == chosen && part != TargetBodyPart.Torso)
-                odds *= ChosenWeight;
+            var chord = GetChord(zone.Box, local, ray);
+            var picked = part == chosen && part != TargetBodyPart.Torso;
+            if (picked)
+                chord = MathF.Max(chord, ChosenChord) * ChosenWeight;
+
+            var odds = chord > 0f && HasPart(target, part) ? chord * zone.Weight : 0f;
 
             _odds[i] = odds;
             total += odds;

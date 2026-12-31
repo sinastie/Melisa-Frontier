@@ -16,6 +16,7 @@ public sealed class GorePainter
     private const int Area = GoreShape.Area;
     private const byte CraterBlunt = 15;
     private const byte NeckLine = 235;
+    private const byte RawBurn = 12;
 
     private static readonly Vector3 RimTone = new(66, 9, 12);
     private static readonly Vector3 FleshTone = new(140, 24, 27);
@@ -354,14 +355,19 @@ public sealed class GorePainter
     private void Burn(in WoundMark mark, int part, int x, int y)
     {
         var radius = Math.Clamp(2.5f + mark.Power / 14f, 3f, 9f);
+        var raw = mark.Power < RawBurn ? 0f : Math.Clamp(0.7f + mark.Power / 40f, 1f, 2.4f);
         for (var i = 0; i < Area; i++)
         {
-            if (_shape.Owner[i] != part)
+            if (_shape.Owner[i] < 0)
                 continue;
 
             var u = i % Side;
             var v = i / Side;
-            var near = 1f - MathF.Sqrt((u - x) * (u - x) + (v - y) * (v - y)) / radius;
+            var distance = MathF.Sqrt((u - x) * (u - x) + (v - y) * (v - y));
+            if (_shape.Owner[i] == part && distance + Hash(u, v, mark.Seed) * 0.8f <= raw)
+                Paint[i] = Pack(Hash(u, v, mark.Seed + 1) < 0.4f ? _wet : _flesh, Range(u, v, mark.Seed + 2, 0.7f, 0.95f), OverCode);
+
+            var near = 1f - distance / radius;
             var power = Noise(u * 0.5f, v * 0.5f, mark.Seed) * 0.8f + near * 0.6f;
             if (near <= 0f || power <= 0.35f)
                 continue;

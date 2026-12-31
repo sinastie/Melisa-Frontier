@@ -56,7 +56,7 @@ public abstract partial class SharedTechnovoidGoreSystem : EntitySystem
             Read(delta, "Slash") / (share * SlashShare),
             Read(delta, "Piercing") / (share * PierceShare),
             Read(delta, "Blunt") / (share * BluntShare),
-            Read(delta, "Heat") / (share * HeatShare));
+            (Read(delta, "Heat") + Read(delta, "Shock")) / (share * HeatShare));
 
         if (_pierced != args.Part.Owner || _piercedTick != Timing.CurTick)
             _pierce = 0f;

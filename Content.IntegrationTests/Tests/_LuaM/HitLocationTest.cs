@@ -1,4 +1,6 @@
 #nullable enable
+using System.Collections.Generic;
+using System.Linq;
 using System.Numerics;
 using Content.Shared._Technovoid.HitLocation;
 using Content.Shared._Shitmed.Targeting;
@@ -27,11 +29,17 @@ public sealed class HitLocationTest
 
             (TargetBodyPart Part, float Scale) Shoot(Vector2 offset, Vector2 direction)
             {
-                hits.Shoot(human, null, new MapCoordinates(center.Position + offset, center.MapId), direction);
-                Assert.That(hits.TryGet(human, out var part, out var scale));
-                hits.Clear();
-                Assert.That(hits.TryGet(human, out _, out _), Is.False);
-                return (part, scale);
+                var landed = new Dictionary<(TargetBodyPart, float), int>();
+                for (var i = 0; i < 600; i++)
+                {
+                    hits.Shoot(human, null, new MapCoordinates(center.Position + offset, center.MapId), direction);
+                    Assert.That(hits.TryGet(human, out var part, out var scale));
+                    hits.Clear();
+                    Assert.That(hits.TryGet(human, out _, out _), Is.False);
+                    landed[(part, scale)] = landed.GetValueOrDefault((part, scale)) + 1;
+                }
+
+                return landed.MaxBy(pair => pair.Value).Key;
             }
 
             transform.SetLocalRotation(human, Direction.South.ToAngle());
