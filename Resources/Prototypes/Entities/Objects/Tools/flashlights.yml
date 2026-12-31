@@ -64,6 +64,8 @@
     autoRot: true
     radius: 20 # LuaM 6 -> 20
     netsync: false
+  - type: TechnovoidGroundLight # Technovoid
+    turn: -90
   - type: Appearance
   - type: StaticPrice
     price: 15.5 # Frontier: 40<15.5

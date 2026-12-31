@@ -1,0 +1,12 @@
+- type: lightMask
+  id: TechnovoidBeam
+  maskPath: /Textures/_Technovoid/Lighting/beam.png
+  lightCones:
+  - direction: 0
+    innerWidth: 20
+    outerWidth: 60
+
+- type: technovoidBeam
+  id: TechnovoidBeam
+  mask: TechnovoidBeam
+  replace: [ Cone ]
