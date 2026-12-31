@@ -6,6 +6,7 @@ using Content.Server.Database;
 using Content.Server.Mind;
 using Content.Shared.Administration;
 using Content.Shared.CCVar;
+using Content.Shared.Hands.EntitySystems;
 using Robust.Client.Console;
 using Robust.Server.Console;
 using Robust.Shared.Enums;
@@ -20,6 +21,7 @@ namespace Content.IntegrationTests.Tests._LuaM;
 [TestFixture]
 public sealed class MapperGuardTest
 {
+    private const string Tool = "Crowbar";
     private const string Wall = "WallSolid";
     private static readonly string[] Rank = ["DEBUG", "FUN", "SPAWN", "VAREDIT", "MAPPING", "EDITNOTES"];
     private static readonly MapId Bench = new(770);
@@ -93,6 +95,20 @@ public sealed class MapperGuardTest
         await Erase(wall);
         Assert.That(entities.EntityExists(wall), Is.False);
 
+        EntityUid held = default;
+        EntityUid smuggled = default;
+        await server.WaitAssertion(() =>
+        {
+            var ghost = player.AttachedEntity!.Value;
+            held = entities.SpawnEntity(Tool, new MapCoordinates(default, Bench));
+            smuggled = entities.SpawnEntity(Tool, new MapCoordinates(default, Bench));
+            Assert.That(server.System<SharedHandsSystem>().TryPickupAnyHand(ghost, held));
+            server.System<SharedTransformSystem>().SetCoordinates(smuggled, live.GridCoords);
+        });
+        await pair.RunTicksSync(5);
+        Assert.That(entities.EntityExists(held));
+        Assert.That(entities.EntityExists(smuggled), Is.False);
+
         await server.WaitPost(() => maps.InitializeMap(Bench));
         await pair.RunTicksSync(5);
         await server.WaitAssertion(() =>
@@ -100,6 +116,7 @@ public sealed class MapperGuardTest
             Assert.That(guard.Frozen(Bench), Is.False);
             Assert.That(player.AttachedEntity, Is.EqualTo(body));
             Assert.That(entities.Count<MapperGhostComponent>(), Is.Zero);
+            Assert.That(entities.EntityExists(held), Is.False);
         });
 
         await pair.CleanReturnAsync();

@@ -41,6 +41,7 @@ public sealed partial class MapperGuardSystem : EntitySystem
     {
         base.Initialize();
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnCleanup);
+        ListenHands();
         _console.RemoteCommandFilter = Allow;
     }
 
@@ -146,6 +147,7 @@ public sealed partial class MapperGuardSystem : EntitySystem
 
     public void Leave(EntityUid ghost)
     {
+        DropNothing(ghost);
         if (TryComp<ActorComponent>(ghost, out var actor) && _minds.TryGetMind(actor.PlayerSession, out var mindId, out var mind))
         {
             if (mind.VisitingEntity == ghost)

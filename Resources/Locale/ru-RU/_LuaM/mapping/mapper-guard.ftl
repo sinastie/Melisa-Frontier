@@ -7,3 +7,4 @@ cmd-msay-help = msay <текст>
 chat-manager-mapper-channel-name = МАППИНГ
 hud-chatbox-select-channel-Mapper = Маппинг
 hud-chatbox-channel-Mapper = Чат мапперов
+mapper-guard-window = Это окно мапперу не открыть: через него можно задеть живой раунд.

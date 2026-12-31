@@ -7,3 +7,4 @@ cmd-msay-help = msay <text>
 chat-manager-mapper-channel-name = MAPPING
 hud-chatbox-select-channel-Mapper = Mapping
 hud-chatbox-channel-Mapper = Mapper Chat
+mapper-guard-window = Mappers cannot open this window: it reaches into the live round.

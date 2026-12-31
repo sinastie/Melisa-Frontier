@@ -19,10 +19,11 @@
   - type: Eye
     drawFov: false
   - type: Input
-    context: "ghost"
+    context: "aghost" # Technovoid
   - type: Examiner
     skipChecks: true
   - type: Ghost
+    canInteract: true # Technovoid
   - type: Physics
     ignorePaused: true
     bodyType: Kinematic
@@ -33,3 +34,15 @@
   - type: Tag
     tags:
     - BypassInteractionRangeChecks
+# Technovoid-start
+    - BypassDropChecks
+    - InstantDoAfters
+    - NoConsoleSound
+  - type: Hands
+  - type: ComplexInteraction
+  - type: BypassInteractionChecks
+  - type: IgnoreUIRange
+  - type: Body
+    prototype: Aghost
+    thermalVisibility: false
+# Technovoid-end

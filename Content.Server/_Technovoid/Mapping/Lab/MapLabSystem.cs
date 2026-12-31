@@ -52,6 +52,7 @@ public sealed partial class MapLabSystem : EntitySystem
         base.Initialize();
         SubscribeLocalEvent<PlacementEntityEvent>(OnPlaced);
         SubscribeLocalEvent<PlacementTileEvent>(OnTile);
+        SubscribeLocalEvent<MapperEditedEvent>(OnCarried);
         SubscribeLocalEvent<PrototypesReloadedEventArgs>(OnPrototypes);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnCleanup);
         Listen<RequestDecalPlacementEvent>((ev, session) => Touch(ev.Coordinates, session));
@@ -144,6 +145,11 @@ public sealed partial class MapLabSystem : EntitySystem
     {
         if (args.PlacerNetUserId is { } user && _players.TryGetSessionById(user, out var session) && TryComp(args.EditedEntity, out TransformComponent? xform))
             Touch(xform.GridUid, session);
+    }
+
+    private void OnCarried(ref MapperEditedEvent args)
+    {
+        Touch(args.Grid, args.User);
     }
 
     private void OnTile(PlacementTileEvent args)
