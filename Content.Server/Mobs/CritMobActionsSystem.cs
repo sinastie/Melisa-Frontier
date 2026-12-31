@@ -76,6 +76,7 @@ public sealed partial class CritMobActionsSystem : EntitySystem
                     lastWords = lastWords.Substring(0, MaxLastWordsLength);
                 }
                 lastWords += "...";
+                RemComp<Content.Shared._Technovoid.Crit.TechnovoidCritComponent>(uid); // Technovoid
 
                 _chat.TrySendInGameICMessage(uid, lastWords, InGameICChatType.Whisper, ChatTransmitRange.Normal, checkRadioPrefix: false, ignoreActionBlocker: true);
                 _host.ExecuteCommand(actor.PlayerSession, "ghost");

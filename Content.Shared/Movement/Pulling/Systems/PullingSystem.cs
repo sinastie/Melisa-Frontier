@@ -249,7 +249,7 @@ public sealed partial class PullingSystem : EntitySystem
 
         var entity = args.Entity;
 
-        if (!_blocker.CanMove(entity))
+        if (!_blocker.CanMove(entity) || HasComp<Content.Shared._Technovoid.Crit.TechnovoidCritComponent>(uid)) // Technovoid
             return;
 
         TryStopPull(uid, component, user: uid);

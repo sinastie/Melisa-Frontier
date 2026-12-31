@@ -263,6 +263,8 @@ public sealed partial class ChatSystem : SharedChatSystem
             // This is really terrible. I hate myself for doing this. [-] Einstein Engines - Languages
             if (language.SpeechOverride.ChatTypeOverride is { } chatTypeOverride)
                 desiredType = chatTypeOverride;
+            if (desiredType == InGameICChatType.Speak && HasComp<Content.Shared._Technovoid.Crit.TechnovoidCritComponent>(source)) // Technovoid
+                desiredType = InGameICChatType.Whisper; // Technovoid
             // Mono Change: Is this being sent direct
             var targetEv = new CheckTargetedSpeechEvent();
             RaiseLocalEvent(source, targetEv);

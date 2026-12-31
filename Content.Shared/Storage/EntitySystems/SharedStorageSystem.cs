@@ -812,6 +812,10 @@ public abstract partial class SharedStorageSystem : EntitySystem
     private void OnBoundUIOpen(Entity<StorageComponent> ent, ref BoundUIOpenedEvent args)
     {
         UpdateAppearance((ent.Owner, ent.Comp, null));
+        // Technovoid-start
+        var opened = new Content.Shared._Technovoid.Crit.BagOpenedEvent(ent);
+        RaiseLocalEvent(args.Actor, ref opened);
+        // Technovoid-end
     }
 
     // Frontier: cherry-pick upstream#37075

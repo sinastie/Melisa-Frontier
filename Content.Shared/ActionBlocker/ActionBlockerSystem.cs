@@ -77,7 +77,7 @@ namespace Content.Shared.ActionBlocker
         /// <returns></returns>
         public bool CanInteract(EntityUid user, EntityUid? target)
         {
-            if (!CanConsciouslyPerformAction(user))
+            if (!CanConsciouslyPerformAction(user) && !CanStruggle(user, target)) // Technovoid
                 return false;
 
             var ev = new InteractionAttemptEvent(user, target);

@@ -153,6 +153,8 @@ public partial class MobStateSystem
 
     private void CheckAct(EntityUid target, MobStateComponent component, CancellableEntityEventArgs args)
     {
+        if (IsStruggle(args) && CanStruggle(target, component)) return; // Technovoid
+
         switch (component.CurrentState)
         {
             case MobState.Dead:
