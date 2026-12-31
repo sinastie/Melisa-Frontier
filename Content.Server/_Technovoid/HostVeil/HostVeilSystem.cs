@@ -11,6 +11,8 @@ using Content.Shared.Mind;
 using Content.Shared.Popups;
 using Content.Shared.Verbs;
 using Robust.Server.GameObjects;
+using Robust.Server.Player;
+using Robust.Shared.Enums;
 using Robust.Shared.Network;
 using Robust.Shared.Player;
 using Robust.Shared.Utility;
@@ -21,12 +23,14 @@ public sealed partial class HostVeilSystem : EntitySystem
 {
     [Dependency] private IAdminManager _admins = default!;
     [Dependency] private FollowerSystem _follower = default!;
+    [Dependency] private IPlayerManager _players = default!;
     [Dependency] private SharedEyeSystem _eye = default!;
     [Dependency] private SharedMindSystem _minds = default!;
     [Dependency] private SharedPopupSystem _popup = default!;
     [Dependency] private VisibilitySystem _visibility = default!;
 
     private readonly HashSet<NetUserId> _users = new();
+    private readonly HashSet<NetUserId> _ghostWatchers = new();
 
     public override void Initialize()
     {
@@ -36,13 +40,16 @@ public sealed partial class HostVeilSystem : EntitySystem
         SubscribeLocalEvent<GetVerbsEvent<Verb>>(OnVerbs);
         SubscribeLocalEvent<RoundRestartCleanupEvent>(OnRoundRestart);
         SubscribeLocalEvent<HostVeilComponent, ComponentShutdown>(OnShutdown);
+        SubscribeNetworkEvent<HostGhostSightEvent>(OnGhostSight);
         _admins.OnPermsChanged += OnPermsChanged;
+        _players.PlayerStatusChanged += OnPlayerStatusChanged;
     }
 
     public override void Shutdown()
     {
         base.Shutdown();
         _admins.OnPermsChanged -= OnPermsChanged;
+        _players.PlayerStatusChanged -= OnPlayerStatusChanged;
     }
 
     public bool IsHost(ICommonSession session)
@@ -108,8 +115,33 @@ public sealed partial class HostVeilSystem : EntitySystem
 
     private void OnVisMask(ref GetVisMaskEvent args)
     {
-        if (TryComp(args.Entity, out ActorComponent? actor) && IsHost(actor.PlayerSession))
-            args.VisibilityMask |= (int) VisibilityFlags.Host;
+        if (!TryComp(args.Entity, out ActorComponent? actor) || !IsHost(actor.PlayerSession))
+            return;
+
+        args.VisibilityMask |= (int) VisibilityFlags.Host;
+        if (_ghostWatchers.Contains(actor.PlayerSession.UserId) && _admins.HasAdminFlag(actor.PlayerSession, AdminFlags.Host))
+            args.VisibilityMask |= (int) VisibilityFlags.Ghost;
+    }
+
+    private void OnGhostSight(HostGhostSightEvent message, EntitySessionEventArgs args)
+    {
+        var session = args.SenderSession;
+        if (!_admins.HasAdminFlag(session, AdminFlags.Host))
+            return;
+
+        if (message.Shown)
+            _ghostWatchers.Add(session.UserId);
+        else
+            _ghostWatchers.Remove(session.UserId);
+
+        if (session.AttachedEntity is { } self)
+            _eye.RefreshVisibilityMask(self);
+    }
+
+    private void OnPlayerStatusChanged(object? sender, SessionStatusEventArgs args)
+    {
+        if (args.NewStatus == SessionStatus.Disconnected)
+            _ghostWatchers.Remove(args.Session.UserId);
     }
 
     private void OnAttached(PlayerAttachedEvent args)

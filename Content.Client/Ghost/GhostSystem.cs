@@ -42,10 +42,10 @@ namespace Content.Client.Ghost
 
         private bool _ghostVisibility = true;
 
-        private bool GhostVisibility
+        public bool GhostVisibility // Technovoid
         {
             get => _ghostVisibility;
-            set
+            private set // Technovoid
             {
                 if (_ghostVisibility == value)
                 {
