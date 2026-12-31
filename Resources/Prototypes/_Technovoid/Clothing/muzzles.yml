@@ -1,0 +1,71 @@
+- type: entity
+  parent: ClothingMaskBase
+  id: TechnovoidMuzzleBase
+  abstract: true
+  description: Straps, a buckle at the back and a red ball. Words come out as mumbling.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      scale: 0.5, 0.5
+  - type: Clothing
+    equipDelay: 2
+    unequipDelay: 2
+    clothingVisuals:
+      mask:
+      - state: equipped-MASK
+        scale: 0.5, 0.5
+  - type: Item
+    size: Tiny
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        scale: 0.5, 0.5
+      right:
+      - state: inhand-right
+        scale: 0.5, 0.5
+  - type: IngestionBlocker
+  - type: AddAccentClothing
+    accent: MumbleAccent
+  - type: TechnovoidWardrobePlace
+    shelf: muzzle
+
+- type: entity
+  parent: TechnovoidMuzzleBase
+  id: TechnovoidMuzzleBlack
+  name: black ball muzzle
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Mask/muzzle_black.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Mask/muzzle_black.rsi
+
+- type: entity
+  parent: TechnovoidMuzzleBase
+  id: TechnovoidMuzzleBrown
+  name: brown ball muzzle
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Mask/muzzle_brown.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Mask/muzzle_brown.rsi
+
+- type: entity
+  parent: TechnovoidMuzzleBase
+  id: TechnovoidMuzzleRed
+  name: red ball muzzle
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Mask/muzzle_red.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Mask/muzzle_red.rsi
+
+- type: entity
+  parent: TechnovoidMuzzleBase
+  id: TechnovoidMuzzleHarness
+  name: ball muzzle with a head strap
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Mask/muzzle_harness.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Mask/muzzle_harness.rsi

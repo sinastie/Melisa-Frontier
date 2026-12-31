@@ -1,0 +1,103 @@
+- type: entity
+  parent: BaseItem
+  id: TechnovoidLeashBase
+  abstract: true
+  description: Clips to the ring on a collar. Use it in hand to change the length, alt-click to pull closer, click furniture or a wall to tie it. The one wearing it can unclip it too.
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      scale: 0.5, 0.5
+  - type: Item
+    size: Small
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        scale: 0.5, 0.5
+      right:
+      - state: inhand-right
+        scale: 0.5, 0.5
+
+- type: entity
+  parent: TechnovoidLeashBase
+  id: TechnovoidLeashBlack
+  name: black leash
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Misc/leash_black.rsi
+  - type: TechnovoidLeash
+    line:
+      sprite: _Technovoid/Objects/Misc/leash_line.rsi
+      state: black
+
+- type: entity
+  parent: TechnovoidLeashBase
+  id: TechnovoidLeashRed
+  name: red leash
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Misc/leash_red.rsi
+  - type: TechnovoidLeash
+    line:
+      sprite: _Technovoid/Objects/Misc/leash_line.rsi
+      state: red
+
+- type: entity
+  parent: TechnovoidLeashBase
+  id: TechnovoidLeashBlue
+  name: blue leash
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Misc/leash_blue.rsi
+  - type: TechnovoidLeash
+    line:
+      sprite: _Technovoid/Objects/Misc/leash_line.rsi
+      state: blue
+
+- type: entity
+  parent: TechnovoidLeashBase
+  id: TechnovoidLeashPink
+  name: pink leash
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Misc/leash_pink.rsi
+  - type: TechnovoidLeash
+    line:
+      sprite: _Technovoid/Objects/Misc/leash_line.rsi
+      state: pink
+
+- type: entity
+  parent: TechnovoidLeashBase
+  id: TechnovoidLeashLeatherBlack
+  name: black leather leash
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Misc/leash_leather_black.rsi
+  - type: TechnovoidLeash
+    line:
+      sprite: _Technovoid/Objects/Misc/leash_line.rsi
+      state: leather_black
+
+- type: entity
+  parent: TechnovoidLeashBase
+  id: TechnovoidLeashLeatherBrown
+  name: brown leather leash
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Misc/leash_leather_brown.rsi
+  - type: TechnovoidLeash
+    line:
+      sprite: _Technovoid/Objects/Misc/leash_line.rsi
+      state: leather_brown
+
+- type: entity
+  parent: TechnovoidLeashBase
+  id: TechnovoidLeashChain
+  name: chain leash
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Misc/leash_chain.rsi
+  - type: TechnovoidLeash
+    line:
+      sprite: _Technovoid/Objects/Misc/leash_line.rsi
+      state: chain

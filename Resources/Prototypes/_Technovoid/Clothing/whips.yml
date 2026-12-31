@@ -1,0 +1,76 @@
+- type: entity
+  parent: BaseItem
+  id: TechnovoidWhipBase
+  abstract: true
+  components:
+  - type: Sprite
+    layers:
+    - state: icon
+      scale: 0.5, 0.5
+  - type: Item
+    size: Small
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        scale: 0.5, 0.5
+      right:
+      - state: inhand-right
+        scale: 0.5, 0.5
+  - type: MeleeWeapon
+    wideAnimationRotation: -135
+    attackRate: 1
+    damage:
+      types:
+        Blunt: 1
+    soundHit:
+      path: /Audio/Effects/snap.ogg
+      params:
+        volume: 2
+        variation: 0.15
+  - type: TechnovoidWardrobePlace
+    shelf: whip
+
+- type: entity
+  parent: TechnovoidWhipBase
+  id: TechnovoidWhipBlack
+  name: black whip
+  description: Soft leather tails on a braided handle. More noise than harm.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Weapons/Melee/whip_black.rsi
+
+- type: entity
+  parent: TechnovoidWhipBase
+  id: TechnovoidWhipRed
+  name: red whip
+  description: Soft leather tails on a braided handle. More noise than harm.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Weapons/Melee/whip_red.rsi
+
+- type: entity
+  parent: TechnovoidWhipBase
+  id: TechnovoidWhipBrown
+  name: brown whip
+  description: Soft leather tails on a braided handle. More noise than harm.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Weapons/Melee/whip_brown.rsi
+
+- type: entity
+  parent: TechnovoidWhipBase
+  id: TechnovoidRodsRed
+  name: birch rods with a ribbon
+  description: A bundle of birch twigs tied with a red ribbon. Stings, but leaves nothing serious.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Weapons/Melee/rods_red.rsi
+
+- type: entity
+  parent: TechnovoidWhipBase
+  id: TechnovoidRodsTwine
+  name: birch rods
+  description: A bundle of birch twigs tied with twine. Stings, but leaves nothing serious.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Weapons/Melee/rods_twine.rsi

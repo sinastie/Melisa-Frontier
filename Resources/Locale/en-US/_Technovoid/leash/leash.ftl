@@ -1,0 +1,9 @@
+leash-no-collar = Nothing to clip it to, a collar is needed.
+leash-busy = A leash is already clipped on.
+leash-clip = { $user } is clipping a leash to your collar.
+leash-length = Leash length: { $length } m
+leash-free = Unclip the leash
+leash-too-far = The leash does not reach, bring them closer.
+leash-tied = The leash is tied to: { $post }
+leash-tug = Pull closer
+leash-tugged = { $user } pulls you closer by the leash.

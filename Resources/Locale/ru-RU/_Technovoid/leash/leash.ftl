@@ -1,0 +1,9 @@
+leash-no-collar = Цеплять не за что, нужен ошейник.
+leash-busy = Поводок уже пристёгнут.
+leash-clip = { $user } цепляет поводок к твоему ошейнику.
+leash-length = Длина поводка: { $length } м
+leash-free = Отстегнуть поводок
+leash-too-far = Поводок не дотянуть, подведи ближе.
+leash-tied = Поводок привязан: { $post }
+leash-tug = Подтянуть к себе
+leash-tugged = { $user } подтягивает тебя за поводок.

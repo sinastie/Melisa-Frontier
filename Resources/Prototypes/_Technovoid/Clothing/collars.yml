@@ -1,0 +1,172 @@
+- type: entity
+  parent: ClothingNeckBase
+  id: TechnovoidCollarBase
+  abstract: true
+  components:
+  - type: TechnovoidCollar
+  - type: Sprite
+    layers:
+    - state: icon
+      scale: 0.5, 0.5
+  - type: Clothing
+    clothingVisuals:
+      neck:
+      - state: equipped-NECK
+        scale: 0.5, 0.5
+      neck2:
+      - state: equipped-NECK
+        scale: 0.5, 0.5
+      neck3:
+      - state: equipped-NECK
+        scale: 0.5, 0.5
+  - type: Item
+    inhandVisuals:
+      left:
+      - state: inhand-left
+        scale: 0.5, 0.5
+      right:
+      - state: inhand-right
+        scale: 0.5, 0.5
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarBlack
+  name: black collar
+  description: A plain cloth collar with a ring. A leash clips to it.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_black.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_black.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarRed
+  name: red collar
+  description: A plain cloth collar with a ring. A leash clips to it.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_red.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_red.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarBlue
+  name: blue collar
+  description: A plain cloth collar with a ring. A leash clips to it.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_blue.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_blue.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarPink
+  name: pink collar
+  description: A plain cloth collar with a ring. A leash clips to it.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_pink.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_pink.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarWhite
+  name: white collar
+  description: A plain cloth collar with a ring. A leash clips to it.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_white.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_white.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarTag
+  name: tagged collar
+  description: A cloth collar with a round tag. There is room for a name on it.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_tag.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_tag.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarLeatherBlack
+  name: black leather collar
+  description: Stitched leather with a steel ring for a leash.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_leather_black.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_leather_black.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarLeatherBrown
+  name: brown leather collar
+  description: Stitched leather with a brass ring for a leash.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_leather_brown.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_leather_brown.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarLeatherRed
+  name: red leather collar
+  description: Stitched leather with a steel ring for a leash.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_leather_red.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_leather_red.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarLeatherWide
+  name: wide leather collar
+  description: A tall band of thick leather with three rings. Keeps your head up.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_leather_wide.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_leather_wide.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarSpikedBlack
+  name: black spiked collar
+  description: Leather with a row of steel spikes. Hug with care.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_spiked_black.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_spiked_black.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarSpikedRed
+  name: red spiked collar
+  description: Leather with a row of steel spikes. Hug with care.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_spiked_red.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_spiked_red.rsi
+
+- type: entity
+  parent: TechnovoidCollarBase
+  id: TechnovoidCollarSpikedPink
+  name: pink spiked collar
+  description: Leather with a row of steel spikes. Hug with care.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Neck/collar_spiked_pink.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Neck/collar_spiked_pink.rsi
