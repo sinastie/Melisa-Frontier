@@ -1,0 +1,146 @@
+- type: entity
+  id: TechnovoidHoverDome
+  abstract: true
+  name: hover dome
+  description: A quiet hover disc under a glass dome. The air inside never runs out, and walls cannot scratch it.
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: BelowMobs
+    sprite: _Technovoid/Objects/Vehicles/hover_dome.rsi
+    layers:
+    - state: shadow
+      map: [ "shadow" ]
+    - state: under
+      map: [ "under" ]
+      shader: unshaded
+    - state: disc
+    - state: glow
+      map: [ "glow" ]
+      shader: unshaded
+    - state: back
+      map: [ "back" ]
+  - type: Clickable
+  - type: InteractionOutline
+  - type: Physics
+    bodyType: KinematicController
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.45
+        density: 50
+        mask:
+        - FlyingMobMask
+        layer:
+        - FlyingMobLayer
+  - type: InputMover
+  - type: MobMover
+  - type: MovementSpeedModifier
+  - type: GravityAffected
+  - type: MovementIgnoreGravity
+    weightless: true
+  - type: MovementAlwaysTouching
+  - type: CanMoveInAir
+  - type: CEZPhysics
+    gravityMultiplier: 0
+    fallable: false
+  - type: Tag
+    tags:
+    - DoorBumpOpener
+  - type: ContainerContainer
+    containers:
+      hover_dome: !type:Container
+        showEnts: true
+        occludes: false
+  - type: PointLight
+    enabled: false
+    color: "#F2F7F8"
+    radius: 8
+    energy: 2.6
+  - type: RadiationBlockingContainer
+    resistance: 1000
+  - type: WarpMap
+  - type: UserInterface
+    interfaces:
+      enum.HoverDomeUiKey.Key:
+        type: HoverDomeBoundUserInterface
+      enum.WarpMapUiKey.Key:
+        type: WarpMapBoundUserInterface
+
+- type: entity
+  parent: TechnovoidHoverDome
+  id: TechnovoidHoverDomeGuide
+  name: guide hover dome
+  components:
+  - type: FoldableVehicle
+    capsule: TechnovoidDomeCapsuleGuide
+  - type: HoverDome
+    role: Guide
+    tint: 0
+    actions:
+    - ActionTechnovoidDomePanel
+    - ActionTechnovoidDomeDash
+    - ActionTechnovoidDomeWarp
+    - ActionTechnovoidDomeLight
+    - ActionTechnovoidDomePatient
+    - ActionTechnovoidDomeExit
+
+- type: entity
+  parent: TechnovoidHoverDome
+  id: TechnovoidHoverDomeMedic
+  name: rescue medic hover dome
+  components:
+  - type: FoldableVehicle
+    capsule: TechnovoidRescueCapsule
+  - type: HoverDome
+    role: Medic
+    tint: 1
+    actions:
+    - ActionTechnovoidDomePanel
+    - ActionTechnovoidDomeDash
+    - ActionTechnovoidDomeWarp
+    - ActionTechnovoidDomeLight
+    - ActionTechnovoidDomePatient
+    - ActionTechnovoidDomeExit
+
+- type: entity
+  parent: TechnovoidHoverDome
+  id: TechnovoidHoverDomeKeeper
+  name: keeper hover dome
+  components:
+  - type: FoldableVehicle
+    capsule: TechnovoidDomeCapsuleKeeper
+  - type: HoverDome
+    role: Keeper
+    tint: 2
+    actions:
+    - ActionTechnovoidDomePanel
+    - ActionTechnovoidDomeDash
+    - ActionTechnovoidDomeWarp
+    - ActionTechnovoidDomeLight
+    - ActionTechnovoidDomePatient
+    - ActionTechnovoidDomeExit
+
+- type: entity
+  id: TechnovoidHoverDomeGlass
+  categories: [ HideSpawnMenu ]
+  save: false
+  components:
+  - type: Sprite
+    noRot: true
+    drawdepth: OverMobs
+    sprite: _Technovoid/Objects/Vehicles/hover_dome.rsi
+    layers:
+    - state: dome
+      map: [ "dome" ]
+    - state: dome
+      map: [ "thick" ]
+      visible: false
+    - state: gloss
+      map: [ "gloss" ]
+    - state: hit-s
+      map: [ "hit" ]
+      shader: unshaded
+      visible: false

@@ -1,6 +1,6 @@
 using Content.Server.Popups;
 using Content.Shared._Technovoid.EventRoles;
-using Content.Shared.Buckle.Components;
+using Content.Shared._Technovoid.HoverDome;
 using Content.Shared.DoAfter;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Interaction;
@@ -14,6 +14,8 @@ namespace Content.Server._Technovoid.EventRoles;
 
 public sealed partial class VehicleCapsuleSystem : EntitySystem
 {
+    [Dependency] private EventUplinkSystem _uplinks = default!;
+    [Dependency] private HoverDomeDriveSystem _domes = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedContainerSystem _containers = default!;
@@ -37,6 +39,12 @@ public sealed partial class VehicleCapsuleSystem : EntitySystem
             return;
 
         args.Handled = true;
+        if (!_uplinks.IsAllowed(args.User, ent.Comp.Role))
+        {
+            _popup.PopupEntity(Loc.GetString("hover-dome-denied"), ent, args.User, PopupType.Medium);
+            return;
+        }
+
         _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, args.User, ent.Comp.Delay, new VehicleUnpackDoAfterEvent(), ent, used: ent)
         {
             NeedHand = true,
@@ -76,7 +84,7 @@ public sealed partial class VehicleCapsuleSystem : EntitySystem
 
     private void OnVerbs(Entity<FoldableVehicleComponent> ent, ref GetVerbsEvent<AlternativeVerb> args)
     {
-        if (!args.CanAccess || !args.CanInteract || args.Hands == null || Occupied(ent))
+        if (!args.CanAccess || !args.CanInteract || args.Hands == null || !CanPack(ent, args.User))
             return;
 
         var user = args.User;
@@ -95,10 +103,18 @@ public sealed partial class VehicleCapsuleSystem : EntitySystem
 
     private void OnPack(Entity<FoldableVehicleComponent> ent, ref VehiclePackDoAfterEvent args)
     {
-        if (args.Handled || args.Cancelled || Occupied(ent))
+        if (args.Handled || args.Cancelled)
             return;
 
         args.Handled = true;
+        Pack(ent, args.User);
+    }
+
+    public void Pack(Entity<FoldableVehicleComponent> ent, EntityUid user)
+    {
+        if (!CanPack(ent, user))
+            return;
+
         var capsule = SpawnAtPosition(ent.Comp.Capsule, Transform(ent).Coordinates);
         var slot = _containers.EnsureContainer<ContainerSlot>(capsule, VehicleCapsuleComponent.Slot);
         if (!_containers.Insert(ent.Owner, slot, force: true))
@@ -108,12 +124,14 @@ public sealed partial class VehicleCapsuleSystem : EntitySystem
         }
 
         if (TryComp(capsule, out VehicleCapsuleComponent? comp))
-            _audio.PlayPvs(comp.Sound, args.User);
-        _hands.PickupOrDrop(args.User, capsule);
+            _audio.PlayPvs(comp.Sound, user);
+        _hands.PickupOrDrop(user, capsule);
     }
 
-    private bool Occupied(EntityUid vehicle)
+    private bool CanPack(EntityUid vehicle, EntityUid user)
     {
-        return TryComp(vehicle, out StrapComponent? strap) && strap.BuckledEntities.Count > 0;
+        return TryComp(vehicle, out HoverDomeComponent? dome)
+            && dome is { Pilot: null, Patient: null }
+            && _domes.IsAllowed((vehicle, dome), user);
     }
 }

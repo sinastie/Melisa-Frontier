@@ -166,6 +166,10 @@
     id: TechnovoidEventGuidePDA
     pocket1: TechnovoidEventGuideUplink
     pocket2: FlashlightLantern
+  storage:
+    back:
+    - TechnovoidDomeCapsuleGuide
+    - TechnovoidWardrobe
 
 - type: startingGear
   id: TechnovoidEventMedicGear
@@ -186,6 +190,7 @@
     back:
     - TechnovoidRescueCapsule
     - TechnovoidWarpMap
+    - TechnovoidWardrobe
     - TechnovoidDefibInjector
     - TechnovoidDefibInjector
     - TechnovoidMedipenWounds
@@ -209,8 +214,9 @@
     pocket2: HandheldCrewMonitor
   storage:
     back:
-    - TechnovoidRescueCapsule
+    - TechnovoidDomeCapsuleKeeper
     - TechnovoidWarpMap
+    - TechnovoidWardrobe
     - EnergyShield
     - EnergySword
     - WeaponPulsePistol

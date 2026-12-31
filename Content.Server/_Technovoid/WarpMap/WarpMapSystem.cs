@@ -6,6 +6,7 @@ using Content.Server._WG.Planets;
 using Content.Server.Administration.Logs;
 using Content.Server.Popups;
 using Content.Shared._LuaM.Vehicles.Components;
+using Content.Shared._Technovoid.HoverDome;
 using Content.Shared._Technovoid.WarpMap;
 using Content.Shared._WG.PlanetMap;
 using Content.Shared._WG.Planets;
@@ -98,7 +99,7 @@ public sealed partial class WarpMapSystem : EntitySystem
 
     private void OnPlanetRequest(Entity<WarpMapComponent> ent, ref WarpMapPlanetRequestMessage args)
     {
-        if (!_access.IsAllowed(args.Actor)
+        if (!_access.IsAllowed(args.Actor, ent)
             || !TryGetEntity(args.Planet, out var planet)
             || !TryComp(planet, out WGPlanetNetworkComponent? network)
             || !TryComp(network.OrbitMap, out WGPlanetMapComponent? map))
@@ -189,16 +190,26 @@ public sealed partial class WarpMapSystem : EntitySystem
     {
         session = default!;
         mover = user;
-        if (_timing.CurTime < ent.Comp.Ready || !_access.IsAllowed(user) || !TryComp(user, out ActorComponent? actor))
+        if (_timing.CurTime < ent.Comp.Ready || !_access.IsAllowed(user, ent) || !TryComp(user, out ActorComponent? actor))
             return false;
 
         session = actor.PlayerSession;
-        if (!TryComp(user, out VehicleOccupantComponent? occupant))
+        if (TryComp(user, out HoverDomeRiderComponent? rider))
+        {
+            mover = rider.Dome;
+            if (!rider.Patient)
+                return true;
+        }
+        else if (TryComp(user, out VehicleOccupantComponent? occupant))
+        {
+            mover = occupant.Vehicle;
+            if (occupant.Role == VehicleSeatRole.Driver)
+                return true;
+        }
+        else
+        {
             return true;
-
-        mover = occupant.Vehicle;
-        if (occupant.Role == VehicleSeatRole.Driver)
-            return true;
+        }
 
         _popup.PopupEntity(Loc.GetString("warp-map-passenger"), user, user, PopupType.Medium);
         return false;

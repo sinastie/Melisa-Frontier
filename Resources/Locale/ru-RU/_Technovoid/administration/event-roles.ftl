@@ -1,7 +1,7 @@
 job-name-technovoid-event-guide = Проводник
 job-description-technovoid-event-guide = Помогает новичкам освоиться: заряд на счёт и наборы из фонда на смену. На себя фонд потратить нельзя.
 job-name-technovoid-event-medic = Врач-спасатель
-job-description-technovoid-event-medic = Боевой врач на летуне. Свой аплинк с медициной, дефиб-уколы и усиленный скафандр.
+job-description-technovoid-event-medic = Боевой врач на парящем куполе. Свой аплинк с медициной, дефиб-уколы и усиленный скафандр.
 job-name-technovoid-event-keeper = Хранитель
 job-description-technovoid-event-keeper = Боец, врач и проводник в одном лице. Все доступы, все рации и все аплинки.
 

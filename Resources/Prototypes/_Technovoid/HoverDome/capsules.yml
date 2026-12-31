@@ -1,0 +1,60 @@
+- type: entity
+  parent: BaseItem
+  id: TechnovoidDomeCapsule
+  abstract: true
+  name: dome capsule
+  description: A folded hover dome. Use it in hand and the dome unfolds in front of you.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Specific/dome_capsule.rsi
+    layers:
+    - state: base
+    - state: glass
+  - type: Item
+    sprite: Objects/Specific/Medical/firstaidkits.rsi
+    heldPrefix: firstaid
+    size: Normal
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: TechnovoidDomeCapsule
+  id: TechnovoidDomeCapsuleGuide
+  name: guide dome capsule
+  components:
+  - type: VehicleCapsule
+    vehicle: TechnovoidHoverDomeGuide
+    role: Guide
+  - type: Sprite
+    layers:
+    - state: base
+    - state: glass
+      color: "#7FD1C7"
+
+- type: entity
+  parent: TechnovoidDomeCapsule
+  id: TechnovoidRescueCapsule
+  name: rescue medic dome capsule
+  components:
+  - type: VehicleCapsule
+    vehicle: TechnovoidHoverDomeMedic
+    role: Medic
+  - type: Sprite
+    layers:
+    - state: base
+    - state: glass
+      color: "#FF8A7C"
+
+- type: entity
+  parent: TechnovoidDomeCapsule
+  id: TechnovoidDomeCapsuleKeeper
+  name: keeper dome capsule
+  components:
+  - type: VehicleCapsule
+    vehicle: TechnovoidHoverDomeKeeper
+    role: Keeper
+  - type: Sprite
+    layers:
+    - state: base
+    - state: glass
+      color: "#8FB2FF"

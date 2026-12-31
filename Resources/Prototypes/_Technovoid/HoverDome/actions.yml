@@ -1,0 +1,73 @@
+- type: entity
+  id: ActionTechnovoidDomePanel
+  categories: [ HideSpawnMenu ]
+  name: Dome panel
+  description: Speed, dome tint and light.
+  components:
+  - type: InstantAction
+    icon: { sprite: _Technovoid/Interface/Actions/hover_dome.rsi, state: panel }
+    itemIconStyle: NoItem
+    priority: -20
+    event: !type:HoverDomePanelEvent
+
+- type: entity
+  id: ActionTechnovoidDomeDash
+  categories: [ HideSpawnMenu ]
+  name: Dash
+  description: A short burst forward. Space does the same.
+  components:
+  - type: InstantAction
+    icon: { sprite: _Technovoid/Interface/Actions/hover_dome.rsi, state: dash }
+    itemIconStyle: NoItem
+    priority: -19
+    useDelay: 3
+    event: !type:HoverDomeDashEvent
+
+- type: entity
+  id: ActionTechnovoidDomeWarp
+  categories: [ HideSpawnMenu ]
+  name: Warp map
+  description: The whole sector on one screen. The dome moves together with everyone aboard.
+  components:
+  - type: InstantAction
+    icon: { sprite: _Technovoid/Interface/Actions/hover_dome.rsi, state: warp }
+    itemIconStyle: NoItem
+    priority: -18
+    event: !type:HoverDomeMapEvent
+
+- type: entity
+  id: ActionTechnovoidDomeLight
+  categories: [ HideSpawnMenu ]
+  name: Floodlight
+  description: Turns the floodlight on and off.
+  components:
+  - type: InstantAction
+    icon: { sprite: _Technovoid/Interface/Actions/hover_dome.rsi, state: light }
+    itemIconStyle: NoItem
+    priority: -17
+    event: !type:HoverDomeLightEvent
+
+- type: entity
+  id: ActionTechnovoidDomePatient
+  categories: [ HideSpawnMenu ]
+  name: Patient
+  description: Picks up the nearest downed body, or puts the patient back down.
+  components:
+  - type: InstantAction
+    icon: { sprite: _Technovoid/Interface/Actions/hover_dome.rsi, state: patient }
+    itemIconStyle: NoItem
+    priority: -16
+    useDelay: 1
+    event: !type:HoverDomePatientEvent
+
+- type: entity
+  id: ActionTechnovoidDomeExit
+  categories: [ HideSpawnMenu ]
+  name: Step out
+  description: Opens the dome and lets everyone out.
+  components:
+  - type: InstantAction
+    icon: { sprite: _Technovoid/Interface/Actions/hover_dome.rsi, state: exit }
+    itemIconStyle: NoItem
+    priority: -15
+    event: !type:HoverDomeExitEvent

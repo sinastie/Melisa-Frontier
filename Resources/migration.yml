@@ -742,3 +742,5 @@ LuaMBloodSpray: null
 # LuaM end
 
 LuaMEnergyCellSpent: LuaMEnergyCellSmall # LuaM
+
+VehicleTechnovoidRescueFlyer: null # Technovoid

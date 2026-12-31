@@ -1,7 +1,7 @@
 job-name-technovoid-event-guide = Guide
 job-description-technovoid-event-guide = Helps newcomers settle in with charge and kits from the shift fund. The fund can't be spent on yourself.
 job-name-technovoid-event-medic = Rescue Medic
-job-description-technovoid-event-medic = A combat medic on a flyer. Own medical uplink, defib injectors and a reinforced hardsuit.
+job-description-technovoid-event-medic = A combat medic on a hover dome. Own medical uplink, defib injectors and a reinforced hardsuit.
 job-name-technovoid-event-keeper = Keeper
 job-description-technovoid-event-keeper = Fighter, medic and guide in one. Every access, every radio channel and every uplink.
 

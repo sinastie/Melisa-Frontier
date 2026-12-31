@@ -6,6 +6,7 @@ using Content.Server.Warps;
 using Content.Shared._CE.ZLevels.Core.Components;
 using Content.Shared._FarHorizons.StarSystem;
 using Content.Shared._LuaM.Vehicles.Components;
+using Content.Shared._Technovoid.HoverDome;
 using Content.Shared._Technovoid.WarpMap;
 using Content.Shared._NF.Shipyard.Components;
 using Content.Shared._WG.PlanetMap;
@@ -62,7 +63,7 @@ public sealed partial class WarpMapSystem
     {
         var xform = Transform(uid);
         var grid = xform.GridUid;
-        var vehicle = CompOrNull<VehicleOccupantComponent>(uid)?.Vehicle;
+        var vehicle = CompOrNull<HoverDomeRiderComponent>(uid)?.Dome ?? CompOrNull<VehicleOccupantComponent>(uid)?.Vehicle;
         var aboard = grid != null && grid != xform.MapUid;
         return new WarpMapPerson(
             GetNetEntity(uid),

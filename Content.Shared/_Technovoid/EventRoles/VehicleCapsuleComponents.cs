@@ -13,6 +13,9 @@ public sealed partial class VehicleCapsuleComponent : Component
     [DataField(required: true)]
     public EntProtoId Vehicle;
 
+    [DataField(required: true)]
+    public EventUplink Role;
+
     [DataField]
     public TimeSpan Delay = TimeSpan.FromSeconds(1.5);
 
