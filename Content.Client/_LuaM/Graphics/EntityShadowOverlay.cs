@@ -340,7 +340,7 @@ public sealed partial class EntityShadowOverlay : Overlay
                     renderHandle.SetScissor(new UIBox2i((int) center.X - CellPixels / 2, (int) center.Y - CellPixels / 2,
                         (int) center.X + CellPixels / 2, (int) center.Y + CellPixels / 2));
                     screen.DrawEntity(item.Uid, center, Vector2.One,
-                        transforms.GetWorldRotation(item.Xform), eyeRotation, null, item.Sprite, item.Xform, transforms);
+                        transforms.GetWorldRotation(item.Xform) + eyeRotation, Angle.Zero, null, item.Sprite, item.Xform, transforms); // Technovoid
                     renderHandle.SetScissor(null);
                     // LuaM-end
                 }

@@ -79,8 +79,8 @@ public sealed partial class SandevistanTrailOverlay : Overlay
                 screen.RenderInRenderTarget(target, () =>
                 {
                     screen.SetTransform(Matrix3x2.Identity);
-                    screen.DrawEntity(uid, new Vector2(Size / 2f), Vector2.One, rotation,
-                        eye.Rotation, null, sprite, xform, _transform);
+                    screen.DrawEntity(uid, new Vector2(Size / 2f), Vector2.One, rotation + eye.Rotation,
+                        Angle.Zero, null, sprite, xform, _transform); // Technovoid
                 }, Color.Transparent);
 
                 trail.Frames.Enqueue(new Frame(target, coords, now));

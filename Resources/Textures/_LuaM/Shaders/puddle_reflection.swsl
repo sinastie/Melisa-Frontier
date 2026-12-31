@@ -6,15 +6,26 @@ uniform highp vec2 metersPerPixel;
 uniform highp float footOffset;
 uniform highp float height;
 
+#include "/Textures/_LuaM/Shaders/blast_noise.swsl"
+
+const highp float Art = 32.0;
+
 void fragment() {
     // All tiles share the same origin at the mob's feet. Only the liquid mask uses tile UVs.
     highp vec2 delta = (FRAGCOORD.xy - feet) * metersPerPixel;
-    highp vec2 local = delta - vec2(0.0, footOffset);
-    highp float mask = smoothstep(0.02, 0.18, zTexture(UV).a);
+    highp vec4 liquid = texture2D(TEXTURE, UV);
+    highp float mask = smoothstep(0.02, 0.30, liquid.a);
+    highp float row = floor(delta.y * Art);
+    highp float depth = clamp((row + 0.5) / (Art * height), 0.0, 1.0);
+    highp float sway = (blastNoise(vec2(row * 0.31, TIME * 0.55)) - 0.5) * 9.0 * depth;
+    highp vec2 local = delta - vec2(floor(sway + 0.5) / Art, footOffset);
     if (delta.y < 0.0 || delta.y >= height || abs(local.x) >= 1.0 || abs(local.y) >= 1.0 || mask <= 0.0) {
         discard;
     }
     highp vec4 mob = zTextureSpec(atlasTexture, atlasCenter + local * atlasScale);
-    highp float fade = 1.0 - smoothstep(0.05, 1.0, delta.y / height);
-    COLOR = vec4(mob.rgb, mob.a * mask * 0.46 * fade);
+    highp vec3 base = blastLinear(liquid.rgb);
+    highp vec3 tint = mix(vec3(1.0), base / max(max(base.r, max(base.g, base.b)), 0.01), 0.68);
+    highp float broken = smoothstep(0.24, 0.52, blastNoise(vec2(row * 0.62 + 40.0, TIME * 0.4)));
+    highp float fade = (1.0 - smoothstep(0.05, 0.92, depth)) * mix(1.0, broken, smoothstep(0.15, 0.7, depth));
+    COLOR = vec4(mob.rgb * tint * 0.72, mob.a * mask * 0.5 * fade);
 }

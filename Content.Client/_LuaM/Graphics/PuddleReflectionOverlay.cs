@@ -136,7 +136,7 @@ public sealed partial class PuddleReflectionOverlay : Overlay
                     var y = i / Columns * Cell;
                     handle.SetScissor(new UIBox2i(x, y, x + Cell, y + Cell));
                     screen.DrawEntity(item.Uid, new Vector2(x + Cell / 2, y + Cell / 2), Vector2.One,
-                        _transforms.GetWorldRotation(item.Transform), rotation, null, item.Sprite, item.Transform, _transforms);
+                        _transforms.GetWorldRotation(item.Transform) + rotation, Angle.Zero, null, item.Sprite, item.Transform, _transforms); // Technovoid
                 }
             }
             finally

@@ -130,7 +130,7 @@ public sealed partial class HitFlashOverlay : Overlay
             foreach (var item in drawn)
             {
                 screen.DrawEntity(item.Uid, CellCenter(item.Cell), Vector2.One,
-                    transforms.GetWorldRotation(item.Xform), eyeRotation, null, item.Sprite, item.Xform, transforms);
+                    transforms.GetWorldRotation(item.Xform) + eyeRotation, Angle.Zero, null, item.Sprite, item.Xform, transforms); // Technovoid
             }
         }, Color.Transparent);
 
