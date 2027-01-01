@@ -27,5 +27,5 @@ comms-console-announcement-title-station-ai = Станционный ИИ
 comms-console-announcement-title-wizard = Волшебник
 
 # Mono
-comms-console-announcement-title-rogue = Дамасский протекторат
+comms-console-announcement-title-rogue = Частная экспедиция
 comms-console-announcement-title-mieyo = Мелиса

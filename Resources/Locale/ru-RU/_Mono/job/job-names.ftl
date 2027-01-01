@@ -10,14 +10,14 @@ job-name-md-medic = Парамедик
 
 # MARK: ТСФ
 job-name-tsf-engineer = Техник
-job-name-tsf-borg = Киборг экспедиции
-job-name-tsf-civilian = Подрядчик Альянса
+job-name-tsf-borg = Киборг обеспечения
+job-name-tsf-civilian = Сотрудник Дамаса
 
 # MARK: Авангард
-job-name-pdv-borg = Киборг обеспечения
-job-name-pdv-civilian = Сотрудник Дамаса
-job-name-pdv-ambassador = Посол Дамаса
-job-name-pdv-prince = Член Центрального Совета
+job-name-pdv-borg = Киборг экспедиции
+job-name-pdv-civilian = Подрядчик Альянса
+job-name-pdv-ambassador = Посол Альянса
+job-name-pdv-prince = Представитель правительства
 
 job-name-vg-infanteer = Пехотинец «Viper Group»
 job-name-vg-lieutenant = Лейтенант «Viper Group»

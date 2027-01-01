@@ -1,2 +1,2 @@
-guide-entry-luam-helios = Командный корабль «Булат»
+guide-entry-luam-helios = Экспедиционный корабль «Инициатива»
 guide-entry-colossus-orientation = Ориентирование в космосе

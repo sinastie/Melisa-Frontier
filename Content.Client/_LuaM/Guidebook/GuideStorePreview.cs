@@ -19,7 +19,7 @@ public sealed partial class GuideStorePreview : BoxContainer
     private StoreMenu? _window;
     private static readonly (string Id, string Name)[] Stores =
     {
-        ("VendingMachinePDVUplink", "Дамас"), ("VendingMachineTSFMCUplink", "Альянс"),
+        ("VendingMachinePDVUplink", "Альянс"), ("VendingMachineTSFMCUplink", "Дамас"),
         ("VendingMachineMMCUplink", "Мелиса"), ("VendingMachineSyndieContrabandPOI", "Контравенд"),
     };
 

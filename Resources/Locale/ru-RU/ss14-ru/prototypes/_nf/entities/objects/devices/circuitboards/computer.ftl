@@ -1,6 +1,6 @@
-ent-NfsdCriminalRecordsComputerCircuitboard = консоль криминальных записей Альянса (машинная плата)
+ent-NfsdCriminalRecordsComputerCircuitboard = консоль криминальных записей Дамаса (машинная плата)
     .desc = Машинная плата для компьютера, который хранит криминальные записи. Инструмент, позволяющий раскрывать самые запутанные преступления в галактике.
-ent-NfsdAdvancedRadarConsoleCircuitboard = продвинутый радар Альянса (машинная плата)
+ent-NfsdAdvancedRadarConsoleCircuitboard = продвинутый радар Дамаса (машинная плата)
     .desc = { ent-BaseComputerCircuitboard.desc }
 ent-ComputerWithdrawBankATMComputerCircuitboard = банкомат (машинная плата)
     .desc = Машинная печатная плата для банкомата, который только выдаёт ячейки.

@@ -13,7 +13,7 @@
 - type: pointOfInterest
   id: TSFMCHalcyon
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Экспедиционный корабль «Инициатива»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Инициатива»'
+  name: 'Командный корабль «Булат»' # LuaM: 'TSFMC Flagship Halcyon' > 'Командный корабль «Булат»'
   minimumDistance: 8000 # LuaM: 2500 > 8000
   maximumDistance: 10000 # LuaM: 3500 > 10000
   spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoTSFUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraTsf > MonoChimeraTsfPdv
@@ -53,7 +53,7 @@
 
 - type: gameMap
   id: TSFMCHalcyon
-  mapName: 'Экспедиционный корабль «Инициатива»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Инициатива»'
+  mapName: 'Командный корабль «Булат»' # LuaM: 'TSFMC Flagship Halcyon' > 'Командный корабль «Булат»'
   mapPath: /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml # LuaM: /Maps/_Mono/POI/tsfmchalcyon.yml > /Maps/_LuaM/POI/tsfmchalcyonLuaM.yml
   minPlayers: 0
   randomRotation: false
@@ -62,10 +62,10 @@
       stationProto: SecurityFrontierOutpost
       gridComponents:
       - type: VesselInfo
-        description: "Бывший флагман Альянса, давно списанный с действительной службы. По бумагам его купила частная экспедиция, которая ищет в Техновойде старую технику." # LuaM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
+        description: "Экспедиционный командный корабль Дамасского протектората. Его орудия держат рубеж между Техновойдом и системами Дамаса и не пускают заражение дальше." # LuaM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Экспедиционный корабль «Инициатива»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Инициатива»'
+          mapNameTemplate: 'Командный корабль «Булат»' # LuaM: 'TSFMC Flagship Halcyon' > 'Командный корабль «Булат»'
         - type: ExtraStationInformation
           icon:
             sprite: _NF/Structures/Decoration/banner.rsi
@@ -96,7 +96,7 @@
 - type: pointOfInterest
   id: TSFMCHalcyonHyperwar
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Экспедиционный корабль «Инициатива»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Инициатива»'
+  name: 'Командный корабль «Булат»' # LuaM: 'TSFMC Flagship Halcyon' > 'Командный корабль «Булат»'
   minimumDistance: 4500
   maximumDistance: 5500
   spawnGamePreset: [ MonoRogueTSFHyperwar ]
@@ -120,7 +120,7 @@
 
 - type: gameMap
   id: TSFMCHalcyonHyperwar
-  mapName: 'Экспедиционный корабль «Инициатива»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Инициатива»'
+  mapName: 'Командный корабль «Булат»' # LuaM: 'TSFMC Flagship Halcyon' > 'Командный корабль «Булат»'
   mapPath: /Maps/_Mono/POI/tsfmchalcyon_hw.yml
   minPlayers: 0
   randomRotation: false
@@ -129,13 +129,13 @@
       stationProto: SecurityFrontierOutpost
       gridComponents:
       - type: VesselInfo
-        description: "Бывший флагман Альянса, давно списанный с действительной службы. По бумагам его купила частная экспедиция, которая ищет в Техновойде старую технику." # LuaM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
+        description: "Экспедиционный командный корабль Дамасского протектората. Его орудия держат рубеж между Техновойдом и системами Дамаса и не пускают заражение дальше." # LuaM: "A mothballed battleship-turned-FOB, and Home of the TSFMC operations." > translated
       - type: Tag
         tags:
         - TsfStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Экспедиционный корабль «Инициатива»' # LuaM: 'TSFMC Flagship Halcyon' > 'Экспедиционный корабль «Инициатива»'
+          mapNameTemplate: 'Командный корабль «Булат»' # LuaM: 'TSFMC Flagship Halcyon' > 'Командный корабль «Булат»'
         - type: StationEventEligible
         - type: NpcFactionMember
           factions:

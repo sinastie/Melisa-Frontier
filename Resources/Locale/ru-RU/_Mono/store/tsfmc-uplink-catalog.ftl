@@ -6,7 +6,7 @@ uplink-security-annie-name = QBZ-430 «Энни»
 uplink-security-annie-desc = Субзвуковое оружие калибра 7.62x39мм, созданное чтобы выдерживать бремя невозможных операций.
 
 uplink-security-mr8c-name = QBU-243 «Ксиянь»
-uplink-security-mr8c-desc = Полуавтоматическая винтовка, стреляющая патронами 8x65мм SKR, специально созданная для закрытых групп Альянса. Вам повезло, солдат.
+uplink-security-mr8c-desc = Полуавтоматическая винтовка, стреляющая патронами 8x65мм SKR, специально созданная для закрытых групп Дамаса. Вам повезло, солдат.
 
 uplink-security-mr8b-name = QBZ-244 «Феньгхуанг»
 uplink-security-mr8b-desc = Дорогой (относительно) легкий единый пулемет, ответвление от MR-8C. Совместим как с магазинами, так и с коробками 8x65мм.
@@ -15,10 +15,10 @@ uplink-security-hfblade-name = HF-Катана
 uplink-security-hfblade-desc = Орудие правосудия.
 
 uplink-security-ashstorm-name = EM-72 «Буря»
-uplink-security-ashstorm-desc = Альянс EM-72 «Буря» - это легкий пулемет направленной энергии, разработанный Aetherion Dynamics по контракту Альянса 934A.
+uplink-security-ashstorm-desc = Дамас EM-72 «Буря» - это легкий пулемет направленной энергии, разработанный Aetherion Dynamics по контракту Дамаса 934A.
 
 uplink-security-smilodon-name = DEW-50-C «Смилодон»
-uplink-security-smilodon-desc = DEW-50-C «Смилодон» - это легкий пулемет направленной энергии, используемый Альянсом. Разрушительно.
+uplink-security-smilodon-desc = DEW-50-C «Смилодон» - это легкий пулемет направленной энергии, используемый Дамасом. Разрушительно.
 
 uplink-security-pulserifle-name = INT-16 «Эскадрон»
 uplink-security-pulserifle-desc = Крупное автоматическое импульсное оружие. Большая батарея и высокая мощность, идеально подходит для прорыва через группы врагов.
@@ -59,7 +59,7 @@ uplink-security-thrusterkit-name = Набор для улучшения двиг
 uplink-security-thrusterkit-desc = Содержит 32 суперконденсатора. Идеально подходит для улучшения восьми двигателей.
 
 uplink-security-cyborg-module-name = Модуль киборга безопасности
-uplink-security-cyborg-module-desc = Мачете, энергетический пистолет и электрошоковая дубинка, специально созданные для боргов. Погодите, разве у Дамасского протектората нет того же самого?
+uplink-security-cyborg-module-desc = Мачете, энергетический пистолет и электрошоковая дубинка, специально созданные для боргов. Погодите, разве у Альянса нет того же самого?
 
 uplink-security-portable-recharger-name = Переносной зарядник
 uplink-security-portable-recharger-desc = Экспериментальное портативное зарядное устройство со встроенным микрореактором.
@@ -124,7 +124,7 @@ uplink-security-68x52mm-box-desc = Используется для переза�
 
 # Скафандры
 uplink-security-hardsuit-m82b-name = Скафандр M82B
-uplink-security-hardsuit-m82b-desc = Вариант M-82C для защиты от ОМП, обычно используется исследователями Альянса в условиях биологической опасности.
+uplink-security-hardsuit-m82b-desc = Вариант M-82C для защиты от ОМП, обычно используется полевыми медиками Дамаса в условиях биологической опасности.
 
 uplink-security-hardsuit-m82c-name = Скафандр M-82C
 uplink-security-hardsuit-m82c-desc = Базовая защитная система для опасных сред (например, космоса). Выполняет роль бронежилета в оснащении почти каждого солдата.
@@ -133,4 +133,4 @@ uplink-security-wearable-cameratsf-name = Бодикамера
 uplink-security-wearable-cameratsf-desc = Камера, созданная для того, чтобы превратить ваше сражение за сектор в эпичный блокбастер на экранах начальства.
 
 uplink-HardBomb-TSF-name = Бомба «Хиросима»
-uplink-HardBomb-TSF-desc = Ответ Альянса на недостаток взрывов.
+uplink-HardBomb-TSF-desc = Ответ Дамаса на недостаток взрывов.

@@ -11,4 +11,4 @@ job-supervisors-pdv-civ = the Imperial Vanguard
 job-supervisors-pirate-first-mate = the PDV Grand Vizier
 job-supervisors-nobody = literally nobody
 job-supervisors-ws = Winter Solstice
-job-supervisors-alliance = the interests of the Alliance
+job-supervisors-alliance = the Central Council of Damas

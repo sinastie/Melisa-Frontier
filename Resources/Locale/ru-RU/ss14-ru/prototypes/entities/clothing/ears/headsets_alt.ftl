@@ -19,5 +19,5 @@ ent-ClothingHeadsetAltCargo = полноразмерная гарнитура К
     .desc = { ent-ClothingHeadsetAlt.desc }
 ent-ClothingHeadsetAltSyndicate = полноразмерная кроваво-красная гарнитура
     .desc = Модифицированный модульный интерком Картеля, надеваемый на голову, и содержащий ключ шифрования. Имеет 5 ячеек для ключей шифрования.
-ent-ClothingHeadsetAltFreelancer = полноразмерная гарнитура Дамаса
+ent-ClothingHeadsetAltFreelancer = полноразмерная гарнитура Альянса
     .desc = { ent-ClothingHeadsetAlt.desc }

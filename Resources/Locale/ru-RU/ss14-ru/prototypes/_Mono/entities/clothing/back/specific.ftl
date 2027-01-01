@@ -5,21 +5,21 @@ ent-ClothingBackpackDuffelUSSP = вещевой мешок Коалиции
 ent-ClothingBackpackSatchelUSSP = полевая сумка Коалиции
     .desc = Судя по всему, переделан из какого-то промышленного снаряжения.
 
-ent-ClothingBackpackTsfmc = рюкзак Альянса
+ent-ClothingBackpackTsfmc = рюкзак Дамаса
     .desc = Часть стандартной разгрузочной системы морской пехоты.
-ent-ClothingBackpackDuffelTsfmc = вещевой мешок Альянса
+ent-ClothingBackpackDuffelTsfmc = вещевой мешок Дамаса
     .desc = Часть стандартной разгрузочной системы морской пехоты.
-ent-ClothingBackpackSatchelTsfmc = полевая сумка Альянса
+ent-ClothingBackpackSatchelTsfmc = полевая сумка Дамаса
     .desc = Часть стандартной разгрузочной системы морской пехоты.
 
-ent-ClothingBackpackPDV = тактический рюкзак Дамаса
+ent-ClothingBackpackPDV = тактический рюкзак Альянса
     .desc = Тактический рюкзак гвадрии.
-ent-ClothingBackpackDuffelPDV = тактический вещевой мешок Дамаса
+ent-ClothingBackpackDuffelPDV = тактический вещевой мешок Альянса
     .desc = Тактический вещевой мешок гвардии.
-ent-ClothingBackpackSatchelPDV = тактическая полевая сумка Дамаса
+ent-ClothingBackpackSatchelPDV = тактическая полевая сумка Альянса
     .desc = Тактическая полевая сумка гварлии.
 
 ent-ClothingBackpackJack = хранилище боеприпасов GS-004
     .desc = Огромный рюкзак, предназначенный для хранения боеприпасов и снабжения сверх-тяжёлого дробовика GS-004.
-ent-ClothingBackpackPDVTarkhan = продвинутый тактический рюкзак ветерана-штурмовика
+ent-ClothingBackpackPDVTarkhan = продвинутый тактический рюкзак спецгруппы экспедиции
     .desc = Вместительный рюкзак, который носят ветераны-штурмовики.

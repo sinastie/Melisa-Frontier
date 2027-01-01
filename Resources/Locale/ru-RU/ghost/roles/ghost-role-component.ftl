@@ -277,11 +277,11 @@ ghost-role-information-moproach-description = Милая тараканомол�
 ghost-role-information-oworoach-name = OwOмоль
 ghost-role-information-oworoach-description = Очень милая, но озорная тараканомоль. Взрывной характер.
 ghost-role-information-imperiroach-name = ИмпериМоль
-ghost-role-information-imperiroach-description = Высокотренированный и преданный питомец пехотинца Дамасского протектората, оснащённый микробомбой. Служи своему хозяину до смерти!
-ghost-role-information-imperiroach-rules = Вы - [color=red][bold]Команда Дамасского протектората[/bold][/color], работайте с агентом, который вас призвал.
+ghost-role-information-imperiroach-description = Высокотренированный и преданный питомец пехотинца Альянса, оснащённый микробомбой. Служи своему хозяину до смерти!
+ghost-role-information-imperiroach-rules = Вы - [color=red][bold]Команда Альянса[/bold][/color], работайте с агентом, который вас призвал.
 ghost-role-information-boomroach-name = БумМоль
-ghost-role-information-boomroach-description = Последняя разработка Высшего командования Альянса, а возможно, и клоун с бутылкой клея.
-ghost-role-information-boomroach-rules = Вы - [color=red][bold]Команда Альянса[/bold][/color], вместе с агентом, который вас призвал.
+ghost-role-information-boomroach-description = Последняя разработка Высшего командования Дамаса, а возможно, и клоун с бутылкой клея.
+ghost-role-information-boomroach-rules = Вы - [color=red][bold]Команда Дамаса[/bold][/color], вместе с агентом, который вас призвал.
 ghost-role-information-mothroachmustard-name = Горчичная тараканомоль
 ghost-role-information-mothroachmustard-description = Восхитительный результат скрещивания мировыми поварами мяса с соусом.
 ghost-role-information-mothroachleopard-name = Леопардовая тараканомоль

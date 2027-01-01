@@ -9,5 +9,5 @@ ent-BaseSecurityUplinkRadioMarsocGhost = { ent-BaseSecurityUplinkRadio }
     .suffix = Спецгруппа, 500 ТК
     .desc = { ent-BaseSecurityUplinkRadio.desc }
 ent-BasePirateUplinkTarkhanGhost = { ent-BasePirateUplink }
-    .suffix = Ветеран-штурмовик, 500 Ч
+    .suffix = Боец спецгруппы экспедиции, 500 Ч
     .desc = { ent-BasePirateUplink.desc }

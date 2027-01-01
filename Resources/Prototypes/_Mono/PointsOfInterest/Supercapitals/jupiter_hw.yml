@@ -7,7 +7,7 @@
 - type: pointOfInterest
   id: Jupiter_HW
   parent: [BaseMobilePOI, BaseRepairablePOI]
-  name: 'Крейсер ДМ-474 «Таран»' # LuaM: 'PDV Jupiter Class Carrier' > 'Крейсер ДМ-474 «Таран»'
+  name: 'Крейсер АЛ-474 «Параграф»' # LuaM: 'PDV Jupiter Class Carrier' > 'Крейсер АЛ-474 «Параграф»'
   minimumDistance: 12000
   maximumDistance: 15000
   spawnGamePreset: [ MonoRogueTSFHyperwar ]
@@ -25,18 +25,18 @@
 
 - type: gameMap
   id: Jupiter_HW
-  mapName: 'Крейсер ДМ-474 «Таран»' # LuaM: 'PDV Jupiter' > 'Крейсер ДМ-474 «Таран»'
+  mapName: 'Крейсер АЛ-474 «Параграф»' # LuaM: 'PDV Jupiter' > 'Крейсер АЛ-474 «Параграф»'
   mapPath: /Maps/_Mono/Supercapitals/jupiter_hw.yml
   minPlayers: 0
   stations:
     Jupiter_HW:
       gridComponents: # LuaM
       - type: VesselInfo
-        description: "Флагманский крейсер Дамасского протектората: мобильная база с ангарами для мехов и системой обороны. Для боя с другими кораблями огневой мощи у него немного."
+        description: "Флагманский крейсер Альянса: мобильная база с ангарами для мехов и системой обороны. Для боя с другими кораблями огневой мощи у него немного."
       stationProto: RecordsFrontierOutpostCargo
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Крейсер ДМ-474 «Таран»' # LuaM: 'PDV Jupiter Class Carrier' > 'Крейсер ДМ-474 «Таран»'
+          mapNameTemplate: 'Крейсер АЛ-474 «Параграф»' # LuaM: 'PDV Jupiter Class Carrier' > 'Крейсер АЛ-474 «Параграф»'
         - type: ExtraStationInformation
           icon: /Textures/_NF/Interface/Pirate/piratelogo.png
           stationSubtext: 'frontier-lobby-jupiter-subtext'

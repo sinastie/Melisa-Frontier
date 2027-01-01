@@ -1,3 +1,3 @@
-ent-MobHumanAmbassadorBase = посол Дамаса
+ent-MobHumanAmbassadorBase = посол Альянса
     .desc = { ent-MobHuman.desc }
-    .suffix = Human, Дамас, Event
+    .suffix = Human, Альянс, Event

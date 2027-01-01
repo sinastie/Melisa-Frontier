@@ -131,7 +131,7 @@
 
 - type: entity
   parent: [ TechnovoidFieldKitGuard, TechnovoidFighter ]
-  id: TechnovoidFighterDamas
+  id: TechnovoidFighterAlliance
   abstract: true
   components:
   - type: NpcFactionMember
@@ -159,11 +159,11 @@
       - ClothingNeckIFFOrange
 
 - type: entity
-  parent: [ TechnovoidFighterGunRifle, TechnovoidFighterDamas ]
-  id: TechnovoidFighterDamasSoldier
-  name: Damas soldier
+  parent: [ TechnovoidFighterGunRifle, TechnovoidFighterAlliance ]
+  id: TechnovoidFighterAllianceSoldier
+  name: Alliance soldier
   suffix: AI, Hostile
-  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
+  description: This one was officially never sent here by the Alliance.
   components:
   - type: Loadout
     prototypes:
@@ -171,11 +171,11 @@
     - TechnovoidArmsVympelPdvGear
 
 - type: entity
-  parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterDamas ]
-  id: TechnovoidFighterDamasBreacher
-  name: Damas breacher
+  parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterAlliance ]
+  id: TechnovoidFighterAllianceBreacher
+  name: Alliance breacher
   suffix: AI, Hostile
-  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
+  description: This one was officially never sent here by the Alliance.
   components:
   - type: Loadout
     prototypes:
@@ -184,22 +184,22 @@
     damageModifierSet: MobHostileDamageModifierSetHigh
 
 - type: entity
-  parent: [ TechnovoidFieldKitMedic, TechnovoidFighterGunSmg, TechnovoidFighterDamas ]
-  id: TechnovoidFighterDamasMedic
-  name: Damas medic
+  parent: [ TechnovoidFieldKitMedic, TechnovoidFighterGunSmg, TechnovoidFighterAlliance ]
+  id: TechnovoidFighterAllianceMedic
+  name: Alliance medic
   suffix: AI, Hostile
-  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
+  description: This one was officially never sent here by the Alliance.
   components:
   - type: Loadout
     prototypes:
     - TechnovoidArmsC20rPdvGear
 
 - type: entity
-  parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterDamas ]
-  id: TechnovoidFighterDamasCommander
-  name: Damas commander
+  parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterAlliance ]
+  id: TechnovoidFighterAllianceCommander
+  name: Alliance commander
   suffix: AI, Hostile
-  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
+  description: This one was officially never sent here by the Alliance.
   components:
   - type: Loadout
     prototypes:
@@ -228,7 +228,7 @@
 
 - type: entity
   parent: [ TechnovoidFieldKitMarine, TechnovoidFighter ]
-  id: TechnovoidFighterAlliance
+  id: TechnovoidFighterDamas
   abstract: true
   components:
   - type: NpcFactionMember
@@ -258,11 +258,11 @@
       - ClothingNeckIFFCyan
 
 - type: entity
-  parent: [ TechnovoidFighterGunRifle, TechnovoidFighterAlliance ]
-  id: TechnovoidFighterAllianceSoldier
-  name: Alliance soldier
+  parent: [ TechnovoidFighterGunRifle, TechnovoidFighterDamas ]
+  id: TechnovoidFighterDamasSoldier
+  name: Damas soldier
   suffix: AI, Hostile
-  description: This one was officially never sent here by the Alliance.
+  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
   components:
   - type: Loadout
     prototypes:
@@ -270,11 +270,11 @@
     - TechnovoidArmsXlr556Gear
 
 - type: entity
-  parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterAlliance ]
-  id: TechnovoidFighterAllianceBreacher
-  name: Alliance breacher
+  parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterDamas ]
+  id: TechnovoidFighterDamasBreacher
+  name: Damas breacher
   suffix: AI, Hostile
-  description: This one was officially never sent here by the Alliance.
+  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
   components:
   - type: Loadout
     prototypes:
@@ -283,11 +283,11 @@
     damageModifierSet: MobHostileDamageModifierSetHigh
 
 - type: entity
-  parent: [ TechnovoidFieldKitMedic, TechnovoidFighterGunSmg, TechnovoidFighterAlliance ]
-  id: TechnovoidFighterAllianceMedic
-  name: Alliance medic
+  parent: [ TechnovoidFieldKitMedic, TechnovoidFighterGunSmg, TechnovoidFighterDamas ]
+  id: TechnovoidFighterDamasMedic
+  name: Damas medic
   suffix: AI, Hostile
-  description: This one was officially never sent here by the Alliance.
+  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
   components:
   - type: Loadout
     prototypes:
@@ -295,11 +295,11 @@
     - TechnovoidArmsDrozdGear
 
 - type: entity
-  parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterAlliance ]
-  id: TechnovoidFighterAllianceCommander
-  name: Alliance commander
+  parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterDamas ]
+  id: TechnovoidFighterDamasCommander
+  name: Damas commander
   suffix: AI, Hostile
-  description: This one was officially never sent here by the Alliance.
+  description: This one serves the Damas protectorate. Alive, sober and very sure of it.
   components:
   - type: Loadout
     prototypes:

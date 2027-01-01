@@ -4,7 +4,7 @@
 [bold]Дамас[/bold] - централизованное государство, где безопасность держится на самом устройстве общества: образовании, подготовке населения, производстве и едином управлении. Раньше он входил в Коалицию Звёздных Систем.
 
 <GuideEntityCards>
-<GuideTexture Entity="BannerNordfallVanguard" Caption="auto"/>
+<GuideTexture Entity="BannerNfsd" Caption="auto"/>
 </GuideEntityCards>
 
 ## Как он устроен
@@ -19,5 +19,5 @@
 
 Дамас не боится войны, но живёт так, словно она может начаться завтра.
 
-[textlink="Должности и служба" link="PDV_Entry"] · [textlink="Альянс" link="LuaMLoreTSF"] · [textlink="История Техновойда" link="Timeline"]
+[textlink="Должности и служба" link="TSFMC_Entry"] · [textlink="Альянс" link="LuaMLoreTSF"] · [textlink="История Техновойда" link="Timeline"]
 </Document>

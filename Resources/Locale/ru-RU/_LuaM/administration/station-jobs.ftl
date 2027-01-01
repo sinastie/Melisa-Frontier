@@ -4,8 +4,8 @@ luam-admin-jobs-refresh = Обновить
 luam-admin-jobs-empty = Нет станций фракций с настраиваемыми ролями.
 luam-admin-jobs-error-unavailable = Эту роль сейчас нельзя изменить.
 
-luam-admin-jobs-faction-TSF = Альянс
-luam-admin-jobs-faction-PDV = Дамас
+luam-admin-jobs-faction-TSF = Дамас
+luam-admin-jobs-faction-PDV = Альянс
 luam-admin-jobs-faction-TheViperGroup = Viper Group
 luam-admin-jobs-faction-USSP = Коалиция
 luam-admin-jobs-faction-MD = Медицинский персонал

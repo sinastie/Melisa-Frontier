@@ -27,8 +27,8 @@ public sealed partial class GuidebookCatalogSystem
     // resistance or melee component. Civilian map equipment isn't a combat source.
     private static readonly Dictionary<string, string> GuideStores = new()
     {
-        ["VendingMachinePDVUplink"] = "Дамас",
-        ["VendingMachineTSFMCUplink"] = "Альянс",
+        ["VendingMachinePDVUplink"] = "Альянс",
+        ["VendingMachineTSFMCUplink"] = "Дамас",
         ["VendingMachineMMCUplink"] = "Мелиса",
         ["VendingMachineSyndieContrabandPOI"] = "Контравенд",
     };
@@ -39,12 +39,12 @@ public sealed partial class GuidebookCatalogSystem
         if (source is "StationRepresentative" or "SecurityGuard" || device.StartsWith("csec")) return "Централ";
         if (device.Contains("viper") || device.StartsWith("vg")) return "ЧВК Вайпер";
         if (device.Contains("ussp")) return "Коалиция";
-        if (device.Contains("pdv") || device.StartsWith("pirate")) return "Дамас";
-        if (device.Contains("tsf") || new[] { "Sheriff", "Bailiff", "Deputy", "SeniorOfficer", "Brigmedic" }.Contains(source)) return "Альянс";
+        if (device.Contains("pdv") || device.StartsWith("pirate")) return "Альянс";
+        if (device.Contains("tsf") || new[] { "Sheriff", "Bailiff", "Deputy", "SeniorOfficer", "Brigmedic" }.Contains(source)) return "Дамас";
         if (device.Contains("mmc") || device.Contains("mieyo")) return "Мелиса";
         var value = path.ToLowerInvariant();
-        if (value.Contains("/pdv/") || value.Contains("pdvhelios")) return "Дамас";
-        if (value.Contains("/tsf/") || value.Contains("tsfmchalcyon") || value.Contains("arcturus")) return "Альянс";
+        if (value.Contains("/pdv/") || value.Contains("pdvhelios")) return "Альянс";
+        if (value.Contains("/tsf/") || value.Contains("tsfmchalcyon") || value.Contains("arcturus")) return "Дамас";
         if (value.Contains("/ussp/") || value.Contains("camelot")) return "Коалиция";
         if (value.Contains("/vg/")) return "ЧВК Вайпер";
         if (value.Contains("/mmc/") || value.Contains("hokkaido")) return "Мелиса";
@@ -54,8 +54,8 @@ public sealed partial class GuidebookCatalogSystem
     }
 
     private static readonly Dictionary<string, string> FactionCompanies = new()
-    { ["USSP"] = "Коалиция", ["TheViperGroup"] = "ЧВК Вайпер", ["TSF"] = "Альянс", ["TSFCivilian"] = "Альянс",
-      ["PDV"] = "Дамас", ["PDVCivilian"] = "Дамас", ["MMC"] = "Мелиса" };
+    { ["USSP"] = "Коалиция", ["TheViperGroup"] = "ЧВК Вайпер", ["TSF"] = "Дамас", ["TSFCivilian"] = "Дамас",
+      ["PDV"] = "Альянс", ["PDVCivilian"] = "Альянс", ["MMC"] = "Мелиса" };
 
     private static readonly HashSet<string> AcquisitionComponents = new()
     { "Lathe", "ResearchServer", "TechnologyDatabase", "VendingMachine", "Store", "ContainerFill", "StorageFill", "SuitStorage", "Clothing", "Gun", "Armor", "ArmorPlateItem", "CartridgeAmmo", "BallisticAmmoProvider", "SeedExtractor", "PlantHolder", "FuelGenerator", "NFSolarPanel", "TegGenerator", "Rtg", "PowerSupplier", "Generator", "Turbine", "Organ", "BodyPart", "SubdermalImplant", "AutoSurgeon", "Flatpack" };

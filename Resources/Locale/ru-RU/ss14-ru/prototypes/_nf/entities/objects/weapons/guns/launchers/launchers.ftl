@@ -6,8 +6,8 @@ ent-WeaponLauncherRocketEmp = RPG-7 «Занавес»
     .suffix = ЭМИ
 ent-WeaponMailLake = почтовый СБДП
     .desc = Система Быстрой Доставки Посылок.
-ent-WeaponLauncherNfsdLake = Гранатомёт Альянса
-    .desc = Система Быстрой Доставки гранат от Альянса.
+ent-WeaponLauncherNfsdLake = Гранатомёт Дамаса
+    .desc = Система Быстрой Доставки гранат от Дамаса.
 
 ent-NFWeaponLauncherPirateCannon = пиратская пушка
     .desc = Кабум!

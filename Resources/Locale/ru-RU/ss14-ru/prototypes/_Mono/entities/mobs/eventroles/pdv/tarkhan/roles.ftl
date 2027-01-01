@@ -1,3 +1,3 @@
-ent-MobHumanTarkhanBase = ветеран-штурмовик Дамаса
+ent-MobHumanTarkhanBase = боец спецгруппы экспедиции
     .desc = { ent-MobHuman.desc }
-    .suffix = Human, Дамас, Event, Ghostrole
+    .suffix = Human, Альянс, Event, Ghostrole

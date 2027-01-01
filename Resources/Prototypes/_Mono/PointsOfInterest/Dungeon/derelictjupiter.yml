@@ -11,7 +11,7 @@
 - type: pointOfInterest
   id: Jupiter
   parent: BaseMobilePOI
-  name: 'Разрушенный крейсер «Таран»' # LuaM: 'PDV Jupiter Class Carrier' > 'Разрушенный крейсер «Таран»'
+  name: 'Разрушенный крейсер «Параграф»' # LuaM: 'PDV Jupiter Class Carrier' > 'Разрушенный крейсер «Параграф»'
   minimumDistance: 15000
   maximumDistance: 17500
   spawnGroup: Optional
@@ -33,7 +33,7 @@
 
 - type: gameMap
   id: Jupiter
-  mapName: 'Разрушенный крейсер «Таран»' # LuaM: 'PDV Jupiter Class Carrier' > 'Разрушенный крейсер «Таран»'
+  mapName: 'Разрушенный крейсер «Параграф»' # LuaM: 'PDV Jupiter Class Carrier' > 'Разрушенный крейсер «Параграф»'
   mapPath: /Maps/_Mono/POI/Dungeons/derelictjupiter.yml
   minPlayers: 0
   stations:
@@ -41,10 +41,10 @@
       stationProto: StandardFrontierOutpost
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Разрушенный крейсер «Таран»' # LuaM: 'PDV Jupiter Class Carrier' > 'Разрушенный крейсер «Таран»'
+          mapNameTemplate: 'Разрушенный крейсер «Параграф»' # LuaM: 'PDV Jupiter Class Carrier' > 'Разрушенный крейсер «Параграф»'
         - type: StationJobs
           availableJobs: {}
         - type: StationDeadDropHintExempt
       gridComponents:
       - type: VesselInfo
-        description: "Останки прославленного крейсера Дамаса, некогда разрушенного в бою с крейсером «Параграф». Обломки годами дрейфуют в пустоте, и с тех пор на борт никто не возвращался живым. Вы уверены, что это хорошая идея?" # LuaM: rewritten
+        description: "Останки прославленного крейсера Альянса, некогда разрушенного в бою с крейсером «Таран». Обломки годами дрейфуют в пустоте, и с тех пор на борт никто не возвращался живым. Вы уверены, что это хорошая идея?" # LuaM: rewritten

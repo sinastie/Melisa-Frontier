@@ -49,7 +49,7 @@ device-frequency-prototype-name-mothership = Материнский корабл
 
 ## camera frequencies
 device-address-prefix-turret = ТРЛ-
-device-frequency-prototype-name-surveillance-camera-tsf = Камеры (КМП Альянса)
-device-frequency-prototype-name-surveillance-camera-Rogue = Камеры (Дамас)
+device-frequency-prototype-name-surveillance-camera-tsf = Камеры (КМП Дамаса)
+device-frequency-prototype-name-surveillance-camera-Rogue = Камеры (Альянс)
 device-frequency-prototype-name-surveillance-camera-USSP = Камеры (Коалиция)
 device-frequency-prototype-name-surveillance-camera-xenoborgs = Камеры (Ксеноборги)

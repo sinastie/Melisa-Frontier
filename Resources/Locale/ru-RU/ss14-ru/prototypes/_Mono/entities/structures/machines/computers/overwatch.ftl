@@ -1,10 +1,10 @@
 ent-BaseComputerOverwatch = консоль наблюдения
     .desc = Консоль, используемая для отслеживания членов фракции с помощью бодикамер.
 
-ent-TSFOverwatchComputer = консоль наблюдения "Альянс"
+ent-TSFOverwatchComputer = консоль наблюдения "Дамас"
     .desc = { ent-BaseComputerOverwatch.desc }
 
-ent-PDVOverwatchComputer = консоль наблюдения "Дамаса"
+ent-PDVOverwatchComputer = консоль наблюдения "Альянса"
     .desc = { ent-BaseComputerOverwatch.desc }
 
 ent-MMCOverwatchComputer = консоль наблюдения Мелисы
@@ -27,10 +27,10 @@ ent-VGOverwatchComputer = консоль наблюдения "Вайперов"
 ent-BaseHandheldOverwatchConsole = портативная консоль наблюдения
     .desc = Отображает информацию о членах отряда фракции
 
-ent-TSFHandheldOverwatchConsole = портативная консоль наблюдения "Альянс"
+ent-TSFHandheldOverwatchConsole = портативная консоль наблюдения "Дамас"
     .desc = { ent-BaseHandheldOverwatchConsole.desc }
 
-ent-PDVHandheldOverwatchConsole = портативная консоль наблюдения "Дамаса"
+ent-PDVHandheldOverwatchConsole = портативная консоль наблюдения "Альянса"
     .desc = { ent-BaseHandheldOverwatchConsole.desc }
 
 ent-MMCHandheldOverwatchConsole = портативная консоль наблюдения Мелисы

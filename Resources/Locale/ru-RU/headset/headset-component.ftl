@@ -18,8 +18,8 @@ chat-radio-security = Безопасность
 chat-radio-service = Централ
 chat-radio-supply = Снабжение
 chat-radio-syndicate = Картель
-chat-radio-freelance = Дамасский протекторат
-chat-radio-vanguard-command = Командование Дамаса
+chat-radio-freelance = Альянс
+chat-radio-vanguard-command = Командование Альянса
 # not headset but whatever
 chat-radio-handheld = Портативный
 chat-radio-binary = Двоичный

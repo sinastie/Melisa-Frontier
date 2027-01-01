@@ -1,21 +1,21 @@
 # Airlocks
 spray-painter-style-airlockstandard-mercenary = Наёмники
-spray-painter-style-airlockstandard-nfsd = Альянс
+spray-painter-style-airlockstandard-nfsd = Дамас
 
 spray-painter-style-airlockglass-mercenary = Наёмники
-spray-painter-style-airlockglass-nfsd = Альянс
+spray-painter-style-airlockglass-nfsd = Дамас
 
 # Lockers
 spray-painter-style-locker-mail = Почтольон
 spray-painter-style-locker-mercenary = Наёмники
 spray-painter-style-locker-janitor = Уборщик
 spray-painter-style-locker-pilot = Пилот
-spray-painter-style-locker-nfsd = Альянс
-spray-painter-style-locker-nfsd-copper = Альянс (бронза)
-spray-painter-style-locker-nfsd-silver = Альянс (серебро)
-spray-painter-style-locker-nfsd-brigmedic = Альянс (врач)
-spray-painter-style-locker-nfsd-gold = Альянс (золото)
-spray-painter-style-locker-nfsd-sheriff = Альянс (регент)
+spray-painter-style-locker-nfsd = Дамас
+spray-painter-style-locker-nfsd-copper = Дамас (бронза)
+spray-painter-style-locker-nfsd-silver = Дамас (серебро)
+spray-painter-style-locker-nfsd-brigmedic = Дамас (врач)
+spray-painter-style-locker-nfsd-gold = Дамас (золото)
+spray-painter-style-locker-nfsd-sheriff = Дамас (капитан)
 spray-painter-style-locker-station-representative = Смотрящий Централа
 spray-painter-style-locker-fsb = FSB
 
@@ -33,9 +33,9 @@ spray-painter-style-cratesecure-private-security = Частная охрана
 spray-painter-style-cratesecure-mercenary-ammo = Боеприпасы
 spray-painter-style-cratesecure-firearms = Огнестрельное оружие
 spray-painter-style-cratesecure-uranium = Уран
-spray-painter-style-cratesecure-brigmedic = Альянс (врач)
-spray-painter-style-cratesecure-nfsd1 = Альянс
-spray-painter-style-cratesecure-nfsd2 = Альянс (полосы)
+spray-painter-style-cratesecure-brigmedic = Дамас (врач)
+spray-painter-style-cratesecure-nfsd1 = Дамас
+spray-painter-style-cratesecure-nfsd2 = Дамас (полосы)
 
 # Canisters
 spray-painter-style-canisters-liquid-oxygen = Кислород (жидкий)

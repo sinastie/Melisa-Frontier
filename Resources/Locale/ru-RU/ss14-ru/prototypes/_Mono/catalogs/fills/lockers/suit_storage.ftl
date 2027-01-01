@@ -11,16 +11,16 @@ ent-SuitStorageCommissar = хранилище скафандра
 
 # TSFMC
 ent-SuitStorageM82c = хранилище скафандра
-    .suffix = Скафандр Альянса M-82C
+    .suffix = Скафандр Дамаса M-82C
     .desc = { ent-SuitStorageBase.desc }
 ent-SuitStorageM82b = хранилище скафандра
-    .suffix = Скафандр Альянса M-82B
+    .suffix = Скафандр Дамаса M-82B
     .desc = { ent-SuitStorageBase.desc }
 ent-SuitStorageM86 = хранилище скафандра
-    .suffix = Скафандр Альянса M-86
+    .suffix = Скафандр Дамаса M-86
     .desc = { ent-SuitStorageBase.desc }
 ent-SuitStorageSheriff = хранилище скафандра
-    .suffix = Регент
+    .suffix = Капитан Дамаса
     .desc = { ent-SuitStorageBase.desc }
 
 # Syndicate

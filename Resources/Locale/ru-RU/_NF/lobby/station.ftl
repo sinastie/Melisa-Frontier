@@ -1,2 +1,2 @@
 station-frontier-outpost = Колониальный аванпост
-station-nsfd = ФОБ Альянса
+station-nsfd = ФОБ Дамаса

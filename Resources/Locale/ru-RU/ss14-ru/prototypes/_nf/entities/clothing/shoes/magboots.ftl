@@ -1,6 +1,6 @@
 ent-ClothingShoesBootsMagSecurity = боевые магнитные сапоги
     .desc = Магнитные сапоги, используемые во время работы вне корабля, чтобы оставаться надёжно прикреплённым к поверхности.
-ent-ClothingShoesBootsMagNfsd = магнитные сапоги Альянса
+ent-ClothingShoesBootsMagNfsd = магнитные сапоги Дамаса
     .desc = { ent-ClothingShoesBootsMagSecurity.desc }
 ent-ClothingShoesBootsMagMercenary = магнитные сапоги наёмника
     .desc = Магнитные сапоги, используемые во время работы вне корабля, чтобы оставаться надёжно прикреплённым к поверхности.

@@ -19,7 +19,7 @@ ent-AirlockHeavyAssemblyGrey = { ent-AirlockHeavyAssembly }
 
 ent-AirlockHeavyAssemblyPDV = { ent-AirlockHeavyAssembly }
     .desc = { ent-AirlockHeavyAssembly.desc }
-    .suffix = Дамас
+    .suffix = Альянс
 
 ent-AirlockHeavyAssemblySecurity = { ent-AirlockHeavyAssembly }
     .desc = { ent-AirlockHeavyAssembly.desc }
@@ -27,7 +27,7 @@ ent-AirlockHeavyAssemblySecurity = { ent-AirlockHeavyAssembly }
 
 ent-AirlockHeavyAssemblyTSFMC = { ent-AirlockHeavyAssembly }
     .desc = { ent-AirlockHeavyAssembly.desc }
-    .suffix = Альянс
+    .suffix = Дамас
 
 ent-AirlockHeavyAssemblyUSSP = { ent-AirlockHeavyAssembly }
     .desc = { ent-AirlockHeavyAssembly.desc }

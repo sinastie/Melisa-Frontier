@@ -8,7 +8,7 @@
 - type: pointOfInterest
   id: HeliosFortress
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Командный корабль «Булат»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Булат»'
+  name: 'Экспедиционный корабль «Инициатива»' # LuaM: 'PDV Helios Fortress' > 'Экспедиционный корабль «Инициатива»'
   minimumDistance: 13000 # LuaM: 22000 > 13000
   maximumDistance: 15000 # LuaM: 27000 > 15000
   spawnGamePreset: [ NFAdventure, NFPirate, MonoStandard, MonoRogueTSF, MonoRogueUSSP, MonoADS, MonoChimera, MonoMixed, MonoAllAtOnce, MonoChimeraTsfPdv ] # LuaM: MonoChimeraPdv > MonoChimeraTsfPdv
@@ -51,7 +51,7 @@
 
 - type: gameMap
   id: HeliosFortress
-  mapName: 'Командный корабль «Булат»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Булат»'
+  mapName: 'Экспедиционный корабль «Инициатива»' # LuaM: 'PDV Helios Fortress' > 'Экспедиционный корабль «Инициатива»'
   mapPath: /Maps/_LuaM/POI/pdvheliosLuaM.yml # LuaM: /Maps/_Mono/POI/pdvhelios.yml > /Maps/_LuaM/POI/pdvheliosLuaM.yml 
   minPlayers: 0
   stations:
@@ -59,7 +59,7 @@
       stationProto: RecordsFrontierOutpostCargo
       gridComponents:
       - type: VesselInfo
-        description: "Экспедиционный командный корабль Дамасского протектората. Его орудия держат рубеж между Техновойдом и системами Дамаса и не пускают заражение дальше." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
+        description: "Бывший флагман Альянса, давно списанный с действительной службы. По бумагам его купила частная экспедиция, которая ищет в Техновойде старую технику." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
       # Commented by LuaM: Helios no longer jams sensors and hides docked ships
       # - type: JamDeathrattles
       #   exclusions:
@@ -72,7 +72,7 @@
       #   - HideLabelAlways # hide all docked ships
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Командный корабль «Булат»' # LuaM: 'PDV Helio Fortress' > 'Командный корабль «Булат»'
+          mapNameTemplate: 'Экспедиционный корабль «Инициатива»' # LuaM: 'PDV Helio Fortress' > 'Экспедиционный корабль «Инициатива»'
         - type: ExtraStationInformation
           icon: /Textures/_NF/Interface/Pirate/piratelogo.png
           stationSubtext: 'frontier-lobby-pirate-subtext'
@@ -84,7 +84,7 @@
             PirateFirstMate: [ 2, 2 ] # LuaM: 1 > 2
             # PDVTarkhan: [ 1, 1 ] # LuaM # Commented by LuaM: the Paladin role is disabled
             PDVDenasvar: [ 6, 6 ] # LuaM: 3 > 6
-            # PDVInfiltrator: [ 1, 1 ] # LuaM: the role is closed
+            PDVInfiltrator: [ 3, 3 ] # Technovoid
             Pirate: [ -1, -1 ]
             PdvBorg: [ 2, 2 ]
           tags:
@@ -98,7 +98,7 @@
 - type: pointOfInterest
   id: HeliosFortressHyperwar
   parent: [BasePOI, BaseRepairablePOI]
-  name: 'Командный корабль «Булат»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Булат»'
+  name: 'Экспедиционный корабль «Инициатива»' # LuaM: 'PDV Helios Fortress' > 'Экспедиционный корабль «Инициатива»'
   minimumDistance: 7500
   maximumDistance: 9500
   spawnGamePreset: [ MonoRogueTSFHyperwar ]
@@ -123,7 +123,7 @@
 
 - type: gameMap
   id: HeliosFortressHyperwar
-  mapName: 'Командный корабль «Булат»' # LuaM: 'PDV Helios Fortress' > 'Командный корабль «Булат»'
+  mapName: 'Экспедиционный корабль «Инициатива»' # LuaM: 'PDV Helios Fortress' > 'Экспедиционный корабль «Инициатива»'
   mapPath: /Maps/_Mono/POI/pdvhelios_hw.yml
   minPlayers: 0
   stations:
@@ -131,13 +131,13 @@
       stationProto: RecordsFrontierOutpostCargo
       gridComponents:
       - type: VesselInfo
-        description: "Экспедиционный командный корабль Дамасского протектората. Его орудия держат рубеж между Техновойдом и системами Дамаса и не пускают заражение дальше." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
+        description: "Бывший флагман Альянса, давно списанный с действительной службы. По бумагам его купила частная экспедиция, которая ищет в Техновойде старую технику." # LuaM: "An oppressive imperial aura lurks here. Glory to the Sultan." > translated
       - type: Tag
         tags:
         - PdvStation
       components:
         - type: StationNameSetup
-          mapNameTemplate: 'Командный корабль «Булат»' # LuaM: 'PDV Helio Fortress' > 'Командный корабль «Булат»'
+          mapNameTemplate: 'Экспедиционный корабль «Инициатива»' # LuaM: 'PDV Helio Fortress' > 'Экспедиционный корабль «Инициатива»'
         - type: StationEventEligible
         - type: NpcFactionMember
           factions:

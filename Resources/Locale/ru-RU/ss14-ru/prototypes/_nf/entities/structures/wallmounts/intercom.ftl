@@ -1,5 +1,5 @@
 ent-IntercomNfsd = { ent-IntercomSecurity }
-    .suffix = Альянс
+    .suffix = Дамас
     .desc = { ent-IntercomSecurity.desc }
 
 ent-ShuttleIntercomSyndicate = ShuttleIntercomSyndicate

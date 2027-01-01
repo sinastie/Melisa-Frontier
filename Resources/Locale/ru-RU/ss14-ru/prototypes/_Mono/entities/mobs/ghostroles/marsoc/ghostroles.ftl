@@ -1,7 +1,7 @@
-ghost-role-information-marsoc-ftl-name = Старший спецгруппы экспедиции
-ghost-role-information-marsoc-operative-name = Боец спецгруппы экспедиции
-ghost-role-information-marsoc-marksman-name = Снайпер спецгруппы экспедиции
-ghost-role-information-marsoc-corpsman-name = Медик спецгруппы экспедиции
-ghost-role-information-marsoc-sgo-name = Оператор смарт-пушки спецгруппы экспедиции
-ghost-role-information-marsoc-autorifleman-name = Пулемётчик спецгруппы экспедиции
-ghost-role-information-marsoc-description = Закрытая группа, которую Альянс держит при частной экспедиции.
+ghost-role-information-marsoc-ftl-name = Старший ветеран-штурмовик
+ghost-role-information-marsoc-operative-name = Ветеран-штурмовик
+ghost-role-information-marsoc-marksman-name = Ветеран-штурмовик, снайпер
+ghost-role-information-marsoc-corpsman-name = Ветеран-штурмовик, медик
+ghost-role-information-marsoc-sgo-name = Ветеран-штурмовик, оператор смарт-пушки
+ghost-role-information-marsoc-autorifleman-name = Ветеран-штурмовик, пулемётчик
+ghost-role-information-marsoc-description = Опытные штурмовики, которых Дамас отправляет в Техновойд только в крайнем случае.

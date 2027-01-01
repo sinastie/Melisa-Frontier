@@ -10,7 +10,7 @@
 
 - type: company
   id: TSF
-  name: Частная экспедиция # LuaM: TSF > Частная экспедиция
+  name: Дамасский протекторат # Technovoid
   color: "#047ABD"
   friendlyIffGroup: TSF # LuaM: sees own hidden-IFF shuttles
   wallStyle: TSF # LuaM: faction walls on bought shuttles
@@ -19,14 +19,14 @@
 
 - type: company
   id: TSFCivilian
-  name: Альянс # LuaM: Trans-Solarian Federation > Альянс
+  name: Дамас # Technovoid
   color: "#047ABD"
   disabled: true
   companyUplinkCurrency: FederationMilitaryCredit
 
 - type: company
   id: PDV
-  name: Дамасский протекторат # LuaM: PDV > Дамасский протекторат
+  name: Частная экспедиция # Technovoid
   color: "#E03131FF" # LuaM: #D2B48C > #E03131FF
   friendlyIffGroup: PDV # LuaM: sees own hidden-IFF shuttles
   wallStyle: PDV # LuaM: faction walls on bought shuttles
@@ -35,7 +35,7 @@
 
 - type: company
   id: PDVCivilian
-  name: Дамас # LuaM: Phaethon Dynasty > Дамас
+  name: Альянс # Technovoid
   color: "#D2B48C"
   disabled: true
   companyUplinkCurrency: Doubloon
@@ -67,7 +67,7 @@
 
 - type: company
   id: PDVHighComm
-  name: Командование Дамаса # LuaM: Dynasty High Command > Командование Дамаса
+  name: Командование Альянса # Technovoid
   description: pdv-highcomm-description
   color: "#D2B48C"
   friendlyIffGroup: PDV # LuaM: sees own hidden-IFF shuttles

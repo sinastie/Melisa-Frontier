@@ -28,7 +28,7 @@ nukeops-role-commander = Командир
 nukeops-role-agent = Агент
 nukeops-role-operator = Оператор
 nukeops-briefing = Ваша задача проста. Доставьте ядерную боеголовку и уйдите до её подрыва. Начать выполнение миссии.
-nukeops-tsfmajor = [color=cornflowerblue]Альянс взорвал бомбу на станции Дамасского протектората![/color]
-nukeops-pdvmajor = [color=goldenrod]Дамасский протекторат взорвали бомбу на станции Альянса![/color]
-nukeops-cond-nukeexplodedontsfstation = Ядерная бомба была взорвана на станции Дамасского протектората.
-nukeops-cond-nukeexplodedonpdvstation = Ядерная бомба была взорвана на станции Альянса.
+nukeops-tsfmajor = [color=cornflowerblue]Дамас взорвал бомбу на станции Альянса![/color]
+nukeops-pdvmajor = [color=goldenrod]Альянс взорвал бомбу на станции Дамаса![/color]
+nukeops-cond-nukeexplodedontsfstation = Ядерная бомба была взорвана на станции Альянса.
+nukeops-cond-nukeexplodedonpdvstation = Ядерная бомба была взорвана на станции Дамаса.

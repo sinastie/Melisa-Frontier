@@ -44,7 +44,7 @@
     - state: ai
     - sprite: _NF/Mobs/Species/Templates/human.rsi
       state: human
-    - sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_pdv_inhands_32x.rsi
+    - sprite: _Mono/Objects/Weapons/Guns/Rifles/lecter_inhands_32x.rsi
       state: wielded-inhand-right
   - type: RandomSpawner
     prototypes:
@@ -69,7 +69,7 @@
     - state: ai
     - sprite: _NF/Mobs/Species/Templates/human.rsi
       state: human
-    - sprite: _Mono/Objects/Weapons/Guns/Rifles/lecter_inhands_32x.rsi
+    - sprite: _LuaM/Objects/Weapons/Guns/Rifles/wspr_pdv_inhands_32x.rsi
       state: wielded-inhand-right
   - type: RandomSpawner
     prototypes:

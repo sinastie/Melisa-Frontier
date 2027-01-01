@@ -1,2 +1,2 @@
-vessel-praetorian-name = АЛ-СКР «Преториан»
+vessel-praetorian-name = ДМ-СКР «Преториан»
 vessel-praetorian-desc = Более компактный и продвинутый «Арчер» с генератором щита. Снабжён четырмя AK570, двумя L85 и Type-35 «Мародёр».

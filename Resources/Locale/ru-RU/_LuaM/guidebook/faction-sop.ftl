@@ -1,5 +1,5 @@
-guide-entry-colossus-tsf-code = Военный кодекс Альянса
-guide-entry-colossus-nordfall-charter = Военный Устав Дамаса
+guide-entry-colossus-tsf-code = Военный Устав Дамасского протектората
+guide-entry-colossus-nordfall-charter = Военный кодекс Альянса
 
-ent-BookNordfallSOP = Военный Устав Дамасского протектората
-    .desc = Устав Дамасского протектората: священный долг, дисциплина и порядок службы.
+ent-BookNordfallSOP = Военный кодекс Альянса
+    .desc = Военный кодекс Альянса: обязанности, дисциплина и порядок службы.

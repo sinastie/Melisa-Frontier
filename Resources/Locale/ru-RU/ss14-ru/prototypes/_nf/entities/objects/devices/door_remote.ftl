@@ -1,2 +1,2 @@
-ent-DoorRemoteNfsd = пульт от шлюзов Альянса
+ent-DoorRemoteNfsd = пульт от шлюзов Дамаса
     .desc = { ent-DoorRemoteDefault.desc }

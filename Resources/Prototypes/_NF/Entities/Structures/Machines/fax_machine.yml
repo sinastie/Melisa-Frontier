@@ -145,7 +145,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: 'Рынок «Перекрёсток», пост Альянса' # LuaM: Trade Mall TSFMC Post > Рынок «Перекрёсток», пост Альянса
+    name: 'Рынок «Перекрёсток», пост Дамаса' # LuaM: Trade Mall TSFMC Post > Рынок «Перекрёсток», пост Дамаса
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -190,7 +190,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: 'Командный корабль «Булат»' # LuaM: Phaethon Imperial Hideout > Командный корабль «Булат»
+    name: 'Экспедиционный корабль «Инициатива»' # LuaM: Phaethon Imperial Hideout > Экспедиционный корабль «Инициатива»
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -199,7 +199,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: '«Инициатива», регент' # LuaM: TSFMC Outpost Colonel > «Инициатива», регент
+    name: '«Булат», капитан' # Technovoid
 
 - type: entity
   parent: [BaseStructureDisableToolUse, FaxMachineBase]
@@ -208,7 +208,7 @@
   #categories: [ HideSpawnMenu ] # Mono - comment out
   components:
   - type: FaxMachine
-    name: '«Инициатива», юрист' # LuaM: TSFMC Outpost Lawyer > «Инициатива», юрист
+    name: '«Булат», юрист' # LuaM: TSFMC Outpost Lawyer > «Булат», юрист
 
 - type: entity
   parent: FaxMachineBase

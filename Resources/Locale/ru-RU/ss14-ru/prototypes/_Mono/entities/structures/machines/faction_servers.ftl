@@ -1,8 +1,8 @@
 ent-BaseRdServerFaction = базовый РнД-сервер фракции
     .desc = Содержит совокупные знания фракции.
-ent-ResearchAndDevelopmentServerTSFMC = РнД-сервер Альянса
-    .desc = Содержит совокупные знания учёных Альянса этого сектора.
-ent-ResearchAndDevelopmentServerRogues = РнД-сервер Дамаса
+ent-ResearchAndDevelopmentServerTSFMC = РнД-сервер Дамаса
+    .desc = Содержит совокупные знания учёных Дамаса этого сектора.
+ent-ResearchAndDevelopmentServerRogues = РнД-сервер Альянса
     .desc = Содержит совокупные знания учёных Картеля этого сектора.
 ent-ResearchAndDevelopmentServerUssp = РнД-сервер Коалиции
     .desc = Содержит совокупные знания всех учёных Коалиции этого сектора.

@@ -1,9 +1,9 @@
 ent-SurveillanceCameraRouterWirelessPDV = { ent-SurveillanceCameraWirelessRouterBase }
     .desc = { ent-SurveillanceCameraWirelessRouterBase.desc }
-    .suffix = Дамас (дальний)
+    .suffix = Альянс (дальний)
 ent-SurveillanceCameraRouterWirelessTSF = { ent-SurveillanceCameraWirelessRouterBase }
     .desc = { ent-SurveillanceCameraWirelessRouterBase.desc }
-    .suffix = Альянс (дальний)
+    .suffix = Дамас (дальний)
 ent-SurveillanceCameraRouterWirelessMMC = { ent-SurveillanceCameraWirelessRouterBase }
     .desc = { ent-SurveillanceCameraWirelessRouterBase.desc }
     .suffix = Мелиса (long range)

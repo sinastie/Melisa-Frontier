@@ -14,7 +14,7 @@ ledger-balance = Баланс:
 ledger-no-balance = N/A
 
 ledger-tab-Frontier = Аванпост Фронтира
-ledger-tab-Nfsd = Альянс
+ledger-tab-Nfsd = Дамас
 ledger-tab-Medical = Медицинский Аванпост
 Expensesledger-tab-Edison = Электростанция Эдиссона
 # Fallback, if this displays, something's wrong.
@@ -42,7 +42,7 @@ ledger-entry-type-StationWithdrawalBounty = Награды
 ledger-entry-type-StationWithdrawalOther = Прочее
 # Fallback, if this displays, something's wrong.
 ledger-entry-type-PowerTransmission = Экспорт энергии
-ledger-tab-BlackMarket = Дамасский протекторат
+ledger-tab-BlackMarket = Альянс
 ledger-tab-Mieyo = Мелиса
 ledger-entry-type-AtmTax = Налоги банкоматов
 ledger-entry-type-ShipyardTax = Налоги верфей

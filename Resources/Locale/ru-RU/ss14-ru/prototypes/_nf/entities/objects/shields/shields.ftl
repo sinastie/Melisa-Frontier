@@ -1,3 +1,3 @@
-ent-EnergyShieldNfsd = энергощит Альянса
+ent-EnergyShieldNfsd = энергощит Дамаса
     .desc = { ent-EnergyShield.desc }
 ent-TSFEnergyWeapon = TSFEnergyWeapon

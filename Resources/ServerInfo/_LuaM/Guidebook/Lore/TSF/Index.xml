@@ -4,7 +4,7 @@
 [bold]Альянс[/bold] - огромная бюрократическая держава из множества систем. Её промышленность монументальна, техника сильно устарела, а решения принимаются медленно.
 
 <GuideEntityCards>
-<GuideTexture Entity="BannerNfsd" Caption="auto"/>
+<GuideTexture Entity="BannerNordfallVanguard" Caption="auto"/>
 </GuideEntityCards>
 
 ## Консерваторы и реформаторы

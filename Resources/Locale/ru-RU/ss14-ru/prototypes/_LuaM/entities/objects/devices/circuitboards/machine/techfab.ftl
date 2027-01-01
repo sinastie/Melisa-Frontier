@@ -1,2 +1,2 @@
-ent-PDVLatheMachineCircuitboard = плата ТехФаба Дамаса
-    .desc = Печатная плата для ТехФаба Дамаса.
+ent-PDVLatheMachineCircuitboard = плата ТехФаба Альянса
+    .desc = Печатная плата для ТехФаба Альянса.

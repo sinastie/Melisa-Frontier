@@ -5,7 +5,7 @@
   playTimeTracker: JobPDVInfiltrator
   requirements:
     - !type:OverallPlaytimeRequirement # mono start
-      time: 108000 # 65 hours
+      time: 72000 # Technovoid
     - !type:RoleTimeRequirement
       role: JobPirate
       time: 3600 # 1 hour # mono end # LuaM: Security department time > none
@@ -24,7 +24,7 @@
   weight: 20
   displayWeight: 20
   assignedCompany: PDV
-  setPreference: false # LuaM: the role is closed
+  setPreference: true # Technovoid
   access:
   - Pirate
   - Mercenary
@@ -68,4 +68,6 @@
     - BookNordfallSOP # LuaM: faction service handbook
     - RadioHandheldNF
     - BasePirateUplinkPirateCrew # LuaM: the same uplink as the PDV praetorian
+    - NodeScanner # Technovoid
+    - AnomalyScanner # Technovoid
 #    - RubberStampPDVSpasaka # Commented by LuaM
