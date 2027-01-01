@@ -25,6 +25,7 @@ namespace Content.Server._Technovoid.NPC.Combat;
 
 public sealed partial class TechnovoidAiGunSystem : EntitySystem
 {
+    [Dependency] private TechnovoidAiArmsSystem _arms = default!;
     [Dependency] private SharedGunSystem _gun = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SharedCombatModeSystem _combat = default!;
@@ -40,7 +41,8 @@ public sealed partial class TechnovoidAiGunSystem : EntitySystem
 
     public bool Armed(EntityUid uid)
     {
-        return HasComp<TechnovoidAiGunComponent>(uid) && _gun.TryGetGun(uid, out var gun, out _) && (Rounds(gun) > 0 || Recharges(gun));
+        return HasComp<TechnovoidAiGunComponent>(uid) && _gun.TryGetGun(uid, out var gun, out _) &&
+            (Rounds(gun) > 0 || Recharges(gun) || _arms.Carries(uid, gun)) && Grippable(uid, gun);
     }
 
     public bool Engage(EntityUid uid, EntityUid target, float distance)
@@ -176,7 +178,7 @@ public sealed partial class TechnovoidAiGunSystem : EntitySystem
 
             if (Rounds(gunUid) <= 0)
             {
-                if (!Recharges(gunUid))
+                if (!Recharges(gunUid) && !_arms.Carries(uid, gunUid))
                     Disengage(uid);
                 continue;
             }
@@ -227,12 +229,18 @@ public sealed partial class TechnovoidAiGunSystem : EntitySystem
         return _wield.TryWield(gun, wieldable, uid);
     }
 
-    private bool Recharges(EntityUid gun)
+    private bool Grippable(EntityUid uid, EntityUid gun)
+    {
+        return !HasComp<GunRequiresWieldComponent>(gun) || !TryComp<WieldableComponent>(gun, out var wieldable) || wieldable.Wielded ||
+            _wield.CanWield(gun, wieldable, uid, true);
+    }
+
+    public bool Recharges(EntityUid gun)
     {
         return HasComp<RechargeBasicEntityAmmoComponent>(gun) || HasComp<BatterySelfRechargerComponent>(gun);
     }
 
-    private int Rounds(EntityUid gun)
+    public int Rounds(EntityUid gun)
     {
         var ev = new GetAmmoCountEvent();
         RaiseLocalEvent(gun, ref ev);

@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared.Damage;
 using Content.Shared.NPC.Systems;
 using Content.Shared.Projectiles;
@@ -31,6 +32,7 @@ public sealed partial class TechnovoidAiAllyFireSystem : EntitySystem
 
     private bool Allies(EntityUid target, EntityUid shooter)
     {
-        return target != shooter && HasComp<TechnovoidAiCombatComponent>(shooter) && _factions.IsEntityFriendly(target, shooter);
+        return target != shooter && HasComp<TechnovoidAiCombatComponent>(shooter) && _factions.IsEntityFriendly(target, shooter) &&
+            !_factions.GetHostiles(shooter).Contains(target);
     }
 }

@@ -85,4 +85,7 @@ public sealed partial class TechnovoidAiCombatComponent : Component
 
     [ViewVariables]
     public TimeSpan NextRoam;
+
+    [ViewVariables]
+    public TimeSpan Ducked;
 }

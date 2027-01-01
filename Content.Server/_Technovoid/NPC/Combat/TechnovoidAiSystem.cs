@@ -78,6 +78,9 @@ public sealed partial class TechnovoidAiSystem : EntitySystem
                 continue;
             }
 
+            if (ai.Commanded)
+                continue;
+
             var awake = Awake(uid);
             if (awake && !ai.Controlled && !ai.Wild && now >= ai.YieldUntil)
                 TakeControl(uid, ai);
@@ -94,7 +97,7 @@ public sealed partial class TechnovoidAiSystem : EntitySystem
             if (_cursor >= _actors.Count)
                 _cursor = 0;
             var (uid, ai) = _actors[_cursor++];
-            if (ai.NextDecision > now || ai.Deleted || TerminatingOrDeleted(uid) || !Awake(uid) || Paused(uid) || !_mobs.IsAlive(uid))
+            if (ai.Commanded || ai.NextDecision > now || ai.Deleted || TerminatingOrDeleted(uid) || !Awake(uid) || Paused(uid) || !_mobs.IsAlive(uid))
                 continue;
 
             ai.NextDecision = now + ai.DecisionInterval;
@@ -129,6 +132,21 @@ public sealed partial class TechnovoidAiSystem : EntitySystem
         Release(uid, ai);
         if (TryComp<HTNComponent>(uid, out var htn))
             _htn.SetHTNEnabled((uid, htn), true);
+    }
+
+    public void Command(EntityUid uid, TechnovoidAiComponent ai)
+    {
+        if (ai.Controlled)
+            Release(uid, ai);
+
+        ai.Commanded = true;
+        TakeControl(uid, ai);
+    }
+
+    public void Dismiss(EntityUid uid, TechnovoidAiComponent ai)
+    {
+        ai.Commanded = false;
+        Yield(uid, ai, TimeSpan.Zero);
     }
 
     private void Release(EntityUid uid, TechnovoidAiComponent ai)

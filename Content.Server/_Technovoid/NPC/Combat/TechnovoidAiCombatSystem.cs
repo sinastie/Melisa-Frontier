@@ -21,8 +21,10 @@ public sealed partial class TechnovoidAiCombatSystem : EntitySystem
     [Dependency] private TechnovoidAiNavigationSystem _navigation = default!;
     [Dependency] private TechnovoidAiPerceptionSystem _perception = default!;
     [Dependency] private TechnovoidAiGunSystem _guns = default!;
+    [Dependency] private TechnovoidAiArmsSystem _arms = default!;
     [Dependency] private TechnovoidAiCoverSystem _cover = default!;
     [Dependency] private TechnovoidAiMedicSystem _medic = default!;
+    [Dependency] private TechnovoidAiRescueSystem _rescue = default!;
     [Dependency] private NPCRetaliationSystem _retaliation = default!;
     [Dependency] private NpcFactionSystem _factions = default!;
     [Dependency] private MobStateSystem _mobs = default!;
@@ -103,7 +105,7 @@ public sealed partial class TechnovoidAiCombatSystem : EntitySystem
     private void OnThink(Entity<TechnovoidAiCombatComponent> ent, ref TechnovoidAiThinkEvent args)
     {
         if (!TryComp<TechnovoidAiComponent>(ent, out var ai) || HasComp<SleepingComponent>(ent) ||
-            HasComp<StunnedComponent>(ent) || HasComp<KnockedDownComponent>(ent) || _medic.Busy(ent))
+            HasComp<StunnedComponent>(ent) || HasComp<KnockedDownComponent>(ent) || _medic.Busy(ent) || _rescue.Busy(ent))
             return;
 
         var actor = (ent.Owner, ai);
@@ -139,7 +141,7 @@ public sealed partial class TechnovoidAiCombatSystem : EntitySystem
             return;
         }
 
-        if (!ai.Controlled || _timing.CurTime < ent.Comp.RetreatUntil)
+        if (!ai.Controlled || _timing.CurTime < ent.Comp.RetreatUntil || _arms.Reloading(ent) != null)
             return;
 
         if (Recall(ent, grid))
@@ -181,6 +183,12 @@ public sealed partial class TechnovoidAiCombatSystem : EntitySystem
         if (Retreat(ent, actor, grid, target))
             return;
 
+        if (_arms.Reloading(ent) != null)
+        {
+            Hold(ent, actor, grid, position, distance);
+            return;
+        }
+
         if (!engaged)
         {
             Chase(ent, actor, grid, position);
@@ -193,6 +201,12 @@ public sealed partial class TechnovoidAiCombatSystem : EntitySystem
             return;
         }
 
+        Hold(ent, actor, grid, position, distance);
+    }
+
+    private void Hold(Entity<TechnovoidAiCombatComponent> ent, Entity<TechnovoidAiComponent> actor, Entity<MapGridComponent> grid,
+        Vector2 position, float distance)
+    {
         ent.Comp.Flank = null;
         ent.Comp.Phase = TechnovoidAiCombatPhase.Attacking;
         if (distance < _guns.Near(ent) && _cover.FindStepAway(actor, grid, position) is { } back)
@@ -221,16 +235,27 @@ public sealed partial class TechnovoidAiCombatSystem : EntitySystem
             return false;
         }
 
-        if (now < ent.Comp.NextRetreat || !Wounded(ent))
+        var until = now + ent.Comp.RetreatTime;
+        if (now >= ent.Comp.NextRetreat && Wounded(ent))
+        {
+            ent.Comp.NextRetreat = now + ent.Comp.RetreatCooldown;
+        }
+        else if (_arms.Reloading(ent) is { } loaded && now >= ent.Comp.Ducked)
+        {
+            ent.Comp.Ducked = loaded;
+            until = loaded;
+        }
+        else
+        {
             return false;
+        }
 
-        ent.Comp.NextRetreat = now + ent.Comp.RetreatCooldown;
         if (_cover.FindCover(actor, grid, enemy) is not { } spot || !Move(ent, grid, spot, Arrive))
             return false;
 
         ent.Comp.Flank = null;
         ent.Comp.Phase = TechnovoidAiCombatPhase.Retreating;
-        ent.Comp.RetreatUntil = now + ent.Comp.RetreatTime;
+        ent.Comp.RetreatUntil = until;
         ent.Comp.RememberUntil = ent.Comp.RetreatUntil + ent.Comp.Memory;
         return true;
     }

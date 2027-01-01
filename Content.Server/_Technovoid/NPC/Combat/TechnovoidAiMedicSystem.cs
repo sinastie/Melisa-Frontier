@@ -38,6 +38,8 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
 {
     [Dependency] private TechnovoidAiNavigationSystem _navigation = default!;
     [Dependency] private TechnovoidAiGunSystem _guns = default!;
+    [Dependency] private TechnovoidAiArmsSystem _arms = default!;
+    [Dependency] private TechnovoidAiRescueSystem _rescue = default!;
     [Dependency] private HTNSystem _htn = default!;
     [Dependency] private NPCSteeringSystem _steering = default!;
     [Dependency] private NpcFactionSystem _factions = default!;
@@ -92,6 +94,47 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
         return TryComp<TechnovoidAiMedicComponent>(uid, out var medic) && medic.Item != null;
     }
 
+    public bool Hurt(EntityUid uid)
+    {
+        return TryComp<TechnovoidAiMedicComponent>(uid, out var medic) && (Share(uid) >= medic.TreatDamage || Bleeding((uid, medic), uid));
+    }
+
+    public bool CanHelp(EntityUid uid, EntityUid patient)
+    {
+        return TryComp<TechnovoidAiMedicComponent>(uid, out var medic) && TryComp<DamageableComponent>(patient, out var damage) &&
+            medic.Supplies.Any(supply => supply.Value > 0 &&
+                (Worth((uid, medic), patient, supply.Key, damage) > 0f || GetRemedy(supply.Key) is { } remedy && Wounds(remedy, damage) > 0f));
+    }
+
+    public void Help(EntityUid uid, EntityUid patient)
+    {
+        if (!TryComp<TechnovoidAiMedicComponent>(uid, out var medic) || !TryComp<DamageableComponent>(patient, out var damage) ||
+            _timing.CurTime < medic.NextTreat)
+            return;
+
+        if (_timing.CurTime >= medic.NextInject && TryComp<TechnovoidAiMedicComponent>(patient, out var other) && other.Remedy == null &&
+            _mobs.IsCritical(patient))
+            Inject((uid, medic), (patient, other), damage);
+
+        medic.DressingUntil = TimeSpan.MaxValue;
+        Treat((uid, medic), patient, damage);
+    }
+
+    public void Stop(EntityUid uid)
+    {
+        if (!TryComp<TechnovoidAiMedicComponent>(uid, out var medic))
+            return;
+
+        Finish((uid, medic));
+        Resume((uid, medic));
+    }
+
+    public void Halt(EntityUid uid)
+    {
+        if (TryComp<TechnovoidAiMedicComponent>(uid, out var medic))
+            Halt((uid, medic));
+    }
+
     private void OnDamaged(Entity<TechnovoidAiMedicComponent> ent, ref DamageChangedEvent args)
     {
         if (!args.DamageIncreased || args.Origin is not { } origin || origin == ent.Owner)
@@ -131,6 +174,7 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
         var now = _timing.CurTime;
         if (ent.Comp.Item != null)
         {
+            var patient = ent.Comp.Patient ?? ent.Owner;
             if (Threatened(ent, ent.Comp.Caution))
             {
                 ent.Comp.LastThreat = now;
@@ -138,7 +182,8 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
                     ent.Comp.DressingUntil = now + ent.Comp.DressingTime;
             }
 
-            if (now < ent.Comp.DressingUntil && _doAfter.IsRunning(ent.Comp.DoAfter) && Worth(ent, ent.Comp.Kind, damage) > 0f &&
+            if (now < ent.Comp.DressingUntil && _doAfter.IsRunning(ent.Comp.DoAfter) &&
+                TryComp<DamageableComponent>(patient, out var wounds) && Worth(ent, patient, ent.Comp.Kind, wounds) > 0f &&
                 !Threatened(ent, ent.Comp.Danger))
                 return;
 
@@ -146,8 +191,11 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
             return;
         }
 
-        var share = Share(ent, damage);
-        var bleeding = Bleeding(ent);
+        if (_rescue.Busy(ent) || _arms.Reloading(ent) != null || Marching(ent))
+            return;
+
+        var share = Share(ent);
+        var bleeding = Bleeding(ent, ent);
         if (share < ent.Comp.TreatDamage && !bleeding)
         {
             Loosen(ent);
@@ -160,7 +208,7 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
         if (Threatened(ent, ent.Comp.Caution))
         {
             ent.Comp.LastThreat = now;
-            if (share >= ent.Comp.InjectDamage && now >= ent.Comp.NextInject && Inject(ent, damage))
+            if (share >= ent.Comp.InjectDamage && now >= ent.Comp.NextInject && Inject(ent, ent, damage))
                 return;
 
             if (share < ent.Comp.FightDamage || now < ent.Comp.NextDressing || now < ent.Comp.LastHit + ent.Comp.Lull ||
@@ -169,7 +217,7 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
 
             ent.Comp.NextDressing = now + ent.Comp.DressingCooldown;
             ent.Comp.DressingUntil = now + ent.Comp.DressingTime;
-            Treat(ent, damage);
+            Treat(ent, ent, damage);
             return;
         }
 
@@ -177,18 +225,18 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
             return;
 
         ent.Comp.DressingUntil = TimeSpan.MaxValue;
-        if (!Treat(ent, damage) && share >= ent.Comp.InjectDamage && now >= ent.Comp.NextInject)
-            Inject(ent, damage);
+        if (!Treat(ent, ent, damage) && share >= ent.Comp.InjectDamage && now >= ent.Comp.NextInject)
+            Inject(ent, ent, damage);
     }
 
-    private bool Able(EntityUid uid)
+    public bool Able(EntityUid uid)
     {
         return HasComp<ActiveNPCComponent>(uid) && !HasComp<ActorComponent>(uid) && _mobs.IsAlive(uid) &&
             !HasComp<SleepingComponent>(uid) && !HasComp<StunnedComponent>(uid) && !HasComp<KnockedDownComponent>(uid) &&
             !HasComp<ZombieComponent>(uid) && !_containers.IsEntityInContainer(uid);
     }
 
-    private bool Threatened(EntityUid uid, float range)
+    public bool Threatened(EntityUid uid, float range)
     {
         foreach (var hostile in _factions.GetNearbyHostiles(uid, range))
         {
@@ -200,26 +248,33 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
         return false;
     }
 
+    private bool Marching(EntityUid uid)
+    {
+        return TryComp<TechnovoidAiComponent>(uid, out var ai) && ai.Commanded &&
+            _navigation.GetState(uid) == TechnovoidAiNavigationState.Moving;
+    }
+
     private bool Fleeing(EntityUid uid)
     {
         return TryComp<TechnovoidAiCombatComponent>(uid, out var combat) && combat.Phase == TechnovoidAiCombatPhase.Retreating &&
             _navigation.GetState(uid) == TechnovoidAiNavigationState.Moving;
     }
 
-    private float Share(EntityUid uid, DamageableComponent damage)
+    public float Share(EntityUid uid)
     {
-        return _thresholds.TryGetIncapPercentage(uid, damage.TotalDamage, out var share) ? share.Value.Float() : 0f;
+        return TryComp<DamageableComponent>(uid, out var damage) &&
+            _thresholds.TryGetIncapPercentage(uid, damage.TotalDamage, out var share) ? share.Value.Float() : 0f;
     }
 
-    private bool Bleeding(Entity<TechnovoidAiMedicComponent> ent)
+    private bool Bleeding(Entity<TechnovoidAiMedicComponent> ent, EntityUid patient)
     {
-        return TryComp<BloodstreamComponent>(ent, out var blood) && blood.BleedAmount >= ent.Comp.Bleeding ||
-            TryComp<LimbBleedingComponent>(ent, out var limbs) && limbs.Wounds.Values.Any(wound => wound.Held > limbs.MinBleed);
+        return TryComp<BloodstreamComponent>(patient, out var blood) && blood.BleedAmount >= ent.Comp.Bleeding ||
+            TryComp<LimbBleedingComponent>(patient, out var limbs) && limbs.Wounds.Values.Any(wound => wound.Held > limbs.MinBleed);
     }
 
-    private TargetBodyPart? WorstLimb(Entity<TechnovoidAiMedicComponent> ent)
+    private TargetBodyPart? WorstLimb(Entity<TechnovoidAiMedicComponent> ent, EntityUid patient)
     {
-        if (!TryComp<LimbBleedingComponent>(ent, out var limbs))
+        if (!TryComp<LimbBleedingComponent>(patient, out var limbs))
             return null;
 
         TargetBodyPart? worst = null;
@@ -236,17 +291,17 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
         return worst;
     }
 
-    private float Worth(Entity<TechnovoidAiMedicComponent> ent, EntProtoId id, DamageableComponent damage)
+    private float Worth(Entity<TechnovoidAiMedicComponent> ent, EntityUid patient, EntProtoId id, DamageableComponent damage)
     {
         var prototype = _prototypes.Index(id);
         if (prototype.HasComp<LimbTourniquetComponent>(_factory))
-            return WorstLimb(ent) != null ? TourniquetWorth : 0f;
+            return WorstLimb(ent, patient) != null ? TourniquetWorth : 0f;
 
         if (!prototype.TryGetComponent(out HealingComponent? healing, _factory) ||
             healing.DamageContainers is { } allowed && damage.DamageContainerID is { } container && !allowed.Contains(container))
             return 0f;
 
-        var worth = healing.BloodlossModifier < 0f && Bleeding(ent) ? StopBleedingWorth : 0f;
+        var worth = healing.BloodlossModifier < 0f && Bleeding(ent, patient) ? StopBleedingWorth : 0f;
         foreach (var (type, amount) in healing.Damage.DamageDict)
         {
             if (damage.Damage.DamageDict.TryGetValue(type, out var dealt))
@@ -256,17 +311,17 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
         return worth;
     }
 
-    private bool Treat(Entity<TechnovoidAiMedicComponent> ent, DamageableComponent damage)
+    private bool Treat(Entity<TechnovoidAiMedicComponent> ent, EntityUid patient, DamageableComponent damage)
     {
         EntProtoId? best = null;
         var most = 0f;
-        var free = _hands.TryGetEmptyHand(ent, out _);
+        var free = _hands.TryGetEmptyHand(ent, out _) || _arms.Gripping(ent);
         foreach (var (id, count) in ent.Comp.Supplies)
         {
             if (count <= 0 || !free && _prototypes.Index(id).HasComp<LimbTourniquetComponent>(_factory))
                 continue;
 
-            var worth = Worth(ent, id, damage);
+            var worth = Worth(ent, patient, id, damage);
             if (worth <= most)
                 continue;
 
@@ -278,6 +333,8 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
             return false;
 
         ent.Comp.NextTreat = _timing.CurTime + ent.Comp.TreatCooldown;
+        ent.Comp.Patient = patient;
+        _arms.Lower(ent);
         var item = Spawn(kind, Transform(ent).Coordinates);
         if (HasComp<StackComponent>(item))
             _stacks.SetCount(item, ent.Comp.Supplies[kind]);
@@ -289,7 +346,7 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
             _containers.Insert(item, _containers.EnsureContainer<ContainerSlot>(ent, PouchId));
 
         Halt(ent);
-        if (!Apply(ent, item))
+        if (!Apply(ent, patient, item))
         {
             Finish(ent);
             return false;
@@ -299,21 +356,22 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
         return true;
     }
 
-    private bool Apply(Entity<TechnovoidAiMedicComponent> ent, EntityUid item)
+    private bool Apply(Entity<TechnovoidAiMedicComponent> ent, EntityUid patient, EntityUid item)
     {
         DoAfterArgs args;
         if (TryComp<LimbTourniquetComponent>(item, out var tourniquet))
         {
-            if (WorstLimb(ent) is not { } limb)
+            if (WorstLimb(ent, patient) is not { } limb)
                 return false;
 
-            args = new DoAfterArgs(EntityManager, ent, tourniquet.SelfDelay, new LimbTourniquetDoAfterEvent(limb), item, ent, item);
+            args = new DoAfterArgs(EntityManager, ent, patient == ent.Owner ? tourniquet.SelfDelay : tourniquet.Delay,
+                new LimbTourniquetDoAfterEvent(limb), item, patient, item);
         }
         else if (TryComp<HealingComponent>(item, out var healing))
         {
             _audio.PlayPvs(healing.HealingBeginSound, ent);
-            args = new DoAfterArgs(EntityManager, ent, healing.Delay * _healing.GetScaledHealingPenalty(ent, healing),
-                new HealingDoAfterEvent(), ent, ent, item);
+            var penalty = patient == ent.Owner ? _healing.GetScaledHealingPenalty(ent, healing) : 1f;
+            args = new DoAfterArgs(EntityManager, ent, healing.Delay * penalty, new HealingDoAfterEvent(), patient, patient, item);
         }
         else
         {
@@ -326,7 +384,7 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
         return _doAfter.TryStartDoAfter(args, out ent.Comp.DoAfter);
     }
 
-    private bool Inject(Entity<TechnovoidAiMedicComponent> ent, DamageableComponent damage)
+    private bool Inject(Entity<TechnovoidAiMedicComponent> ent, Entity<TechnovoidAiMedicComponent> patient, DamageableComponent damage)
     {
         EntProtoId? best = null;
         var most = 0f;
@@ -349,11 +407,11 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
         var now = _timing.CurTime;
         ent.Comp.Supplies[kind]--;
         ent.Comp.NextInject = now + ent.Comp.InjectCooldown;
-        ent.Comp.Remedy = kind;
-        ent.Comp.Doses = chosen.Doses;
-        ent.Comp.NextDose = now;
+        patient.Comp.Remedy = kind;
+        patient.Comp.Doses = chosen.Doses;
+        patient.Comp.NextDose = now;
         var item = Spawn(kind, Transform(ent).Coordinates);
-        _audio.PlayPvs(chosen.Sound, ent);
+        _audio.PlayPvs(chosen.Sound, patient);
         Announce(ent, item);
         QueueDel(item);
         return true;
@@ -442,6 +500,7 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
             _doAfter.Cancel(ent.Comp.DoAfter);
 
         ent.Comp.DoAfter = null;
+        ent.Comp.Patient = null;
         if (!TerminatingOrDeleted(item) && !EntityManager.IsQueuedForDeletion(item) && Transform(item).ParentUid == ent.Owner && !Worn(ent, item))
         {
             ent.Comp.Supplies[ent.Comp.Kind] += Count(item);
@@ -478,7 +537,7 @@ public sealed partial class TechnovoidAiMedicSystem : EntitySystem
 
     private void Resume(Entity<TechnovoidAiMedicComponent> ent)
     {
-        if (!ent.Comp.Halted)
+        if (!ent.Comp.Halted || _rescue.Busy(ent))
             return;
 
         ent.Comp.Halted = false;

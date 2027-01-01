@@ -169,6 +169,7 @@
   storage:
     back:
     - TechnovoidDomeCapsuleGuide
+    - TechnovoidCommandRemote
     - TechnovoidWardrobe
 
 - type: startingGear
@@ -215,6 +216,7 @@
   storage:
     back:
     - TechnovoidDomeCapsuleKeeper
+    - TechnovoidCommandRemote
     - TechnovoidWarpMap
     - TechnovoidWardrobe
     - EnergyShield

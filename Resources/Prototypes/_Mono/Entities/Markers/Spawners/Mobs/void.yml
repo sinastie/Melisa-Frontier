@@ -22,10 +22,6 @@
   - type: NpcFactionMember
     factions:
     - Monolithic
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 1
-    rechargeSound:
-      path: /Audio/_NF/Effects/silence.ogg
   - type: PointLight
     enabled: true
     radius: 0.5
@@ -59,24 +55,15 @@
     - type: Loadout
       prototypes:
         - TSFMCMobGearAWayward
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 0.25
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: Bullet68x52mmCaselessPlasteelAP # LuaM: Bullet68x52mmCaseless > Bullet68x52mmCaselessPlasteelAP
-      capacity: 5 # LuaM: 1 > 5, an empty gun made the AI drop to melee after every shot
-      count: 5 # LuaM: 1 > 5
-    - type: Gun
-      damageModifier: 1.0 # LuaM: 0.8 > 1.0
-      minAngle: 5
-      maxAngle: 20
-      showExamineText: false
-      fireRate: 4 # LuaM: 8 > 4, same as the recharge (0.25), so the gun never runs dry
-      selectedMode: FullAuto
-      availableModes:
-      - FullAuto
-      soundGunshot: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/light_rifle_1.ogg
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponRifleLecter
+      magazine: Magazine68x52mmCaselessPlasteelAP
+      damage: 7
+      tempo: 4
+      burst: 6
+      spread: 5
+    # Technovoid-end
 
 # Base PDV Void Mob
 
@@ -95,24 +82,15 @@
     - type: Loadout
       prototypes:
         - PDVMobGearAWayward
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 0.25
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: Bullet9x19mmPlasteelAP # LuaM: Bullet9x19mmFMJ > Bullet9x19mmPlasteelAP
-      capacity: 5 # LuaM: 1 > 5, an empty gun made the AI drop to melee after every shot
-      count: 5 # LuaM: 1 > 5
-    - type: Gun
-      damageModifier: 1.0 # LuaM: 0.8 > 1.0
-      minAngle: 5
-      maxAngle: 20
-      showExamineText: false
-      fireRate: 4 # LuaM: 8 > 4, same as the recharge (0.25), so the gun never runs dry
-      selectedMode: FullAuto
-      availableModes:
-      - FullAuto
-      soundGunshot: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/light_rifle_1.ogg
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponSubMachineGunC20r
+      magazine: Magazine9x19mmSubMachineGunPlasteelAP
+      damage: 6
+      tempo: 4
+      burst: 6
+      spread: 5
+    # Technovoid-end
 
 # TSFMC Loadout Mobs
 
@@ -143,12 +121,10 @@
     - type: Loadout
       prototypes:
         - TSFMCMobGearDWayward
-    # LuaM-start: shoots 6.8x52mm plasma rounds
-    - type: BasicEntityAmmoProvider
-      proto: Bullet68x52mmCaselessPlasma
-      capacity: 5
-      count: 5
-    # LuaM-end
+    - type: TechnovoidAiArms # Technovoid-start
+      magazine: Magazine68x52mmCaselessPlasma
+      damage: 15
+    # Technovoid-end
 
 # PDV Loadout Mobs
 
@@ -169,27 +145,15 @@
     - type: Loadout
       prototypes:
         - PDVMobGearCWayward
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponRifleBurner
+      magazine: Magazine127x99mmExplosive
+      damage: 18
+      tempo: 1.5
+      burst: 1
+    # Technovoid-end
     - type: NpcPersonalShieldUser # LuaM: turns on the energy shield of its hardsuit
-    # LuaM-start: shoots explosive 12.7x99mm like the CS-12 Burner
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 0.67 # same as the fire rate (1.5), so the gun never runs dry
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: Bullet127x99mmExplosive
-      capacity: 3
-      count: 3
-    - type: Gun
-      damageModifier: 1.0
-      minAngle: 5
-      maxAngle: 20
-      showExamineText: false
-      fireRate: 1.5
-      selectedMode: SemiAuto
-      availableModes:
-      - SemiAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/sniper.ogg
-    # LuaM-end
 
 - type: entity
   parent: MobVoidBasePDV

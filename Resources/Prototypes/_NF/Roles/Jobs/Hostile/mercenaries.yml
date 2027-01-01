@@ -10,7 +10,7 @@
 - type: startingGear
   id: MobHumanoidMercenaryGearRangedT1
   equipment:
-    gloves: ClothingHandsGlovesColorMercPistol
+    gloves: ClothingHandsMercenaryGlovesCombat # Technovoid
     back: ClothingBackpackDuffelMecranaryTier1Pistol
     belt: ClothingBeltWebbingMecranaryTier1Pistol
     shoes: ClothingShoesBootsMercenary
@@ -18,7 +18,7 @@
 - type: startingGear
   id: MobHumanoidMercenaryGearRangedAltT1
   equipment:
-    gloves: ClothingHandsGlovesColorMercNovalite
+    gloves: ClothingHandsMercenaryGlovesCombat # Technovoid
     back: ClothingBackpackDuffelMecranaryTier1Novalite
     belt: ClothingBeltWebbingMecranaryTier1Novalite
     shoes: ClothingShoesBootsMercenary
@@ -35,7 +35,7 @@
 - type: startingGear
   id: MobHumanoidMercenaryGearRangedT2
   equipment:
-    gloves: ClothingHandsGlovesColorMercRevolvers
+    gloves: ClothingHandsMercenaryGlovesCombat # Technovoid
     back: ClothingBackpackDuffelMecranaryTier2Revolver
     belt: ClothingBeltWebbingMecranaryTier2Revolver
     shoes: ClothingShoesBootsCombat
@@ -43,7 +43,7 @@
 - type: startingGear
   id: MobHumanoidMercenaryGearRangedAltT2
   equipment:
-    gloves: ClothingHandsGlovesColorMercShotgun
+    gloves: ClothingHandsMercenaryGlovesCombat # Technovoid
     back: ClothingBackpackDuffelMecranaryTier2Shotgun
     belt: ClothingBeltWebbingMecranaryTier2Shotgun
     shoes: ClothingShoesBootsCombat
@@ -52,7 +52,7 @@
 - type: startingGear
   id: MobHumanoidMercenaryGearRangedT3
   equipment:
-    gloves: ClothingHandsGlovesColorMercLaserNSaw
+    gloves: ClothingHandsMercenaryGlovesCombat # Technovoid
     back: ClothingBackpackDuffelMecranaryTier3Medic
     belt: ClothingBeltMecranaryTier3Medic
     shoes: ClothingShoesBootsCombat
@@ -60,7 +60,7 @@
 - type: startingGear
   id: MobHumanoidMercenaryGearRangedT3Alt
   equipment:
-    gloves: ClothingHandsGlovesColorMercGestio
+    gloves: ClothingHandsMercenaryGlovesCombat # Technovoid
     back: ClothingBackpackDuffelMecranaryTier3Assault
     belt: ClothingBeltMecranaryTier3Assault
     shoes: ClothingShoesBootsCombat
@@ -69,6 +69,6 @@
 - type: startingGear
   id: MobHumanoidMercenaryGearTier4Captain
   equipment:
-    gloves: ClothingHandsGlovesColorMercRepeater
+    gloves: ClothingHandsMercenaryGlovesCombat # Technovoid
     back: ClothingBackpackDuffelMecranaryTier4Captain
     shoes: ClothingShoesBootsCombat

@@ -16,6 +16,9 @@ public sealed partial class TechnovoidAiComponent : Component
     public bool Controlled;
 
     [ViewVariables]
+    public bool Commanded;
+
+    [ViewVariables]
     public bool Sprint;
 
     [ViewVariables]

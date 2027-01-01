@@ -29,10 +29,6 @@
   #  implants:
   #  - FreelanceTrackingImplant
   #  - DeathAcidifierImplantNF
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 1
-    rechargeSound:
-      path: /Audio/_NF/Effects/silence.ogg
   - type: Advertise
     pack: pdvhumanoidchatter
     minimumWait: 30
@@ -79,24 +75,14 @@
     - type: Loadout
       prototypes:
         - PDVMobGearA
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 0.25
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: Bullet9x19mmFMJ
-      capacity: 5 # LuaM: 1 > 5, an empty gun made the AI drop to melee after every shot
-      count: 5 # LuaM: 1 > 5
-    - type: Gun
-      minAngle: 5
-      maxAngle: 20
-      damageModifier: 0.8
-      showExamineText: false
-      fireRate: 4 # LuaM: 8 > 4, same as the recharge (0.25), so the gun never runs dry
-      selectedMode: FullAuto
-      availableModes:
-      - FullAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/c-20r.ogg
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponSubMachineGunC20r
+      damage: 19.2
+      tempo: 4
+      burst: 6
+      spread: 5
+    # Technovoid-end
 
 # Loadout Mobs
 
@@ -117,27 +103,15 @@
     - type: Loadout
       prototypes:
         - PDVMobGearC
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponRifleBurner
+      magazine: Magazine127x99mmExplosive
+      damage: 14.4
+      tempo: 1.5
+      burst: 1
+    # Technovoid-end
     - type: NpcPersonalShieldUser # LuaM: turns on the energy shield of its hardsuit
-    # LuaM-start: shoots explosive 12.7x99mm like the CS-12 Burner
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 0.67 # same as the fire rate (1.5), so the gun never runs dry
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: Bullet127x99mmExplosive
-      capacity: 3
-      count: 3
-    - type: Gun
-      damageModifier: 0.8
-      minAngle: 5
-      maxAngle: 20
-      showExamineText: false
-      fireRate: 1.5
-      selectedMode: SemiAuto
-      availableModes:
-      - SemiAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/sniper.ogg
-    # LuaM-end
 
 - type: entity
   parent: MobPDVBaseA
@@ -185,7 +159,7 @@
     head: ClothingHeadHatNfsdBeretBrown
     jumpsuit: ClothingUniformJumpsuitNfsdTacCream
     shoes: ClothingShoesBootsCombatFilled
-    gloves: ClothingHandsGlovesColorBlackC20r
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFOrange
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterArmorBPVestMedium
@@ -198,7 +172,7 @@
     head: ClothingHeadHelmetHardsuitAshen
     jumpsuit: ClothingUniformJumpsuitNfsdTacCream
     shoes: ClothingShoesBootsCombatFilled
-    gloves: ClothingHandsGlovesColorBlackC20r
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFOrange
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitAshen
@@ -211,7 +185,7 @@
     head: ClothingHeadHelmetHardsuitAshenElite
     jumpsuit: ClothingUniformJumpsuitNfsdTacCream
     shoes: ClothingShoesBootsCombatFilled
-    gloves: ClothingHandsGlovesColorBlackC20r
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFOrange
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitAshenElite
@@ -224,7 +198,7 @@
     head: ClothingHeadHelmetHardsuitPDVMedic
     jumpsuit: ClothingUniformJumpsuitNfsdTacCream
     shoes: ClothingShoesBootsCombatFilled
-    gloves: ClothingHandsGlovesColorBlackC20r
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFOrange
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitPDVMedic
@@ -239,7 +213,7 @@
     head: ClothingHeadHatNfsdBeretBrown
     jumpsuit: ClothingUniformJumpsuitNfsdTacCream
     shoes: ClothingShoesBootsCombatFilled
-    gloves: ClothingHandsGlovesColorBlackC20r
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterArmorBPVestMedium
@@ -252,7 +226,7 @@
     head: ClothingHeadHelmetHardsuitAshen
     jumpsuit: ClothingUniformJumpsuitNfsdTacCream
     shoes: ClothingShoesBootsCombatFilled
-    gloves: ClothingHandsGlovesColorBlackC20r
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitAshen
@@ -265,7 +239,7 @@
     head: ClothingHeadHelmetHardsuitAshenElite
     jumpsuit: ClothingUniformJumpsuitNfsdTacCream
     shoes: ClothingShoesBootsCombatFilled
-    gloves: ClothingHandsGlovesColorBlackC20r
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitAshenElite
@@ -278,7 +252,7 @@
     head: ClothingHeadHelmetHardsuitPDVMedic
     jumpsuit: ClothingUniformJumpsuitNfsdTacCream
     shoes: ClothingShoesBootsCombatFilled
-    gloves: ClothingHandsGlovesColorBlackC20r
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitPDVMedic

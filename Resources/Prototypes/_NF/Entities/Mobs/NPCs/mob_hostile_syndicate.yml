@@ -11,6 +11,10 @@
   - TechnovoidHostileHuman # Technovoid: MobHumanoidHostileBaseShade > TechnovoidHostileHuman
   id: MobSyndicateNavalBase
   components:
+  - type: HTN # Technovoid-start
+    rootTask:
+      task: LuaMInnateRangedHostileCompound
+  # Technovoid-end
   - type: Body
     prototype: HumanSyntheticOrgans # New set of synthetic organs grants faster removal of toxins from bloodstream
     requiredLegs: 2
@@ -30,10 +34,6 @@
     #- DeathAcidifierImplantNF
     #- DeathAcidifierImplant
     #- MicroBombImplant
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 1
-    rechargeSound:
-      path: /Audio/_NF/Effects/silence.ogg
   - type: Advertise
     pack: syndicatehumanoidchatter
     minimumWait: 30
@@ -87,21 +87,13 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalCaptainGearA
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 0.75
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: Bullet357_magnumFMJ # LuaM: Bullet357_magnumAP removed
-      capacity: 1
-      count: 1
-    - type: Gun
-      showExamineText: false
-      fireRate: 0.75
-      selectedMode: SemiAuto
-      availableModes:
-      - SemiAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/revolver.ogg
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponRevolverPython
+      damage: 35
+      tempo: 0.75
+      burst: 1
+    # Technovoid-end
 
 - type: entity
   parent: MobSyndicateNavalCaptainA
@@ -111,10 +103,6 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalCaptainGearB
-    - type: BasicEntityAmmoProvider
-      proto: Bullet357_magnumFMJ
-      capacity: 1
-      count: 1
 
 - type: entity
   parent: MobSyndicateNavalCaptainA
@@ -124,10 +112,6 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalCaptainGearC
-    - type: BasicEntityAmmoProvider
-      proto: Bullet357_magnumFMJ
-      capacity: 1
-      count: 1
 
 - type: entity
   parent: MobSyndicateNavalCaptainA
@@ -137,10 +121,6 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalCaptainGearD
-    - type: BasicEntityAmmoProvider
-      proto: Bullet357_magnumFMJ
-      capacity: 1
-      count: 1
 
 # Syndicate Engineer, "armed" with shotgun
 - type: entity
@@ -153,21 +133,13 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalEngineerGearA
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 2
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: ShellShotgun12_gaugeSlug
-      capacity: 1
-      count: 1
-    - type: Gun
-      showExamineText: false
-      fireRate: 2
-      selectedMode: SemiAuto
-      availableModes:
-      - SemiAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponShotgunEnforcer
+      damage: 11
+      tempo: 0.5
+      burst: 1
+    # Technovoid-end
     - type: TechnovoidAiGun # LuaM
       range: 8 # LuaM
       near: 2 # LuaM
@@ -180,10 +152,6 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalEngineerGearB
-    - type: BasicEntityAmmoProvider
-      proto: ShellShotgun12_gaugeBuckshot
-      capacity: 1
-      count: 1
 
 - type: entity
   parent: MobSyndicateNavalEngineerB
@@ -202,10 +170,11 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalEngineerGearD
-    - type: BasicEntityAmmoProvider
-      proto: Pellet12_gaugeBeanbag
-      capacity: 1
-      count: 1
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponShotgunEnforcerRubber
+      damage: 10
+    # Technovoid-end
 
 # Syndicate "Medic", throws poisoned darts laced with 2u of Impedrezene (hallucinogenic, deals minor poison damage, makes you barf and slows you down)
 # Look for darts here: /Resources/Prototypes/_NF/Entities/Objects/Weapons/Throwable/throwable_weapons.yml
@@ -282,22 +251,13 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalSecondOfficerGearA
-    - type: HitscanBatteryAmmoProvider
-      proto: RedMediumLaser
-      fireCost: 100
-    - type: BatterySelfRecharger
-      autoRecharge: true
-      autoRechargeRate: 50
-    - type: Battery
-      maxCharge: 600
-      startingCharge: 600
-    - type: Gun
-      showExamineText: false
-      fireRate: 1
-      selectedMode: SemiAuto
-      availableModes:
-        - SemiAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponAdvancedLaser
+      damage: 22
+      tempo: 0.8
+      burst: 1
+    # Technovoid-end
 
 - type: entity
   parent: MobSyndicateNavalSecondOfficerA
@@ -325,9 +285,9 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalSecondOfficerGearD
-    - type: HitscanBatteryAmmoProvider
-      proto: RedLaser
-      fireCost: 50
+    - type: TechnovoidAiArms # Technovoid-start
+      damage: 18
+    # Technovoid-end
 
 # Syndicate Security Operative, "armed" with Atreides SMG
 - type: entity
@@ -340,25 +300,14 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalOperatorGearA
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 1.5
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: Bullet9x19mmFMJ
-      capacity: 7
-      count: 7
-    - type: Gun
-      showExamineText: false
-      minAngle: 10
-      maxAngle: 30
-      fireRate: 5
-      angleIncrease: 3
-      angleDecay: 6
-      selectedMode: FullAuto
-      availableModes:
-        - FullAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/smg.ogg
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponSubMachineGunMalandro
+      damage: 24
+      tempo: 1.5
+      burst: 5
+      spread: 10
+    # Technovoid-end
 
 - type: entity
   parent: MobSyndicateNavalOperatorA
@@ -398,6 +347,12 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalGrenadierGearA
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponLauncherChinaLakePDV
+      tempo: 0.2
+      burst: 1
+    # Technovoid-end
     # LuaM-start: no death acidifier, twice the health and 50% resistances
     # - type: AutoImplant
     #   implants:
@@ -422,21 +377,6 @@
         behaviors:
         - !type:GibBehavior { }
     # LuaM-end
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 5
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: 40mmGrenadeFragmentation
-      capacity: 1
-      count: 1
-    - type: Gun
-      showExamineText: false
-      fireRate: 1
-      selectedMode: SemiAuto
-      availableModes:
-        - SemiAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/grenade_launcher.ogg
     - type: TechnovoidAiGun # LuaM
       near: 6 # LuaM
 
@@ -451,21 +391,13 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalSaboteurGearA
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 1
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: Bullet9x19mmEmp
-      capacity: 4
-      count: 4
-    - type: Gun
-      showExamineText: false
-      fireRate: 6
-      selectedMode: FullAuto
-      availableModes:
-      - FullAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponSubMachineGunMalandro
+      magazine: Magazine9x19mmSubMachineGunEmp
+      tempo: 1
+      burst: 4
+    # Technovoid-end
 
 - type: entity
   parent: MobSyndicateNavalSaboteurA
@@ -543,27 +475,19 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalCommanderGearA
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponRifleAk
+      damage: 25
+      tempo: 1.5
+      burst: 4
+    # Technovoid-end
     - type: Stamina
       critThreshold: 500 # Extra hard to incapacitate and loot
     - type: AutoImplant
       implants:
       - DeathRattleImplant
       #- DeathAcidifierImplantNF
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 1.5
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: Cartridge762x39mmFMJ
-      capacity: 4
-      count: 4
-    - type: Gun
-      showExamineText: false
-      fireRate: 5
-      selectedMode: SemiAuto
-      availableModes:
-      - SemiAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/rifle2.ogg
 
 - type: entity
   parent: MobSyndicateNavalCommanderA
@@ -573,17 +497,6 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalCommanderGearB
-    - type: BasicEntityAmmoProvider
-      proto: Cartridge556x45mmFMJ
-      capacity: 4
-      count: 4
-    - type: Gun
-      showExamineText: false
-      fireRate: 5
-      selectedMode: SemiAuto
-      availableModes:
-      - SemiAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/ltrifle.ogg
 
 - type: entity
   parent: MobSyndicateNavalCommanderB
@@ -614,21 +527,13 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalDeckhandGearA
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 1
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: Bullet9x19mmFMJ
-      capacity: 4
-      count: 4
-    - type: Gun
-      showExamineText: false
-      fireRate: 0.5
-      selectedMode: FullAuto
-      availableModes:
-      - FullAuto
-      soundGunshot: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponPistolViper
+      damage: 24
+      tempo: 0.5
+      burst: 1
+    # Technovoid-end
 
 - type: entity
   parent: MobSyndicateNavalDeckhandA
@@ -764,10 +669,6 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalCaptainVoidGear
-    - type: BasicEntityAmmoProvider
-      proto: Bullet357_magnumFMJ
-      capacity: 1
-      count: 1
 
 # Second Officer, "armed" with Advanced Laser Pistol
 - type: entity
@@ -806,10 +707,6 @@
     - type: Loadout
       prototypes:
         - SyndicateNavalEngineerVoidGear
-    - type: BasicEntityAmmoProvider
-      proto: ShellShotgun12_gaugeBuckshot
-      capacity: 1
-      count: 1
 
 # Syndicate Deckhand, "armed" with Viper
 - type: entity

@@ -1,0 +1,29 @@
+- type: entity
+  parent: BaseItem
+  id: TechnovoidCommandRemote
+  name: command remote
+  description: A view from above and a whole crowd in your hands. Draw a box around the mobs and tell them who to beat, who to guard and where to stand.
+  components:
+  - type: TechnovoidCommandRemote
+  - type: Sprite
+    sprite: Objects/Devices/tablets.rsi
+    layers:
+    - state: tablet
+    - state: overwatch
+      shader: unshaded
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: Incorporeal
+  id: TechnovoidCommandEye
+  name: command remote view
+  description: The point the command remote looks from.
+  save: false
+  categories: [ HideSpawnMenu, DoNotMap ]
+  components:
+  - type: InputMover
+  - type: Eye
+    pvsScale: 1.5

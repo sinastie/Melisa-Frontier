@@ -29,10 +29,6 @@
   #  implants:
   #  - TrackingImplant
   #  - DeathAcidifierImplantNF
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 1
-    rechargeSound:
-      path: /Audio/_NF/Effects/silence.ogg
   - type: Advertise
     pack: tsfmchumanoidchatter
     minimumWait: 30
@@ -80,24 +76,14 @@
     - type: Loadout
       prototypes:
         - TSFMCMobGearA
-    - type: RechargeBasicEntityAmmo
-      rechargeCooldown: 0.25
-      rechargeSound:
-        path: /Audio/_NF/Effects/silence.ogg
-    - type: BasicEntityAmmoProvider
-      proto: Bullet68x52mmCaseless
-      capacity: 5 # LuaM: 1 > 5, an empty gun made the AI drop to melee after every shot
-      count: 5 # LuaM: 1 > 5
-    - type: Gun
-      minAngle: 5
-      maxAngle: 20
-      damageModifier: 0.8
-      showExamineText: false
-      fireRate: 4 # LuaM: 8 > 4, same as the recharge (0.25), so the gun never runs dry
-      selectedMode: FullAuto
-      availableModes:
-      - FullAuto
-      soundGunshot: /Audio/_Mono/Weapons/Guns/SmallArms/Gunshots/light_rifle_1.ogg
+    - type: TechnovoidAiArms # Technovoid-start
+      guns:
+      - WeaponRifleLecter
+      damage: 19.2
+      tempo: 4
+      burst: 6
+      spread: 5
+    # Technovoid-end
 
 # Spawners
 
@@ -157,12 +143,10 @@
     - type: Loadout
       prototypes:
         - TSFMCMobGearD
-    # LuaM-start: shoots 6.8x52mm plasma rounds
-    - type: BasicEntityAmmoProvider
-      proto: Bullet68x52mmCaselessPlasma
-      capacity: 5
-      count: 5
-    # LuaM-end
+    - type: TechnovoidAiArms # Technovoid-start
+      magazine: Magazine68x52mmCaselessPlasma
+      damage: 12
+    # Technovoid-end
 
 # TSF regular Gear Loadouts
 
@@ -172,7 +156,7 @@
     head: ClothingHeadHelmetMercenaryBlack
     jumpsuit: ClothingUniformTSFMC
     shoes: ClothingShoesBootsCombatFilled
-    gloves: ClothingHandsGlovesColorBlackLecter
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFCyan
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitM82b
@@ -186,7 +170,7 @@
     head: ClothingHeadHelmetHardsuitM82
     jumpsuit: ClothingUniformTSFMC
     shoes: ClothingShoesBootsMagSecurity
-    gloves: ClothingHandsGlovesColorBlackLecter
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFCyan
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitM82c
@@ -200,7 +184,7 @@
     head: ClothingHeadHelmetHardsuitM86
     jumpsuit: ClothingUniformTSFMC
     shoes: ClothingShoesBootsMagSecurity
-    gloves: ClothingHandsGlovesColorBlackLecter
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFCyan
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitM86
@@ -214,7 +198,7 @@
     head: ClothingHeadHelmetHardsuitNfsdExperimental
     jumpsuit: ClothingUniformTSFMC
     shoes: ClothingShoesBootsMagSecurity
-    gloves: ClothingHandsGlovesColorBlackLecter
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFCyan
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitNfsdExperimental
@@ -230,7 +214,7 @@
     head: ClothingHeadHelmetMercenaryBlack
     jumpsuit: ClothingUniformTSFMC
     shoes: ClothingShoesBootsCombatFilled
-    gloves: ClothingHandsGlovesColorBlackLecter
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterArmorBPVestMedium
@@ -244,7 +228,7 @@
     head: ClothingHeadHelmetHardsuitM82
     jumpsuit: ClothingUniformTSFMC
     shoes: ClothingShoesBootsMagSecurity
-    gloves: ClothingHandsGlovesColorBlackLecter
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitM82c
@@ -258,7 +242,7 @@
     head: ClothingHeadHelmetHardsuitM86
     jumpsuit: ClothingUniformTSFMC
     shoes: ClothingShoesBootsMagSecurity
-    gloves: ClothingHandsGlovesColorBlackLecter
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitM86
@@ -272,7 +256,7 @@
     head: ClothingHeadHelmetHardsuitNfsdExperimental
     jumpsuit: ClothingUniformTSFMC
     shoes: ClothingShoesBootsMagSecurity
-    gloves: ClothingHandsGlovesColorBlackLecter
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckIFFPurple
     mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterHardsuitNfsdExperimental

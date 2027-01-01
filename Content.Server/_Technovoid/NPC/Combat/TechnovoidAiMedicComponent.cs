@@ -56,6 +56,9 @@ public sealed partial class TechnovoidAiMedicComponent : Component
     public EntityUid? Item;
 
     [ViewVariables]
+    public EntityUid? Patient;
+
+    [ViewVariables]
     public EntProtoId Kind;
 
     [ViewVariables]

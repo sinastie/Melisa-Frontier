@@ -5,7 +5,7 @@
     head: ClothingHeadHatSyndieMAA
     jumpsuit: ClothingUniformJumpsuitSyndieFormalNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackPython
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckScarfStripedSyndieRed
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterCoatSyndieCapArmored
@@ -20,7 +20,7 @@
     head: ClothingHeadHatSyndieMAA
     jumpsuit: ClothingUniformJumpsuitSyndieFormalNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackPython
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckScarfStripedSyndieRed
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterCoatSyndieCapArmored
@@ -35,7 +35,7 @@
     head: ClothingHeadHatSyndieMAA
     jumpsuit: ClothingUniformJumpsuitSyndieFormalNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackPython
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckScarfStripedSyndieRed
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterCoatSyndieCapArmored
@@ -48,7 +48,7 @@
     head: ClothingHeadHatSyndieMAA
     jumpsuit: ClothingUniformJumpsuitSyndieFormalNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackPython
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckScarfStripedSyndieRed
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterCoatSyndieCapArmored
@@ -62,14 +62,12 @@
     head: ClothingHeadHatHardhatRed
     jumpsuit: ClothingUniformJumpsuitChiefEngineerSyndieNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackShotgun
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     belt: ClothingBeltUtility
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterArmorBasic
     back: ClothingBackpackSyndicateEngineerLootA
     pocket2: DoubleEmergencyAirTankFilled
-  inhand:
-    - ToolboxSyndicate
 
 - type: startingGear
   id: SyndicateNavalEngineerGearB
@@ -77,14 +75,12 @@
     head: ClothingHeadHatHardhatRed
     jumpsuit: ClothingUniformJumpsuitChiefEngineerSyndieNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackShotgun
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     belt: ClothingBeltUtility
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterArmorBasic
     back: ClothingBackpackSyndicateEngineerLootB
     pocket2: DoubleEmergencyAirTankFilled
-  inhand:
-    - ToolboxEmergency
 
 - type: startingGear
   id: SyndicateNavalEngineerGearC
@@ -92,14 +88,12 @@
     head: ClothingHeadHatHardhatRed
     jumpsuit: ClothingUniformJumpsuitChiefEngineerSyndieNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackShotgun
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     belt: ClothingBeltUtility
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterArmorBasic
     back: ClothingBackpackSyndicateEngineerLootC
     pocket2: DoubleEmergencyAirTankFilled
-  inhand:
-    - ToolboxElectrical
 
 - type: startingGear
   id: SyndicateNavalEngineerGearD
@@ -107,14 +101,12 @@
     head: ClothingHeadHatHardhatRed
     jumpsuit: ClothingUniformJumpsuitChiefEngineerSyndieNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackShotgun
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     belt: ClothingBeltUtility
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterArmorBasic
     back: ClothingBackpackSyndicateEngineerLootD
     pocket2: DoubleEmergencyAirTankFilled
-  inhand:
-    - ToolboxMechanical
 
 # Medic
 - type: startingGear
@@ -188,7 +180,7 @@
     head: ClothingHeadHatSyndie
     jumpsuit: ClothingUniformJumpsuitRecruitSyndieNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackLaserPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     eyes: ClothingEyesGlassesSunglasses
     belt: ClothingBeltMilitaryWebbing
 #    mask: ClothingMaskNeckGaiter
@@ -204,7 +196,7 @@
     head: ClothingHeadHatSyndie
     jumpsuit: ClothingUniformJumpsuitRecruitSyndieNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackLaserPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     eyes: ClothingEyesGlassesSunglasses
     belt: ClothingBeltMilitaryWebbing
 #    mask: ClothingMaskNeckGaiter
@@ -220,7 +212,7 @@
     head: ClothingHeadHatSyndie
     jumpsuit: ClothingUniformJumpsuitRecruitSyndieNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackLaserPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     eyes: ClothingEyesGlassesSunglasses
     belt: ClothingBeltMilitaryWebbing
 #    mask: ClothingMaskNeckGaiter
@@ -236,7 +228,7 @@
     head: ClothingHeadHatSyndie
     jumpsuit: ClothingUniformJumpsuitRecruitSyndieNF
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackLaserPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     eyes: ClothingEyesGlassesSunglasses
     belt: ClothingBeltMilitaryWebbing
 #    mask: ClothingMaskNeckGaiter
@@ -252,7 +244,7 @@
     jumpsuit: ClothingUniformJumpsuitOperative
     back: ClothingBackpackSyndicateOperativeLootA
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackSMG
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     belt: ClothingBeltMilitaryWebbing
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterArmorBulletproof
@@ -267,7 +259,7 @@
     jumpsuit: ClothingUniformJumpsuitOperative
     back: ClothingBackpackSyndicateOperativeLootB
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackSMG
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     belt: ClothingBeltMilitaryWebbing
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterArmorBulletproof
@@ -282,7 +274,7 @@
     jumpsuit: ClothingUniformJumpsuitOperative
     back: ClothingBackpackSyndicateOperativeLootC
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackSMG
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     belt: ClothingBeltMilitaryWebbing
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterArmorBulletproof
@@ -297,7 +289,7 @@
     jumpsuit: ClothingUniformJumpsuitOperative
     back: ClothingBackpackSyndicateOperativeLootD
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackSMG
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     belt: ClothingBeltMilitaryWebbing
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterArmorBulletproof
@@ -313,7 +305,7 @@
     head: ClothingHeadHelmetBombSuitSyndie
     jumpsuit: ClothingUniformJumpsuitPyjamaSyndicateRed
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackChinaLake
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     belt: ClothingBeltMilitaryWebbing
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterSuitBombSyndie
@@ -326,7 +318,7 @@
     head: ClothingHeadHatSyndie
     jumpsuit: ClothingUniformJumpsuitOperative
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     eyes: ClothingEyesGlassesSunglasses
 #    mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterArmorBasicSlim
@@ -341,7 +333,7 @@
     head: ClothingHeadHatSyndie
     jumpsuit: ClothingUniformJumpsuitOperative
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     eyes: ClothingEyesGlassesSunglasses
 #    mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterArmorBasicSlim
@@ -356,7 +348,7 @@
     head: ClothingHeadHatSyndie
     jumpsuit: ClothingUniformJumpsuitOperative
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     eyes: ClothingEyesGlassesSunglasses
 #    mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterArmorBasicSlim
@@ -371,7 +363,7 @@
     head: ClothingHeadHatSyndie
     jumpsuit: ClothingUniformJumpsuitOperative
     shoes: ClothingShoesBootsCombat
-    gloves: ClothingHandsGlovesColorBlackPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     eyes: ClothingEyesGlassesSunglasses
 #    mask: ClothingMaskNeckGaiter
     outerClothing: ClothingOuterArmorBasicSlim
@@ -399,12 +391,10 @@
     jumpsuit: ClothingUniformJumpsuitSyndieFormalNF
     outerClothing: ClothingOuterHardsuitSyndieEliteUnremoveable
     head: ClothingHeadHelmetHardsuitSyndieEliteUnremoveable
-    gloves: ClothingHandsGlovesColorBlackAK
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     shoes: ClothingShoesBootsMagSyndie
     back: ClothingBackpackSyndicateCommanderLootA
     pocket2: DoubleEmergencyAirTankFilled
-  inhand:
-    - CaptainSabre
 
 - type: startingGear
   id: SyndicateNavalCommanderGearB
@@ -413,12 +403,10 @@
     jumpsuit: ClothingUniformJumpsuitSyndieFormalNF
     outerClothing: ClothingOuterHardsuitSyndieEliteUnremoveable
     head: ClothingHeadHelmetHardsuitSyndieEliteUnremoveable
-    gloves: ClothingHandsGlovesColorBlackAK
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     shoes: ClothingShoesBootsMagSyndie
     back: ClothingBackpackSyndicateCommanderLootB
     pocket2: DoubleEmergencyAirTankFilled
-  inhand:
-    - CaptainSabre
 
 - type: startingGear
   id: SyndicateNavalCommanderGearC
@@ -428,12 +416,10 @@
     jumpsuit: ClothingUniformJumpsuitSyndieFormalNF
     outerClothing: ClothingOuterHardsuitSyndieBloodRedUnremoveable
     head: ClothingHeadHelmetHardsuitSyndieUnremoveable
-    gloves: ClothingHandsGlovesColorBlackAK
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     shoes: ClothingShoesBootsMagSyndie
     back: ClothingBackpackSyndicateCommanderLootC
     pocket2: DoubleEmergencyAirTankFilled
-  inhand:
-    - CaptainSabre
 
 - type: startingGear
   id: SyndicateNavalCommanderGearD
@@ -442,12 +428,10 @@
     jumpsuit: ClothingUniformJumpsuitSyndieFormalNF
     outerClothing: ClothingOuterHardsuitSyndieBloodRedUnremoveable
     head: ClothingHeadHelmetHardsuitSyndieUnremoveable
-    gloves: ClothingHandsGlovesColorBlackAK
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     shoes: ClothingShoesBootsMagSyndie
     back: ClothingBackpackSyndicateCommanderLootD
     pocket2: DoubleEmergencyAirTankFilled
-  inhand:
-    - CaptainSabre
 
 # Syndicate Deckhand
 - type: startingGear
@@ -457,7 +441,7 @@
     jumpsuit: ClothingUniformJumpsuitRecruitSyndieNF
     shoes: ClothingShoesBootsWork
     outerClothing: ClothingOuterArmorBasic
-    gloves: ClothingHandsGlovesColorBlackPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     back: ClothingBackpackSyndicateDeckhandLootA
     pocket2: DoubleEmergencyAirTankFilled
   inhand:
@@ -470,7 +454,7 @@
     jumpsuit: ClothingUniformJumpsuitRecruitSyndieNF
     shoes: ClothingShoesBootsWork
     outerClothing: ClothingOuterArmorBasic
-    gloves: ClothingHandsGlovesColorBlackPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     back: ClothingBackpackSyndicateDeckhandLootB
     pocket2: DoubleEmergencyAirTankFilled
   inhand:
@@ -483,7 +467,7 @@
     jumpsuit: ClothingUniformJumpsuitRecruitSyndieNF
     shoes: ClothingShoesBootsWork
     outerClothing: ClothingOuterArmorBasic
-    gloves: ClothingHandsGlovesColorBlackPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     back: ClothingBackpackSyndicateDeckhandLootC
     pocket2: DoubleEmergencyAirTankFilled
   inhand:
@@ -496,7 +480,7 @@
     jumpsuit: ClothingUniformJumpsuitRecruitSyndieNF
     shoes: ClothingShoesBootsWork
     outerClothing: ClothingOuterArmorBasic
-    gloves: ClothingHandsGlovesColorBlackPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     back: ClothingBackpackSyndicateDeckhandLootD
     pocket2: DoubleEmergencyAirTankFilled
   inhand:
@@ -587,7 +571,7 @@
     outerClothing: ClothingOuterHardsuitSyndicate
     jumpsuit: ClothingUniformJumpsuitRecruitSyndieNF
     shoes: ClothingShoesBootsMagSyndie
-    gloves: ClothingHandsGlovesColorBlackPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     back: ClothingBackpackSyndicateDeckhandLootA
     pocket2: DoubleEmergencyAirTankFilled
   inhand:
@@ -601,12 +585,10 @@
     outerClothing: ClothingOuterHardsuitSyndicate
     jumpsuit: ClothingUniformJumpsuitChiefEngineerSyndieNF
     shoes: ClothingShoesBootsMagSyndie
-    gloves: ClothingHandsGlovesColorBlackShotgun
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     belt: ClothingBeltUtility
 #    mask: ClothingMaskGasSyndicate
     back: ClothingBackpackSyndicateEngineerLootA
-  inhand:
-    - ToolboxSyndicate
 
 # Syndicate Security Operative Void
 - type: startingGear
@@ -616,7 +598,7 @@
     jumpsuit: ClothingUniformJumpsuitOperative
     back: ClothingBackpackSyndicateOperativeLootA
     shoes: ClothingShoesBootsMagSyndie
-    gloves: ClothingHandsGlovesColorBlackSMG
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     belt: ClothingBeltMilitaryWebbing
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterHardsuitSyndieBloodRedUnremoveable
@@ -630,7 +612,7 @@
     head: ClothingHeadHatHoodBioArmoredSyndicate
     jumpsuit: ClothingUniformJumpsuitRecruitSyndieNF
     shoes: ClothingShoesBootsMagSyndie
-    gloves: ClothingHandsGlovesColorBlackLaserPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     eyes: ClothingEyesGlassesSunglasses
     belt: ClothingBeltMilitaryWebbing
 #    mask: ClothingMaskNeckGaiter
@@ -646,7 +628,7 @@
     head: ClothingHeadHelmetHardsuitSyndieEliteUnremoveable
     jumpsuit: ClothingUniformJumpsuitSyndieFormalNF
     shoes: ClothingShoesBootsMagSyndie
-    gloves: ClothingHandsGlovesColorBlackPython
+    gloves: ClothingHandsGlovesColorBlack # Technovoid
     neck: ClothingNeckScarfStripedSyndieRed
 #    mask: ClothingMaskGasSyndicate
     outerClothing: ClothingOuterHardsuitSyndieEliteUnremoveable

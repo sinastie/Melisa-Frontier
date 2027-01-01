@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Server._Technovoid.Command; // Technovoid
 using Content.Server.NPC.HTN;
 using Content.Shared.Ghost;
 using Content.Shared.Mind.Components;
@@ -79,7 +80,7 @@ public sealed partial class NPCSystem
             (TryComp<MindContainerComponent>(npcUid, out var mindContainer) && mindContainer.HasMind))
             return;
 
-        if (_mobState.IsIncapacitated(npcUid))
+        if (_mobState.IsIncapacitated(npcUid) || HasComp<TechnovoidCommandedComponent>(npcUid)) // Technovoid
             return;
 
         var hasNearbyPlayer = false;

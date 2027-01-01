@@ -459,6 +459,13 @@
   categories: [ TechnovoidReserveRescue ]
 
 - type: listing
+  id: TechnovoidEventCommandRemote
+  productEntity: TechnovoidCommandRemote
+  cost:
+    TechnovoidReserve: 20
+  categories: [ TechnovoidReserveTools ]
+
+- type: listing
   id: TechnovoidEventRescueHardsuit
   productEntity: TechnovoidRescueHardsuit
   cost:

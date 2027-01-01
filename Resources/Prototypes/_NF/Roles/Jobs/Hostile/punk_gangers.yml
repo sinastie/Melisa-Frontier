@@ -16,7 +16,7 @@
     jumpsuit: ClothingUniformRandomPunkCroptop
     belt: ClothingBeltPunkRandomized
     shoes: ClothingShoesBootsPunkRandomized
-    gloves: ClothingHandsGlovesColorBlackPistol
+    gloves: ClothingHandsGlovesMercFingerless # Technovoid
     outerClothing: ClothingOuterCoatBomberRandomized
     pocket2: ClothingBackpackPunkLootB
 
@@ -34,7 +34,7 @@
 - type: startingGear
   id: PunkGangerGearShotgun
   equipment:
-    neck: PunkHandsGlovesShotgun
+    gloves: ClothingHandsGlovesMercFingerless # Technovoid
     mask: ClothingMaskPunkHalf
     jumpsuit: ClothingUniformRandomPunkCroptop
     belt: ClothingBeltPunkRandomized
@@ -58,7 +58,7 @@
 - type: startingGear
   id: PunkGangerGearSmg
   equipment:
-    neck: PunkHandsGlovesSmg
+    gloves: ClothingHandsGlovesMercFingerless # Technovoid
     eyes: ClothingEyesPunkGoggles
     mask: ClothingMaskPunkHalf
     jumpsuit: ClothingUniformRandomPunkTanktop
@@ -71,7 +71,7 @@
 - type: startingGear
   id: PunkGangerGearLaser
   equipment:
-    neck: PunkHandsGlovesLaserGun
+    gloves: ClothingHandsGlovesMercFingerless # Technovoid
     eyes: ClothingEyesPunkInfoShades
     mask: ClothingMaskPunkHalf
     jumpsuit: ClothingUniformRandomPunkTanktop

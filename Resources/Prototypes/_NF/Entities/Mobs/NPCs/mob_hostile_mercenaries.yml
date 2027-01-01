@@ -37,10 +37,6 @@
     spawned:
     - id: FoodMeatHuman
       amount: 5
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 1.5
-    rechargeSound:
-      path: /Audio/_NF/Effects/silence.ogg
   - type: MeleeWeapon
     attackRate: 1.0
     altDisarm: false
@@ -122,6 +118,14 @@
   - type: Loadout
     prototypes:
     - MobHumanoidMercenaryGearRangedT1
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponPistolMk58
+    - WeaponPistolViper
+    damage: 24
+    tempo: 0.5
+    burst: 1
+  # Technovoid-end
   - type: TechnovoidOutfit # Technovoid-start: a real body and real clothes instead of a flat picture
     slots:
       jumpsuit:
@@ -136,17 +140,6 @@
       neck:
       - ClothingNeckIFFNeutral
   # Technovoid-end
-  - type: BasicEntityAmmoProvider
-    proto: Bullet9x19mmFMJ
-    capacity: 4
-    count: 4
-  - type: Gun
-    showExamineText: false
-    fireRate: 0.5
-    selectedMode: FullAuto
-    availableModes:
-    - FullAuto
-    soundGunshot: /Audio/Weapons/Guns/Gunshots/pistol.ogg
 
 - type: entity
   name: mercenary soldier
@@ -158,6 +151,14 @@
   - type: Loadout
     prototypes:
     - MobHumanoidMercenaryGearRangedAltT1
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponRifleNovaliteC1
+    damage: 23
+    tempo: 0.85
+    burst: 1
+    spread: 1
+  # Technovoid-end
   - type: TechnovoidOutfit # Technovoid-start: a real body and real clothes instead of a flat picture
     slots:
       jumpsuit:
@@ -172,19 +173,6 @@
       neck:
       - ClothingNeckIFFNeutral
   # Technovoid-end
-  - type: BasicEntityAmmoProvider
-    proto: Cartridge556x45mmFMJ
-    capacity: 10
-    count: 10
-  - type: Gun
-    showExamineText: false
-    fireRate: 0.85
-    minAngle: 1
-    maxAngle: 10
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-    soundGunshot: /Audio/Weapons/Guns/Gunshots/ltrifle.ogg
 
 ## Tier 2
 - type: entity
@@ -236,6 +224,14 @@
   - type: Loadout
     prototypes:
     - MobHumanoidMercenaryGearRangedT2
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponRevolverArgenti
+    damage: 23
+    tempo: 1.2
+    burst: 2
+    spread: 1
+  # Technovoid-end
   - type: TechnovoidOutfit # Technovoid-start: a real body and real clothes instead of a flat picture
     slots:
       jumpsuit:
@@ -251,19 +247,6 @@
       neck:
       - ClothingNeckIFFNeutral
   # Technovoid-end
-  - type: BasicEntityAmmoProvider
-    proto: Cartridge556x45mmFMJ
-    capacity: 8
-    count: 8
-  - type: Gun
-    showExamineText: false
-    fireRate: 2.0
-    minAngle: 1
-    maxAngle: 15
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-    soundGunshot: /Audio/Weapons/Guns/Gunshots/pistol.ogg
 
 - type: entity
   name: mercenary breacher
@@ -275,6 +258,14 @@
   - type: Loadout
     prototypes:
     - MobHumanoidMercenaryGearRangedAltT2
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponShotgunDoubleBarreled
+    damage: 11
+    tempo: 0.5
+    burst: 1
+    spread: 1
+  # Technovoid-end
   - type: TechnovoidOutfit # Technovoid-start: a real body and real clothes instead of a flat picture
     slots:
       jumpsuit:
@@ -288,23 +279,6 @@
       neck:
       - ClothingNeckIFFNeutral
   # Technovoid-end
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 2
-    rechargeSound:
-      path: /Audio/_NF/Effects/silence.ogg
-  - type: BasicEntityAmmoProvider
-    proto: ShellShotgun12_gaugeBuckshot
-    capacity: 1
-    count: 1
-  - type: Gun
-    showExamineText: false
-    fireRate: 2
-    minAngle: 1
-    maxAngle: 10
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-    soundGunshot: /Audio/Weapons/Guns/Gunshots/shotgun.ogg
   - type: TechnovoidAiGun # LuaM
     range: 6 # LuaM
     near: 0 # LuaM
@@ -320,6 +294,14 @@
   - type: Loadout
     prototypes:
     - MobHumanoidMercenaryGearRangedT3
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponMercLaserPistol
+    damage: 18
+    tempo: 0.8
+    burst: 1
+    spread: 1
+  # Technovoid-end
   - type: TechnovoidOutfit # Technovoid-start: a real body and real clothes instead of a flat picture
     slots:
       jumpsuit:
@@ -333,24 +315,6 @@
       neck:
       - ClothingNeckIFFNeutral
   # Technovoid-end
-  - type: HitscanBatteryAmmoProvider
-    proto: RedLaser
-    fireCost: 100
-  - type: BatterySelfRecharger
-    autoRecharge: true
-    autoRechargeRate: 50
-  - type: Battery
-    maxCharge: 600
-    startingCharge: 600
-  - type: Gun
-    showExamineText: false
-    fireRate: 1
-    minAngle: 1
-    maxAngle: 10
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-    soundGunshot: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
   - type: MeleeWeapon
     attackRate: 2.0
     altDisarm: false
@@ -374,6 +338,14 @@
   - type: Loadout
     prototypes:
     - MobHumanoidMercenaryGearRangedT3Alt
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponRifleGestio
+    damage: 23
+    tempo: 1.5
+    burst: 3
+    spread: 5
+  # Technovoid-end
   - type: TechnovoidOutfit # Technovoid-start: a real body and real clothes instead of a flat picture
     slots:
       jumpsuit:
@@ -387,23 +359,6 @@
       neck:
       - ClothingNeckIFFNeutral
   # Technovoid-end
-  - type: BasicEntityAmmoProvider
-    proto: Cartridge556x45mmFMJ
-    capacity: 2
-    count: 2
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 2
-    rechargeSound:
-      path: /Audio/_NF/Effects/silence.ogg
-  - type: Gun
-    showExamineText: false
-    fireRate: 4
-    minAngle: 5
-    maxAngle: 20
-    selectedMode: Burst
-    availableModes:
-    - Burst
-    soundGunshot: /Audio/_NF/Weapons/Guns/Gunshots/rifle.ogg
 
 ## Tier 4 - Boss
 - type: entity
@@ -416,6 +371,14 @@
   - type: Loadout
     prototypes:
     - MobHumanoidMercenaryGearTier4Captain
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponSniperRepeater
+    damage: 35
+    tempo: 0.6
+    burst: 1
+    spread: 1
+  # Technovoid-end
   - type: TechnovoidOutfit # Technovoid-start: a real body and real clothes instead of a flat picture
     slots:
       jumpsuit:
@@ -431,16 +394,3 @@
       neck:
       - ClothingNeckIFFNeutral
   # Technovoid-end
-  - type: BasicEntityAmmoProvider
-    proto: Cartridge357_magnumFMJ
-    capacity: 10
-    count: 10
-  - type: Gun
-    showExamineText: false
-    fireRate: 0.6
-    minAngle: 1
-    maxAngle: 15
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-    soundGunshot: /Audio/Weapons/Guns/Gunshots/sniper.ogg

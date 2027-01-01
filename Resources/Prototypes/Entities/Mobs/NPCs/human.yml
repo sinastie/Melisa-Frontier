@@ -41,6 +41,14 @@
   - type: Loadout
     prototypes:
       - LuaMSpirateGear # LuaM
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponPistolViper
+    damage: 24
+    tempo: 1
+    burst: 2
+    spread: 5
+  # Technovoid-end
   - type: InputMover
   - type: MobMover
   - type: HTN
@@ -49,23 +57,6 @@
   # LuaM-start
   - type: NPCRetaliation
     attackMemoryLength: 10
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 1
-    rechargeSound:
-      path: /Audio/_NF/Effects/silence.ogg
-  - type: BasicEntityAmmoProvider
-    proto: Bullet9x19mmFMJ
-    capacity: 6
-    count: 6
-  - type: Gun
-    showExamineText: false
-    minAngle: 5
-    maxAngle: 20
-    fireRate: 1
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-    soundGunshot: /Audio/Weapons/Guns/Gunshots/pistol.ogg
   # LuaM-end
 
 - type: entity

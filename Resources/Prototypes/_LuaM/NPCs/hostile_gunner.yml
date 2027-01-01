@@ -5,9 +5,10 @@
   - type: TechnovoidAi
   - type: TechnovoidAiCombat
   - type: TechnovoidAiGun
+  - type: TechnovoidAiRescue # Technovoid
 
 - type: startingGear
   id: LuaMSpirateGear
   parent: PirateGear
   equipment:
-    gloves: ClothingHandsGlovesColorBlackPistol
+    gloves: ClothingHandsGlovesColorBlack # Technovoid

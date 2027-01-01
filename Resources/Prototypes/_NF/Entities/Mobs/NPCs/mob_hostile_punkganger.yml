@@ -34,10 +34,6 @@
   - type: Body
     prototype: Human # Technovoid: NFHumanNoHands > Human
     requiredLegs: 2
-  - type: RechargeBasicEntityAmmo
-    rechargeCooldown: 1.5
-    rechargeSound:
-      path: /Audio/_NF/Effects/silence.ogg
   - type: MeleeWeapon
     attackRate: 1.0
     altDisarm: false
@@ -88,17 +84,13 @@
   - type: Loadout
     prototypes:
     - PunkGangerGearPistol
-  - type: BasicEntityAmmoProvider
-    proto: Bullet9x19mmFMJ
-    capacity: 1
-    count: 1
-  - type: Gun
-    showExamineText: false
-    fireRate: 0.5
-    selectedMode: FullAuto
-    availableModes:
-    - FullAuto
-    soundGunshot: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponPistolViper
+    damage: 24
+    tempo: 0.5
+    burst: 1
+  # Technovoid-end
 
 ## Tier 2
 - type: entity
@@ -131,17 +123,14 @@
   - type: Loadout
     prototypes:
     - PunkGangerGearShotgun
-  - type: BasicEntityAmmoProvider
-    proto: ShellShotgun12_gaugeBuckshot
-    capacity: 1
-    count: 1
-  - type: Gun
-    showExamineText: false
-    fireRate: 0.5
-    selectedMode: FullAuto
-    availableModes:
-    - FullAuto
-    soundGunshot: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponShotgunSawn
+    - WeaponShotgunHandmade
+    damage: 11
+    tempo: 0.5
+    burst: 1
+  # Technovoid-end
   - type: TechnovoidAiGun # LuaM
     range: 6 # LuaM
     near: 0 # LuaM
@@ -177,21 +166,14 @@
   - type: Loadout
     prototypes:
     - PunkGangerGearSmg
-  - type: BasicEntityAmmoProvider
-    proto: Bullet9x19mmFMJ
-    capacity: 6
-    count: 6
-  - type: Gun
-    showExamineText: false
-    minAngle: 10
-    maxAngle: 30
-    fireRate: 1
-    angleIncrease: 3
-    angleDecay: 6
-    selectedMode: FullAuto
-    availableModes:
-    - FullAuto
-    soundGunshot: /Audio/Weapons/Guns/Gunshots/smg.ogg
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponSubMachineGunMalandro
+    damage: 24
+    tempo: 1
+    burst: 4
+    spread: 10
+  # Technovoid-end
 
 ## Tier 4 - Dungeon boss
 - type: entity
@@ -212,24 +194,14 @@
   - type: Loadout
     prototypes:
     - PunkGangerGearLaser
-  - type: HitscanBatteryAmmoProvider
-    proto: RedLaser
-    fireCost: 100
-  - type: BatterySelfRecharger
-    autoRecharge: true
-    autoRechargeRate: 50
-  - type: Battery
-    maxCharge: 600
-    startingCharge: 600
-  - type: Gun
-    showExamineText: false
-    fireRate: 1
-    minAngle: 5
-    maxAngle: 10
-    selectedMode: SemiAuto
-    availableModes:
-    - SemiAuto
-    soundGunshot: /Audio/Weapons/Guns/Gunshots/laser_cannon.ogg
+  - type: TechnovoidAiArms # Technovoid-start
+    guns:
+    - WeaponMakeshiftLaser
+    damage: 18
+    tempo: 0.8
+    burst: 1
+    spread: 5
+  # Technovoid-end
   - type: Jittering
   # Ghost role stuff
   - type: GhostRole

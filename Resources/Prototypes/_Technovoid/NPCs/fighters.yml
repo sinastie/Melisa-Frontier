@@ -67,8 +67,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsF2000Gear
-    - TechnovoidArmsXianGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleOsaka
+    - WeaponRifleMR8C
 
 - type: entity
   parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterMelisa ]
@@ -79,7 +83,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsBulldogGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponShotgunBulldog
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
 
@@ -92,8 +100,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsVectorGear
-    - TechnovoidArmsMasamuneGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponSubMachineGunVector9x19mm
+    - WeaponSubMachineGunMasamune
 
 - type: entity
   parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterMelisa ]
@@ -104,7 +116,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsPrometheusGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRiflePrometheus
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
   - type: TechnovoidOutfit
@@ -167,8 +183,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsWsprPdvGear
-    - TechnovoidArmsVympelPdvGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleWSPR
+    - WeaponRifleVympel
 
 - type: entity
   parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterAlliance ]
@@ -179,7 +199,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsBulldogPdvGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponShotgunBulldog
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
 
@@ -192,7 +216,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsC20rPdvGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponSubMachineGunC20r
 
 - type: entity
   parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterAlliance ]
@@ -203,8 +231,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsM90PdvGear
-    - TechnovoidArmsMolotPdvGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleM90
+    - WeaponRifleMolot
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
   - type: TechnovoidOutfit
@@ -266,8 +298,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsLecterGear
-    - TechnovoidArmsXlr556Gear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleLecter
+    - WeaponRifleXlr556
 
 - type: entity
   parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterDamas ]
@@ -278,7 +314,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsEnforcerGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponShotgunEnforcer
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
 
@@ -291,8 +331,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsHclm45TsfGear
-    - TechnovoidArmsDrozdGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponSubMachineGunVectorNtsfHclm
+    - WeaponSubMachineGunDrozd
 
 - type: entity
   parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterDamas ]
@@ -303,8 +347,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsRiversongGear
-    - TechnovoidArmsAnnieGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleRiversong
+    - WeaponRifleAnnie
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
 
@@ -347,8 +395,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsLecterGear
-    - TechnovoidArmsAcrGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleLecter
+    - WeaponRifleACR
 
 - type: entity
   parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterPortGuard ]
@@ -359,8 +411,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsPumpGear
-    - TechnovoidArmsEnforcerGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponShotgunEnforcer
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
 
@@ -373,7 +428,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsHclm45Gear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponSubMachineGunVectorNtsfHclm
 
 - type: entity
   parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterPortGuard ]
@@ -384,8 +443,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsAcrGear
-    - TechnovoidArmsS14Gear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleACR
+    - WeaponRifleS14
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
   - type: TechnovoidOutfit
@@ -444,8 +507,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsAkmGear
-    - TechnovoidArmsAk12Gear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleAk
+    - WeaponRifleAK12
 
 - type: entity
   parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterRemnants ]
@@ -456,7 +523,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsSaigaGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponShotgunSaiga
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
 
@@ -469,8 +540,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsPpshGear
-    - TechnovoidArmsKedrGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponSubMachineGunPPSh
+    - WeaponSubMachineGunKedr
 
 - type: entity
   parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterRemnants ]
@@ -481,8 +556,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsMolotGear
-    - TechnovoidArmsAk12Gear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleMolot
+    - WeaponRifleAK12
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
   - type: TechnovoidOutfit
@@ -540,8 +619,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsAkGear
-    - TechnovoidArmsDragonfangGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleAk
+    - WeaponRifleDragonfang
 
 - type: entity
   parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterCartel ]
@@ -552,8 +635,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsBulldogGear
-    - TechnovoidArmsDoubleBarrelGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponShotgunBulldog
+    - WeaponShotgunDoubleBarreled
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
 
@@ -566,7 +653,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsC20rGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponSubMachineGunC20r
 
 - type: entity
   parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterCartel ]
@@ -577,7 +668,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsM90Gear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleM90
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
   - type: TechnovoidOutfit
@@ -637,8 +732,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsV78Gear
-    - TechnovoidArmsF2000Gear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleOsaka
 
 - type: entity
   parent: [ TechnovoidFighterGunShotgun, TechnovoidFighterViper ]
@@ -649,7 +747,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsJackGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponShotgunSaiga
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
 
@@ -662,8 +764,12 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsAk220Gear
-    - TechnovoidArmsVectorGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponSubMachineGunAK220
+    - WeaponSubMachineGunVector9x19mm
 
 - type: entity
   parent: [ TechnovoidFighterGunHeavy, TechnovoidFighterViper ]
@@ -674,7 +780,11 @@
   components:
   - type: Loadout
     prototypes:
-    - TechnovoidArmsV79pGear
+    - TechnovoidFighterCombatGear
+    - TechnovoidFighterJackGear
+  - type: TechnovoidAiArms
+    guns:
+    - WeaponRifleIzumo
   - type: Damageable
     damageModifierSet: MobHostileDamageModifierSetHigh
   - type: TechnovoidOutfit

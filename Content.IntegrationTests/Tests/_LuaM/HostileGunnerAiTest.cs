@@ -3,7 +3,7 @@ using Content.Server._Technovoid.NPC.Combat;
 using Content.Server.NPC.HTN;
 using Content.Server.NPC.Systems;
 using Content.Shared.CCVar;
-using Content.Shared.Weapons.Ranged.Components;
+using Content.Shared.Weapons.Ranged.Systems;
 using Robust.Shared.GameObjects;
 using Robust.Shared.Map;
 using Robust.Shared.Maths;
@@ -56,7 +56,7 @@ public sealed class HostileGunnerAiTest
             await server.WaitPost(() =>
             {
                 engaged |= entMan.GetComponent<TechnovoidAiCombatComponent>(gunner).Target == prey;
-                fired |= entMan.GetComponent<GunComponent>(gunner).NextFire > TimeSpan.Zero;
+                fired |= entMan.System<SharedGunSystem>().TryGetGun(gunner, out _, out var gun) && gun.NextFire > TimeSpan.Zero;
             });
         }
 
