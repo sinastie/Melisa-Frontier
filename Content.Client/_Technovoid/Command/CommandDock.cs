@@ -11,6 +11,7 @@ namespace Content.Client._Technovoid.Command;
 public sealed class CommandDock : BoxContainer
 {
     private const int SquadCount = 9;
+    private const float ScrollRoom = 12f;
 
     private readonly TechnovoidCommandViewSystem _view;
     private readonly IEntityManager _ents;
@@ -28,7 +29,7 @@ public sealed class CommandDock : BoxContainer
     private readonly CommandText _none;
     private string _cards = string.Empty;
 
-    public CommandDock(TechnovoidCommandViewSystem view, IEntityManager ents, CommandLook look)
+    public CommandDock(TechnovoidCommandViewSystem view, IEntityManager ents, CommandLook look, bool stacked)
     {
         _view = view;
         _ents = ents;
@@ -46,12 +47,18 @@ public sealed class CommandDock : BoxContainer
         };
         _kinds = Line(4);
 
-        var bar = new BoxContainer { Orientation = LayoutOrientation.Horizontal };
+        var modes = Modes();
+        modes.HorizontalExpand = stacked;
+        var bar = new BoxContainer { Orientation = stacked ? LayoutOrientation.Vertical : LayoutOrientation.Horizontal };
+        var tools = stacked ? new BoxContainer { Orientation = LayoutOrientation.Horizontal } : bar;
         bar.AddChild(Chosen());
-        bar.AddChild(Divider());
-        bar.AddChild(Orders());
-        bar.AddChild(Divider());
-        bar.AddChild(Modes());
+        bar.AddChild(Divider(stacked));
+        tools.AddChild(Orders());
+        tools.AddChild(Divider(false));
+        tools.AddChild(modes);
+        if (stacked)
+            bar.AddChild(tools);
+
         AddChild(Squads());
         AddChild(new PanelContainer
         {
@@ -266,11 +273,11 @@ public sealed class CommandDock : BoxContainer
         };
     }
 
-    private static Control Divider()
+    private static Control Divider(bool flat)
     {
         return new PanelContainer
         {
-            SetWidth = 1,
+            SetSize = flat ? new Vector2(float.NaN, 1f) : new Vector2(1f, float.NaN),
             PanelOverride = new StyleBoxFlat { BackgroundColor = HudPalette.LineDim },
         };
     }
@@ -338,7 +345,7 @@ public sealed class CommandDock : BoxContainer
         scroll.AddChild(_kinds);
         column.AddChild(new Control
         {
-            SetHeight = _look.Px(84),
+            SetHeight = _look.Px(72) + ScrollRoom,
             Children = { scroll, _none },
         });
         return column;

@@ -68,14 +68,19 @@ public sealed class TechnovoidCommandPanelTest
                      (ScreenType.Default, 1f), (ScreenType.Default, 1.25f), (ScreenType.Default, 1.5f), (ScreenType.Separated, 1f), (ScreenType.Separated, 1.25f),
                  })
         {
+            await client.WaitPost(() =>
+            {
+                client.CfgMan.SetCVar(CCVars.UILayout, layout.ToString());
+                client.CfgMan.SetCVar(CVars.DisplayUIScale, scale);
+            });
+            await pair.RunTicksSync(60);
+            await client.WaitAssertion(() => Assert.That(units.All(unit => view.Near.Contains(entMan.GetNetEntity(unit))), Is.True));
             foreach (var size in new[] { CommandLayer.LeastScale, 100, CommandLayer.MostScale })
             {
                 foreach (var open in new[] { true, false })
                 {
                     await client.WaitPost(() =>
                     {
-                        client.CfgMan.SetCVar(CCVars.UILayout, layout.ToString());
-                        client.CfgMan.SetCVar(CVars.DisplayUIScale, scale);
                         client.CfgMan.SetCVar(CommandCVars.PanelScale, size);
                         view.HelpOpen = open;
                         view.Pick(units.Select(unit => entMan.GetNetEntity(unit)));

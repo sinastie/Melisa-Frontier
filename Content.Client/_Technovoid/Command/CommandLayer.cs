@@ -88,12 +88,22 @@ public sealed partial class CommandLayer : Control
 
     private void Build(float factor)
     {
+        var wide = Fit(factor, false);
+        if (wide < LeastScale / 100f && Fit(factor, true) <= wide)
+            Fit(factor, false);
+
+        _seen = -1;
+    }
+
+    private float Fit(float factor, bool stacked)
+    {
+        var room = 1f;
         for (var tries = 0; tries < FitTries; tries++)
         {
             RemoveAllChildren();
             _factor = factor;
             _look = new CommandLook(_res, factor);
-            _dock = new CommandDock(_view, _ents, _look);
+            _dock = new CommandDock(_view, _ents, _look, stacked);
             _help = new CommandHelp(_view, _cfg, _look);
             (_tip, _tipName, _tipState) = Plaque(_look, HudPalette.Border, _look.Strong, CommandFit.Full);
             (_banner, _ask, _askHint) = Plaque(_look, HudPalette.Fg, _look.Body, CommandFit.Wrap);
@@ -108,7 +118,7 @@ public sealed partial class CommandLayer : Control
             _ask.Words = Loc.GetString("mobcommand-note-player");
             _banner.Visible = true;
             _banner.Measure(new Vector2(Size.X - Gap * 2f, float.PositiveInfinity));
-            var room = MathF.Min((Size.X - Gap * 2f) / _dock.DesiredSize.X,
+            room = MathF.Min((Size.X - Gap * 2f) / _dock.DesiredSize.X,
                 (Size.Y - Gap * 4f) / (_dock.DesiredSize.Y + _help.DesiredSize.Y + _banner.DesiredSize.Y));
             if (room >= 1f || factor <= LeastFactor)
                 break;
@@ -116,7 +126,7 @@ public sealed partial class CommandLayer : Control
             factor = MathF.Max(LeastFactor, factor * room * 0.99f);
         }
 
-        _seen = -1;
+        return _factor * MathF.Min(room, 1f);
     }
 
     private static (PanelContainer Panel, CommandText Main, CommandText Hint) Plaque(CommandLook look, Color border, Font font, CommandFit fit)
