@@ -37,6 +37,8 @@
   name: trauma car
   description: A flying ambulance. Backs onto any docking airlock.
   components:
+  - type: Transform
+    anchored: false
   - type: RescueCarBody
   - type: Sprite
     noRot: true

@@ -132,7 +132,13 @@ public sealed class TechnovoidTraumaCrewTest
             hands.TryUseItemInHand(user);
             var car = entMan.GetComponent<RescueCarCallComponent>(call).Called;
             Assert.That(car, Is.Not.Null);
-            Assert.That(entMan.HasComponent<RescueCarComponent>(car), Is.True);
+            Assert.That(entMan.TryGetComponent(car, out RescueCarComponent ride), Is.True);
+            Assert.That(ride.Body, Is.Not.Null);
+            Assert.That(ride.Port, Is.Not.Null);
+            var hull = entMan.GetComponent<TransformComponent>(ride.Body!.Value).LocalPosition;
+            var port = entMan.GetComponent<TransformComponent>(ride.Port!.Value).LocalPosition;
+            Assert.That(hull.X, Is.EqualTo(port.X).Within(0.01f));
+            Assert.That(hull.Y - port.Y, Is.EqualTo(2.46875f).Within(0.01f));
         });
         await pair.RunSeconds(2);
         await Clear(pair, map);
