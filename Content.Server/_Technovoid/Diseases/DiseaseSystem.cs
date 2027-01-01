@@ -9,6 +9,7 @@ using Content.Shared.Bed.Sleep;
 using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.Database;
+using Content.Shared.GameTicking;
 using Content.Shared.Mobs;
 using Content.Shared.Mobs.Components;
 using Content.Shared.Movement.Systems;
@@ -59,6 +60,7 @@ public sealed partial class DiseaseSystem : EntitySystem
         LoadBook();
         SubscribeLocalEvent<TechnovoidDiseaseCarrierComponent, ComponentShutdown>(OnShutdown);
         SubscribeLocalEvent<TechnovoidDiseaseCarrierComponent, MobStateChangedEvent>(OnMobState);
+        SubscribeLocalEvent<RoundRestartCleanupEvent>(OnCleanup);
     }
 
     public override void Update(float frameTime)
@@ -198,6 +200,7 @@ public sealed partial class DiseaseSystem : EntitySystem
             Bond(uid, disease, partner);
 
         carrier.Diseases.Add(disease);
+        Stain((uid, carrier));
         EnsureComp<TechnovoidAilmentComponent>(uid);
         _log.Add(LogType.Action, LogImpact.Low,
             $"{ToPrettyString(uid):player} caught {proto.ID} strain {strain} from {(source is { } from ? ToPrettyString(from).ToString() : "nature")}");
@@ -465,6 +468,7 @@ public sealed partial class DiseaseSystem : EntitySystem
                 Remove((partner, other), pair, immune, tell);
         }
 
+        Stain(ent);
         Refresh(ent);
         if (ent.Comp.Diseases.Count == 0)
             RemComp<TechnovoidAilmentComponent>(ent);

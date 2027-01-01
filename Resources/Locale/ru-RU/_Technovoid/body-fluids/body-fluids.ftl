@@ -1,6 +1,9 @@
 technovoid-relieve-verb = Сходить в туалет
 technovoid-relieve-verb-floor = Справить нужду
+technovoid-relieve-verb-cup = Сдать мочу
 technovoid-relieve-empty = Пока не хочется.
+technovoid-relieve-cup = Анализ готов.
+technovoid-relieve-cup-full = Сюда больше не влезет.
 technovoid-relieve-urge = Хочется в туалет.
 technovoid-relieve-full = Терпеть уже нет сил!
 reagent-name-technovoid-urine = моча

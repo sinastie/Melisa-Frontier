@@ -27,6 +27,8 @@ public sealed class StrainColony(TechnovoidStrainPrototype strain)
     public readonly TechnovoidStrainPrototype Strain = strain;
     public readonly Dictionary<Vector2i, StrainCell> Cells = new();
     public readonly Dictionary<Vector2i, TimeSpan> Scars = new();
+    public readonly Dictionary<EntityUid, TimeSpan> Soles = new();
+    public readonly int Seed = Random.Shared.Next();
     public EntityUid? Source;
     public TimeSpan Started;
     public TimeSpan NextSmell;
@@ -40,15 +42,18 @@ public sealed class StrainColony(TechnovoidStrainPrototype strain)
     public string By = string.Empty;
 }
 
-public sealed class StrainCell(EntityUid uid, Vector2i? parent, bool wall)
+public sealed class StrainCell(EntityUid uid, Vector2i? parent, bool wall, float limit)
 {
     public readonly EntityUid Uid = uid;
     public readonly bool Wall = wall;
     public readonly float Fate = Random.Shared.NextSingle();
     public Vector2i? Parent = parent;
+    public float Limit = limit;
     public float Growth = 0.05f;
     public float Age;
     public float Fire;
     public bool Cracked;
     public bool Holed;
+
+    public bool Ripe => Growth >= Limit;
 }

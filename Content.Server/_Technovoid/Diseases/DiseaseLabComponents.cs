@@ -1,4 +1,5 @@
 using Content.Shared._Technovoid.Diseases;
+using Content.Shared.FixedPoint;
 using Robust.Shared.Audio;
 using Robust.Shared.Prototypes;
 
@@ -53,10 +54,16 @@ public sealed partial class TechnovoidDiagnoserComponent : Component
     public EntProtoId Paper = "DiagnosisReportPaper";
 
     [DataField]
+    public FixedPoint2 Portion = 1;
+
+    [DataField]
     public SoundSpecifier Sound = new SoundPathSpecifier("/Audio/Machines/diagnoser_printing.ogg");
 
     [ViewVariables]
     public readonly List<DiseaseSample> Samples = new();
+
+    [ViewVariables]
+    public string Source = string.Empty;
 
     [ViewVariables]
     public TimeSpan? ReadyAt;

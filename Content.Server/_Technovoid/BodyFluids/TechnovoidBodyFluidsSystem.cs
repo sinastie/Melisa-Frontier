@@ -1,11 +1,14 @@
 using System.Linq;
+using Content.Server.Body.Systems;
 using Content.Server.Fluids.EntitySystems;
 using Content.Shared._Technovoid.BodyFluids;
 using Content.Shared.Chemistry.Components;
+using Content.Shared.Chemistry.EntitySystems;
 using Content.Shared.Chemistry.Reagent;
 using Content.Shared.DoAfter;
 using Content.Shared.FixedPoint;
 using Content.Shared.Humanoid;
+using Content.Shared.Item;
 using Content.Shared.Mobs.Systems;
 using Content.Shared.Nutrition.Components;
 using Content.Shared.Popups;
@@ -23,6 +26,7 @@ namespace Content.Server._Technovoid.BodyFluids;
 
 public sealed partial class TechnovoidBodyFluidsSystem : EntitySystem
 {
+    [Dependency] private BloodstreamSystem _bloodstream = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedDoAfterSystem _doAfter = default!;
     [Dependency] private MobStateSystem _mobState = default!;
@@ -30,6 +34,7 @@ public sealed partial class TechnovoidBodyFluidsSystem : EntitySystem
     [Dependency] private IPrototypeManager _prototype = default!;
     [Dependency] private PuddleSystem _puddle = default!;
     [Dependency] private IRobustRandom _random = default!;
+    [Dependency] private SharedSolutionContainerSystem _solutions = default!;
     [Dependency] private IGameTiming _timing = default!;
 
     private static readonly TimeSpan Step = TimeSpan.FromSeconds(10);
@@ -45,6 +50,7 @@ public sealed partial class TechnovoidBodyFluidsSystem : EntitySystem
         SubscribeLocalEvent<PlayerAttachedEvent>(OnPlayerAttached);
         SubscribeLocalEvent<TechnovoidBladderComponent, GetVerbsEvent<Verb>>(OnSelfVerbs);
         SubscribeLocalEvent<ToiletComponent, GetVerbsEvent<Verb>>(OnToiletVerbs);
+        SubscribeLocalEvent<RefillableSolutionComponent, GetVerbsEvent<Verb>>(OnCupVerbs);
         SubscribeLocalEvent<TechnovoidBladderComponent, TechnovoidRelieveDoAfterEvent>(OnRelieved);
     }
 
@@ -71,7 +77,7 @@ public sealed partial class TechnovoidBodyFluidsSystem : EntitySystem
 
     public bool Spill(EntityUid uid, ProtoId<ReagentPrototype>? reagent, FixedPoint2 amount)
     {
-        return reagent is { } id && _puddle.TrySpillAt(uid, new Solution(id, amount), out _, false);
+        return reagent is { } id && _puddle.TrySpillAt(uid, new Solution(id, amount, _bloodstream.GetEntityBloodData(uid)), out _, false);
     }
 
     private void OnPlayerAttached(PlayerAttachedEvent args)
@@ -85,30 +91,41 @@ public sealed partial class TechnovoidBodyFluidsSystem : EntitySystem
     private void OnSelfVerbs(Entity<TechnovoidBladderComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         if (args.User == ent.Owner)
-            AddVerb(ent, null, args);
+            AddVerb(ent, null, "technovoid-relieve-verb-floor", args);
     }
 
     private void OnToiletVerbs(Entity<ToiletComponent> ent, ref GetVerbsEvent<Verb> args)
     {
         if (args.CanAccess && TryComp<TechnovoidBladderComponent>(args.User, out var bladder))
-            AddVerb((args.User, bladder), ent, args);
+            AddVerb((args.User, bladder), ent, "technovoid-relieve-verb", args);
     }
 
-    private void AddVerb(Entity<TechnovoidBladderComponent> user, EntityUid? toilet, GetVerbsEvent<Verb> args)
+    private void OnCupVerbs(Entity<RefillableSolutionComponent> ent, ref GetVerbsEvent<Verb> args)
+    {
+        if (args.CanAccess
+            && HasComp<ItemComponent>(ent)
+            && TryComp<TechnovoidBladderComponent>(args.User, out var bladder)
+            && bladder.Fill >= TechnovoidBladderComponent.Least)
+        {
+            AddVerb((args.User, bladder), ent, "technovoid-relieve-verb-cup", args);
+        }
+    }
+
+    private void AddVerb(Entity<TechnovoidBladderComponent> user, EntityUid? place, string text, GetVerbsEvent<Verb> args)
     {
         if (!args.CanInteract)
             return;
 
         args.Verbs.Add(new Verb
         {
-            Text = Loc.GetString(toilet == null ? "technovoid-relieve-verb-floor" : "technovoid-relieve-verb"),
+            Text = Loc.GetString(text),
             Icon = VerbIcon,
             Priority = -5,
-            Act = () => Relieve(user, toilet),
+            Act = () => Relieve(user, place),
         });
     }
 
-    private void Relieve(Entity<TechnovoidBladderComponent> user, EntityUid? toilet)
+    private void Relieve(Entity<TechnovoidBladderComponent> user, EntityUid? place)
     {
         if (user.Comp.Fill < TechnovoidBladderComponent.Least)
         {
@@ -116,7 +133,7 @@ public sealed partial class TechnovoidBodyFluidsSystem : EntitySystem
             return;
         }
 
-        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, user.Comp.Duration, new TechnovoidRelieveDoAfterEvent(), user, toilet)
+        _doAfter.TryStartDoAfter(new DoAfterArgs(EntityManager, user, user.Comp.Duration, new TechnovoidRelieveDoAfterEvent(), user, place)
         {
             BreakOnMove = true,
             BreakOnDamage = true,
@@ -131,8 +148,13 @@ public sealed partial class TechnovoidBodyFluidsSystem : EntitySystem
 
         args.Handled = true;
         var amount = FixedPoint2.New(ent.Comp.Volume * ent.Comp.Fill / TechnovoidBladderComponent.Capacity);
-        ent.Comp.Fill = 0f;
+        if (args.Target is { } cup && !HasComp<ToiletComponent>(cup))
+        {
+            FillCup(ent, cup, amount);
+            return;
+        }
 
+        ent.Comp.Fill = 0f;
         if (args.Target is { } toilet)
         {
             _audio.PlayPvs(Flush, toilet);
@@ -140,6 +162,16 @@ public sealed partial class TechnovoidBodyFluidsSystem : EntitySystem
         }
 
         Spill(ent, GetFluids(ent)?.Urine, amount);
+    }
+
+    private void FillCup(Entity<TechnovoidBladderComponent> ent, EntityUid cup, FixedPoint2 amount)
+    {
+        if (GetFluids(ent)?.Urine is not { } urine || !_solutions.TryGetRefillableSolution(cup, out var soln, out _))
+            return;
+
+        _solutions.TryAddReagent(soln.Value, urine, amount, out var poured, data: _bloodstream.GetEntityBloodData(ent));
+        ent.Comp.Fill = MathF.Max(0f, ent.Comp.Fill - poured.Float() / ent.Comp.Volume * TechnovoidBladderComponent.Capacity);
+        _popup.PopupEntity(Loc.GetString(poured > 0 ? "technovoid-relieve-cup" : "technovoid-relieve-cup-full"), cup, ent);
     }
 
     private void FillUp(Entity<TechnovoidBladderComponent> ent, float amount)

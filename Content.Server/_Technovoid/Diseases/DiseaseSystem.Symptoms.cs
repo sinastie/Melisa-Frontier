@@ -377,6 +377,9 @@ public sealed partial class DiseaseSystem
             disease.Symptoms.Add(_random.Pick(pool));
         }
 
+        if (TryComp<TechnovoidDiseaseCarrierComponent>(uid, out var carrier))
+            Stain((uid, carrier));
+
         Tell(uid, "technovoid-disease-reshape");
     }
 

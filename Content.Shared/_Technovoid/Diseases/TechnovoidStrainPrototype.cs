@@ -27,6 +27,18 @@ public enum StrainBoost : byte
     Power,
 }
 
+public enum StrainPlace : byte
+{
+    Wall,
+    Door,
+    Vent,
+    Puddle,
+    Cable,
+    Machine,
+    Bare,
+    Dark,
+}
+
 [Prototype]
 public sealed partial class TechnovoidStrainPrototype : IPrototype
 {
@@ -68,6 +80,27 @@ public sealed partial class TechnovoidStrainPrototype : IPrototype
 
     [DataField]
     public StrainBoost Boost;
+
+    [DataField]
+    public float Plain = 1f;
+
+    [DataField]
+    public Dictionary<StrainPlace, float> Likes = new();
+
+    [DataField]
+    public float Crowd = 1f;
+
+    [DataField]
+    public float Ahead = 1f;
+
+    [DataField]
+    public float Hops;
+
+    [DataField]
+    public bool Vents;
+
+    [DataField]
+    public bool Soles;
 
     [DataField]
     public Dictionary<ProtoId<TechnovoidDiseasePrototype>, float> Sickness = new();

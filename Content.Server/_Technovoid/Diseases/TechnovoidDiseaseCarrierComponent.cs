@@ -22,6 +22,9 @@ public sealed partial class TechnovoidDiseaseCarrierComponent : Component
     public readonly HashSet<string> Granted = new();
 
     [ViewVariables]
+    public int? Germ;
+
+    [ViewVariables]
     public TimeSpan RestUntil;
 
     [ViewVariables]

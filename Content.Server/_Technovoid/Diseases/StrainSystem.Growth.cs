@@ -57,9 +57,11 @@ public sealed partial class StrainSystem
         if (colony.Frozen || !colony.Forced && (!_crewed.Contains(ent) || IsMoored(ent)) || !_cfg.GetCVar(DiseaseCVars.Strains))
             return;
 
+        _groundOf = null;
         CheckPower(ent, colony, now);
         colony.Boost = MathHelper.Lerp(colony.Boost, GetBoost(ent, colony, grid), 0.15f);
         Grow(ent, colony, grid, minutes * colony.Boost * Math.Clamp(_cfg.GetCVar(DiseaseCVars.StrainsSpeed), 0.1f, 3f));
+        Tread(ent, colony, grid, now);
         Smell(ent, colony, now);
         if (colony.Forced || now - colony.Started >= Grace)
             Harm(ent, colony, grid);
@@ -71,12 +73,16 @@ public sealed partial class StrainSystem
     private void Grow(Entity<TechnovoidStrainGridComponent> ent, StrainColony colony, MapGridComponent grid, float minutes)
     {
         var strain = colony.Strain;
+        var urge = strain.Rate * minutes * SpreadPerMinute * 4f;
         foreach (var (spot, cell) in colony.Cells.ToArray())
         {
-            if (cell.Growth >= 1f)
+            if (cell.Ripe)
+            {
                 cell.Age += minutes;
+                cell.Limit = MathF.Min(1f, cell.Limit + minutes * ThickenPerMinute);
+            }
 
-            cell.Growth = MathF.Min(1f, cell.Growth + minutes * strain.Rate / GrowMinutes);
+            cell.Growth = MathF.Min(cell.Limit, cell.Growth + minutes * strain.Rate / GrowMinutes);
             if (cell.Growth < SpreadFrom || colony.Cells.Count >= colony.Cap)
                 continue;
 
@@ -86,22 +92,34 @@ public sealed partial class StrainSystem
                 if (colony.Cells.Count >= colony.Cap)
                     break;
 
-                if (colony.Cells.ContainsKey(next) || colony.Scars.TryGetValue(next, out var until) && _timing.CurTime < until)
+                if (!IsFree(colony, next))
                     continue;
 
-                if (!_random.Prob(Math.Clamp(strain.Rate * minutes * SpreadPerMinute * 4f, 0f, 1f)) || !CanTake((ent.Owner, grid), strain, next, out var wall))
+                var roll = _random.NextFloat();
+                if (roll >= urge * MostFavor)
                     continue;
 
-                if (wall && !_random.Prob(cell.Wall ? WallPreference * 0.3f : WallPreference))
+                var ground = Survey((ent.Owner, grid), colony, next);
+                if (!ground.Can)
                     continue;
 
-                if (!_random.Prob(CrowdPreference) && ent.Comp.Colonies.Any(other => other.Cells.ContainsKey(next)))
-                    continue;
+                var want = ground.Favor * MathF.Pow(strain.Crowd, CountNear(colony, next) - 1);
+                if (cell.Parent is { } from && spot - from == side)
+                    want *= strain.Ahead;
 
-                AddCell(ent, colony, grid, next, spot, wall);
+                if (ground.Wall)
+                    want *= cell.Wall ? WallPreference * 0.3f : WallPreference;
+
+                if (ent.Comp.Colonies.Any(other => other.Cells.ContainsKey(next)))
+                    want *= CrowdPreference;
+
+                if (roll < urge * MathF.Min(want, MostFavor))
+                    AddCell(ent, colony, grid, next, spot, ground.Wall);
             }
         }
 
+        Hop(ent, colony, grid, minutes);
+        Drift(ent, colony, grid, minutes);
         Sync(ent, colony);
     }
 
@@ -133,7 +151,8 @@ public sealed partial class StrainSystem
         blight.Origin = parent == null && colony.Cells.Count == 0;
         blight.Parent = parent is { } from ? from - spot : Vector2i.Zero;
         Dirty(uid, blight);
-        colony.Cells[spot] = new StrainCell(uid, parent, wall);
+        var limit = Math.Clamp(0.5f + 0.12f * Survey((ent.Owner, grid), colony, spot).Favor, 0.6f, 1f);
+        colony.Cells[spot] = new StrainCell(uid, parent, wall, limit);
         if (strain.Snares)
             Snare((ent.Owner, grid), spot);
     }
@@ -255,7 +274,7 @@ public sealed partial class StrainSystem
             case StrainBoost.Wet:
                 return _lookup.GetEntitiesInRange<PuddleComponent>(coords, 1.5f).Count > 0 ? 1.6f : 0.95f;
             case StrainBoost.Bare:
-                return _tileDefs[_map.GetTileRef(ent, grid, spot).Tile.TypeId].ID is "Plating" or "PlatingDamaged" ? 1.4f : 1f;
+                return IsBare((ent.Owner, grid), spot) ? 1.4f : 1f;
             case StrainBoost.Warm:
             case StrainBoost.Cold:
                 if (_atmos.GetTileMixture(ent.Owner, Transform(ent).MapUid, spot) is not { } air || air.TotalMoles < 5f)
@@ -263,9 +282,7 @@ public sealed partial class StrainSystem
                 var shift = Math.Clamp((air.Temperature - 293f) / 25f, -1f, 1f) * (colony.Strain.Boost == StrainBoost.Cold ? -1f : 1f);
                 return 1f + shift * 0.6f;
             case StrainBoost.Dark:
-                _glows.Clear();
-                _lookup.GetEntitiesInRange(coords, 5f, _glows);
-                return _glows.Any(glow => glow.Comp.Enabled && glow.Comp.Radius > 2f) ? 0.4f : 1.5f;
+                return IsLit(coords) ? 0.4f : 1.5f;
             default:
                 return colony.DarkSince == null ? 1.1f : 0f;
         }
@@ -289,7 +306,7 @@ public sealed partial class StrainSystem
         var strain = colony.Strain;
         foreach (var (spot, cell) in colony.Cells.ToArray())
         {
-            if (cell.Growth < 1f)
+            if (!cell.Ripe)
                 continue;
 
             if (cell.Wall)
@@ -335,6 +352,9 @@ public sealed partial class StrainSystem
         _lookup.GetEntitiesInRange(coords, SickRange, _mobs);
         foreach (var mob in _mobs)
         {
+            if (strain.Soles)
+                colony.Soles[mob] = _timing.CurTime + SoleTime;
+
             if (strain.Touch is { } touch && !_inventory.TryGetSlotEntity(mob, "shoes", out _))
                 _damage.TryChangeDamage(mob, touch);
 
@@ -441,7 +461,7 @@ public sealed partial class StrainSystem
                 continue;
 
             var here = _map.TileIndicesFor(ent, grid, Transform(dock).Coordinates);
-            if (!Sides.Any(side => colony.Cells.TryGetValue(here + side, out var cell) && cell.Growth >= 1f) || !_random.Prob(0.02f))
+            if (!Sides.Any(side => colony.Cells.TryGetValue(here + side, out var cell) && cell.Ripe) || !_random.Prob(0.02f))
                 continue;
 
             TrySeed(next, colony.Strain.ID, _map.TileIndicesFor(next, map, Transform(other).Coordinates), false, $"dock of {ToPrettyString(ent)}");

@@ -8,12 +8,15 @@ technovoid-jab-done = Injected.
 technovoid-vaccine-known = This vaccine is already in place.
 technovoid-vaccine-label = The label says: [bold]{ $name }[/bold], strain { $strain }.
 technovoid-lab-empty-swab = The swab is clean, there is nothing to test.
+technovoid-lab-no-fluid = There is no blood or other body fluid in it.
 technovoid-lab-started = The machine takes the sample. Twenty seconds.
 technovoid-lab-brewing = The vaccinator starts on the strain. Forty seconds.
 technovoid-lab-busy = The machine is busy.
 technovoid-lab-no-power = No power.
 technovoid-lab-no-vaccine = No vaccine can be made from this.
 technovoid-report-head = { "" }[head=3]Test sheet { $number }[/head]
+technovoid-report-source = Sample: { $source }
+technovoid-report-swab = swab
 technovoid-report-clean = Clean. Nothing found.
 technovoid-report-closed =
     An illness from the private section was found.

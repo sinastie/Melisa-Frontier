@@ -62,6 +62,7 @@ public sealed partial class StrainSystem : EntitySystem
     private const float GrowMinutes = 5.5f;
     private const float SpreadPerMinute = 0.075f;
     private const float SpreadFrom = 0.55f;
+    private const float ThickenPerMinute = 0.03f;
     private const float WallPreference = 0.45f;
     private const float CrowdPreference = 0.15f;
     private const float WitherMinutes = 9f;
@@ -156,10 +157,6 @@ public sealed partial class StrainSystem : EntitySystem
         if (!_prototypes.TryIndex(id, out var strain) || !TryComp<MapGridComponent>(ship, out var grid))
             return "technovoid-strain-no-grid";
 
-        if ((spot is { } wanted && CanTake((ship, grid), strain, wanted, out _) && !IsWall((ship, grid), wanted) ? wanted : PickSpot((ship, grid), strain)) is not { } start)
-            return "technovoid-strain-no-spot";
-
-        var comp = EnsureComp<TechnovoidStrainGridComponent>(ship);
         var colony = new StrainColony(strain)
         {
             Started = _timing.CurTime,
@@ -168,6 +165,10 @@ public sealed partial class StrainSystem : EntitySystem
             By = by,
             Cap = Math.Max(3, Math.Min(strain.Cap, (int) (CountTiles(ship, grid) * Math.Clamp(_cfg.GetCVar(DiseaseCVars.StrainsShare), 0.02f, 1f)))),
         };
+        if ((spot is { } wanted && CanTake((ship, grid), strain, wanted, out _) && !IsWall((ship, grid), wanted) ? wanted : PickSpot((ship, grid), colony)) is not { } start)
+            return "technovoid-strain-no-spot";
+
+        var comp = EnsureComp<TechnovoidStrainGridComponent>(ship);
         comp.Colonies.Add(colony);
         AddCell((ship, comp), colony, grid, start, null, false);
         if (strain.Source is { } source)
@@ -328,23 +329,30 @@ public sealed partial class StrainSystem : EntitySystem
         }
     }
 
-    private Vector2i? PickSpot(Entity<MapGridComponent> ship, TechnovoidStrainPrototype strain)
+    private Vector2i? PickSpot(Entity<MapGridComponent> ship, StrainColony colony)
     {
         var tiles = _map.GetAllTiles(ship, ship.Comp).Select(tile => tile.GridIndices).ToList();
         _random.Shuffle(tiles);
+        Vector2i? best = null;
+        var most = 0f;
         foreach (var tile in tiles.Take(200))
         {
-            if (!IsWall(ship, tile) && CanTake(ship, strain, tile, out _) && !_map.GetAnchoredEntities(ship.Owner, ship.Comp, tile).MoveNext(out _))
-                return tile;
+            var ground = Survey(ship, colony, tile);
+            if (!ground.Can || ground.Wall)
+                continue;
+
+            var favor = ground.Favor;
+            if (colony.Strain.Source != null && _map.GetAnchoredEntities(ship.Owner, ship.Comp, tile).MoveNext(out _))
+                favor *= 0.02f;
+
+            if (favor <= most)
+                continue;
+
+            best = tile;
+            most = favor;
         }
 
-        foreach (var tile in tiles.Take(200))
-        {
-            if (!IsWall(ship, tile) && CanTake(ship, strain, tile, out _))
-                return tile;
-        }
-
-        return null;
+        return best;
     }
 
     private bool CanTake(Entity<MapGridComponent> ship, TechnovoidStrainPrototype strain, Vector2i spot, out bool wall)

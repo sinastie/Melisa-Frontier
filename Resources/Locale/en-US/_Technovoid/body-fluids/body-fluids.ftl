@@ -1,6 +1,9 @@
 technovoid-relieve-verb = Use the toilet
 technovoid-relieve-verb-floor = Relieve yourself
+technovoid-relieve-verb-cup = Give a urine sample
 technovoid-relieve-empty = You don't need to go yet.
+technovoid-relieve-cup = The sample is ready.
+technovoid-relieve-cup-full = It is already full.
 technovoid-relieve-urge = You need to use the toilet.
 technovoid-relieve-full = You can't hold it any longer!
 reagent-name-technovoid-urine = urine

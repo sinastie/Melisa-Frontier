@@ -1,4 +1,6 @@
+using Content.Server._Technovoid.Diseases; // Technovoid
 using Content.Server._Technovoid.Medical.Limbs; // Technovoid
+using Content.Shared._Technovoid.Diseases; // Technovoid
 using Content.Server._LuaM.Traits; // LuaM
 using Content.Server.Body.Components;
 using Content.Server.EntityEffects.Effects;
@@ -599,7 +601,7 @@ public sealed partial class BloodstreamSystem : EntitySystem
             foreach (var reagent in bloodSolution.Contents)
             {
                 List<ReagentData> reagentData = reagent.Reagent.EnsureReagentData();
-                reagentData.RemoveAll(x => x is DnaData);
+                reagentData.RemoveAll(x => x is DnaData or TechnovoidGermData); // Technovoid
                 reagentData.AddRange(GetEntityBloodData(entity.Owner));
             }
         }
@@ -622,6 +624,10 @@ public sealed partial class BloodstreamSystem : EntitySystem
         }
 
         bloodData.Add(dnaData);
+        // Technovoid-start
+        if (TryComp<TechnovoidDiseaseCarrierComponent>(uid, out var carrier) && carrier.Germ is { } germ)
+            bloodData.Add(new TechnovoidGermData { Germ = germ });
+        // Technovoid-end
 
         return bloodData;
     }

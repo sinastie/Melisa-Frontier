@@ -18,7 +18,7 @@ public sealed partial class DnaData : ReagentData
             return false;
         }
 
-        return ((DnaData) other).DNA == DNA;
+        return other is DnaData data && data.DNA == DNA; // Technovoid
     }
 
     public override int GetHashCode()
