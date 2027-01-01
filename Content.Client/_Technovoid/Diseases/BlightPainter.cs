@@ -16,6 +16,9 @@ public sealed class BlightPainter
     private static readonly Vector3 AcidHalo = new(92, 98, 58);
     private static readonly Vector3 AcidDeep = new(30, 33, 29);
     private static readonly Vector3 AcidPop = new(138, 146, 82);
+    private static readonly Vector3 Wing = new(185, 176, 156);
+    private static readonly Vector3 WingDark = new(143, 134, 114);
+    private static readonly Vector3 Body = new(77, 70, 58);
 
     private readonly Rgba32[] _pixels = new Rgba32[Side * Side];
 
@@ -43,6 +46,10 @@ public sealed class BlightPainter
                     StrainLook.Acid => PaintAcid(spot, gx, gy, frame),
                     StrainLook.Mycelium => PaintMycelium(gx, gy, field, spot.Seed),
                     StrainLook.Glass => PaintGlass(spot, gx, gy),
+                    StrainLook.Moth => PaintDust(gx, gy, field, spot.Seed),
+                    StrainLook.Blood => PaintBlood(spot, gx, gy, field),
+                    StrainLook.Mirage => PaintMirage(gx, gy, field, spot.Seed, frame),
+                    StrainLook.Gills => PaintGills(spot, gx, gy, field, frame),
                     _ => PaintNoise(gx, gy, field, spot.Seed, frame),
                 };
                 if (color.W > 0f)
@@ -52,6 +59,8 @@ public sealed class BlightPainter
 
         if (spot.Look == StrainLook.Mycelium)
             PaintCaps(spot);
+        else if (spot.Look == StrainLook.Moth)
+            PaintMoths(spot, frame);
 
         if (spot.Dry > 0f)
             Fade(spot);
@@ -204,6 +213,117 @@ public sealed class BlightPainter
         return new Vector4(tone, tone * 1.03f, tone * 1.06f, alpha);
     }
 
+    private static Vector4 PaintDust(int x, int y, float field, int seed)
+    {
+        var edge = field * 1.08f - BlightNoise.Layered(x / 15f, y / 15f, seed + 2) * 0.95f;
+        if (edge <= 0f)
+            return Vector4.Zero;
+
+        var grain = BlightNoise.Hash(x, y, seed + 3);
+        var light = 0.82f + grain * 0.3f;
+        return new Vector4(148f * light, 142f * light, 130f * light, Math.Clamp(edge * 2.1f, 0f, 1f) * (0.42f + grain * 0.28f));
+    }
+
+    private static Vector4 PaintBlood(BlightSpot spot, int x, int y, float field)
+    {
+        var seed = spot.Seed;
+        if (spot.Wall)
+        {
+            var column = x >> 1;
+            var row = FloorDiv(y, 32);
+            var length = (BlightNoise.Hash(column, row, seed) * 1.15f - 0.15f) * field * 34f;
+            var run = y - row * 32 - BlightNoise.Value(column / 3f, row, seed + 1) * 7f;
+            if (run < 0f || run > length)
+                return Vector4.Zero;
+
+            return length - run < 3f ? new Vector4(150f, 26f, 28f, 0.95f) : new Vector4(92f + BlightNoise.Hash(column, 1, 2) * 26f, 11f, 14f, 0.86f);
+        }
+
+        var edge = field * 1.06f - BlightNoise.Layered(x / 15f, y / 15f, seed + 6);
+        if (edge <= 0f)
+            return Vector4.Zero;
+
+        if (edge < 0.035f)
+            return new Vector4(46f, 5f, 8f, 0.8f);
+
+        if (BlightNoise.Value(x / 7f, y / 5f, seed + 8) > 0.8f && BlightNoise.Value(x / 4f, y / 3f, seed + 9) > 0.58f)
+            return new Vector4(168f, 58f, 54f, 0.9f);
+
+        return new Vector4(MathHelper.Lerp(112f, 74f, Math.Clamp(edge * 2.4f, 0f, 1f)), MathHelper.Lerp(13f, 7f, edge), MathHelper.Lerp(16f, 10f, edge), 0.93f);
+    }
+
+    private static Vector4 PaintMirage(int x, int y, float field, int seed, int frame)
+    {
+        var edge = field * 1.1f - BlightNoise.Layered(x / 18f, y / 18f, seed + 1) * 0.75f;
+        if (edge <= 0f)
+            return Vector4.Zero;
+
+        var phase = BlightNoise.Layered(x / 30f, y / 22f, seed + 4) * 3.2f + edge * 1.3f + frame * 0.05f;
+        return new Vector4(70f + Wave(0f) * 150f, 70f + Wave(0.33f) * 140f, 86f + Wave(0.62f) * 160f, Math.Clamp(edge * 2f, 0f, 1f) * 0.23f + (edge < 0.03f ? 0.12f : 0f));
+
+        float Wave(float shift)
+        {
+            return 0.5f + 0.5f * MathF.Cos(MathF.Tau * (phase + shift));
+        }
+    }
+
+    private static Vector4 PaintGills(BlightSpot spot, int x, int y, float field, int frame)
+    {
+        var seed = spot.Seed;
+        var edge = field * 1.15f - BlightNoise.Layered(x / 12f, y / 12f, seed + 3) * 0.85f;
+        if (edge <= 0f)
+            return Vector4.Zero;
+
+        if (edge < 0.05f)
+            return new Vector4(74f, 34f, 36f, 0.8f);
+
+        var middle = (FloorDiv(x, 32) + 0.5f) * 32f;
+        var fold = x + MathF.Sin(y / 9f + middle) * 4f + (BlightNoise.Value(x / 10f, y / 10f, seed) - 0.5f) * 9f + (BlightNoise.Value(x / 38f, y / 38f, seed + 5) - 0.5f) * 58f;
+        var side = (fold % 7f + 7f) % 7f;
+        var slit = 1.1f + frame / 3f * 1.9f;
+        if (side < slit)
+            return new Vector4(58f, 18f, 22f, 0.95f);
+
+        var part = (side - slit) / (7f - slit);
+        return new Vector4(MathHelper.Lerp(226f, 158f, part), MathHelper.Lerp(172f, 96f, part), MathHelper.Lerp(162f, 92f, part), 0.93f);
+    }
+
+    private void PaintMoths(BlightSpot spot, int frame)
+    {
+        if (spot.Growth < 0.5f)
+            return;
+
+        var count = 1 + Math.Min(3, spot.Age);
+        for (var i = 0; i < count; i++)
+        {
+            var fate = BlightNoise.Hash(spot.X * 7 + i, spot.Y, 70);
+            var flies = fate > 0.55f;
+            var x = Margin + 4 + (int) (BlightNoise.Hash(spot.X, spot.Y * 3 + i, 72) * 24f);
+            var y = Margin + 4 + (int) (BlightNoise.Hash(spot.Y, spot.X * 3 + i, 73) * 24f);
+            if (flies)
+            {
+                var angle = frame * MathF.PI / 2f * (fate > 0.78f ? 1f : -1f) + fate * 40f;
+                x += (int) MathF.Round(MathF.Cos(angle) * 4f);
+                y += (int) MathF.Round(MathF.Sin(angle) * 3f);
+            }
+
+            var wing = flies && (frame + i) % 2 == 0 ? 1 : 3;
+            var color = fate > 0.3f ? Wing : WingDark;
+            for (var part = -wing; part <= wing; part++)
+            {
+                Put(x + part, y + 2, new Vector4(0f, 0f, 0f, 0.35f));
+                if (part == 0)
+                    continue;
+
+                Put(x + part, y - 1, new Vector4(color, 1f));
+                Put(x + part, y, new Vector4(color * 0.86f, 1f));
+            }
+
+            for (var part = -1; part < 2; part++)
+                Put(x, y + part, new Vector4(Body, 1f));
+        }
+    }
+
     private void PaintCaps(BlightSpot spot)
     {
         if (spot.Growth < 0.8f)
@@ -247,7 +367,12 @@ public sealed class BlightPainter
         if (x < 0 || y < 0 || x >= Side || y >= Side)
             return;
 
-        _pixels[y * Side + x] = new Rgba32((byte) Math.Clamp(color.X, 0f, 255f), (byte) Math.Clamp(color.Y, 0f, 255f), (byte) Math.Clamp(color.Z, 0f, 255f), (byte) (Math.Clamp(color.W, 0f, 1f) * 255f));
+        _pixels[y * Side + x] = Tone(color);
+    }
+
+    public static Rgba32 Tone(Vector4 color)
+    {
+        return new Rgba32((byte) Math.Clamp(color.X, 0f, 255f), (byte) Math.Clamp(color.Y, 0f, 255f), (byte) Math.Clamp(color.Z, 0f, 255f), (byte) (Math.Clamp(color.W, 0f, 1f) * 255f));
     }
 
     private static int FloorDiv(int value, int by)

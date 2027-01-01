@@ -71,3 +71,89 @@ technovoid-strain-ink-smell-2 = That corner is darker than it was.
 technovoid-strain-ink-smell-3 = Something rustles along the bulkhead.
 technovoid-strain-ink-scraped = The scabs fall off.
 technovoid-strain-ink-broken = The inkwell is broken. The vine stops growing and dries.
+
+technovoid-strain-helm-name = Helmsman
+technovoid-strain-helm-how = Pulls sinew along the cables to the helm. Once there, it flies the shuttle itself for 20 seconds every few minutes.
+technovoid-strain-helm-stop = Cut the sinew with wirecutters or burn it. It cannot steer an unpowered helm.
+technovoid-strain-helm-smell-1 = The deck trembles, though the engines are quiet.
+technovoid-strain-helm-smell-2 = Something is pulled tight under the plating.
+technovoid-strain-helm-smell-3 = It smells of raw meat and burnt insulation.
+technovoid-strain-helm-scraped = The sinew snaps and goes limp.
+technovoid-strain-helm-takes = The helm jerks and turns by itself.
+
+technovoid-strain-leech-name = Leech
+technovoid-strain-leech-how = Blisters on the cables drink from the grid, up to 40% of the output. It gets darker on board.
+technovoid-strain-leech-stop = Salt right on the blisters. Or cut the power for two minutes.
+technovoid-strain-leech-smell-1 = The cable under the floor is swallowing.
+technovoid-strain-leech-smell-2 = The lights sag for a second, as if someone took a sip.
+technovoid-strain-leech-smell-3 = It smells of ozone and something sweet.
+technovoid-strain-leech-scraped = The blister deflates.
+technovoid-strain-leech-broken = Nothing left to drink, the leech dries out.
+
+technovoid-strain-moth-name = Moth
+technovoid-strain-moth-how = Settles on the lamps and they go out one by one. The lamps are fine, the light returns once cleaned.
+technovoid-strain-moth-stop = Pest killer from a spray bottle, or fire.
+technovoid-strain-moth-smell-1 = Something grey sits on the lamp.
+technovoid-strain-moth-smell-2 = Fine dust drifts down from the ceiling.
+technovoid-strain-moth-smell-3 = Something circles the flashlight.
+technovoid-strain-moth-scraped = The dust falls off, nothing underneath.
+
+technovoid-strain-blood-name = Bloodflow
+technovoid-strain-blood-how = The walls leak red. An item left on an infected floor turns into a puddle of blood in five minutes.
+technovoid-strain-blood-stop = Wash it off with space cleaner. An item washed in time stays whole.
+technovoid-strain-blood-smell-1 = It smells of iron and warmth.
+technovoid-strain-blood-smell-2 = A drop crawls slowly down the bulkhead.
+technovoid-strain-blood-smell-3 = Your sole sticks and comes off with a smack.
+technovoid-strain-blood-scraped = The wall is dry.
+technovoid-strain-blood-soaks = { $item } swells and leaks red.
+
+technovoid-strain-swap-name = Changeling
+technovoid-strain-swap-how = Small things that lie on the droplets become something else. It leaves valuables, weapons and IDs alone.
+technovoid-strain-swap-stop = Sulfur from a spray bottle. When the strain dies, everything turns back.
+technovoid-strain-swap-smell-1 = A thing is not where you left it.
+technovoid-strain-swap-smell-2 = A droplet rolls away from your foot.
+technovoid-strain-swap-smell-3 = The reflection on the floor does not quite match.
+technovoid-strain-swap-scraped = The droplets scatter and vanish.
+
+technovoid-strain-mirage-name = Haze
+technovoid-strain-mirage-how = Every instrument lies at once: extra ships on the radar, false alarms, made-up numbers. The real ones are always shown too.
+technovoid-strain-mirage-stop = Wipe it off with ethanol. The film is easier to find with a flashlight, it shimmers.
+technovoid-strain-mirage-smell-1 = The floor flashes with a rainbow and fades.
+technovoid-strain-mirage-smell-2 = You see double for a moment.
+technovoid-strain-mirage-smell-3 = It smells of machine oil, and there is no oil around.
+technovoid-strain-mirage-scraped = The film is wiped off.
+
+technovoid-strain-wires-name = House spirit
+technovoid-strain-wires-how = Wires creep from the machines to the doors. Doors open and slam by themselves, machinery switches on and off.
+technovoid-strain-wires-stop = Wirecutters. A multitool shuts it up for a minute.
+technovoid-strain-wires-smell-1 = A door slams somewhere.
+technovoid-strain-wires-smell-2 = A relay clicks behind the panel.
+technovoid-strain-wires-smell-3 = A wire sticks out of the wall, it was not there yesterday.
+technovoid-strain-wires-scraped = The wire is cut.
+technovoid-strain-wires-hush = The wires go slack. It will stay quiet for a minute.
+
+technovoid-strain-iron-name = Ironmonger
+technovoid-strain-iron-how = Black needles pull iron from three tiles away: tools crawl across the floor, a hardsuit gets heavy.
+technovoid-strain-iron-stop = A welder: the heat makes the clump crumble. The items stay on the floor.
+technovoid-strain-iron-smell-1 = The wrench on your belt turns by itself.
+technovoid-strain-iron-smell-2 = A screw crawls across the floor.
+technovoid-strain-iron-smell-3 = Your buckle is pulled aside.
+technovoid-strain-iron-scraped = The needles crumble into dead grit.
+technovoid-strain-iron-snatch = { $item } is torn out of your hand!
+
+technovoid-strain-gills-name = Gills
+technovoid-strain-gills-how = Grow by the vents and breathe out the oxygen. It gets stuffy, but still livable without a mask.
+technovoid-strain-gills-stop = Weld the vents shut and it dries out in a minute. Cut the patches off with a knife.
+technovoid-strain-gills-smell-1 = The compartment is stuffy.
+technovoid-strain-gills-smell-2 = Someone else's breath drifts from the vent.
+technovoid-strain-gills-smell-3 = The glass is fogged from inside.
+technovoid-strain-gills-scraped = The fold is cut off.
+technovoid-strain-gills-broken = Without air the gills dry out.
+
+technovoid-strain-brood-name = Clutch
+technovoid-strain-brood-how = Lays eggs in dark corners. Cockroaches climb out, no more than eight alive at once.
+technovoid-strain-brood-stop = Crush it with any hit, pour pest killer on it or burn it.
+technovoid-strain-brood-smell-1 = Something rustles in the corner.
+technovoid-strain-brood-smell-2 = Something small runs under the locker.
+technovoid-strain-brood-smell-3 = It smells like a stale wardrobe.
+technovoid-strain-brood-scraped = The clutch is crushed.

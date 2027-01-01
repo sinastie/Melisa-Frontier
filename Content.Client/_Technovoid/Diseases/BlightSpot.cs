@@ -21,7 +21,14 @@ public sealed class BlightSpot
     public float Dry;
 
     public float Growth => _growth[4];
-    public bool Moves => Burning || Look is StrainLook.Noise or StrainLook.Acid;
+    public bool Lively => Burning || Look is StrainLook.Noise or StrainLook.Acid or StrainLook.Wires;
+    public bool Moves => Burning || Look switch
+    {
+        StrainLook.Noise or StrainLook.Acid or StrainLook.Leech or StrainLook.Swap or StrainLook.Mirage or StrainLook.Gills or StrainLook.Brood or StrainLook.Helm => true,
+        StrainLook.Moth => Growth >= 0.5f,
+        StrainLook.Wires => StrandPainter.Blinks(this),
+        _ => false,
+    };
 
     public void Set(int dx, int dy, float growth, bool solid)
     {

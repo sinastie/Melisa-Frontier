@@ -71,3 +71,89 @@ technovoid-strain-ink-smell-2 = В углу стало темнее, чем бы
 technovoid-strain-ink-smell-3 = По переборке тихо шуршит.
 technovoid-strain-ink-scraped = Струпья осыпались.
 technovoid-strain-ink-broken = Чернильница разбита. Лоза больше не растёт и сохнет.
+
+technovoid-strain-helm-name = Рулевой
+technovoid-strain-helm-how = Тянет жилы по кабелям к штурвалу. Добралась, и раз в несколько минут сама ведёт шаттл по 20 секунд.
+technovoid-strain-helm-stop = Перерезать жилы кусачками или сжечь. Обесточенным штурвалом она рулить не может.
+technovoid-strain-helm-smell-1 = Палуба мелко дрожит, хотя двигатели молчат.
+technovoid-strain-helm-smell-2 = Под настилом что-то туго натянуто.
+technovoid-strain-helm-smell-3 = Пахнет сырым мясом и горелой изоляцией.
+technovoid-strain-helm-scraped = Жила лопнула и обмякла.
+technovoid-strain-helm-takes = Штурвал дёргается и поворачивается сам.
+
+technovoid-strain-leech-name = Пиявка
+technovoid-strain-leech-how = Пузыри на кабелях пьют заряд из сети, до 40% выработки. На борту становится темнее.
+technovoid-strain-leech-stop = Столовая соль прямо на пузыри. Или обесточить сеть на две минуты.
+technovoid-strain-leech-smell-1 = Кабель под полом глотает.
+technovoid-strain-leech-smell-2 = Свет на секунду просел, будто кто-то отпил.
+technovoid-strain-leech-smell-3 = Пахнет озоном и чем-то сладким.
+technovoid-strain-leech-scraped = Пузырь сдулся.
+technovoid-strain-leech-broken = Пить нечего, пиявка сохнет.
+
+technovoid-strain-moth-name = Моль
+technovoid-strain-moth-how = Садится на лампы, и они гаснут одна за другой. Сами лампы целые, свет вернётся после чистки.
+technovoid-strain-moth-stop = Пестициды из распылителя или огонь.
+technovoid-strain-moth-smell-1 = На лампе сидит что-то серое.
+technovoid-strain-moth-smell-2 = С потолка сыплется мелкая пыль.
+technovoid-strain-moth-smell-3 = Вокруг фонаря кто-то вьётся.
+technovoid-strain-moth-scraped = Пыль осыпалась, под ней пусто.
+
+technovoid-strain-blood-name = Кровоток
+technovoid-strain-blood-how = Стены подтекают красным. Вещь, забытая на заражённом полу, за пять минут превращается в лужу крови.
+technovoid-strain-blood-stop = Отмыть космическим очистителем. Вымытая вовремя вещь останется целой.
+technovoid-strain-blood-smell-1 = Пахнет железом и теплом.
+technovoid-strain-blood-smell-2 = По переборке медленно ползёт капля.
+technovoid-strain-blood-smell-3 = Подошва липнет и отрывается с чмоком.
+technovoid-strain-blood-scraped = Стена сухая.
+technovoid-strain-blood-soaks = { $item } набухает и подтекает красным.
+
+technovoid-strain-swap-name = Подменыш
+technovoid-strain-swap-how = Мелочь, которая полежала на каплях, становится другой вещью. Дорогое, оружие и карты не трогает.
+technovoid-strain-swap-stop = Сера из распылителя. Когда порча погибнет, все вещи снова станут собой.
+technovoid-strain-swap-smell-1 = Вещь лежит не там, где её оставили.
+technovoid-strain-swap-smell-2 = Капля на полу откатилась от ноги.
+technovoid-strain-swap-smell-3 = В отражении на полу что-то не сошлось.
+technovoid-strain-swap-scraped = Капли раскатились и пропали.
+
+technovoid-strain-mirage-name = Морок
+technovoid-strain-mirage-how = Врут все приборы сразу: лишние корабли на радаре, ложные тревоги, числа с потолка. Настоящее при этом видно всегда.
+technovoid-strain-mirage-stop = Протереть этанолом. Плёнку проще найти фонариком, она отливает цветом.
+technovoid-strain-mirage-smell-1 = Пол блеснул радугой и погас.
+technovoid-strain-mirage-smell-2 = В глазах на миг двоится.
+technovoid-strain-mirage-smell-3 = Пахнет машинным маслом, а масла нигде нет.
+technovoid-strain-mirage-scraped = Плёнка стёрлась.
+
+technovoid-strain-wires-name = Домовой
+technovoid-strain-wires-how = Провода лезут из машин к дверям. Двери открываются и хлопают сами, техника включается и гаснет.
+technovoid-strain-wires-stop = Кусачки по проводам. Мультитул затыкает его на минуту.
+technovoid-strain-wires-smell-1 = Где-то хлопнула дверь.
+technovoid-strain-wires-smell-2 = За панелью щёлкнуло реле.
+technovoid-strain-wires-smell-3 = Из стены торчит провод, вчера его не было.
+technovoid-strain-wires-scraped = Провод перекушен.
+technovoid-strain-wires-hush = Провода обвисли. Минуту он помолчит.
+
+technovoid-strain-iron-name = Железняк
+technovoid-strain-iron-how = Чёрные иглы тянут железо на три клетки: инструменты сползаются по полу, в скафандре тяжело идти.
+technovoid-strain-iron-stop = Сварка: от жара сгусток осыпается. Вещи остаются на полу.
+technovoid-strain-iron-smell-1 = Ключ на поясе повернулся сам.
+technovoid-strain-iron-smell-2 = По полу прополз винтик.
+technovoid-strain-iron-smell-3 = Пряжку тянет в сторону.
+technovoid-strain-iron-scraped = Иглы осыпались мёртвой крошкой.
+technovoid-strain-iron-snatch = { $item } вырывает из руки!
+
+technovoid-strain-gills-name = Жабры
+technovoid-strain-gills-how = Растут у решёток вентиляции и выдыхают кислород. Становится душно, но без маски ещё живут.
+technovoid-strain-gills-stop = Заварить решётки, и за минуту порча засохнет. Пятна срезать ножом.
+technovoid-strain-gills-smell-1 = В отсеке душно.
+technovoid-strain-gills-smell-2 = Из решётки тянет чужим дыханием.
+technovoid-strain-gills-smell-3 = Стекло запотело изнутри.
+technovoid-strain-gills-scraped = Складка срезана.
+technovoid-strain-gills-broken = Без воздуха жабры сохнут.
+
+technovoid-strain-brood-name = Кладка
+technovoid-strain-brood-how = Откладывает яйца по тёмным углам. Из них лезут тараканы, живых не больше восьми сразу.
+technovoid-strain-brood-stop = Раздавить любым ударом, залить пестицидами или сжечь.
+technovoid-strain-brood-smell-1 = В углу что-то шуршит.
+technovoid-strain-brood-smell-2 = Под шкаф забежало мелкое.
+technovoid-strain-brood-smell-3 = Пахнет затхлым шкафом.
+technovoid-strain-brood-scraped = Кладка раздавлена.

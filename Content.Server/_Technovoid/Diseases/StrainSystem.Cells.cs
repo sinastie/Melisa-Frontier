@@ -14,6 +14,7 @@ namespace Content.Server._Technovoid.Diseases;
 public sealed partial class StrainSystem
 {
     private const float ScrapeTime = 2.5f;
+    private static readonly TimeSpan HushTime = TimeSpan.FromMinutes(1);
 
     private void InitializeCells()
     {
@@ -97,6 +98,14 @@ public sealed partial class StrainSystem
             return;
         }
 
+        if (strain.Hush is { } hush && _tools.HasQuality(args.Used, hush) && TryGetCell(ent, out _, out var colony, out _, out _))
+        {
+            args.Handled = true;
+            colony.QuietUntil = _timing.CurTime + HushTime;
+            _popup.PopupEntity(Loc.GetString($"technovoid-strain-{strain.Key}-hush"), ent, args.User);
+            return;
+        }
+
         foreach (var quality in strain.Tools)
         {
             if (!_tools.HasQuality(args.Used, quality))
@@ -165,7 +174,10 @@ public sealed partial class StrainSystem
     private void OnCellGone(Entity<TechnovoidBlightComponent> ent, ref ComponentShutdown args)
     {
         if (TryGetCell(ent, out _, out var colony, out var spot, out _))
+        {
             colony.Cells.Remove(spot);
+            colony.Scars[spot] = _timing.CurTime + ScarTime;
+        }
     }
 
     private void OnTileChanged(ref TileChangedEvent args)

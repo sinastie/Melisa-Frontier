@@ -712,6 +712,116 @@
 
 - type: entity
   parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainHelm
+  name: "strain ampoule: helmsman"
+  description: Dark sinews pull taut when a hand is near.
+  components:
+  - type: Sprite
+    state: helm
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainHelm
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainLeech
+  name: "strain ampoule: leech"
+  description: Amber bubbles swell, as if something in there is drinking.
+  components:
+  - type: Sprite
+    state: leech
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainLeech
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainMoth
+  name: "strain ampoule: moth"
+  description: Grey dust hangs in it and turns towards the light.
+  components:
+  - type: Sprite
+    state: moth
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainMoth
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainBlood
+  name: "strain ampoule: bloodflow"
+  description: Thick and dark red. It warms the fingers through the glass.
+  components:
+  - type: Sprite
+    state: blood
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainBlood
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainSwap
+  name: "strain ampoule: changeling"
+  description: Drops of mercury. There is never the same number of them.
+  components:
+  - type: Sprite
+    state: swap
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainSwap
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainMirage
+  name: "strain ampoule: haze"
+  description: Two colours chase each other and never mix.
+  components:
+  - type: Sprite
+    state: mirage
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainMirage
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainWires
+  name: "strain ampoule: house spirit"
+  description: Copper threads. Sometimes one of them sparks.
+  components:
+  - type: Sprite
+    state: wires
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainWires
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainIron
+  name: "strain ampoule: ironmonger"
+  description: Black needles all stand towards the nearest iron.
+  components:
+  - type: Sprite
+    state: iron
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainIron
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainGills
+  name: "strain ampoule: gills"
+  description: The pink layer on top rises and sinks. It is breathing.
+  components:
+  - type: Sprite
+    state: gills
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainGills
+
+- type: entity
+  parent: TechnovoidAmpouleBase
+  id: TechnovoidAmpouleStrainBrood
+  name: "strain ampoule: clutch"
+  description: Yellowish jelly with grains. The grains turn over.
+  components:
+  - type: Sprite
+    state: brood
+  - type: TechnovoidAmpoule
+    strain: TechnovoidStrainBrood
+
+- type: entity
+  parent: TechnovoidAmpouleBase
   id: TechnovoidAmpouleOwn
   categories:
   - HideSpawnMenu

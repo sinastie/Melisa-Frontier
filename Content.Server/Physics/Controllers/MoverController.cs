@@ -167,6 +167,9 @@ public sealed partial class MoverController : SharedMoverController
         if (Paused(args.ShuttleUid) || !CanPilot(args.ShuttleUid) || !HasComp<PhysicsComponent>(args.ShuttleUid))
             return;
 
+        if (HasComp<Content.Server._Technovoid.Diseases.TechnovoidTakenShuttleComponent>(args.ShuttleUid)) // Technovoid
+            return; // Technovoid
+
         var input = GetPilotVelocityInput(entity.Comp);
         // don't slow down the ship if we're just looking at the console with zero input
         if (input.Brakes == 0f && input.Rotation == 0f && input.Strafe.LengthSquared() == 0f)

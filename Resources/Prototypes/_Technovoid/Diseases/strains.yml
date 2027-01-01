@@ -127,6 +127,7 @@
   ampoule: TechnovoidAmpouleStrainNoise
   tint: "#B1BABD"
   boost: Power
+  starveMinutes: 1
   plain: 0.15
   likes:
     Cable: 6
@@ -171,3 +172,217 @@
   killers:
     PlantBGone: 0.3
     TechnovoidMycolysin: 0.3
+
+- type: technovoidStrain
+  id: TechnovoidStrainHelm
+  key: helm
+  look: Helm
+  cap: 46
+  rate: 1.3
+  weight: 0.8
+  tile: TechnovoidBlightHelm
+  ampoule: TechnovoidAmpouleStrainHelm
+  tint: "#B06A58"
+  deed: Steer
+  plain: 0.15
+  likes:
+    Helm: 6
+    Cable: 5
+    Machine: 5
+  crowd: 0.6
+  ahead: 2.4
+  burns: true
+  tools:
+  - Cutting
+
+- type: technovoidStrain
+  id: TechnovoidStrainLeech
+  key: leech
+  look: Leech
+  cap: 40
+  rate: 1.1
+  weight: 1.5
+  tile: TechnovoidBlightLeech
+  ampoule: TechnovoidAmpouleStrainLeech
+  tint: "#D9A24A"
+  boost: Power
+  starveMinutes: 2
+  deed: Drain
+  plain: 0.1
+  likes:
+    Cable: 6
+    Machine: 5
+  crowd: 0.85
+  ahead: 1.3
+  killers:
+    TableSalt: 0.3
+
+- type: technovoidStrain
+  id: TechnovoidStrainMoth
+  key: moth
+  look: Moth
+  cap: 54
+  rate: 1.1
+  weight: 1.8
+  tile: TechnovoidBlightMoth
+  ampoule: TechnovoidAmpouleStrainMoth
+  tint: "#A9A294"
+  deed: Dim
+  plain: 0.25
+  likes:
+    Lamp: 5
+  crowd: 0.9
+  hops: 0.9
+  burns: true
+  killers:
+    PestKiller: 0.3
+
+- type: technovoidStrain
+  id: TechnovoidStrainBlood
+  key: blood
+  look: Blood
+  cap: 58
+  rate: 1.1
+  walls: true
+  weight: 1.2
+  tile: TechnovoidBlightBlood
+  wallTile: TechnovoidBlightBloodWall
+  ampoule: TechnovoidAmpouleStrainBlood
+  tint: "#A4252A"
+  boost: Wet
+  deed: Melt
+  plain: 0.5
+  likes:
+    Wall: 3
+    Puddle: 3
+  crowd: 0.85
+  ahead: 1.1
+  hops: 0.25
+  killers:
+    SpaceCleaner: 0.3
+
+- type: technovoidStrain
+  id: TechnovoidStrainSwap
+  key: swap
+  look: Swap
+  cap: 40
+  rate: 1.2
+  weight: 1.5
+  tile: TechnovoidBlightSwap
+  ampoule: TechnovoidAmpouleStrainSwap
+  tint: "#B9C2C8"
+  deed: Swap
+  plain: 0.9
+  crowd: 1
+  hops: 0.8
+  killers:
+    Sulfur: 0.3
+
+- type: technovoidStrain
+  id: TechnovoidStrainMirage
+  key: mirage
+  look: Mirage
+  cap: 50
+  rate: 1.1
+  weight: 1.5
+  tile: TechnovoidBlightMirage
+  ampoule: TechnovoidAmpouleStrainMirage
+  tint: "#8F86C9"
+  plain: 0.5
+  likes:
+    Machine: 6
+    Helm: 6
+    Cable: 2
+  crowd: 1.2
+  hops: 0.3
+  killers:
+    Ethanol: 0.3
+
+- type: technovoidStrain
+  id: TechnovoidStrainWires
+  key: wires
+  look: Wires
+  cap: 54
+  rate: 1.2
+  weight: 1.5
+  tile: TechnovoidBlightWires
+  ampoule: TechnovoidAmpouleStrainWires
+  tint: "#C98A4B"
+  deed: Haunt
+  plain: 0.25
+  likes:
+    Door: 6
+    Machine: 5
+    Cable: 3
+    Wall: 1.7
+  crowd: 0.5
+  ahead: 3
+  tools:
+  - Cutting
+  hush: Pulsing
+
+- type: technovoidStrain
+  id: TechnovoidStrainIron
+  key: iron
+  look: Iron
+  cap: 40
+  rate: 1
+  weight: 1.5
+  tile: TechnovoidBlightIron
+  ampoule: TechnovoidAmpouleStrainIron
+  tint: "#6F7782"
+  deed: Pull
+  plain: 0.6
+  likes:
+    Machine: 3
+    Bare: 1.6
+    Wall: 1.4
+  crowd: 1.35
+  hops: 0.3
+  tools:
+  - Welding
+
+- type: technovoidStrain
+  id: TechnovoidStrainGills
+  key: gills
+  look: Gills
+  cap: 42
+  rate: 1.1
+  weight: 1.2
+  tile: TechnovoidBlightGills
+  ampoule: TechnovoidAmpouleStrainGills
+  tint: "#CF8F86"
+  boost: Warm
+  starveMinutes: 1
+  deed: Choke
+  plain: 0.3
+  likes:
+    Vent: 6
+    Wall: 1.2
+  crowd: 1.15
+  vents: true
+  tools:
+  - Slicing
+
+- type: technovoidStrain
+  id: TechnovoidStrainBrood
+  key: brood
+  look: Brood
+  cap: 42
+  rate: 1
+  weight: 1.5
+  tile: TechnovoidBlightBrood
+  ampoule: TechnovoidAmpouleStrainBrood
+  tint: "#A7A06A"
+  boost: Warm
+  deed: Hatch
+  plain: 0.35
+  likes:
+    Corner: 5
+    Wall: 1.8
+    Dark: 1.6
+  crowd: 0.95
+  hops: 0.6
+  burns: true
+  killers:
+    PestKiller: 0.3

@@ -2,9 +2,11 @@ using System.Linq;
 using Content.Server.Atmos.Components;
 using Content.Server.Atmos.Piping.Unary.Components;
 using Content.Server.Power.Components;
+using Content.Server.Shuttles.Components;
 using Content.Shared._Technovoid.Diseases;
 using Content.Shared.Doors.Components;
 using Content.Shared.Fluids.Components;
+using Content.Shared.Light.Components;
 using Content.Shared.Tools.Systems;
 using Robust.Shared.Map;
 using Robust.Shared.Map.Components;
@@ -78,6 +80,15 @@ public sealed partial class StrainSystem
         if (strain.Likes.ContainsKey(StrainPlace.Dark) && !IsLit(_map.GridTileToLocal(ship, ship.Comp, spot)))
             favor = Prefer(strain, StrainPlace.Dark, favor);
 
+        if (strain.Likes.ContainsKey(StrainPlace.Corner) && Sides.Count(side => IsWall(ship, spot + side)) > 1)
+            favor = Prefer(strain, StrainPlace.Corner, favor);
+
+        if (strain.Likes.ContainsKey(StrainPlace.Lamp) && _lookup.GetEntitiesInRange<PoweredLightComponent>(_map.GridTileToLocal(ship, ship.Comp, spot), 2f).Count > 0)
+            favor = Prefer(strain, StrainPlace.Lamp, favor);
+
+        if (strain.Likes.ContainsKey(StrainPlace.Helm) && IsNearHelm(ship, spot))
+            favor = Prefer(strain, StrainPlace.Helm, favor);
+
         if (shut && !strain.Likes.ContainsKey(StrainPlace.Door))
             favor *= ShutDoor;
 
@@ -109,6 +120,11 @@ public sealed partial class StrainSystem
     {
         var id = _tileDefs[_map.GetTileRef(ship.Owner, ship.Comp, spot).Tile.TypeId].ID;
         return id == PlatingTile.Id || id == CrackedTile.Id;
+    }
+
+    private bool IsNearHelm(Entity<MapGridComponent> ship, Vector2i spot)
+    {
+        return _lookup.GetEntitiesInRange<ShuttleConsoleComponent>(_map.GridTileToLocal(ship, ship.Comp, spot), 1.6f).Count > 0;
     }
 
     private bool IsLit(EntityCoordinates coords)

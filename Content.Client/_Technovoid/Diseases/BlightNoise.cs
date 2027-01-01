@@ -9,6 +9,11 @@ public static class BlightNoise
         return (h ^ h >> 16) / 4294967296f;
     }
 
+    public static int Pick(int count, int x, int y, int seed)
+    {
+        return Math.Min(count - 1, (int) (Hash(x, y, seed) * count));
+    }
+
     public static float Value(float x, float y, int seed)
     {
         var a = (int) MathF.Floor(x);

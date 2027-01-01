@@ -48,8 +48,10 @@ public sealed partial class StrainSystem
             TellCrew(ent, $"technovoid-strain-{colony.Strain.Key}-broken");
         }
 
+        Tend(ent, colony, grid, now);
         if (colony.Withering)
         {
+            Release(ent, colony);
             Fade(ent, colony, minutes);
             return;
         }
@@ -58,13 +60,16 @@ public sealed partial class StrainSystem
             return;
 
         _groundOf = null;
-        CheckPower(ent, colony, now);
+        CheckHunger(ent, colony, now);
         colony.Boost = MathHelper.Lerp(colony.Boost, GetBoost(ent, colony, grid), 0.15f);
         Grow(ent, colony, grid, minutes * colony.Boost * Math.Clamp(_cfg.GetCVar(DiseaseCVars.StrainsSpeed), 0.1f, 3f));
         Tread(ent, colony, grid, now);
         Smell(ent, colony, now);
         if (colony.Forced || now - colony.Started >= Grace)
+        {
             Harm(ent, colony, grid);
+            Act(ent, colony, grid, now);
+        }
 
         if (_cfg.GetCVar(DiseaseCVars.StrainsDocking))
             CrossDocks(ent, colony, grid);
@@ -234,30 +239,19 @@ public sealed partial class StrainSystem
             Sync(ent, colony);
     }
 
-    private void CheckPower(Entity<TechnovoidStrainGridComponent> ent, StrainColony colony, TimeSpan now)
+    private void CheckHunger(Entity<TechnovoidStrainGridComponent> ent, StrainColony colony, TimeSpan now)
     {
-        if (colony.Strain.Boost != StrainBoost.Power)
+        if (colony.Strain.StarveMinutes <= 0f)
             return;
 
-        var powered = false;
-        var query = EntityQueryEnumerator<ApcComponent, BatteryComponent, TransformComponent>();
-        while (query.MoveNext(out _, out var apc, out var battery, out var xform))
-        {
-            if (xform.GridUid == ent.Owner && apc.MainBreakerEnabled && battery.CurrentCharge > 1f)
-            {
-                powered = true;
-                break;
-            }
-        }
-
-        if (powered)
+        if (!IsStarved(ent, colony))
         {
             colony.DarkSince = null;
             return;
         }
 
         colony.DarkSince ??= now;
-        if (now - colony.DarkSince.Value < TimeSpan.FromMinutes(1))
+        if (now - colony.DarkSince.Value < TimeSpan.FromMinutes(colony.Strain.StarveMinutes))
             return;
 
         colony.Withering = true;
@@ -283,8 +277,10 @@ public sealed partial class StrainSystem
                 return 1f + shift * 0.6f;
             case StrainBoost.Dark:
                 return IsLit(coords) ? 0.4f : 1.5f;
-            default:
+            case StrainBoost.Power:
                 return colony.DarkSince == null ? 1.1f : 0f;
+            default:
+                return 1f;
         }
     }
 

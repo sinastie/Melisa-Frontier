@@ -15,10 +15,21 @@ public enum StrainLook : byte
     Glass,
     Noise,
     Ink,
+    Helm,
+    Leech,
+    Moth,
+    Blood,
+    Swap,
+    Mirage,
+    Wires,
+    Iron,
+    Gills,
+    Brood,
 }
 
 public enum StrainBoost : byte
 {
+    None,
     Wet,
     Bare,
     Warm,
@@ -37,6 +48,23 @@ public enum StrainPlace : byte
     Machine,
     Bare,
     Dark,
+    Helm,
+    Lamp,
+    Corner,
+}
+
+public enum StrainDeed : byte
+{
+    None,
+    Steer,
+    Drain,
+    Dim,
+    Melt,
+    Swap,
+    Haunt,
+    Pull,
+    Choke,
+    Hatch,
 }
 
 [Prototype]
@@ -82,6 +110,12 @@ public sealed partial class TechnovoidStrainPrototype : IPrototype
     public StrainBoost Boost;
 
     [DataField]
+    public StrainDeed Deed;
+
+    [DataField]
+    public float StarveMinutes;
+
+    [DataField]
     public float Plain = 1f;
 
     [DataField]
@@ -110,6 +144,9 @@ public sealed partial class TechnovoidStrainPrototype : IPrototype
 
     [DataField]
     public List<ProtoId<ToolQualityPrototype>> Tools = new();
+
+    [DataField]
+    public ProtoId<ToolQualityPrototype>? Hush;
 
     [DataField]
     public bool Burns;

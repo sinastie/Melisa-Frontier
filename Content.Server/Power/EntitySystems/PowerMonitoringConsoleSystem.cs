@@ -336,6 +336,15 @@ internal sealed partial class PowerMonitoringConsoleSystem : SharedPowerMonitori
         // Reset RoguePowerConsumer flag
         component.Flags &= ~PowerMonitoringFlags.RoguePowerConsumer;
 
+        // Technovoid-start
+        var tally = new Content.Server._Technovoid.Diseases.TechnovoidPowerTallyEvent();
+        RaiseLocalEvent(gridUid, ref tally);
+        totalBatteryUsage += tally.Battery;
+        totalLoads += tally.Load;
+        if (tally.Rogue)
+            component.Flags |= PowerMonitoringFlags.RoguePowerConsumer;
+        // Technovoid-end
+
         // Record the load value of all non-tracked power consumers on the same grid as the console
         var powerConsumerQuery = AllEntityQuery<PowerConsumerComponent, TransformComponent>();
         while (powerConsumerQuery.MoveNext(out var ent, out var powerConsumer, out var xform))

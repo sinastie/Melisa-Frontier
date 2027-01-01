@@ -135,6 +135,115 @@
     strain: TechnovoidStrainInk
 
 - type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightHelm
+  name: helmsman
+  description: Muscle and sinew, stretched tight along the cables. It twitches.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainHelm
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightLeech
+  name: leech
+  description: Fat bubbles cling to the cables and glow from inside, in gulps.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainLeech
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightMoth
+  name: moth dust
+  description: Grey dust from wings. Something flutters in it.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainMoth
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightBlood
+  name: bloodflow
+  description: Dark red and wet, and it never dries.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainBlood
+
+- type: entity
+  parent: TechnovoidBlightWallBase
+  id: TechnovoidBlightBloodWall
+  name: bloodflow
+  description: Dark red and wet, and it never dries.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainBlood
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightSwap
+  name: changeling
+  description: Drops like mercury. Your reflection in them moves a little late.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainSwap
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightMirage
+  name: haze
+  description: A thin film, like oil on water. You only see it at an angle.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainMirage
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightWires
+  name: house spirit
+  description: Wires nobody laid here. One of them is blinking.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainWires
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightIron
+  name: ironmonger
+  description: A clump of black needles. Every one of them points at you.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainIron
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightGills
+  name: gills
+  description: Pink folds open and close. Warm breath comes out of them.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainGills
+
+- type: entity
+  parent: TechnovoidBlightBase
+  id: TechnovoidBlightBrood
+  name: clutch
+  description: Yellowish eggs. Something turns over inside.
+  components:
+  - type: TechnovoidBlight
+    strain: TechnovoidStrainBrood
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: Destructible
+    thresholds:
+    - trigger: !type:DamageTrigger
+        damage: 4
+      behaviors:
+      - !type:DoActsBehavior
+        acts:
+        - Destruction
+
+- type: entity
   id: TechnovoidInkwell
   name: inkwell
   description: A squat clay pot, always full. Black threads crawl over its rim in every direction. Break it and they dry out.

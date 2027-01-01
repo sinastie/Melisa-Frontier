@@ -21,6 +21,7 @@ public sealed partial class BlightVisualsSystem : EntitySystem
     private const int Frames = 4;
     private const int FrameBudget = 3;
     private const float FrameTime = 0.22f;
+    private const int SlowRound = 6;
     private static readonly TextureLoadParameters Crisp = new()
     {
         Srgb = true,
@@ -32,9 +33,12 @@ public sealed partial class BlightVisualsSystem : EntitySystem
     private readonly HashSet<EntityUid> _dirty = new();
     private readonly List<EntityUid> _done = new();
     private readonly BlightPainter _painter = new();
+    private readonly BlobPainter _blobs = new();
     private readonly InkPainter _ink = new();
+    private readonly StrandPainter _strands = new();
     private readonly BlightSpot _spot = new();
     private int _frame;
+    private int _slow;
 
     public override void Initialize()
     {
@@ -71,15 +75,19 @@ public sealed partial class BlightVisualsSystem : EntitySystem
             _dirty.Remove(uid);
 
         _done.Clear();
-        var frame = (int) (_timing.CurTime.TotalSeconds / FrameTime) % Frames;
-        if (frame == _frame)
+        var step = (int) (_timing.CurTime.TotalSeconds / FrameTime);
+        if (step % Frames == _frame)
             return;
 
-        _frame = frame;
+        _frame = step % Frames;
+        var slow = step / 2 % SlowRound;
+        slow = slow < Frames ? slow : SlowRound - slow;
+        var turned = slow != _slow;
+        _slow = slow;
         foreach (var (uid, look) in _looks)
         {
-            if (look.Moves && TryComp<SpriteComponent>(uid, out var sprite))
-                _sprites.LayerSetTexture((uid, sprite), 0, look.Textures[frame]);
+            if (look.Moves && (look.Lively || turned) && TryComp<SpriteComponent>(uid, out var sprite))
+                _sprites.LayerSetTexture((uid, sprite), 0, look.Textures[look.Lively ? _frame : _slow]);
         }
     }
 
@@ -130,7 +138,7 @@ public sealed partial class BlightVisualsSystem : EntitySystem
 
     private void Touch((EntityUid Grid, Vector2i Spot, ProtoId<TechnovoidStrainPrototype> Strain) key)
     {
-        if (!_prototypes.TryIndex(key.Strain, out var strain) || strain.Look == StrainLook.Ink)
+        if (!_prototypes.TryIndex(key.Strain, out var strain) || strain.Look == StrainLook.Ink || StrandPainter.Paints(strain.Look))
             return;
 
         for (var dy = -1; dy < 2; dy++)
@@ -154,22 +162,34 @@ public sealed partial class BlightVisualsSystem : EntitySystem
         }
 
         Describe((ent, ent.Comp1), strain.Look, key.Grid, map, key.Spot);
-        var ink = strain.Look == StrainLook.Ink;
-        var side = ink ? InkPainter.Side : BlightPainter.Side;
+        var wide = strain.Look == StrainLook.Ink || StrandPainter.Paints(strain.Look);
+        var side = wide ? InkPainter.Side : BlightPainter.Side;
         look.Moves = _spot.Moves;
+        look.Lively = _spot.Lively;
         var count = look.Moves ? Frames : 1;
         for (var i = 0; i < count; i++)
         {
             look.Textures[i] ??= _clyde.CreateBlankTexture<Rgba32>((side, side), "technovoid-blight", Crisp);
-            var pixels = ink ? _ink.Paint(_spot, i) : _painter.Paint(_spot, i);
+            var pixels = Paint(strain.Look, i);
             look.Textures[i]!.SetSubImage(Vector2i.Zero, new Vector2i(side, side), new ReadOnlySpan<Rgba32>(pixels));
         }
 
         var sprite = (ent.Owner, ent.Comp2);
-        _sprites.LayerSetTexture(sprite, 0, look.Textures[look.Moves ? _frame : 0]);
-        _sprites.LayerSetScale(sprite, 0, ink ? new Vector2(0.5f, 0.5f) : Vector2.One);
+        _sprites.LayerSetTexture(sprite, 0, look.Textures[!look.Moves ? 0 : look.Lively ? _frame : _slow]);
+        _sprites.LayerSetScale(sprite, 0, wide ? new Vector2(0.5f, 0.5f) : Vector2.One);
         _sprites.SetVisible(sprite, true);
         return count;
+    }
+
+    private Rgba32[] Paint(StrainLook look, int frame)
+    {
+        if (look == StrainLook.Ink)
+            return _ink.Paint(_spot, frame);
+
+        if (StrandPainter.Paints(look))
+            return _strands.Paint(_spot, frame);
+
+        return BlobPainter.Paints(look) ? _blobs.Paint(_spot, frame) : _painter.Paint(_spot, frame);
     }
 
     private void Describe(Entity<TechnovoidBlightComponent> ent, StrainLook look, EntityUid grid, MapGridComponent map, Vector2i spot)
@@ -206,6 +226,7 @@ public sealed class BlightLook : IDisposable
     public (EntityUid Grid, Vector2i Spot, ProtoId<TechnovoidStrainPrototype> Strain)? Key;
     public byte Growth;
     public bool Moves;
+    public bool Lively;
 
     public void Dispose()
     {

@@ -83,6 +83,7 @@ public sealed partial class StrainSystem : EntitySystem
     {
         base.Initialize();
         InitializeCells();
+        InitializeDeeds();
     }
 
     public override void Update(float frameTime)
@@ -106,6 +107,9 @@ public sealed partial class StrainSystem : EntitySystem
 
             foreach (var colony in ent.Comp.Colonies.ToArray())
                 Tick(ent, colony, grid, now);
+
+            if (ent.Comp.Colonies.Count > 0)
+                Report(ent);
         }
 
         SeedRandom(now);
@@ -345,6 +349,9 @@ public sealed partial class StrainSystem : EntitySystem
             if (colony.Strain.Source != null && _map.GetAnchoredEntities(ship.Owner, ship.Comp, tile).MoveNext(out _))
                 favor *= 0.02f;
 
+            if (colony.Strain.Deed == StrainDeed.Steer && IsNearHelm(ship, tile))
+                favor *= 0.02f;
+
             if (favor <= most)
                 continue;
 
@@ -398,6 +405,7 @@ public sealed partial class StrainSystem : EntitySystem
 
     private void Finish(Entity<TechnovoidStrainGridComponent> ent, StrainColony colony)
     {
+        Release(ent, colony);
         if (colony.Source is { } source && !TerminatingOrDeleted(source))
             QueueDel(source);
 

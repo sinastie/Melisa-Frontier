@@ -40,4 +40,19 @@ public sealed class DiseaseCVars
 
     public static readonly CVarDef<bool> StrainsDocking =
         CVarDef.Create("technovoid.strains_docking", false, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> StrainsHelm =
+        CVarDef.Create("technovoid.strains_helm", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<float> StrainsDrain =
+        CVarDef.Create("technovoid.strains_drain", 0.4f, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<int> StrainsItems =
+        CVarDef.Create("technovoid.strains_items", 12, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<int> StrainsBrood =
+        CVarDef.Create("technovoid.strains_brood", 8, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<bool> StrainsConsoles =
+        CVarDef.Create("technovoid.strains_consoles", true, CVar.SERVERONLY | CVar.ARCHIVE);
 }
