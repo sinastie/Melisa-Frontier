@@ -1,0 +1,67 @@
+technovoid-glitch-greet-1 = Hi.
+technovoid-glitch-greet-2 = Oh, hello.
+technovoid-glitch-greet-3 = Seen my multitool around?
+technovoid-glitch-greet-4 = Somebody was looking for you.
+technovoid-glitch-greet-5 = You all right?
+technovoid-glitch-greet-6 = You again. Well, hi.
+technovoid-glitch-greet-7 = Sorry, in a hurry.
+technovoid-glitch-greet-8 = Talk later.
+
+technovoid-glitch-gossip-1 = { $name }, can you hear me?
+technovoid-glitch-gossip-2 = What?
+technovoid-glitch-gossip-3 = { $name }, come here for a minute.
+technovoid-glitch-gossip-4 = What's that smell?
+technovoid-glitch-gossip-5 = Did you say something? Ah, never mind. Sorry.
+technovoid-glitch-gossip-6 = Quiet. You hear that?
+technovoid-glitch-gossip-7 = Who left the door open?
+technovoid-glitch-gossip-8 = Your nose is bleeding.
+technovoid-glitch-gossip-9 = { $name }, you're paler than the wall.
+technovoid-glitch-gossip-10 = What time is it?
+technovoid-glitch-gossip-11 = I'm telling you, it'll come back.
+technovoid-glitch-gossip-12 = Don't turn around.
+technovoid-glitch-gossip-13 = All right, I'm off.
+technovoid-glitch-gossip-14 = { $name }, there's something on your back.
+technovoid-glitch-gossip-15 = I'm hungry.
+technovoid-glitch-gossip-16 = Anyone seen my screwdriver?
+technovoid-glitch-gossip-17 = Are you serious right now?
+technovoid-glitch-gossip-18 = Yeah. Yeah. Got it.
+technovoid-glitch-gossip-19 = Is it just us here, or am I imagining it?
+technovoid-glitch-gossip-20 = Not now, okay?
+technovoid-glitch-gossip-21 = { $name }, don't stand there.
+technovoid-glitch-gossip-22 = I think the lights flickered.
+technovoid-glitch-gossip-23 = Weren't there more of us?
+technovoid-glitch-gossip-24 = Stop staring like that.
+
+technovoid-glitch-emote-1 = stares right at you
+technovoid-glitch-emote-2 = coughs into a fist
+technovoid-glitch-emote-3 = smiles a little too wide
+technovoid-glitch-emote-4 = sniffs the air
+technovoid-glitch-emote-5 = looks away quickly
+technovoid-glitch-emote-6 = scratches the back of the head
+technovoid-glitch-emote-7 = yawns
+technovoid-glitch-emote-8 = mutters something quietly
+technovoid-glitch-emote-9 = slowly shakes their head
+technovoid-glitch-emote-10 = laughs
+
+technovoid-glitch-fray-1 = Give it back!
+technovoid-glitch-fray-2 = Don't touch me!
+technovoid-glitch-fray-3 = Pay what you owe!
+technovoid-glitch-fray-4 = Help!
+technovoid-glitch-fray-5 = I know who you are!
+technovoid-glitch-fray-6 = Come near me again and you'll regret it!
+
+technovoid-glitch-place-1 = Been here long?
+technovoid-glitch-place-2 = We were waiting for you.
+technovoid-glitch-place-3 = Not that way. There's nothing further.
+technovoid-glitch-place-4 = You're asleep on your feet again.
+technovoid-glitch-place-5 = Wake up.
+technovoid-glitch-place-6 = We've been through this. Yesterday.
+technovoid-glitch-place-7 = Keep your voice down.
+technovoid-glitch-place-8 = Where are the others?
+technovoid-glitch-place-9 = The door will close, don't just stand there.
+technovoid-glitch-place-10 = Don't look at them.
+
+cmd-technovoidglitch-desc = Shows you a hallucination to test it without an illness.
+cmd-technovoidglitch-help = technovoidglitch <kind>
+cmd-technovoidglitch-none = No such kind. Available: { $kinds }.
+cmd-technovoidglitch-fail = Nothing came of it: you need a deck underfoot and room nearby.

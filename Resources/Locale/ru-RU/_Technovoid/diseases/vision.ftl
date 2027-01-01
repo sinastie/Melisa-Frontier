@@ -13,6 +13,23 @@ technovoid-vision-radio-12 = Всем постам: пропал человек,
 technovoid-vision-radio-13 = Кислорода на восемь минут. Повторяю, на восемь.
 technovoid-vision-radio-14 = Шутка затянулась, выходи из стены.
 
+technovoid-vision-talk-1 = Всем привет, кто на смене?
+technovoid-vision-talk-2 = Кто-нибудь может подкинуть стали?
+technovoid-vision-talk-3 = Медик нужен. Не срочно.
+technovoid-vision-talk-4 = Я на Централе, если что.
+technovoid-vision-talk-5 = Принято, иду.
+technovoid-vision-talk-6 = Где все?
+technovoid-vision-talk-7 = Стыкуюсь, не отчаливайте.
+technovoid-vision-talk-8 = Ладно, забудьте.
+technovoid-vision-talk-9 = Ищу экипаж, есть свободное место.
+technovoid-vision-talk-10 = Кто просил ящики? Они у причала.
+technovoid-vision-talk-11 = Слышно меня?
+technovoid-vision-talk-12 = Тут опять свет моргает.
+technovoid-vision-talk-13 = Спасибо, разобрались.
+technovoid-vision-talk-14 = Буду через пять минут.
+technovoid-vision-talk-15 = У кого запасной баллон?
+technovoid-vision-talk-16 = Никому не открывайте, я скоро.
+
 technovoid-vision-person-1 = Диспетчер
 technovoid-vision-person-2 = Голос без имени
 technovoid-vision-person-3 = Кто-то на твоей частоте
@@ -22,7 +39,7 @@ technovoid-vision-person-6 = Старый капитан
 technovoid-vision-person-7 = Ты
 technovoid-vision-person-8 = Помеха
 
-technovoid-vision-whisper-1 = { $name }, ты дверь закрыл?
+technovoid-vision-whisper-1 = { $name }, дверь точно закрыта?
 technovoid-vision-whisper-2 = { $name }...
 technovoid-vision-whisper-3 = Не говори им, что видишь меня.
 technovoid-vision-whisper-4 = Он стоит за тобой.
@@ -61,5 +78,4 @@ technovoid-vision-dream-9 = По шее прошло тёплое дыхание
 technovoid-vision-dream-10 = Кто-то шепнул, что будет ждать вечером.
 
 technovoid-vision-system = Бортовая система
-technovoid-vision-radio-wrap = [color={ $color }]{ $channel } [bold]{ $speaker }[/bold] говорит, "[/color]{ $text }[color={ $color }]"[/color]
 technovoid-vision-whisper-wrap = [font size=11][italic]Кто-то шепчет, "{ $text }"[/italic][/font]

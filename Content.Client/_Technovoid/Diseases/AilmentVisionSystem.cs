@@ -1,14 +1,15 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._Technovoid.Diseases.Glitches;
 using Content.Shared._Technovoid.Diseases;
 using Content.Shared.Camera;
 using Content.Shared.CCVar;
 using Content.Shared.Maps;
-using Content.Shared.Mobs.Systems;
 using Content.Shared.Physics;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
+using Robust.Shared.Audio.Systems;
 using Robust.Shared.Configuration;
 using Robust.Shared.Graphics;
 using Robust.Shared.Map.Components;
@@ -27,8 +28,8 @@ public sealed partial class AilmentVisionSystem : EntitySystem
     [Dependency] private IPlayerManager _player = default!;
     [Dependency] private IPrototypeManager _prototypes = default!;
     [Dependency] private IRobustRandom _random = default!;
-    [Dependency] private EntityLookupSystem _lookup = default!;
-    [Dependency] private MobStateSystem _mobs = default!;
+    [Dependency] private GlitchSystem _glitches = default!;
+    [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedMapSystem _map = default!;
     [Dependency] private SharedTransformSystem _transform = default!;
     [Dependency] private SpriteSystem _sprites = default!;
@@ -53,7 +54,7 @@ public sealed partial class AilmentVisionSystem : EntitySystem
         SubscribeLocalEvent<TechnovoidAilmentComponent, GetEyeOffsetEvent>(OnEyeOffset);
         Subs.CVar(_cfg, CCVars.ReducedMotion, value => Calm = value, true);
         _overlays.AddOverlay(new FloorVisionOverlay(this, _sprites, _transform));
-        _overlays.AddOverlay(new GuestVisionOverlay(this, _sprites, _transform));
+        _overlays.AddOverlay(new AcheOverlay(this, _prototypes));
         _overlays.AddOverlay(new ScreenVisionOverlay(this, _prototypes));
     }
 
@@ -61,7 +62,7 @@ public sealed partial class AilmentVisionSystem : EntitySystem
     {
         base.Shutdown();
         _overlays.RemoveOverlay<FloorVisionOverlay>();
-        _overlays.RemoveOverlay<GuestVisionOverlay>();
+        _overlays.RemoveOverlay<AcheOverlay>();
         _overlays.RemoveOverlay<ScreenVisionOverlay>();
     }
 
@@ -99,14 +100,14 @@ public sealed partial class AilmentVisionSystem : EntitySystem
             return;
 
         UpdateFloor(xform);
-        UpdateGuest(uid, xform, frameTime);
         UpdateBugs(xform, frameTime);
+        UpdateAche(uid, frameTime);
         UpdateVoices(uid);
     }
 
     private void UpdateFloor(TransformComponent xform)
     {
-        var needed = Power(DiseaseVision.Bloom) > 0f || Power(DiseaseVision.Swarm) > 0f || Power(DiseaseVision.Guest) > 0f;
+        var needed = Power(DiseaseVision.Bloom) > 0f || Power(DiseaseVision.Swarm) > 0f;
         if (!needed || xform.GridUid is not { } grid || !TryComp<MapGridComponent>(grid, out var map))
         {
             _floor.Clear();

@@ -1,0 +1,52 @@
+uniform sampler2D SCREEN_TEXTURE;
+uniform highp float pain;
+uniform highp float beat;
+uniform highp float stab;
+uniform highp float twin;
+uniform highp float motion;
+uniform highp vec2 temple;
+
+const highp int Taps = 12;
+
+highp float grain(highp vec2 p) {
+    return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+    highp vec2 uv = FRAGCOORD.xy * SCREEN_PIXEL_SIZE.xy;
+    highp vec2 ratio = vec2(SCREEN_PIXEL_SIZE.y / SCREEN_PIXEL_SIZE.x, 1.0);
+    highp vec2 centered = (uv - vec2(0.5)) * ratio;
+    highp vec2 ray = uv - temple;
+    highp float edge = smoothstep(0.2, 0.95, length(centered));
+    highp float throb = beat * motion;
+
+    highp float squeeze = (0.004 + 0.014 * throb) * pain + 0.03 * stab * motion;
+    highp vec2 base = uv - ray * squeeze;
+    highp vec2 smear = ray * (pain * (0.006 + 0.022 * edge + 0.012 * throb) + 0.055 * stab);
+    highp vec2 split = vec2(0.011 + 0.004 * sin(TIME * 0.6) * motion, 0.0025 * sin(TIME * 0.43) * motion) * twin;
+    highp float jitter = grain(FRAGCOORD.xy);
+
+    highp vec3 color = vec3(0.0);
+    highp vec3 halo = vec3(0.0);
+    for (int i = 0; i < Taps; i++)
+    {
+        highp float fi = float(i);
+        highp float side = mod(fi, 2.0) * 2.0 - 1.0;
+        highp vec3 tap = zTextureSpec(SCREEN_TEXTURE, base - smear * (fi + jitter) / float(Taps) + split * side).rgb;
+        color += tap;
+        highp float a = fi * 2.39996323;
+        highp float r = sqrt((fi + 0.5) / float(Taps)) * 26.0;
+        highp vec3 glow = zTextureSpec(SCREEN_TEXTURE, base + vec2(cos(a), sin(a)) * r * SCREEN_PIXEL_SIZE.xy).rgb;
+        halo += max(glow - vec3(0.38), vec3(0.0));
+    }
+    color /= float(Taps);
+    halo /= float(Taps);
+
+    highp float gray = zGrayscale(color);
+    color = mix(color, vec3(gray), 0.28 * clamp(pain, 0.0, 1.0));
+    color += halo * pain * (1.1 + 0.9 * throb + 1.6 * stab);
+    color *= 1.0 - clamp(edge * (pain * (0.42 + 0.26 * throb) + 0.45 * stab), 0.0, 0.92);
+    color += vec3(0.014, 0.003, 0.002) * edge * throb * pain;
+
+    COLOR = vec4(color, 1.0);
+}

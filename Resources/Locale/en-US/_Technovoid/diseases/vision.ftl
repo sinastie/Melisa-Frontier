@@ -13,6 +13,23 @@ technovoid-vision-radio-12 = All posts: a person is missing, looks just like you
 technovoid-vision-radio-13 = Eight minutes of oxygen. I repeat, eight.
 technovoid-vision-radio-14 = The joke is over, come out of the wall.
 
+technovoid-vision-talk-1 = Hi all, who's on shift?
+technovoid-vision-talk-2 = Can anyone spare some steel?
+technovoid-vision-talk-3 = Need a medic. Not urgent.
+technovoid-vision-talk-4 = I'm at Central if anything.
+technovoid-vision-talk-5 = Got it, on my way.
+technovoid-vision-talk-6 = Where is everyone?
+technovoid-vision-talk-7 = Docking, don't undock.
+technovoid-vision-talk-8 = Fine, forget it.
+technovoid-vision-talk-9 = Looking for crew, one seat free.
+technovoid-vision-talk-10 = Who asked for crates? They're at the dock.
+technovoid-vision-talk-11 = Can you hear me?
+technovoid-vision-talk-12 = Lights are flickering here again.
+technovoid-vision-talk-13 = Thanks, sorted.
+technovoid-vision-talk-14 = Be there in five.
+technovoid-vision-talk-15 = Anyone got a spare tank?
+technovoid-vision-talk-16 = Don't open for anyone, I'll be right back.
+
 technovoid-vision-person-1 = Dispatcher
 technovoid-vision-person-2 = Nameless voice
 technovoid-vision-person-3 = Someone on your frequency
@@ -61,5 +78,4 @@ technovoid-vision-dream-9 = Warm breath passed over your neck.
 technovoid-vision-dream-10 = Someone whispered they will wait for you tonight.
 
 technovoid-vision-system = Ship system
-technovoid-vision-radio-wrap = [color={ $color }]{ $channel } [bold]{ $speaker }[/bold] says, "[/color]{ $text }[color={ $color }]"[/color]
 technovoid-vision-whisper-wrap = [font size=11][italic]Someone whispers, "{ $text }"[/italic][/font]

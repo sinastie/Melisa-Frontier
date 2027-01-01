@@ -1,0 +1,268 @@
+- type: shader
+  id: TechnovoidAche
+  kind: source
+  path: "/Textures/_Technovoid/Shaders/ache.swsl"
+
+- type: entity
+  id: TechnovoidGlitchBody
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: Sprite
+    drawdepth: Mobs
+  - type: Clickable
+  - type: InteractionOutline
+
+- type: technovoidGlitch
+  id: Default
+  strangers:
+  - Contractor
+  - Pilot
+  - Mercenary
+  - Passenger
+  - Janitor
+  - Chef
+  - Botanist
+  - MedicalDoctor
+  - StationEngineer
+  - CargoTechnician
+  - Musician
+  - Reporter
+  - Bartender
+  - Scientist
+  - Chemist
+  litter:
+  - Crowbar
+  - Wrench
+  - Screwdriver
+  - Multitool
+  - FlashlightLantern
+  - Pen
+  - Paper
+  - Cigarette
+  - CigPackGreen
+  - Lighter
+  - Syringe
+  - PillCanister
+  - Brutepack
+  - Gauze
+  - Ointment
+  - FoodBanana
+  - TrashBananaPeel
+  - DrinkColaCan
+  - DrinkMug
+  - HandheldHealthAnalyzer
+  - PassengerPDA
+  - ContractorPDA
+  - ClothingHeadHatHardhatYellow
+  - ClothingShoesColorBlack
+  - ClothingHandsGlovesColorYellow
+  - ClothingMaskBreath
+  - WeaponPistolMk58
+  - KitchenKnife
+  - CombatKnife
+  - PlushieLizard
+  - PlushieCarp
+  - EmergencyOxygenTankFilled
+  - RadioHandheld
+  - FoodDonutPlain
+  - FoodBurgerPlain
+  - FoodSnackChips
+  vermin:
+  - look: MobMouse
+    cry:
+      path: /Audio/Animals/mouse_squeak.ogg
+      params:
+        volume: -6
+    speed: 2.6
+  - look: MobCockroach
+    speed: 2.2
+  - look: MobHamster
+    cry:
+      path: /Audio/Animals/mouse_squeak.ogg
+      params:
+        volume: -6
+    speed: 2.2
+  - look: MobSnail
+    speed: 0.5
+  - look: MobSlug
+    speed: 0.6
+  zoo:
+  - look: MobCow
+    cry:
+      path: /Audio/Animals/cow_moo.ogg
+      params:
+        volume: -6
+    speed: 1.6
+  - look: MobGoat
+    cry:
+      path: /Audio/Animals/goat_bah.ogg
+      params:
+        volume: -6
+    speed: 2.2
+  - look: MobGoose
+    cry:
+      path: /Audio/Animals/goose_honk.ogg
+      params:
+        volume: -6
+    speed: 2.4
+  - look: MobPenguin
+    cry:
+      path: /Audio/Animals/penguin_squawk.ogg
+      params:
+        volume: -6
+    speed: 1.8
+  - look: MobBearSpace
+    cry:
+      path: /Audio/Animals/bear.ogg
+      params:
+        volume: -6
+    speed: 2
+  - look: MobKangaroo
+    cry:
+      path: /Audio/Animals/kangaroo_grunt.ogg
+      params:
+        volume: -6
+    speed: 3
+  - look: MobPig
+    cry:
+      path: /Audio/Animals/pig_oink.ogg
+      params:
+        volume: -6
+    speed: 1.8
+  - look: MobMonkey
+    cry:
+      path: /Audio/Animals/monkey_scream.ogg
+      params:
+        volume: -6
+    speed: 3
+  - look: MobCorgi
+    cry:
+      path: /Audio/Animals/small_dog_bark_happy.ogg
+      params:
+        volume: -6
+    speed: 3
+  - look: MobChicken
+    cry:
+      path: /Audio/Animals/chicken_cluck_happy.ogg
+      params:
+        volume: -6
+    speed: 2
+  - look: MobCarp
+    speed: 2.6
+  - look: MobClownSpider
+    speed: 2.4
+  noises:
+  - path: /Audio/Effects/glass_knock.ogg
+    params:
+      volume: -6
+  - path: /Audio/Effects/metal_thud1.ogg
+    params:
+      volume: -8
+  - path: /Audio/Effects/metal_thud3.ogg
+    params:
+      volume: -8
+  - path: /Audio/Effects/metal_scrape1.ogg
+    params:
+      volume: -10
+  - path: /Audio/Effects/metal_scrape3.ogg
+    params:
+      volume: -10
+  - path: /Audio/Effects/metal_slam2.ogg
+    params:
+      volume: -10
+  - path: /Audio/Effects/bodyfall1.ogg
+    params:
+      volume: -8
+  - path: /Audio/Effects/glass_step.ogg
+    params:
+      volume: -6
+  - path: /Audio/Machines/airlock_open.ogg
+    params:
+      volume: -6
+  - path: /Audio/Machines/airlock_deny.ogg
+    params:
+      volume: -6
+  - path: /Audio/Machines/airlock_creaking.ogg
+    params:
+      volume: -10
+  - path: /Audio/Machines/windoor_open.ogg
+    params:
+      volume: -6
+  - path: /Audio/Machines/quickbeep.ogg
+    params:
+      volume: -8
+  - path: /Audio/Machines/twobeep.ogg
+    params:
+      volume: -8
+  - path: /Audio/Machines/double_ring.ogg
+    params:
+      volume: -8
+  - path: /Audio/Items/desk_bell_ring.ogg
+    params:
+      volume: -8
+  - path: /Audio/Items/ring.ogg
+    params:
+      volume: -10
+  - path: /Audio/Voice/Human/male_cough_1.ogg
+    params:
+      volume: -6
+  - path: /Audio/Voice/Human/female_cough_1.ogg
+    params:
+      volume: -6
+  - path: /Audio/Voice/Human/male_sigh.ogg
+    params:
+      volume: -6
+  - path: /Audio/Voice/Human/female_sigh.ogg
+    params:
+      volume: -6
+  - path: /Audio/Voice/Human/male_sneeze_1.ogg
+    params:
+      volume: -6
+  - path: /Audio/Voice/Human/female_sneeze_1.ogg
+    params:
+      volume: -6
+  - path: /Audio/Voice/Human/manlaugh1.ogg
+    params:
+      volume: -10
+  - path: /Audio/Voice/Human/womanlaugh.ogg
+    params:
+      volume: -10
+  - path: /Audio/Voice/Human/whistle_1.ogg
+    params:
+      volume: -10
+  - path: /Audio/Voice/Human/snore1.ogg
+    params:
+      volume: -6
+  - path: /Audio/Weapons/Guns/Gunshots/pistol.ogg
+    params:
+      volume: -16
+  punch:
+    path: /Audio/Weapons/punch2.ogg
+    params:
+      volume: -6
+      variation: 0.1
+  fall:
+    path: /Audio/Effects/bodyfall2.ogg
+    params:
+      volume: -4
+      variation: 0.1
+  scream:
+    path: /Audio/Voice/Human/malescream_2.ogg
+    params:
+      volume: -8
+      variation: 0.1
+  heartbeat:
+    path: /Audio/_Technovoid/Diseases/heartbeat.ogg
+    params:
+      volume: 0
+  ringing:
+    path: /Audio/_Technovoid/Diseases/ringing.ogg
+    params:
+      volume: 0
+  places:
+  - Village
+  - Hospital
+  - Taiga
+  - Beach
+  - Office
+  - Station

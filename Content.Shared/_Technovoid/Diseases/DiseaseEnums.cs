@@ -68,6 +68,17 @@ public enum DiseaseVision : byte
     Dusk,
     Flash,
     Blush,
+    Passerby,
+    Noises,
+    Gossip,
+    Litter,
+    Vermin,
+    Zoo,
+    Double,
+    Fray,
+    Elsewhere,
+    Ache,
+    Twin,
 }
 
 [Serializable, NetSerializable]

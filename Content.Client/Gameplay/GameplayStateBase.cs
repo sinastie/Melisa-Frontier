@@ -1,5 +1,6 @@
 using System.Linq;
 using System.Numerics;
+using Content.Client._Technovoid.Diseases.Glitches; // Technovoid
 using Content.Client.Clickable;
 using Content.Client.UserInterface;
 using Content.Client.Viewport;
@@ -211,6 +212,9 @@ namespace Content.Client.Gameplay
 
             var kArgs = args.KeyEventArgs;
             var func = kArgs.Function;
+            if (_entitySystemManager.TryGetEntitySystem(out GlitchAwaySystem? away) && away.Take(func, kArgs.State)) // Technovoid
+                return;
+
             var funcId = _inputManager.NetworkBindMap.KeyFunctionID(func);
 
             EntityCoordinates coordinates = default;
@@ -230,7 +234,7 @@ namespace Content.Client.Gameplay
                 var transformSystem = _entitySystemManager.GetEntitySystem<SharedTransformSystem>();
                 var mapSystem = _entitySystemManager.GetEntitySystem<MapSystem>();
 
-                if (mousePosWorld.MapId == MapId.Nullspace) // LuaM
+                if (mousePosWorld.MapId == MapId.Nullspace || mousePosWorld.MapId.IsClientSide) // LuaM, Technovoid
                     coordinates = EntityCoordinates.Invalid;
                 else
                     coordinates = _mapManager.TryFindGridAt(mousePosWorld, out var uid, out _) ?

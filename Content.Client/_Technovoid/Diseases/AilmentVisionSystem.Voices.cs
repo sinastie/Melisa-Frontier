@@ -17,6 +17,7 @@ public sealed partial class AilmentVisionSystem
 
     private const int People = 8;
     private const int RadioLines = 14;
+    private const int TalkLines = 16;
     private const int WhisperLines = 10;
     private const int AlarmLines = 8;
     private const int GaugeLines = 6;
@@ -29,8 +30,10 @@ public sealed partial class AilmentVisionSystem
     {
         if (Due(DiseaseVision.Radio, 22f, 55f))
         {
-            if (_random.Prob(0.6f))
-                SayRadio($"technovoid-vision-radio-{_random.Next(1, RadioLines + 1)}", $"technovoid-vision-person-{_random.Next(1, People + 1)}");
+            if (_random.Prob(0.5f) && _glitches.Acquaintance() is { } known)
+                SayRadio($"technovoid-vision-talk-{_random.Next(1, TalkLines + 1)}", known);
+            else if (_random.Prob(0.5f))
+                SayRadio($"technovoid-vision-radio-{_random.Next(1, RadioLines + 1)}", Loc.GetString($"technovoid-vision-person-{_random.Next(1, People + 1)}"));
             else
                 Whisper(player);
         }
@@ -38,7 +41,7 @@ public sealed partial class AilmentVisionSystem
         if (Due(DiseaseVision.Gauge, 25f, 60f))
         {
             if (_random.Prob(0.4f))
-                SayRadio($"technovoid-vision-alarm-{_random.Next(1, AlarmLines + 1)}", "technovoid-vision-system");
+                SayRadio($"technovoid-vision-alarm-{_random.Next(1, AlarmLines + 1)}", Loc.GetString("technovoid-vision-system"));
             else
                 _popup.PopupEntity(Loc.GetString($"technovoid-vision-gauge-{_random.Next(1, GaugeLines + 1)}", ("value", _random.Next(3, 40))), player, player, PopupType.MediumCaution);
         }
@@ -69,11 +72,22 @@ public sealed partial class AilmentVisionSystem
     {
         var channel = _prototypes.Index(Channel);
         var text = Loc.GetString(line);
-        var wrapped = Loc.GetString("technovoid-vision-radio-wrap",
-            ("color", channel.Color.ToHex()),
+        var verb = text[^1] switch
+        {
+            '?' => "chat-speech-verb-question",
+            '!' => "chat-speech-verb-exclamation",
+            _ => "chat-speech-verb-default",
+        };
+        var wrapped = Loc.GetString("chat-radio-message-wrap",
+            ("color", channel.Color),
+            ("languageColor", channel.Color),
+            ("fontType", "Default"),
+            ("fontSize", 12),
+            ("verb", Loc.GetString(verb)),
             ("channel", $"\\[{channel.LocalizedName}\\]"),
-            ("speaker", Loc.GetString(speaker)),
-            ("text", text));
+            ("name", FormattedMessage.EscapeText(speaker)),
+            ("message", FormattedMessage.EscapeText(text)),
+            ("language", ""));
         _ui.GetUIController<ChatUIController>().ProcessChatMessage(new ChatMessage(ChatChannel.Radio, text, wrapped, NetEntity.Invalid, null), false);
     }
 

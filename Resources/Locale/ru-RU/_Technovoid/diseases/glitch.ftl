@@ -1,0 +1,67 @@
+technovoid-glitch-greet-1 = Привет.
+technovoid-glitch-greet-2 = О, здравствуй.
+technovoid-glitch-greet-3 = Не видно тут моего мультитула?
+technovoid-glitch-greet-4 = Тебя там искали.
+technovoid-glitch-greet-5 = Ты как, нормально?
+technovoid-glitch-greet-6 = Опять ты. Ну привет.
+technovoid-glitch-greet-7 = Извини, спешу.
+technovoid-glitch-greet-8 = Потом поговорим.
+
+technovoid-glitch-gossip-1 = { $name }, ты меня слышишь?
+technovoid-glitch-gossip-2 = Что?
+technovoid-glitch-gossip-3 = { $name }, подойди на минутку.
+technovoid-glitch-gossip-4 = Чем это пахнет?
+technovoid-glitch-gossip-5 = Ты что-то говоришь? А, показалось. Извини.
+technovoid-glitch-gossip-6 = Тихо. Слышишь?
+technovoid-glitch-gossip-7 = Кто оставил дверь открытой?
+technovoid-glitch-gossip-8 = У тебя кровь носом.
+technovoid-glitch-gossip-9 = { $name }, ты бледнее стены.
+technovoid-glitch-gossip-10 = Сколько сейчас времени?
+technovoid-glitch-gossip-11 = Говорю же, оно вернётся.
+technovoid-glitch-gossip-12 = Не оборачивайся.
+technovoid-glitch-gossip-13 = Ладно, пойду.
+technovoid-glitch-gossip-14 = { $name }, у тебя на спине что-то.
+technovoid-glitch-gossip-15 = Есть хочу.
+technovoid-glitch-gossip-16 = Кто-нибудь видел мою отвёртку?
+technovoid-glitch-gossip-17 = Ты это сейчас серьёзно?
+technovoid-glitch-gossip-18 = Ага. Ага. Понятно.
+technovoid-glitch-gossip-19 = Мы тут вдвоём или мне кажется?
+technovoid-glitch-gossip-20 = Давай не сейчас.
+technovoid-glitch-gossip-21 = { $name }, не стой там.
+technovoid-glitch-gossip-22 = Кажется, свет моргнул.
+technovoid-glitch-gossip-23 = Нас же было больше?
+technovoid-glitch-gossip-24 = Хватит так смотреть.
+
+technovoid-glitch-emote-1 = смотрит прямо на тебя
+technovoid-glitch-emote-2 = кашляет в кулак
+technovoid-glitch-emote-3 = улыбается слишком широко
+technovoid-glitch-emote-4 = принюхивается
+technovoid-glitch-emote-5 = быстро отводит взгляд
+technovoid-glitch-emote-6 = чешет затылок
+technovoid-glitch-emote-7 = зевает
+technovoid-glitch-emote-8 = что-то шепчет под нос
+technovoid-glitch-emote-9 = медленно качает головой
+technovoid-glitch-emote-10 = смеётся
+
+technovoid-glitch-fray-1 = Отдай!
+technovoid-glitch-fray-2 = Не трогай меня!
+technovoid-glitch-fray-3 = Верни, что должен!
+technovoid-glitch-fray-4 = Помогите!
+technovoid-glitch-fray-5 = Я знаю, кто ты!
+technovoid-glitch-fray-6 = Ещё раз подойдёшь, пожалеешь!
+
+technovoid-glitch-place-1 = Ты тут давно?
+technovoid-glitch-place-2 = Тебя ждали.
+technovoid-glitch-place-3 = Не туда. Дальше ничего нет.
+technovoid-glitch-place-4 = Ты опять спишь стоя.
+technovoid-glitch-place-5 = Просыпайся.
+technovoid-glitch-place-6 = Мы это уже проходили. Вчера.
+technovoid-glitch-place-7 = Говори тише.
+technovoid-glitch-place-8 = А где остальные?
+technovoid-glitch-place-9 = Дверь закроется, не стой.
+technovoid-glitch-place-10 = Не смотри на них.
+
+cmd-technovoidglitch-desc = Показывает себе галлюцинацию, чтобы проверить её без болезни.
+cmd-technovoidglitch-help = technovoidglitch <вид>
+cmd-technovoidglitch-none = Такого вида нет. Есть: { $kinds }.
+cmd-technovoidglitch-fail = Сейчас не вышло: нужна палуба под ногами и место рядом.

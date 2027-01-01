@@ -42,6 +42,26 @@
     speed: 0.92
     from: Peak
     to: Decline
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.5
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.85
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.4
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-flu
+    from: Growth
+    every: 95
 
 - type: technovoidDisease
   id: TechnovoidDiseaseFoodPoisoning
@@ -81,6 +101,26 @@
     thirst: 8
     from: Peak
     every: 20
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.35
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Sway
+    power: 0.35
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Zoo
+    power: 0.5
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-food
+    from: Growth
+    every: 70
 
 - type: technovoidDisease
   id: TechnovoidDiseaseSepsis
@@ -126,6 +166,27 @@
     time: 3
     from: Decline
     every: 90
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.6
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.6
+    from: Peak
+  - !type:VisionSymptom
+    vision: Gossip
+    power: 0.5
+    from: Peak
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.5
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-sepsis
+    from: Growth
+    every: 90
 
 - type: technovoidDisease
   id: TechnovoidDiseaseCells
@@ -162,6 +223,15 @@
     time: 2
     from: Decline
     every: 150
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.35
+    from: Peak
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.35
+    from: Decline
 
 - type: technovoidDisease
   id: TechnovoidDiseaseRats
@@ -237,6 +307,27 @@
   - !type:MutateSymptom
     from: Growth
     every: 420
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 0.8
+    from: Growth
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.6
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.5
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-rats
+    from: Growth
+    every: 75
 
 - type: technovoidDisease
   id: TechnovoidDiseaseGravitosis
@@ -280,6 +371,24 @@
     from: Decline
     to: Decline
     every: 45
+  - !type:VisionSymptom
+    vision: Litter
+    power: 0.6
+    from: Growth
+  - !type:VisionSymptom
+    vision: Sway
+    power: 0.35
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.35
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-gravitosis
+    from: Growth
+    every: 90
 
 - type: technovoidDisease
   id: TechnovoidDiseaseForge
@@ -340,6 +449,33 @@
     thirst: 12
     from: Growth
     every: 20
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.6
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.9
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.8
+    from: Peak
+    to: Peak
+    relief: Leporazine
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.5
+    from: Peak
+    to: Peak
+    relief: Leporazine
+  - !type:LineSymptom
+    line: technovoid-line-forge
+    from: Growth
+    every: 80
 
 - type: technovoidDisease
   id: TechnovoidDiseasePolar
@@ -402,6 +538,25 @@
     from: Peak
     every: 30
     relief: Leporazine
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.4
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.8
+    from: Peak
+    to: Peak
+    relief: Leporazine
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.5
+    from: Growth
+  - !type:LineSymptom
+    line: technovoid-line-polar
+    from: Growth
+    every: 80
 
 - type: technovoidDisease
   id: TechnovoidDiseaseRocking
@@ -447,6 +602,25 @@
     from: Peak
     to: Peak
     every: 160
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.45
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.4
+    from: Growth
+    to: Growth
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.85
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-rocking
+    from: Growth
+    every: 75
 
 - type: technovoidDisease
   id: TechnovoidDiseaseLull
@@ -489,6 +663,26 @@
     power: 0.5
     from: Growth
     relief: Synaptizine
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.8
+    from: Growth
+    to: Peak
+    relief: Synaptizine
+  - !type:VisionSymptom
+    vision: Double
+    power: 0.4
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Gossip
+    power: 0.4
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-lull
+    from: Growth
+    every: 85
 
 - type: technovoidDisease
   id: TechnovoidDiseaseRustFever
@@ -528,6 +722,24 @@
     speed: 0.92
     from: Peak
     to: Peak
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.5
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.8
+    from: Growth
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.4
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-rustfever
+    from: Growth
+    every: 85
 
 - type: technovoidDisease
   id: TechnovoidDiseaseEther
@@ -555,6 +767,26 @@
     from: Growth
     to: Peak
     relief: Haloperidol
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.8
+    from: Growth
+  - !type:VisionSymptom
+    vision: Gossip
+    power: 0.7
+    from: Peak
+    to: Peak
+    relief: Haloperidol
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.35
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
+  - !type:LineSymptom
+    line: technovoid-line-ether
+    from: Growth
+    every: 95
 
 - type: technovoidDisease
   id: TechnovoidDiseaseGuest
@@ -584,6 +816,23 @@
     from: Peak
     to: Peak
     relief: Haloperidol
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.8
+    from: Growth
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.6
+    from: Growth
+  - !type:VisionSymptom
+    vision: Double
+    power: 0.5
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-guest
+    from: Growth
+    every: 95
 
 - type: technovoidDisease
   id: TechnovoidDiseaseBloom
@@ -625,6 +874,19 @@
     emote: Sigh
     from: Growth
     every: 80
+  - !type:VisionSymptom
+    vision: Zoo
+    power: 0.6
+    from: Growth
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.6
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-bloom
+    from: Growth
+    every: 90
 
 - type: technovoidDisease
   id: TechnovoidDiseaseGauges
@@ -650,6 +912,24 @@
     power: 1
     from: Growth
     to: Peak
+  - !type:VisionSymptom
+    vision: Litter
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.35
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
+  - !type:LineSymptom
+    line: technovoid-line-gauges
+    from: Growth
+    every: 95
 
 - type: technovoidDisease
   id: TechnovoidDiseaseSwarm
@@ -684,6 +964,20 @@
     time: 4
     from: Peak
     every: 60
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 1
+    from: Growth
+  - !type:VisionSymptom
+    vision: Litter
+    power: 0.4
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.4
+    from: Peak
+    to: Peak
 
 - type: technovoidDisease
   id: TechnovoidDiseaseJam
@@ -715,6 +1009,20 @@
     power: 0.3
     from: Peak
     to: Peak
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.45
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
+  - !type:LineSymptom
+    line: technovoid-line-jam
+    from: Growth
+    every: 95
 
 - type: technovoidDisease
   id: TechnovoidDiseaseInkBlight
@@ -760,6 +1068,27 @@
     speed: 0.88
     from: Peak
     to: Decline
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.5
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Guest
+    power: 0.5
+    from: Peak
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.6
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-inkblight
+    from: Growth
+    every: 85
 
 - type: technovoidDisease
   id: TechnovoidDiseaseEcho
@@ -779,6 +1108,23 @@
   - !type:SpeechSymptom
     speech: Echo
     from: Onset
+  - !type:VisionSymptom
+    vision: Double
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Gossip
+    power: 0.6
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.5
+    from: Growth
+  - !type:LineSymptom
+    line: technovoid-line-echo
+    from: Growth
+    every: 90
 
 - type: technovoidDisease
   id: TechnovoidDiseaseGlassSkin
@@ -810,6 +1156,23 @@
     vision: Cold
     power: 0.3
     from: Growth
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.4
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.45
+    from: Growth
+  - !type:VisionSymptom
+    vision: Double
+    power: 0.4
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-glassskin
+    from: Growth
+    every: 85
 
 - type: technovoidDisease
   id: TechnovoidDiseaseLively
@@ -841,6 +1204,15 @@
     speed: 1.05
     from: Onset
     to: Peak
+  - !type:VisionSymptom
+    vision: Zoo
+    power: 0.35
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-lively
+    from: Growth
+    every: 110
 
 - type: technovoidDisease
   id: TechnovoidDiseaseBlush
@@ -877,6 +1249,19 @@
     pull: 0.06
     from: Growth
     to: Peak
+  - !type:VisionSymptom
+    vision: Gossip
+    power: 0.4
+    from: Growth
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.3
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-blush
+    from: Growth
+    every: 100
 
 - type: technovoidDisease
   id: TechnovoidDiseaseTender
@@ -905,6 +1290,16 @@
     from: Peak
     to: Peak
     every: 90
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.35
+    from: Growth
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.25
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
 
 - type: technovoidDisease
   id: TechnovoidDiseaseLanguor
@@ -945,6 +1340,20 @@
     from: Peak
     to: Peak
     every: 120
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.5
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.35
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-languor
+    from: Growth
+    every: 100
 
 - type: technovoidDisease
   id: TechnovoidDiseaseSighs
@@ -972,6 +1381,18 @@
     floor: 20
     from: Peak
     every: 8
+  - !type:VisionSymptom
+    vision: Gossip
+    power: 0.45
+    from: Growth
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.25
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-sighs
+    from: Growth
+    every: 100
 
 - type: technovoidDisease
   id: TechnovoidDiseaseTether
@@ -994,6 +1415,18 @@
     vision: Blush
     power: 0.25
     from: Growth
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.8
+    from: Growth
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.4
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-tether
+    from: Growth
+    every: 110
 
 - type: technovoidDisease
   id: TechnovoidDiseaseDreams
@@ -1029,6 +1462,18 @@
     from: Peak
     to: Peak
     every: 10
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.9
+    from: Growth
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.5
+    from: Growth
+  - !type:LineSymptom
+    line: technovoid-line-dreams
+    from: Growth
+    every: 95
 
 - type: technovoidDisease
   id: TechnovoidDiseaseBurning
@@ -1066,6 +1511,17 @@
     time: 4
     from: Growth
     every: 70
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.35
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Gossip
+    power: 0.35
+    from: Peak
+    to: Peak
 
 - type: technovoidDisease
   id: TechnovoidDiseaseLace
@@ -1097,6 +1553,16 @@
     from: Peak
     to: Peak
     every: 120
+  - !type:VisionSymptom
+    vision: Gossip
+    power: 0.5
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 0.3
+    from: Peak
+    to: Peak
 
 - type: technovoidDisease
   id: TechnovoidDiseaseHush
@@ -1126,6 +1592,11 @@
         Slash: 1.15
         Piercing: 1.15
     from: Peak
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.3
+    from: Decline
+    relief: Inaprovaline
 
 - type: technovoidDisease
   id: TechnovoidDiseaseTingle
@@ -1158,6 +1629,15 @@
     from: Growth
     to: Peak
     every: 80
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 0.6
+    from: Growth
+  - !type:VisionSymptom
+    vision: Litter
+    power: 0.3
+    from: Peak
+    to: Peak
 
 - type: technovoidDisease
   id: TechnovoidDiseaseKissFever
@@ -1199,6 +1679,25 @@
     emote: Cough
     from: Growth
     every: 70
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.55
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.45
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.35
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-kissfever
+    from: Growth
+    every: 90
 
 - type: technovoidDisease
   id: TechnovoidDiseaseGunemia
@@ -1230,6 +1729,29 @@
     cap: 25
     from: Peak
     every: 60
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.45
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Litter
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Fray
+    power: 0.7
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.5
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-gunemia
+    from: Growth
+    every: 85
 
 - type: technovoidDisease
   id: TechnovoidDiseasePurr
@@ -1258,6 +1780,19 @@
     emote: CatHisses
     from: Growth
     every: 110
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 0.9
+    from: Growth
+  - !type:VisionSymptom
+    vision: Zoo
+    power: 0.4
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-purr
+    from: Growth
+    every: 85
 
 - type: technovoidDisease
   id: TechnovoidDiseaseHonker
@@ -1289,6 +1824,19 @@
     from: Peak
     to: Peak
     every: 160
+  - !type:VisionSymptom
+    vision: Zoo
+    power: 1
+    from: Growth
+  - !type:VisionSymptom
+    vision: Double
+    power: 0.5
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-honker
+    from: Growth
+    every: 85
 
 - type: technovoidDisease
   id: TechnovoidDiseaseNightBlind
@@ -1324,6 +1872,23 @@
     - type: PermanentBlindness
     from: Peak
     to: Peak
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.35
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.8
+    from: Peak
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.4
+    from: Decline
+  - !type:LineSymptom
+    line: technovoid-line-nightblind
+    from: Growth
+    every: 90
 
 - type: technovoidDisease
   id: TechnovoidDiseaseNumb
@@ -1347,6 +1912,23 @@
   - !type:DropSymptom
     from: Growth
     every: 70
+  - !type:VisionSymptom
+    vision: Litter
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.35
+    from: Growth
+  - !type:VisionSymptom
+    vision: Sway
+    power: 0.25
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-numb
+    from: Growth
+    every: 85
 
 - type: technovoidDisease
   id: TechnovoidDiseaseCottonEars
@@ -1374,6 +1956,23 @@
     emote: Sneeze
     every: 60
     spread: 2.5
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.45
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Gossip
+    power: 0.5
+    from: Growth
+  - !type:LineSymptom
+    line: technovoid-line-cottonears
+    from: Growth
+    every: 90
 
 - type: technovoidDisease
   id: TechnovoidDiseaseLoner
@@ -1403,6 +2002,19 @@
     from: Peak
     to: Peak
     every: 90
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.9
+    from: Growth
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Gossip
+    power: 0.8
+    from: Peak
+    to: Peak
 
 - type: technovoidDisease
   id: TechnovoidDiseaseGiggles
@@ -1431,6 +2043,19 @@
     from: Peak
     to: Peak
     every: 110
+  - !type:VisionSymptom
+    vision: Zoo
+    power: 0.8
+    from: Growth
+  - !type:VisionSymptom
+    vision: Double
+    power: 0.6
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-giggles
+    from: Growth
+    every: 80
 
 - type: technovoidDisease
   id: TechnovoidDiseaseGreyness
@@ -1470,6 +2095,24 @@
     speed: 0.95
     from: Peak
     to: Peak
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.35
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Litter
+    power: 0.35
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-greyness
+    from: Growth
+    every: 95
 
 - type: technovoidDisease
   id: TechnovoidDiseaseBlinkSneeze
@@ -1500,6 +2143,24 @@
     from: Peak
     to: Peak
     every: 40
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.8
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Double
+    power: 0.4
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-blinksneeze
+    from: Growth
+    every: 85
 
 - type: technovoidDisease
   id: TechnovoidDiseaseNecrosis
@@ -1536,6 +2197,23 @@
   - !type:DropSymptom
     from: Peak
     every: 80
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.45
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 0.5
+    from: Peak
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.4
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-necrosis
+    from: Growth
+    every: 85
 
 - type: technovoidDisease
   id: TechnovoidDiseasePneumonia
@@ -1575,6 +2253,24 @@
     speed: 0.85
     from: Peak
     to: Decline
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.55
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.5
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.4
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-pneumonia
+    from: Growth
+    every: 80
 
 - type: technovoidDisease
   id: TechnovoidDiseaseAnemia
@@ -1610,6 +2306,19 @@
     from: Peak
     to: Peak
     every: 180
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.5
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.35
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-anemia
+    from: Growth
+    every: 85
 
 - type: technovoidDisease
   id: TechnovoidDiseaseUlcers
@@ -1643,6 +2352,15 @@
     line: technovoid-line-itch
     every: 80
     relief: Diphenhydramine
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.3
+    from: Peak
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 0.45
+    from: Peak
 
 - type: technovoidDisease
   id: TechnovoidDiseaseChameleon
@@ -1689,6 +2407,43 @@
     from: Peak
     to: Peak
     every: 170
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.6
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Zoo
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Litter
+    power: 0.6
+    from: Growth
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.6
+    from: Peak
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 0.6
+    from: Growth
+  - !type:LineSymptom
+    line: technovoid-line-chameleon
+    from: Growth
+    every: 90
 
 - type: technovoidDisease
   id: TechnovoidDiseaseFidget
@@ -1727,6 +2482,29 @@
     from: Peak
     to: Peak
     every: 170
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.45
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.9
+    from: Growth
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.3
+    from: Peak
+    to: Peak
+  - !type:LineSymptom
+    line: technovoid-line-fidget
+    from: Growth
+    every: 70
 
 - type: technovoidDisease
   id: TechnovoidDiseaseMigraine
@@ -1769,6 +2547,34 @@
     speed: 0.93
     from: Peak
     to: Peak
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.35
+    from: Onset
+    to: Onset
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.9
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Ache
+    power: 1.2
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.6
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
+  - !type:LineSymptom
+    line: technovoid-line-head
+    count: 6
+    from: Onset
+    every: 55
 
 - type: technovoidDisease
   id: TechnovoidDiseaseCollapse
@@ -1802,6 +2608,27 @@
     time: 3
     from: Peak
     every: 80
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.75
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Fray
+    power: 0.4
+    from: Peak
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.8
+    from: Peak
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.5
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-collapse
+    from: Growth
+    every: 75
 
 - type: technovoidDisease
   id: TechnovoidDiseaseRot
@@ -1843,6 +2670,27 @@
     speed: 0.88
     from: Peak
     to: Decline
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.5
+    from: Growth
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 0.8
+    from: Growth
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.5
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-rot
+    from: Growth
+    every: 80
 
 - type: technovoidDisease
   id: TechnovoidDiseaseRatDoom
@@ -1905,6 +2753,35 @@
     from: Onset
   - !type:MutateSymptom
     every: 300
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.9
+    from: Onset
+    relief: Inaprovaline
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 1
+    from: Onset
+  - !type:VisionSymptom
+    vision: Fray
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.8
+    from: Onset
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.7
+    from: Peak
+  - !type:LineSymptom
+    line: technovoid-line-ratdoom
+    from: Onset
+    every: 60
 
 - type: technovoidDisease
   id: TechnovoidDiseaseGrasp
@@ -1945,6 +2822,21 @@
     from: Growth
     to: Peak
     every: 260
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.6
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.3
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
 
 - type: technovoidDisease
   id: TechnovoidDiseaseCocoon
@@ -1989,6 +2881,20 @@
     from: Growth
     to: Peak
     every: 300
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 0.7
+    from: Growth
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.5
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.3
+    from: Peak
+    to: Peak
 
 - type: technovoidDisease
   id: TechnovoidDiseaseHungerShade
@@ -2035,6 +2941,19 @@
     from: Growth
     to: Peak
     every: 280
+  - !type:VisionSymptom
+    vision: Double
+    power: 0.9
+    from: Growth
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.6
+    from: Growth
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.35
+    from: Peak
+    relief: Inaprovaline
 
 - type: technovoidDisease
   id: TechnovoidDiseasePuppeteer
@@ -2078,6 +2997,25 @@
     from: Growth
     to: Peak
     every: 270
+  - !type:VisionSymptom
+    vision: Double
+    power: 0.8
+    from: Growth
+  - !type:VisionSymptom
+    vision: Passerby
+    power: 0.4
+    from: Growth
+  - !type:VisionSymptom
+    vision: Twin
+    power: 0.3
+    from: Peak
+    to: Peak
+  - !type:VisionSymptom
+    vision: Ache
+    power: 0.35
+    from: Peak
+    to: Peak
+    relief: Inaprovaline
 
 - type: technovoidDisease
   id: TechnovoidDiseaseOoze
@@ -2122,3 +3060,16 @@
     from: Growth
     to: Peak
     every: 250
+  - !type:VisionSymptom
+    vision: Vermin
+    power: 0.4
+    from: Growth
+  - !type:VisionSymptom
+    vision: Noises
+    power: 0.5
+    from: Growth
+  - !type:VisionSymptom
+    vision: Elsewhere
+    power: 0.4
+    from: Peak
+    to: Peak
