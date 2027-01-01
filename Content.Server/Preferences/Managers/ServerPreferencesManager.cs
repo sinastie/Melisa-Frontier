@@ -115,7 +115,7 @@ namespace Content.Server.Preferences.Managers
                         .WithPersistentData(oldHumanoid.Flags, oldHumanoid.Components, oldHumanoid.Items); // Mono
                 else
                     profile = humanoid
-                        .WithBankBalance(0) // LuaM: HumanoidCharacterProfile.DefaultBalance > 0
+                        .WithBankBalance(TakeStarterBalance(userId)) // Technovoid: HumanoidCharacterProfile.DefaultBalance > TakeStarterBalance(userId)
                         .WithPersistentData([], [], []); // Mono
 
                 profile = KeepTattoo(session, curPrefs, slot, (HumanoidCharacterProfile) profile); // LuaM
@@ -128,6 +128,11 @@ namespace Content.Server.Preferences.Managers
             };
 
             prefsData.Prefs = new PlayerPreferences(profiles, slot, curPrefs.AdminOOCColor);
+
+            // Technovoid-start
+            if (!authoritative && !curPrefs.Characters.ContainsKey(slot) && profile is HumanoidCharacterProfile { BankBalance: > 0 })
+                SendPreferences(session, new PlayerPreferences(profiles, curPrefs.SelectedCharacterIndex, curPrefs.AdminOOCColor));
+            // Technovoid-end
 
             if (ShouldStorePrefs(session.Channel.AuthType))
             {

@@ -41,7 +41,7 @@ namespace Content.IntegrationTests.Tests.Lobby
         [Test]
         public async Task CreateDeleteCreateTest()
         {
-            await using var pair = await PoolManager.GetServerClient(new PoolSettings { InLobby = true });
+            await using var pair = await PoolManager.GetServerClient(new PoolSettings { InLobby = true, Fresh = true }); // Technovoid: Fresh
             var server = pair.Server;
             var client = pair.Client;
 
@@ -92,8 +92,18 @@ namespace Content.IntegrationTests.Tests.Lobby
                 var serverCharacters = serverPrefManager.GetPreferences(clientNetId).Characters;
 
                 Assert.That(serverCharacters, Has.Count.EqualTo(2));
-                Assert.That(serverCharacters[1].MemberwiseEquals(profile));
+                Assert.That(serverCharacters[1].MemberwiseEquals(profile.WithBankBalance(HumanoidCharacterProfile.DefaultBalance))); // Technovoid
             });
+
+            // Technovoid-start
+            await pair.RunTicksSync(10);
+            await client.WaitAssertion(() =>
+            {
+                var created = (HumanoidCharacterProfile) clientPrefManager.Preferences!.Characters[1];
+                Assert.That(created.BankBalance, Is.EqualTo(HumanoidCharacterProfile.DefaultBalance));
+                Assert.That(clientPrefManager.Preferences.SelectedCharacterIndex, Is.EqualTo(0));
+            });
+            // Technovoid-end
 
             await client.WaitAssertion(() =>
             {

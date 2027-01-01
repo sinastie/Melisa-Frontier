@@ -178,6 +178,14 @@ public sealed partial class LobbyUIController : UIController, IOnStateEntered<Lo
         if (_stateManager.CurrentState is not LobbyState)
             return;
 
+        // Technovoid-start
+        if (_characterSetup != null && _profileEditor is { IsDirty: true })
+        {
+            _characterSetup.ReloadCharacterPickers();
+            return;
+        }
+        // Technovoid-end
+
         ReloadCharacterSetup();
     }
 
