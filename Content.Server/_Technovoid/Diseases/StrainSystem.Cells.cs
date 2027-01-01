@@ -36,9 +36,10 @@ public sealed partial class StrainSystem
         return true;
     }
 
-    private bool TryGetCell(EntityUid uid, out Entity<TechnovoidStrainGridComponent> ship, out Vector2i spot, out StrainCell cell)
+    private bool TryGetCell(EntityUid uid, out Entity<TechnovoidStrainGridComponent> ship, out StrainColony colony, out Vector2i spot, out StrainCell cell)
     {
         ship = default;
+        colony = default!;
         spot = default;
         cell = default!;
         var xform = Transform(uid);
@@ -51,24 +52,34 @@ public sealed partial class StrainSystem
 
         ship = (grid, comp);
         spot = _map.TileIndicesFor(grid, map, xform.Coordinates);
-        return comp.Cells.TryGetValue(spot, out cell!) && cell.Uid == uid;
+        foreach (var other in comp.Colonies)
+        {
+            if (!other.Cells.TryGetValue(spot, out var found) || found.Uid != uid)
+                continue;
+
+            colony = other;
+            cell = found;
+            return true;
+        }
+
+        return false;
     }
 
-    private void RemoveCell(Entity<TechnovoidStrainGridComponent> ent, Vector2i spot, bool scar)
+    private void RemoveCell(Entity<TechnovoidStrainGridComponent> ent, StrainColony colony, Vector2i spot, bool scar)
     {
-        if (!ent.Comp.Cells.Remove(spot, out var cell))
+        if (!colony.Cells.Remove(spot, out var cell))
             return;
 
         if (scar)
-            ent.Comp.Scars[spot] = _timing.CurTime + ScarTime;
+            colony.Scars[spot] = _timing.CurTime + ScarTime;
 
         foreach (var side in Sides)
         {
-            if (ent.Comp.Cells.TryGetValue(spot + side, out var child) && child.Parent == spot)
+            if (colony.Cells.TryGetValue(spot + side, out var child) && child.Parent == spot)
                 child.Parent = null;
         }
 
-        if (ent.Comp.Strain.Snares && TryComp<MapGridComponent>(ent, out var grid))
+        if (colony.Strain.Snares && TryComp<MapGridComponent>(ent, out var grid))
             Unsnare((ent.Owner, grid), spot);
 
         QueueDel(cell.Uid);
@@ -105,38 +116,38 @@ public sealed partial class StrainSystem
 
     private void Ignite(EntityUid uid)
     {
-        if (!TryGetCell(uid, out var ship, out _, out var cell) || cell.Fire > 0f)
+        if (!TryGetCell(uid, out var ship, out var colony, out _, out var cell) || cell.Fire > 0f)
             return;
 
         cell.Fire = 0.1f;
-        Sync(ship);
+        Sync(ship, colony);
     }
 
     private void OnScraped(Entity<TechnovoidBlightComponent> ent, ref BlightScrapeDoAfterEvent args)
     {
-        if (args.Cancelled || args.Handled || !TryGetCell(ent, out var ship, out var spot, out _))
+        if (args.Cancelled || args.Handled || !TryGetCell(ent, out var ship, out var colony, out var spot, out _))
             return;
 
         args.Handled = true;
-        RemoveCell(ship, spot, true);
-        Sync(ship);
-        _popup.PopupEntity(Loc.GetString($"technovoid-strain-{ship.Comp.Strain.Key}-scraped"), args.User, args.User);
+        RemoveCell(ship, colony, spot, true);
+        Sync(ship, colony);
+        _popup.PopupEntity(Loc.GetString($"technovoid-strain-{colony.Strain.Key}-scraped"), args.User, args.User);
     }
 
     private void OnReagent(Entity<TechnovoidBlightComponent> ent, ref ReactionEntityEvent args)
     {
         if (args.Method != ReactionMethod.Touch
-            || !TryGetCell(ent, out var ship, out var spot, out var cell)
-            || !ship.Comp.Strain.Killers.TryGetValue(args.Reagent.ID, out var power))
+            || !TryGetCell(ent, out var ship, out var colony, out var spot, out var cell)
+            || !colony.Strain.Killers.TryGetValue(args.Reagent.ID, out var power))
         {
             return;
         }
 
         cell.Growth -= power * args.ReagentQuantity.Quantity.Float();
         if (cell.Growth <= 0f)
-            RemoveCell(ship, spot, true);
+            RemoveCell(ship, colony, spot, true);
         else
-            Sync(ship);
+            Sync(ship, colony);
     }
 
     private void OnTileFire(Entity<TechnovoidBlightComponent> ent, ref TileFireEvent args)
@@ -153,8 +164,8 @@ public sealed partial class StrainSystem
 
     private void OnCellGone(Entity<TechnovoidBlightComponent> ent, ref ComponentShutdown args)
     {
-        if (TryGetCell(ent, out var ship, out var spot, out _))
-            ship.Comp.Cells.Remove(spot);
+        if (TryGetCell(ent, out _, out var colony, out var spot, out _))
+            colony.Cells.Remove(spot);
     }
 
     private void OnTileChanged(ref TileChangedEvent args)
@@ -164,8 +175,11 @@ public sealed partial class StrainSystem
 
         foreach (var change in args.Changes)
         {
-            if (change.NewTile.TypeId != change.OldTile.TypeId && comp.Cells.ContainsKey(change.GridIndices))
-                RemoveCell((args.Entity.Owner, comp), change.GridIndices, true);
+            if (change.NewTile.TypeId == change.OldTile.TypeId)
+                continue;
+
+            foreach (var colony in comp.Colonies)
+                RemoveCell((args.Entity.Owner, comp), colony, change.GridIndices, true);
         }
     }
 }

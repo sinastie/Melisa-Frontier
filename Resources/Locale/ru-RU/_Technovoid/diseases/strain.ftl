@@ -1,6 +1,6 @@
 technovoid-strain-over = На борту снова чисто. Запах пропал.
 technovoid-strain-no-grid = Здесь нет палубы.
-technovoid-strain-no-taken = Здесь уже растёт один штамм.
+technovoid-strain-no-taken = Этот штамм здесь уже растёт.
 technovoid-strain-no-station = Станции, базы и командные корабли не заражаются, сажай на шаттл.
 technovoid-strain-no-off = Заражения шаттлов выключены в настройках.
 technovoid-strain-no-ship = Это не купленный шаттл, или его недавно вычистили.
@@ -18,9 +18,9 @@ cmd-strain-no-grid = Встань на палубу шаттла.
 cmd-strain-seeded = Штамм посажен.
 cmd-strain-frozen = Рост остановлен.
 cmd-strain-thawed = Рост идёт дальше.
-cmd-strain-cleared = Штамм убран целиком.
+cmd-strain-cleared = Все штаммы убраны.
 cmd-strain-clean = Здесь чисто.
-cmd-strain-stopped = Штамм сохнет и пропадёт сам.
+cmd-strain-stopped = Все штаммы сохнут и пропадут сами.
 
 technovoid-strain-rust-name = Ржа
 technovoid-strain-rust-how = Полы трескаются до решётки, стены теряют половину прочности. Насквозь сама не проедает.

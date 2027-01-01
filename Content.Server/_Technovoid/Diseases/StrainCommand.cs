@@ -31,8 +31,8 @@ public sealed partial class StrainCommand : LocalizedEntityCommands
             if (found.Count == 0)
                 shell.WriteLine(Loc.GetString("cmd-strain-none"));
 
-            foreach (var (uid, comp) in found)
-                shell.WriteLine(Loc.GetString("cmd-strain-line", ("grid", EntityManager.ToPrettyString(uid).ToString()), ("strain", comp.Strain.LocalizedName), ("cells", comp.Cells.Count), ("cap", comp.Cap), ("by", comp.By)));
+            foreach (var (uid, colony) in found)
+                shell.WriteLine(Loc.GetString("cmd-strain-line", ("grid", EntityManager.ToPrettyString(uid).ToString()), ("strain", colony.Strain.LocalizedName), ("cells", colony.Cells.Count), ("cap", colony.Cap), ("by", colony.By)));
 
             return;
         }

@@ -63,6 +63,7 @@ public sealed partial class StrainSystem : EntitySystem
     private const float SpreadPerMinute = 0.075f;
     private const float SpreadFrom = 0.55f;
     private const float WallPreference = 0.45f;
+    private const float CrowdPreference = 0.15f;
     private const float WitherMinutes = 9f;
     private const int MinTiles = 25;
     private static readonly TimeSpan Step = TimeSpan.FromSeconds(4);
@@ -99,22 +100,25 @@ public sealed partial class StrainSystem : EntitySystem
 
         foreach (var ent in _grids)
         {
-            if (!TerminatingOrDeleted(ent) && TryComp<MapGridComponent>(ent, out var grid))
-                Tick(ent, grid, now);
+            if (TerminatingOrDeleted(ent) || !TryComp<MapGridComponent>(ent, out var grid))
+                continue;
+
+            foreach (var colony in ent.Comp.Colonies.ToArray())
+                Tick(ent, colony, grid, now);
         }
 
         SeedRandom(now);
     }
 
-    public LocId? WhyNot(EntityUid ship, bool force)
+    public LocId? WhyNot(EntityUid ship, ProtoId<TechnovoidStrainPrototype> id, bool force)
     {
         if (!TryComp<MapGridComponent>(ship, out var grid))
             return "technovoid-strain-no-grid";
 
-        if (HasComp<TechnovoidStrainGridComponent>(ship))
+        if (TryComp<TechnovoidStrainGridComponent>(ship, out var comp) && comp.Colonies.Any(colony => colony.Strain.ID == id.Id))
             return "technovoid-strain-no-taken";
 
-        if (HasComp<BecomesStationComponent>(ship) || HasComp<SectorLandmarkComponent>(ship) || HasComp<ProtectedGridComponent>(ship) || HasComp<MapComponent>(ship))
+        if (IsBase(ship) || HasComp<MapComponent>(ship))
             return "technovoid-strain-no-station";
 
         if (force)
@@ -126,7 +130,7 @@ public sealed partial class StrainSystem : EntitySystem
         if (!HasComp<ShuttleDeedComponent>(ship) || TryComp<TechnovoidWornGridComponent>(ship, out var worn) && _timing.CurTime < worn.CleanUntil)
             return "technovoid-strain-no-ship";
 
-        if (Count() >= _cfg.GetCVar(DiseaseCVars.StrainsAtOnce))
+        if (comp == null && Count() >= _cfg.GetCVar(DiseaseCVars.StrainsAtOnce))
             return "technovoid-strain-no-many";
 
         if (CountTiles(ship, grid) < MinTiles)
@@ -146,7 +150,7 @@ public sealed partial class StrainSystem : EntitySystem
 
     public LocId? TrySeed(EntityUid ship, ProtoId<TechnovoidStrainPrototype> id, Vector2i? spot, bool force, string by, DiseaseStage stage = DiseaseStage.Hidden)
     {
-        if (WhyNot(ship, force) is { } reason)
+        if (WhyNot(ship, id, force) is { } reason)
             return reason;
 
         if (!_prototypes.TryIndex(id, out var strain) || !TryComp<MapGridComponent>(ship, out var grid))
@@ -156,18 +160,21 @@ public sealed partial class StrainSystem : EntitySystem
             return "technovoid-strain-no-spot";
 
         var comp = EnsureComp<TechnovoidStrainGridComponent>(ship);
-        comp.Strain = strain;
-        comp.Started = _timing.CurTime;
-        comp.NextSmell = _timing.CurTime + TimeSpan.FromSeconds(40);
-        comp.Forced = force;
-        comp.By = by;
-        comp.Cap = Math.Max(3, Math.Min(strain.Cap, (int) (CountTiles(ship, grid) * Math.Clamp(_cfg.GetCVar(DiseaseCVars.StrainsShare), 0.02f, 1f))));
-        AddCell((ship, comp), grid, start, null, false);
+        var colony = new StrainColony(strain)
+        {
+            Started = _timing.CurTime,
+            NextSmell = _timing.CurTime + TimeSpan.FromSeconds(40),
+            Forced = force,
+            By = by,
+            Cap = Math.Max(3, Math.Min(strain.Cap, (int) (CountTiles(ship, grid) * Math.Clamp(_cfg.GetCVar(DiseaseCVars.StrainsShare), 0.02f, 1f)))),
+        };
+        comp.Colonies.Add(colony);
+        AddCell((ship, comp), colony, grid, start, null, false);
         if (strain.Source is { } source)
-            comp.Source = Spawn(source, _map.GridTileToLocal(ship, grid, start));
+            colony.Source = Spawn(source, _map.GridTileToLocal(ship, grid, start));
 
         if (stage > DiseaseStage.Hidden)
-            Rush((ship, comp), grid, stage);
+            Rush((ship, comp), colony, grid, stage);
 
         _log.Add(LogType.Action, LogImpact.High, $"{strain.ID} strain was brought to {ToPrettyString(ship):grid} by {by}");
         return null;
@@ -178,10 +185,14 @@ public sealed partial class StrainSystem : EntitySystem
         if (!TryComp<TechnovoidStrainGridComponent>(ship, out var comp))
             return false;
 
-        foreach (var spot in comp.Cells.Keys.ToArray())
-            RemoveCell((ship, comp), spot, false);
+        foreach (var colony in comp.Colonies.ToArray())
+        {
+            foreach (var spot in colony.Cells.Keys.ToArray())
+                RemoveCell((ship, comp), colony, spot, false);
 
-        Finish((ship, comp));
+            Finish((ship, comp), colony);
+        }
+
         return true;
     }
 
@@ -190,8 +201,11 @@ public sealed partial class StrainSystem : EntitySystem
         if (!TryComp<TechnovoidStrainGridComponent>(ship, out var comp))
             return false;
 
-        comp.Frozen = !comp.Frozen;
-        return comp.Frozen;
+        var frozen = !comp.Colonies.All(colony => colony.Frozen);
+        foreach (var colony in comp.Colonies)
+            colony.Frozen = frozen;
+
+        return frozen;
     }
 
     public bool Wither(EntityUid ship)
@@ -199,21 +213,26 @@ public sealed partial class StrainSystem : EntitySystem
         if (!TryComp<TechnovoidStrainGridComponent>(ship, out var comp))
             return false;
 
-        comp.Withering = true;
+        foreach (var colony in comp.Colonies)
+            colony.Withering = true;
+
         return true;
     }
 
-    public IEnumerable<(EntityUid Ship, TechnovoidStrainGridComponent Comp)> All()
+    public IEnumerable<(EntityUid Ship, StrainColony Colony)> All()
     {
         var query = EntityQueryEnumerator<TechnovoidStrainGridComponent>();
         while (query.MoveNext(out var uid, out var comp))
-            yield return (uid, comp);
+        {
+            foreach (var colony in comp.Colonies)
+                yield return (uid, colony);
+        }
     }
 
     public bool Wear(TileRef tile)
     {
         var grid = tile.GridUid;
-        if (HasComp<BecomesStationComponent>(grid) || HasComp<SectorLandmarkComponent>(grid) || HasComp<ProtectedGridComponent>(grid) || !TryComp<MapGridComponent>(grid, out var map))
+        if (IsBase(grid) || !TryComp<MapGridComponent>(grid, out var map))
             return false;
 
         var id = _tileDefs[tile.Tile.TypeId].ID;
@@ -227,13 +246,20 @@ public sealed partial class StrainSystem : EntitySystem
         return true;
     }
 
+    private bool IsBase(EntityUid grid)
+    {
+        return HasComp<SectorLandmarkComponent>(grid)
+               || HasComp<ProtectedGridComponent>(grid)
+               || HasComp<BecomesStationComponent>(grid) && !HasComp<ShuttleDeedComponent>(grid);
+    }
+
     private int Count()
     {
         var count = 0;
         var query = EntityQueryEnumerator<TechnovoidStrainGridComponent>();
         while (query.MoveNext(out _, out var comp))
         {
-            if (!comp.Withering)
+            if (comp.Colonies.Any(colony => !colony.Withering))
                 count++;
         }
 
@@ -286,10 +312,6 @@ public sealed partial class StrainSystem : EntitySystem
             return;
 
         _nextSeed = now + TimeSpan.FromMinutes(_random.NextFloat(every * 0.7f, every * 1.3f));
-        var ships = _crewed.Where(ship => WhyNot(ship, false) == null && !IsMoored(ship) && !HasComp<FTLComponent>(ship)).ToList();
-        if (ships.Count == 0)
-            return;
-
         var strains = _prototypes.EnumeratePrototypes<TechnovoidStrainPrototype>().Where(strain => strain.Weight > 0f).ToList();
         var roll = _random.NextFloat(0f, strains.Sum(strain => strain.Weight));
         foreach (var strain in strains)
@@ -298,7 +320,10 @@ public sealed partial class StrainSystem : EntitySystem
             if (roll > 0f)
                 continue;
 
-            TrySeed(_random.Pick(ships), strain.ID, null, false, "nature");
+            var ships = _crewed.Where(ship => !HasComp<TechnovoidStrainGridComponent>(ship) && WhyNot(ship, strain.ID, false) == null && !IsMoored(ship) && !HasComp<FTLComponent>(ship)).ToList();
+            if (ships.Count > 0)
+                TrySeed(_random.Pick(ships), strain.ID, null, false, "nature");
+
             return;
         }
     }
@@ -363,12 +388,16 @@ public sealed partial class StrainSystem : EntitySystem
         return false;
     }
 
-    private void Finish(Entity<TechnovoidStrainGridComponent> ent)
+    private void Finish(Entity<TechnovoidStrainGridComponent> ent, StrainColony colony)
     {
-        if (ent.Comp.Source is { } source && !TerminatingOrDeleted(source))
+        if (colony.Source is { } source && !TerminatingOrDeleted(source))
             QueueDel(source);
 
         EnsureComp<TechnovoidWornGridComponent>(ent).CleanUntil = _timing.CurTime + CleanRest;
+        ent.Comp.Colonies.Remove(colony);
+        if (ent.Comp.Colonies.Count > 0)
+            return;
+
         TellCrew(ent, "technovoid-strain-over");
         RemComp<TechnovoidStrainGridComponent>(ent);
     }

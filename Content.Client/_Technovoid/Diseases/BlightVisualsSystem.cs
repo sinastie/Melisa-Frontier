@@ -27,7 +27,7 @@ public sealed partial class BlightVisualsSystem : EntitySystem
         SampleParameters = new TextureSampleParameters { Filter = false },
     };
 
-    private readonly Dictionary<(EntityUid Grid, Vector2i Spot), EntityUid> _cells = new();
+    private readonly Dictionary<(EntityUid Grid, Vector2i Spot, ProtoId<TechnovoidStrainPrototype> Strain), EntityUid> _cells = new();
     private readonly Dictionary<EntityUid, BlightLook> _looks = new();
     private readonly HashSet<EntityUid> _dirty = new();
     private readonly List<EntityUid> _done = new();
@@ -106,7 +106,7 @@ public sealed partial class BlightVisualsSystem : EntitySystem
             return;
 
         _cells.Remove(key);
-        Touch(key.Grid, key.Spot);
+        Touch(key);
     }
 
     private void Place(Entity<TechnovoidBlightComponent> ent)
@@ -121,26 +121,24 @@ public sealed partial class BlightVisualsSystem : EntitySystem
         var growth = ent.Comp.Growth;
         var spread = look.Growth != growth;
         look.Growth = growth;
-        look.Key = (grid, _map.TileIndicesFor(grid, map, xform.Coordinates));
+        look.Key = (grid, _map.TileIndicesFor(grid, map, xform.Coordinates), ent.Comp.Strain);
         _cells[look.Key.Value] = ent;
         _dirty.Add(ent);
         if (spread)
-            Touch(grid, look.Key.Value.Spot);
+            Touch(look.Key.Value);
     }
 
-    private void Touch(EntityUid grid, Vector2i spot)
+    private void Touch((EntityUid Grid, Vector2i Spot, ProtoId<TechnovoidStrainPrototype> Strain) key)
     {
+        if (!_prototypes.TryIndex(key.Strain, out var strain) || strain.Look == StrainLook.Ink)
+            return;
+
         for (var dy = -1; dy < 2; dy++)
         {
             for (var dx = -1; dx < 2; dx++)
             {
-                if (_cells.TryGetValue((grid, spot + new Vector2i(dx, dy)), out var near)
-                    && TryComp<TechnovoidBlightComponent>(near, out var blight)
-                    && _prototypes.TryIndex(blight.Strain, out var strain)
-                    && strain.Look != StrainLook.Ink)
-                {
+                if (_cells.TryGetValue((key.Grid, key.Spot + new Vector2i(dx, dy), key.Strain), out var near))
                     _dirty.Add(near);
-                }
             }
         }
     }
@@ -193,7 +191,7 @@ public sealed partial class BlightVisualsSystem : EntitySystem
             for (var dx = -1; dx < 2; dx++)
             {
                 var near = spot + new Vector2i(dx, -dy);
-                var growth = _cells.TryGetValue((grid, near), out var uid) && TryComp<TechnovoidBlightComponent>(uid, out var other)
+                var growth = _cells.TryGetValue((grid, near, blight.Strain), out var uid) && TryComp<TechnovoidBlightComponent>(uid, out var other)
                     ? other.Growth / (float) TechnovoidBlightComponent.GrowthSteps
                     : 0f;
                 _spot.Set(dx, dy, growth, !_map.GetTileRef(grid, map, near).Tile.IsEmpty);
@@ -205,7 +203,7 @@ public sealed partial class BlightVisualsSystem : EntitySystem
 public sealed class BlightLook : IDisposable
 {
     public readonly OwnedTexture?[] Textures = new OwnedTexture?[4];
-    public (EntityUid Grid, Vector2i Spot)? Key;
+    public (EntityUid Grid, Vector2i Spot, ProtoId<TechnovoidStrainPrototype> Strain)? Key;
     public byte Growth;
     public bool Moves;
 

@@ -1,7 +1,7 @@
 technovoid-infector-locked = It opens only for the host.
 technovoid-infector-healed = { $target }: illnesses cured { $count }
 technovoid-infector-cleaned = { $target }: the item is clean
-technovoid-infector-cleared = { $target }: the strain is removed completely
+technovoid-infector-cleared = { $target }: all strains are removed
 technovoid-infector-nothing = Nothing to cure here
 technovoid-infector-seeded = { $name } planted on { $target }
 technovoid-infector-air-none = { $name }: cloud released, nobody caught it

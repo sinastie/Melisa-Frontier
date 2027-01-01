@@ -1,7 +1,7 @@
 technovoid-infector-locked = Открывается только хосту.
 technovoid-infector-healed = { $target }: вылечено болезней { $count }
 technovoid-infector-cleaned = { $target }: вещь чистая
-technovoid-infector-cleared = { $target }: штамм убран целиком
+technovoid-infector-cleared = { $target }: все штаммы убраны
 technovoid-infector-nothing = Лечить здесь нечего
 technovoid-infector-seeded = { $name }: посажено на { $target }
 technovoid-infector-air-none = { $name }: облако выпущено, никто не заразился

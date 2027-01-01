@@ -1,6 +1,6 @@
 technovoid-strain-over = The deck is clean again. The smell is gone.
 technovoid-strain-no-grid = There is no deck here.
-technovoid-strain-no-taken = A strain is already growing here.
+technovoid-strain-no-taken = This strain is already growing here.
 technovoid-strain-no-station = Stations, bases and command ships cannot be infected, pick a shuttle.
 technovoid-strain-no-off = Shuttle strains are switched off in the settings.
 technovoid-strain-no-ship = This is not a bought shuttle, or it was cleaned recently.
@@ -18,9 +18,9 @@ cmd-strain-no-grid = Stand on a shuttle deck.
 cmd-strain-seeded = Strain planted.
 cmd-strain-frozen = Growth stopped.
 cmd-strain-thawed = Growth goes on.
-cmd-strain-cleared = The strain is removed completely.
+cmd-strain-cleared = All strains are removed.
 cmd-strain-clean = It is clean here.
-cmd-strain-stopped = The strain dries out and will vanish by itself.
+cmd-strain-stopped = All strains dry out and will vanish by themselves.
 
 technovoid-strain-rust-name = Rust
 technovoid-strain-rust-how = Floors crack down to the lattice, walls lose half their strength. It never eats a wall right through.

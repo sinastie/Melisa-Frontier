@@ -6,46 +6,7 @@ namespace Content.Server._Technovoid.Diseases;
 public sealed partial class TechnovoidStrainGridComponent : Component
 {
     [ViewVariables]
-    public TechnovoidStrainPrototype Strain = default!;
-
-    [ViewVariables]
-    public readonly Dictionary<Vector2i, StrainCell> Cells = new();
-
-    [ViewVariables]
-    public readonly Dictionary<Vector2i, TimeSpan> Scars = new();
-
-    [ViewVariables]
-    public EntityUid? Source;
-
-    [ViewVariables]
-    public TimeSpan Started;
-
-    [ViewVariables]
-    public TimeSpan NextSmell;
-
-    [ViewVariables]
-    public TimeSpan? DarkSince;
-
-    [ViewVariables]
-    public float Boost = 1f;
-
-    [ViewVariables]
-    public float Dying;
-
-    [ViewVariables]
-    public bool Withering;
-
-    [ViewVariables]
-    public bool Frozen;
-
-    [ViewVariables]
-    public bool Forced;
-
-    [ViewVariables]
-    public int Cap;
-
-    [ViewVariables]
-    public string By = string.Empty;
+    public readonly List<StrainColony> Colonies = new();
 }
 
 [RegisterComponent]
@@ -60,6 +21,24 @@ public sealed partial class TechnovoidWornGridComponent : Component
 
 [RegisterComponent]
 public sealed partial class TechnovoidStrainSourceComponent : Component;
+
+public sealed class StrainColony(TechnovoidStrainPrototype strain)
+{
+    public readonly TechnovoidStrainPrototype Strain = strain;
+    public readonly Dictionary<Vector2i, StrainCell> Cells = new();
+    public readonly Dictionary<Vector2i, TimeSpan> Scars = new();
+    public EntityUid? Source;
+    public TimeSpan Started;
+    public TimeSpan NextSmell;
+    public TimeSpan? DarkSince;
+    public float Boost = 1f;
+    public float Dying;
+    public bool Withering;
+    public bool Frozen;
+    public bool Forced;
+    public int Cap;
+    public string By = string.Empty;
+}
 
 public sealed class StrainCell(EntityUid uid, Vector2i? parent, bool wall)
 {
