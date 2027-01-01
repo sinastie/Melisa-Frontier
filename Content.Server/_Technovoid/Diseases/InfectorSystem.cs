@@ -175,7 +175,7 @@ public sealed partial class InfectorSystem : EntitySystem
                     return Loc.GetString("technovoid-infector-need-person");
 
                 if (_diseases.TryInfect(person, sample, settings.Pierce) is not { } disease)
-                    return Loc.GetString("technovoid-infector-refused", name, ("target", Name(person)));
+                    return Loc.GetString("technovoid-infector-refused", name, ("target", Name(person)), ("why", Loc.GetString(_diseases.WhyNot(person, proto, sample.Strain, sample.Kind, settings.Pierce) ?? "technovoid-refusal-body")));
 
                 disease.Sealed = !settings.Contagious;
                 _diseases.SetStage(person, disease, settings.Stage);

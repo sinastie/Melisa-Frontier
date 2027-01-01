@@ -98,25 +98,42 @@ public sealed partial class DiseaseSystem : EntitySystem
 
     public bool CanCatch(Entity<TechnovoidDiseaseCarrierComponent?> ent, TechnovoidDiseasePrototype proto, int strain, DiseaseKind kind, bool force = false)
     {
-        if (!Resolve(ent, ref ent.Comp, false) || !_cfg.GetCVar(DiseaseCVars.Enabled) || ent.Comp.Dormant)
-            return false;
+        return WhyNot(ent, proto, strain, kind, force) == null;
+    }
 
-        if (!Allows(ent, proto))
-            return false;
+    public LocId? WhyNot(Entity<TechnovoidDiseaseCarrierComponent?> ent, TechnovoidDiseasePrototype proto, int strain, DiseaseKind kind, bool force)
+    {
+        if (!_cfg.GetCVar(DiseaseCVars.Enabled))
+            return "technovoid-refusal-off";
 
-        if (ent.Comp.Machine && kind != DiseaseKind.Static)
-            return false;
+        if (!Resolve(ent, ref ent.Comp, false) || ent.Comp.Dormant)
+            return "technovoid-refusal-body";
 
-        if (ent.Comp.Diseases.Any(disease => disease.Proto.ID == proto.ID))
-            return false;
+        if (WhyForbidden(ent, proto) is { } closed)
+            return closed;
 
         if (force)
-            return true;
+            return null;
 
-        return ent.Comp.Diseases.Count < MaxDiseases
-               && _timing.CurTime >= ent.Comp.RestUntil
-               && !ent.Comp.Immune.Contains((proto.ID, strain))
-               && !(TryComp<MobStateComponent>(ent, out var mob) && mob.CurrentState == MobState.Dead);
+        if (ent.Comp.Machine && kind != DiseaseKind.Static)
+            return "technovoid-refusal-machine";
+
+        if (ent.Comp.Diseases.Any(disease => disease.Proto.ID == proto.ID))
+            return "technovoid-refusal-same";
+
+        if (ent.Comp.Diseases.Count >= MaxDiseases)
+            return "technovoid-refusal-two";
+
+        if (_timing.CurTime < ent.Comp.RestUntil)
+            return "technovoid-refusal-rest";
+
+        if (ent.Comp.Immune.Contains((proto.ID, strain)))
+            return "technovoid-refusal-immune";
+
+        if (TryComp<MobStateComponent>(ent, out var mob) && mob.CurrentState == MobState.Dead)
+            return "technovoid-refusal-dead";
+
+        return null;
     }
 
     public bool AllowsAdult(EntityUid uid)
@@ -126,10 +143,21 @@ public sealed partial class DiseaseSystem : EntitySystem
 
     private bool Allows(EntityUid uid, TechnovoidDiseasePrototype proto)
     {
-        if (proto.Dark)
-            return AdultEnabled && _cfg.GetCVar(DiseaseCVars.Dark) && _panel.AllowsDarkDisease(uid);
+        return WhyForbidden(uid, proto) == null;
+    }
 
-        return !proto.Adult || AllowsAdult(uid);
+    private LocId? WhyForbidden(EntityUid uid, TechnovoidDiseasePrototype proto)
+    {
+        if (!proto.Adult && !proto.Dark)
+            return null;
+
+        if (!AdultEnabled)
+            return "technovoid-refusal-adult-off";
+
+        if (proto.Dark && !_cfg.GetCVar(DiseaseCVars.Dark))
+            return "technovoid-refusal-dark-off";
+
+        return _panel.WhyNoDisease(uid, proto.Dark);
     }
 
     public DiseaseSample MakeSample(TechnovoidDiseasePrototype proto)
@@ -157,6 +185,9 @@ public sealed partial class DiseaseSystem : EntitySystem
         {
             return null;
         }
+
+        if (carrier.Diseases.FirstOrDefault(found => found.Proto.ID == proto.ID) is { } old)
+            Remove((uid, carrier), old, false, false);
 
         var strain = sample.Strain;
         if (source != null && !proto.Beneficial && _random.Prob(MutationChance))

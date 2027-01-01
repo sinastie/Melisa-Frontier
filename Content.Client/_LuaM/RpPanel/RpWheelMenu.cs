@@ -88,9 +88,8 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     private EntityUid _target;
     private bool _targetErp;
     private bool _intimate;
-    private RpConsentStatus _consent;
-    private TimeSpan _consentUntil;
     private ConsentGroup _open; // Technovoid
+    private bool _stopped; // Technovoid
     private bool _canStop; // Technovoid
     private string? _category;
     private List<string> _title = new();
@@ -112,7 +111,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
     public Vector2 IntimatePoint => Middle + new Vector2(0f, (CoreRadius + CapHeight) / 2f);
 
     private bool Self => _user == _target;
-    private bool Agreed => _consent == RpConsentStatus.Granted || _consent == RpConsentStatus.None && _open == ConsentGroup.All; // Technovoid
+    private bool Agreed => _open == ConsentGroup.All; // Technovoid
     private int Pages => Math.Max(1, (_items.Count + PageSize - 1) / PageSize);
     private int Sectors => Pages > 1 ? PageSize : Math.Max(MinSectors, _items.Count);
     private float SectorAngle => MathF.Tau / Sectors;
@@ -160,8 +159,15 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
             ContentMarginBottomOverride = 4,
         };
         _statusLabel = new Label { VerticalAlignment = VAlignment.Center, FontOverride = _font };
-        _statusButton = new Button { VerticalAlignment = VAlignment.Center };
-        _statusButton.OnPressed += _ => PressStatus();
+        // Technovoid-start
+        _statusButton = new Button
+        {
+            VerticalAlignment = VAlignment.Center,
+            Text = Loc.GetString("rp-consent-stop"),
+            StyleClasses = { DeadSpaceAHelpStyles.ProfileControlDanger },
+        };
+        _statusButton.OnPressed += _ => OnStopConsent?.Invoke();
+        // Technovoid-end
 
         var row = new BoxContainer { SeparationOverride = 8 };
         row.AddChild(_statusLabel);
@@ -218,20 +224,17 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         OpenCategory(null);
     }
 
-    public void SetConsent(RpConsentStatus status, TimeSpan until, ConsentGroup open, bool canStop) // Technovoid
+    public void SetConsent(ConsentGroup open, bool stopped, bool canStop) // Technovoid
     {
         _open = open; // Technovoid
+        _stopped = stopped; // Technovoid
         _canStop = canStop; // Technovoid
-        var answered = _consent == RpConsentStatus.Waiting && status == RpConsentStatus.Granted;
-        _consent = status;
-        _consentUntil = until;
         UpdateReady();
+    }
 
-        if (!answered)
-            return;
-
-        _wheel.CooldownEnd = _timing.CurTime + RpPanelOwnerComponent.Cooldown;
-        UserInterfaceManager.DeferAction(Close);
+    private bool IsAllowed(RpInteraction action) // Technovoid
+    {
+        return !action.Erp || Self || ErpConsent.Covers(_open, ErpConsent.GetNeed(action));
     }
 
     public Vector2 GetPoint(int index)
@@ -380,23 +383,8 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
             return;
 
         OnAction?.Invoke(item.Actions[0].ID, Spot);
-        if (_intimate && !Self && !Agreed && !ErpConsent.Covers(_open, ErpConsent.GetNeed(item.Actions[0]))) // Technovoid
-            return;
-
         _wheel.CooldownEnd = _timing.CurTime + RpPanelOwnerComponent.Cooldown;
         Close();
-    }
-
-    private void PressStatus()
-    {
-        if (_cfg.GetCVar(LuaMCVars.RpErpEnabled))
-        {
-            OnStopConsent?.Invoke();
-            return;
-        }
-
-        ErpConsent.Choose(_cfg, ConsentMode.Partial); // Technovoid
-        UpdateReady();
     }
 
     private void Rebuild()
@@ -506,13 +494,9 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         var now = _timing.CurTime;
         _nextReady = now + ReadyCooldown;
 
-        if (_consent == RpConsentStatus.Refused && now >= _consentUntil)
-            _consent = RpConsentStatus.None;
-
         var enabled = _cfg.GetCVar(LuaMCVars.RpErpEnabled);
-        var blocked = _intimate && (!enabled || !_targetErp ||
-                                    !Self && _consent is RpConsentStatus.Waiting or RpConsentStatus.Refused);
-        UpdateStatus(enabled, now);
+        var blocked = _intimate && (!enabled || !_targetErp); // Technovoid
+        UpdateStatus(enabled); // Technovoid
 
         var here = !_entManager.Deleted(_user) && !_entManager.Deleted(_target) && !_mobState.IsIncapacitated(_user);
         var awake = here && !_mobState.IsIncapacitated(_target);
@@ -523,7 +507,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         {
             item.Ready = !item.Folder && item.Actions.Count == 0
                 ? here && InRange(SharedInteractionSystem.InteractionRange)
-                : awake && near && (item.Folder || !blocked) && item.Actions.Any(action => InRange(action.Range));
+                : awake && near && (item.Folder || !blocked) && item.Actions.Any(action => IsAllowed(action) && InRange(action.Range)); // Technovoid
         }
 
         bool InRange(float range)
@@ -535,7 +519,7 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         }
     }
 
-    private void UpdateStatus(bool enabled, TimeSpan now)
+    private void UpdateStatus(bool enabled) // Technovoid
     {
         _status.Visible = _intimate;
         _moods.Visible = _intimate && enabled && _targetErp;
@@ -546,24 +530,17 @@ public sealed partial class RpWheelMenu : BaseWindow, IWindowPopoutExcluded
         var level = GetArousal(_user);
         _moods.ShowLevel(_cfg.GetCVar(LuaMCVars.RpErpDominance), level);
 
-        var left = _consentUntil > now ? _consentUntil - now : TimeSpan.Zero;
-        _statusLabel.Text = !enabled ? Loc.GetString("rp-wheel-erp-off")
+        _statusLabel.Text = !enabled ? Loc.GetString("technovoid-consent-self-off") // Technovoid
             : !_targetErp ? Loc.GetString(Self ? "rp-wheel-erp-age" : "rp-panel-empty-erp-target")
             : Self ? Loc.GetString("rp-wheel-level-self", ("user", Stage(level)))
-            : _consent switch
-            {
-                RpConsentStatus.Waiting => Loc.GetString("rp-consent-status-waiting", ("seconds", (int) Math.Ceiling(left.TotalSeconds))),
-                RpConsentStatus.Refused => Loc.GetString("rp-consent-status-refused", ("time", left.ToString(@"m\:ss"))),
-                _ when Agreed => Loc.GetString("rp-wheel-level-both", ("user", Stage(level)), ("target", Stage(GetArousal(_target)))), // Technovoid
-                _ when _open != ConsentGroup.None => Loc.GetString("technovoid-consent-status-partial"), // Technovoid
-                _ => Loc.GetString("rp-consent-status-none"),
-            };
+            // Technovoid-start
+            : _stopped ? Loc.GetString("technovoid-consent-status-stopped")
+            : Agreed ? Loc.GetString("rp-wheel-level-both", ("user", Stage(level)), ("target", Stage(GetArousal(_target))))
+            : Loc.GetString(_open == ConsentGroup.None ? "technovoid-consent-status-none" : "technovoid-consent-status-partial");
+            // Technovoid-end
         _statusStyle.BorderColor = RpPanelStyles.ErpHeaderBorder;
 
-        _statusButton.Visible = !enabled || !Self && _targetErp && _canStop; // Technovoid
-        _statusButton.Text = Loc.GetString(enabled ? "rp-consent-stop" : "rp-wheel-erp-enable");
-        _statusButton.RemoveStyleClass(enabled ? RpPanelStyles.ButtonErp : DeadSpaceAHelpStyles.ProfileControlDanger);
-        _statusButton.AddStyleClass(enabled ? DeadSpaceAHelpStyles.ProfileControlDanger : RpPanelStyles.ButtonErp);
+        _statusButton.Visible = !Self && _canStop; // Technovoid
     }
 
     private float GetArousal(EntityUid uid)

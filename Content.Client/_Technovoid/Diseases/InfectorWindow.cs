@@ -13,25 +13,31 @@ namespace Content.Client._Technovoid.Diseases;
 public sealed class InfectorWindow : BaseWindow
 {
     private const float ResizeMargin = 7;
+    private const int TileGap = 4;
+    private const int TilesInRow = 6;
     private static readonly byte[] Ranges = [1, 3, 5];
     private static readonly DiseaseGroup[] Private = [DiseaseGroup.Charm, DiseaseGroup.Intimate, DiseaseGroup.Dark];
 
     private readonly IPrototypeManager _prototypes = IoCManager.Resolve<IPrototypeManager>();
     private readonly List<AmpouleTile> _tiles = new();
-    private readonly LineEdit _search = new() { HorizontalExpand = true, VerticalAlignment = VAlignment.Center, StyleClasses = { LobbyHudStyles.Input } };
-    private readonly BoxContainer _rack = HudParts.Column(8);
+    private readonly LineEdit _search = new() { Margin = new Thickness(4, 10, 0, 0), StyleClasses = { LobbyHudStyles.Input } };
+    private readonly WrapContainer _rack = new() { SeparationOverride = 12, CrossSeparationOverride = 12 };
     private readonly PanelContainer _picture = new() { SetSize = new Vector2(100, 196), VerticalAlignment = VAlignment.Top };
     private readonly Label _label = HudParts.Say(string.Empty, LobbyHudStyles.BodyBold, HudPalette.Cream);
     private readonly RichTextLabel _about = HudParts.Tell(string.Empty);
     private readonly RichTextLabel _closed = HudParts.Tell(string.Empty, HudParts.Warm);
     private readonly BoxContainer _log = HudParts.Column(1);
     private readonly HudSegment _mode;
+    private readonly HudSegment _plant;
     private readonly HudSegment _range;
     private readonly HudSegment _stage;
+    private readonly Control _modeRow;
+    private readonly Control _plantRow;
     private readonly Control _rangeRow;
     private readonly Control _stageRow;
     private readonly HudSwitch _contagious;
     private readonly HudSwitch _pierce;
+    private readonly BoxContainer _switches = HudParts.Row(20);
 
     private InfectorSettings _settings = new();
     private List<InfectorOwn> _own = new();
@@ -50,26 +56,31 @@ public sealed class InfectorWindow : BaseWindow
         _search.PlaceHolder = Loc.GetString("technovoid-infector-search");
         _search.OnTextChanged += _ => Fill();
         _mode = Segment("technovoid-infector-mode", 4, index => _settings.Mode = (InfectorMode) index);
+        _plant = new HudSegment(
+            [Loc.GetString("technovoid-infector-mode-plant"), Loc.GetString("technovoid-infector-mode-4")],
+            index => Change(() => _settings.Mode = index == 0 ? InfectorMode.Inject : InfectorMode.Cure));
         _range = Segment("technovoid-infector-range", 3, index => _settings.Range = Ranges[index]);
         _stage = Segment("technovoid-infector-stage", 4, index => _settings.Stage = (DiseaseStage) index);
+        _modeRow = Named("technovoid-infector-mode", _mode);
+        _plantRow = Named("technovoid-infector-mode", _plant);
         _rangeRow = Named("technovoid-infector-range", _range);
         _stageRow = Named("technovoid-infector-stage", _stage);
-        _contagious = new HudSwitch(Loc.GetString("technovoid-infector-contagious"), on => Change(() => _settings.Contagious = on), Loc.GetString("technovoid-infector-contagious-hint"));
-        _pierce = new HudSwitch(Loc.GetString("technovoid-infector-pierce"), on => Change(() => _settings.Pierce = on), Loc.GetString("technovoid-infector-pierce-hint"));
+        _contagious = Switch("technovoid-infector-contagious", on => _settings.Contagious = on);
+        _pierce = Switch("technovoid-infector-pierce", on => _settings.Pierce = on);
 
         var column = HudParts.Column();
         column.AddChild(BuildHead());
-        column.AddChild(HudParts.Line());
+        column.AddChild(_search);
         var rack = HudParts.Scroll(_rack, false);
-        rack.Margin = new Thickness(12, 10, 6, 10);
+        rack.Margin = new Thickness(4, 10, 0, 10);
         column.AddChild(rack);
         column.AddChild(HudParts.Line());
         column.AddChild(BuildPick());
         column.AddChild(HudParts.Line());
         var log = HudParts.Scroll(_log, false);
         log.VerticalExpand = false;
-        log.SetHeight = 84;
-        log.Margin = new Thickness(12, 8, 6, 12);
+        log.SetHeight = 72;
+        log.Margin = new Thickness(4, 8, 0, 2);
         column.AddChild(log);
 
         var panel = new PanelContainer { StyleClasses = { LobbyHudStyles.Window }, HorizontalExpand = true, VerticalExpand = true };
@@ -119,10 +130,9 @@ public sealed class InfectorWindow : BaseWindow
 
     private Control BuildHead()
     {
-        var row = HudParts.Row(12);
-        row.Margin = new Thickness(8, 4, 8, 4);
-        row.AddChild(new HudHeader { Title = Loc.GetString("technovoid-infector-title"), HorizontalExpand = false, SetWidth = 160 });
-        row.AddChild(_search);
+        var row = HudParts.Row();
+        row.Margin = new Thickness(4, 0, 0, 0);
+        row.AddChild(new HudHeader { Title = Loc.GetString("technovoid-infector-title") });
         row.AddChild(HudParts.Glyph(HudIconKind.Close, Loc.GetString("technovoid-infector-close"), Close));
         return row;
     }
@@ -133,14 +143,16 @@ public sealed class InfectorWindow : BaseWindow
         options.AddChild(_label);
         options.AddChild(_about);
         options.AddChild(_closed);
-        options.AddChild(Named("technovoid-infector-mode", _mode));
+        options.AddChild(_modeRow);
+        options.AddChild(_plantRow);
         options.AddChild(_rangeRow);
         options.AddChild(_stageRow);
-        options.AddChild(_contagious);
-        options.AddChild(_pierce);
+        _switches.AddChild(_contagious);
+        _switches.AddChild(_pierce);
+        options.AddChild(_switches);
 
         var row = HudParts.Row(14);
-        row.Margin = new Thickness(12, 10, 12, 8);
+        row.Margin = new Thickness(4, 10, 0, 8);
         row.AddChild(_picture);
         row.AddChild(options);
         return row;
@@ -150,6 +162,11 @@ public sealed class InfectorWindow : BaseWindow
     {
         var titles = Enumerable.Range(1, count).Select(index => Loc.GetString($"{key}-{index}")).ToArray();
         return new HudSegment(titles, index => Change(() => set(index)));
+    }
+
+    private HudSwitch Switch(string key, Action<bool> set)
+    {
+        return new HudSwitch(Loc.GetString(key), on => Change(() => set(on))) { HorizontalExpand = true, ToolTip = Loc.GetString($"{key}-hint") };
     }
 
     private static Control Named(string key, Control content)
@@ -198,7 +215,7 @@ public sealed class InfectorWindow : BaseWindow
         if (found.Count == 0)
             return;
 
-        var wrap = new WrapContainer { SeparationOverride = 4, CrossSeparationOverride = 4, HorizontalExpand = true };
+        var wrap = new WrapContainer { SeparationOverride = TileGap, CrossSeparationOverride = TileGap };
         foreach (var item in found)
         {
             var tile = new AmpouleTile(item.Id, item.Strain, item.Key, item.Label, item.Look);
@@ -206,12 +223,15 @@ public sealed class InfectorWindow : BaseWindow
             {
                 _settings.Pick = item.Id;
                 _settings.Strain = item.Strain;
+                if (item.Strain && _settings.Mode != InfectorMode.Cure)
+                    _settings.Mode = InfectorMode.Inject;
             });
             _tiles.Add(tile);
             wrap.AddChild(tile);
         }
 
         var group = HudParts.Column(4);
+        group.MinWidth = TilesInRow * (AmpouleTile.Side + TileGap) - TileGap;
         group.AddChild(HudParts.Say(Loc.GetString(title), color: closed ? HudParts.Warm : HudPalette.TextDim));
         group.AddChild(wrap);
         _rack.AddChild(group);
@@ -222,14 +242,15 @@ public sealed class InfectorWindow : BaseWindow
         foreach (var tile in _tiles)
             tile.Light(tile.Pick == _settings.Pick && tile.Strain == _settings.Strain);
 
-        _mode.Rename(0, Loc.GetString(_settings.Strain ? "technovoid-infector-mode-plant" : "technovoid-infector-mode-1"));
         _mode.Pick((int) _settings.Mode);
+        _plant.Pick(_settings.Mode == InfectorMode.Cure ? 1 : 0);
         _range.Pick(Array.IndexOf(Ranges, _settings.Range));
         _stage.Pick((int) _settings.Stage);
+        _modeRow.Visible = !_settings.Strain;
+        _plantRow.Visible = _settings.Strain;
         _rangeRow.Visible = !_settings.Strain && _settings.Mode == InfectorMode.Air;
         _stageRow.Visible = _settings.Mode != InfectorMode.Cure;
-        _contagious.Visible = !_settings.Strain && _settings.Mode is (InfectorMode.Inject or InfectorMode.Air);
-        _pierce.Visible = _contagious.Visible;
+        _switches.Visible = !_settings.Strain && _settings.Mode is (InfectorMode.Inject or InfectorMode.Air);
         _contagious.Set(_settings.Contagious);
         _pierce.Set(_settings.Pierce);
         ShowPick();

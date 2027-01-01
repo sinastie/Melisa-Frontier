@@ -1,7 +1,7 @@
 technovoid-strain-over = На борту снова чисто. Запах пропал.
 technovoid-strain-no-grid = Здесь нет палубы.
 technovoid-strain-no-taken = Здесь уже растёт один штамм.
-technovoid-strain-no-station = Станции, базы и командные корабли не заражаются.
+technovoid-strain-no-station = Станции, базы и командные корабли не заражаются, сажай на шаттл.
 technovoid-strain-no-off = Заражения шаттлов выключены в настройках.
 technovoid-strain-no-ship = Это не купленный шаттл, или его недавно вычистили.
 technovoid-strain-no-many = Уже заражено столько шаттлов, сколько разрешено сразу.
@@ -22,7 +22,7 @@ cmd-strain-cleared = Штамм убран целиком.
 cmd-strain-clean = Здесь чисто.
 cmd-strain-stopped = Штамм сохнет и пропадёт сам.
 
-technovoid-strain-rust-name = ржа
+technovoid-strain-rust-name = Ржа
 technovoid-strain-rust-how = Полы трескаются до решётки, стены теряют половину прочности. Насквозь сама не проедает.
 technovoid-strain-rust-stop = Сходит от сварки, преобразователя ржавчины или вместе с плиткой.
 technovoid-strain-rust-smell-1 = Пахнет мокрым железом.
@@ -30,7 +30,7 @@ technovoid-strain-rust-smell-2 = Под ногами хрустит рыжая �
 technovoid-strain-rust-smell-3 = Где-то в стене тонко скрипит металл.
 technovoid-strain-rust-scraped = Ржа отошла, под ней чистый металл.
 
-technovoid-strain-acid-name = едун
+technovoid-strain-acid-name = Едун
 technovoid-strain-acid-how = Проедает пол до решётки, а потом и насквозь. Далеко не расползается.
 technovoid-strain-acid-stop = Гаснет от аммиака и мыльной пены. Дыры потом чинить обычной плиткой.
 technovoid-strain-acid-smell-1 = Кисло тянет, щиплет в носу.
@@ -38,7 +38,7 @@ technovoid-strain-acid-smell-2 = Под настилом что-то тихо ш
 technovoid-strain-acid-smell-3 = Подошвы липнут к полу.
 technovoid-strain-acid-scraped = Язва затянулась.
 
-technovoid-strain-mycelium-name = грибница
+technovoid-strain-mycelium-name = Грибница
 technovoid-strain-mycelium-how = Лезет из-под плит и поднимает их. Кто долго стоит рядом, надышится спорами.
 technovoid-strain-mycelium-stop = Горит от любого огня. Миколизин из распылителя убирает без копоти.
 technovoid-strain-mycelium-smell-1 = Пахнет сырым погребом.
@@ -46,7 +46,7 @@ technovoid-strain-mycelium-smell-2 = В воздухе висит светлая
 technovoid-strain-mycelium-smell-3 = Пол под ногой чуть пружинит.
 technovoid-strain-mycelium-scraped = Нити оборвались.
 
-technovoid-strain-glass-name = стеклянка
+technovoid-strain-glass-name = Стеклянка
 technovoid-strain-glass-how = Пол и стены зарастают гранями. Стены становятся хрупкими и держат вдвое меньше ударов.
 technovoid-strain-glass-stop = Сбивается ломом, тает от сварки. На холоде растёт быстрее.
 technovoid-strain-glass-smell-1 = Где-то тонко звенит.
@@ -54,7 +54,7 @@ technovoid-strain-glass-smell-2 = Свет ложится на пол зайчи
 technovoid-strain-glass-smell-3 = Под подошвой хрустнуло, хотя пол чистый.
 technovoid-strain-glass-scraped = Грани осыпались.
 
-technovoid-strain-noise-name = статика
+technovoid-strain-noise-name = Статика
 technovoid-strain-noise-how = Корпус цел, зато свет мигает, а приборы показывают чушь.
 technovoid-strain-noise-stop = Обесточить шаттл на минуту: выключить рубильники всех ЛКП. Или обработать глушином.
 technovoid-strain-noise-smell-1 = В динамиках тихо шуршит.
@@ -63,7 +63,7 @@ technovoid-strain-noise-smell-3 = Свет моргнул без причины.
 technovoid-strain-noise-scraped = Рябь пропала.
 technovoid-strain-noise-broken = Без тока статика гаснет.
 
-technovoid-strain-ink-name = чернильная лоза
+technovoid-strain-ink-name = Чернильная лоза
 technovoid-strain-ink-how = Нити лезут по полу и стенам, оплетают двери, пьют свет. Под старой коркой трескаются плиты.
 technovoid-strain-ink-stop = Разбить чернильницу, и лоза высохнет сама. По клеткам её жжёт огонь, травит plant-B-gone и миколизин.
 technovoid-strain-ink-smell-1 = Пахнет тушью и мокрой глиной.

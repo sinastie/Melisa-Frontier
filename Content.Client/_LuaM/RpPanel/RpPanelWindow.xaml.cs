@@ -1,12 +1,10 @@
 using System.Linq;
 using System.Numerics;
-using Content.Client._Technovoid.Consent; // Technovoid
 using Content.Client._Technovoid.Toys; // Technovoid
 using Content.Client.Stylesheets;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
 using Content.Shared._Technovoid.Consent; // Technovoid
-using Content.Shared.Humanoid; // Technovoid
 using Content.Shared.IdentityManagement;
 using Content.Shared.Interaction;
 using Content.Shared.Mobs.Systems;
@@ -55,7 +53,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
     private readonly Dictionary<float, bool> _rangeCache = new();
     private readonly HashSet<string> _openedCategories = new();
     private readonly Dictionary<string, Collapsible> _categoryControls = new();
-    private readonly Dictionary<string, (Button Button, string Tooltip)> _interactionButtons = new();
+    private readonly Dictionary<string, (Button Button, string Tooltip, ConsentGroup Need)> _interactionButtons = new(); // Technovoid
     private readonly HashSet<string> _favorites = new();
     private readonly List<RpCustomEmote> _customEmotes;
     private readonly List<RpCustomEmote> _availableCustomEmotes = new();
@@ -75,11 +73,9 @@ public sealed partial class RpPanelWindow : DefaultWindow
     private bool _incapacitated;
     private bool _targetErp;
     private bool _intimate;
-    private RpConsentStatus _consent;
-    private TimeSpan _consentUntil;
     private ConsentGroup _open; // Technovoid
+    private bool _stopped; // Technovoid
     private bool _canStop; // Technovoid
-    private ConsentWindow? _choice; // Technovoid
     private RpCustomEmoteWindow? _editor;
 
     public event Action<string, bool, int, RpErpMood>? OnSendEmote;
@@ -111,14 +107,6 @@ public sealed partial class RpPanelWindow : DefaultWindow
 
         ExpandAllButton.OnPressed += _ => SetAllCategoriesExpanded(true);
         CollapseAllButton.OnPressed += _ => SetAllCategoriesExpanded(false);
-
-        ErpToggle.Pressed = _cfg.GetCVar(LuaMCVars.RpErpEnabled);
-        ErpToggle.OnToggled += args =>
-        {
-            ErpConsent.Choose(_cfg, args.Pressed ? ConsentMode.Partial : ConsentMode.None); // Technovoid
-            SetMode(_intimate);
-        };
-        ConsentButton.OnPressed += _ => OpenChoice(); // Technovoid
 
         StopConsentButton.OnPressed += _ => OnStopConsent?.Invoke();
 
@@ -175,38 +163,9 @@ public sealed partial class RpPanelWindow : DefaultWindow
     }
 
     // Technovoid-start
-    protected override void EnteredTree()
-    {
-        base.EnteredTree();
-        _cfg.OnValueChanged(LuaMCVars.RpErpEnabled, OnErpChanged);
-    }
-
-    private void OnErpChanged(bool enabled)
-    {
-        if (ErpToggle.Pressed == enabled)
-            return;
-
-        ErpToggle.Pressed = enabled;
-        SetMode(_intimate);
-    }
-
-    private void OpenChoice()
-    {
-        if (_choice is { IsOpen: true })
-        {
-            _choice.MoveToFront();
-            return;
-        }
-
-        var age = _entManager.TryGetComponent<HumanoidAppearanceComponent>(_currentUser, out var humanoid) ? humanoid.Age : 0;
-        _choice = new ConsentWindow(age);
-        _choice.OpenCentered();
-    }
-
     private string DescribeOpen()
     {
-        return Loc.GetString("technovoid-consent-status-partial-hint",
-            ("groups", string.Join(", ", ErpConsent.Groups.Where(group => (_open & group) != 0).Select(ConsentPicker.GetName))));
+        return Loc.GetString("technovoid-consent-status-partial-hint", ("groups", ErpConsent.Describe(_open)));
     }
     // Technovoid-end
 
@@ -215,8 +174,6 @@ public sealed partial class RpPanelWindow : DefaultWindow
         base.ExitedTree();
         SaveDominance((int) MathF.Round(DominanceSlider.Value));
         _editor?.Close();
-        _choice?.Close(); // Technovoid
-        _cfg.UnsubValueChanged(LuaMCVars.RpErpEnabled, OnErpChanged); // Technovoid
     }
 
     public void SetTarget(NetEntity user, NetEntity target, bool erp)
@@ -253,12 +210,11 @@ public sealed partial class RpPanelWindow : DefaultWindow
         ReloadInteractionsIfNeeded(true);
     }
 
-    public void SetConsent(RpConsentStatus status, TimeSpan until, ConsentGroup open, bool canStop) // Technovoid
+    public void SetConsent(ConsentGroup open, bool stopped, bool canStop) // Technovoid
     {
         _open = open; // Technovoid
+        _stopped = stopped; // Technovoid
         _canStop = canStop; // Technovoid
-        _consent = status;
-        _consentUntil = until;
         UpdateCooldowns(true);
     }
 
@@ -283,7 +239,8 @@ public sealed partial class RpPanelWindow : DefaultWindow
 
     private void SetMode(bool intimate)
     {
-        _intimate = intimate && ErpToggle.Pressed;
+        var enabled = _cfg.GetCVar(LuaMCVars.RpErpEnabled); // Technovoid
+        _intimate = intimate && enabled; // Technovoid
 
         if (_cfg.GetCVar(LuaMCVars.RpErpMode) != _intimate)
         {
@@ -293,9 +250,10 @@ public sealed partial class RpPanelWindow : DefaultWindow
 
         NormalModeButton.Pressed = !_intimate;
         IntimateModeButton.Pressed = _intimate;
-        IntimateModeButton.Disabled = !ErpToggle.Pressed;
+        IntimateModeButton.Disabled = !enabled; // Technovoid
+        IntimateModeButton.ToolTip = Loc.GetString(enabled ? "rp-panel-mode-intimate-tooltip" : "technovoid-consent-self-off"); // Technovoid
         ArousalPanel.Visible = _intimate;
-        UpdateConsent(_timing.CurTime);
+        UpdateConsent(); // Technovoid
 
         SwapStyleClass(Shell, DeadSpaceAHelpStyles.Shell, RpPanelStyles.ShellErp);
         SwapStyleClass(TargetSection, RpPanelStyles.Section, RpPanelStyles.SectionErp);
@@ -409,54 +367,42 @@ public sealed partial class RpPanelWindow : DefaultWindow
 
         _lastCooldownUpdate = now;
 
-        UpdateConsent(now);
+        UpdateConsent(); // Technovoid
 
         var onCooldown = _cooldownEnd > now;
         var seconds = Math.Max(1, (int) Math.Ceiling((_cooldownEnd - now).TotalSeconds));
-        var blocked = ConsentPanel.Visible && _consent is (RpConsentStatus.Waiting or RpConsentStatus.Refused);
 
-        foreach (var (button, tooltip) in _interactionButtons.Values)
+        foreach (var (button, tooltip, need) in _interactionButtons.Values) // Technovoid
         {
+            var blocked = ConsentPanel.Visible && !ErpConsent.Covers(_open, need); // Technovoid
             button.Disabled = onCooldown || blocked;
             button.Modulate = button.Disabled ? DisabledModulate : Color.White;
-            button.ToolTip = blocked ? ConsentLabel.Text
+            button.ToolTip = blocked ? ConsentLabel.ToolTip ?? ConsentLabel.Text // Technovoid
                 : onCooldown
                 ? Loc.GetString("rp-panel-interaction-cooldown-tooltip", ("seconds", seconds))
                 : tooltip;
         }
     }
 
-    private void UpdateConsent(TimeSpan now)
+    private void UpdateConsent() // Technovoid
     {
         ConsentPanel.Visible = _intimate && _targetErp && _currentTarget != null && _currentUser != _currentTarget;
         if (!ConsentPanel.Visible)
             return;
 
-        if (_consent == RpConsentStatus.Refused && now >= _consentUntil)
-            _consent = RpConsentStatus.None;
-
-        var left = _consentUntil > now ? _consentUntil - now : TimeSpan.Zero;
-        StopConsentButton.Visible = _canStop; // Technovoid
-        ConsentLabel.Text = _consent switch
+        // Technovoid-start
+        StopConsentButton.Visible = _canStop;
+        ConsentLabel.Text = Loc.GetString(_stopped ? "technovoid-consent-status-stopped" : _open switch
         {
-            RpConsentStatus.Waiting => Loc.GetString("rp-consent-status-waiting", ("seconds", (int) Math.Ceiling(left.TotalSeconds))),
-            RpConsentStatus.Refused => Loc.GetString("rp-consent-status-refused", ("time", left.ToString(@"m\:ss"))),
-            RpConsentStatus.Granted => Loc.GetString("rp-consent-status-granted"),
-            // Technovoid-start
-            _ when _open == ConsentGroup.All => Loc.GetString("technovoid-consent-status-full"),
-            _ when _open != ConsentGroup.None => Loc.GetString("technovoid-consent-status-partial"),
-            // Technovoid-end
-            _ => Loc.GetString("rp-consent-status-none"),
-        };
-        ConsentLabel.ToolTip = _consent == RpConsentStatus.None && _open is not (ConsentGroup.None or ConsentGroup.All) ? DescribeOpen() : null; // Technovoid
-        ConsentLabel.FontColorOverride = _consent switch
-        {
-            RpConsentStatus.Waiting => RpPanelStyles.WaitColor,
-            RpConsentStatus.Refused => RpPanelStyles.DangerColor,
-            RpConsentStatus.Granted => RpPanelStyles.AllowColor,
-            _ when _open != ConsentGroup.None => RpPanelStyles.AllowColor, // Technovoid
-            _ => RpPanelStyles.TextMuted,
-        };
+            ConsentGroup.None => "technovoid-consent-status-none",
+            ConsentGroup.All => "technovoid-consent-status-full",
+            _ => "technovoid-consent-status-partial",
+        });
+        ConsentLabel.ToolTip = _open is ConsentGroup.None or ConsentGroup.All ? null : DescribeOpen();
+        ConsentLabel.FontColorOverride = _stopped ? RpPanelStyles.DangerColor
+            : _open == ConsentGroup.None ? RpPanelStyles.TextMuted
+            : RpPanelStyles.AllowColor;
+        // Technovoid-end
     }
 
     private void ReloadInteractionsIfNeeded(bool force = false)
@@ -667,7 +613,8 @@ public sealed partial class RpPanelWindow : DefaultWindow
             _favorites.Contains(interaction.ID),
             () => ToggleFavorite(interaction.ID),
             null,
-            interaction.Erp);
+            interaction.Erp,
+            interaction.Erp ? ErpConsent.GetNeed(interaction) : ConsentGroup.None); // Technovoid
     }
 
     private Button PrepareCustomEmoteButton(RpCustomEmote emote, string section)
@@ -696,7 +643,8 @@ public sealed partial class RpPanelWindow : DefaultWindow
         bool favorite,
         Action toggleFavorite,
         Action? edit,
-        bool erp = false)
+        bool erp = false,
+        ConsentGroup need = ConsentGroup.None) // Technovoid
     {
         var harmful = kind == RpInteractionKind.Harmful;
 
@@ -768,7 +716,7 @@ public sealed partial class RpPanelWindow : DefaultWindow
             UpdateCooldowns(true);
         };
 
-        _interactionButtons[key] = (button, interactionName);
+        _interactionButtons[key] = (button, interactionName, need); // Technovoid
         return button;
     }
 

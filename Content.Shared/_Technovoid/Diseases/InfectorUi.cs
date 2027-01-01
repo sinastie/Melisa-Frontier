@@ -26,7 +26,7 @@ public sealed class InfectorSettings
     public byte Range = 3;
     public DiseaseStage Stage = DiseaseStage.Onset;
     public bool Contagious;
-    public bool Pierce;
+    public bool Pierce = true;
 }
 
 [Serializable, NetSerializable]

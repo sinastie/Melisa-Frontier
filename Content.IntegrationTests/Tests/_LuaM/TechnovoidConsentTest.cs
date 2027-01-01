@@ -1,16 +1,19 @@
 #nullable enable
 using System.Linq;
 using System.Numerics;
-using Content.Client._LuaM.RpPanel;
 using Content.Client._Technovoid.Consent;
 using Content.Server._LuaM.RpPanel;
+using Content.Server.Examine;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
 using Content.Shared._Technovoid.Consent;
+using Content.Shared._Technovoid.Diseases;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
+using Robust.Shared.Localization;
+using Robust.Shared.Utility;
 
 namespace Content.IntegrationTests.Tests._LuaM;
 
@@ -18,7 +21,7 @@ namespace Content.IntegrationTests.Tests._LuaM;
 public sealed class TechnovoidConsentTest
 {
     [Test]
-    public async Task ChosenConsentSkipsRequests()
+    public async Task LobbyConsentDecides()
     {
         await using var pair = await PoolManager.GetServerClient(new PoolSettings { Connected = true, Dirty = true });
         var server = pair.Server;
@@ -40,31 +43,43 @@ public sealed class TechnovoidConsentTest
         });
 
         await Choose(ConsentMode.None);
-        await Check("KissNeck", false, 0);
+        await Check("KissNeck", false);
+        await Examine("technovoid-consent-examine-none");
+
+        await Choose(ConsentMode.Partial);
+        await Check("KissNeck", false);
 
         await Choose(ConsentMode.Partial, ConsentGroup.Kisses);
-        await Check("KissNeck", true, 0);
+        await Check("KissNeck", true);
+        await Check("SpankPlayful", false);
+        await Examine("technovoid-consent-examine-partial", "technovoid-consent-examine-no-dark");
 
         await Choose(ConsentMode.Full);
-        await Check("SpankPlayful", true, 0);
-        await Check("Undress", false, 0);
+        await client.WaitPost(() => cfg.SetCVar(DiseaseCVars.DarkConsent, true));
+        await pair.RunTicksSync(10);
+        await Check("SpankPlayful", true);
+        await Check("Undress", false);
+        await Examine("technovoid-consent-examine-full", "technovoid-consent-examine-dark");
         await server.WaitAssertion(() =>
         {
             Assert.That(system.IsWilling(user, target));
             Assert.That(system.IsWilling(target, user), Is.False);
-            Assert.That(system.HasConsent(user, target), Is.False);
             system.StopConsent(target, user);
             Assert.That(system.IsWilling(user, target), Is.False);
         });
-        await Check("KissNeck", false, 0);
+        await Check("KissNeck", false);
 
-        await server.WaitPost(() => server.EntMan.GetComponent<RpPanelOwnerComponent>(target).Refusals.Clear());
-        await Check("KissNeck", true, 0);
+        await server.WaitAssertion(() =>
+        {
+            server.ResolveDependency<IConfigurationManager>().OverrideDefault(ConsentCVars.Groups, (int) ConsentGroup.Kisses);
+            Assert.That(Act(target, user, "KissNeck"));
+        });
+        await Check("KissNeck", true);
 
         await Choose(ConsentMode.Partial);
         await client.WaitAssertion(() => Assert.That(cfg.GetCVar(ConsentCVars.Groups), Is.EqualTo((int) ConsentGroup.Kisses)));
-        await Check("KissNeck", true, 0);
-        await Check("SpankPlayful", false, 1);
+        await Check("KissNeck", true);
+        await Check("SpankPlayful", false);
 
         await pair.CleanReturnAsync();
         return;
@@ -79,18 +94,26 @@ public sealed class TechnovoidConsentTest
             await pair.RunTicksSync(10);
         }
 
-        async Task Check(string interaction, bool ran, int windows)
+        bool Act(EntityUid from, EntityUid to, string interaction)
+        {
+            server.EntMan.GetComponent<RpPanelOwnerComponent>(from).LastInteraction = -RpPanelOwnerComponent.Cooldown;
+            return system.ProcessInteraction(from, to, interaction);
+        }
+
+        async Task Check(string interaction, bool ran)
+        {
+            await server.WaitAssertion(() => Assert.That(Act(user, target, interaction), Is.EqualTo(ran), interaction));
+            await pair.RunTicksSync(10);
+        }
+
+        async Task Examine(params string[] keys)
         {
             await server.WaitAssertion(() =>
             {
-                server.EntMan.GetComponent<RpPanelOwnerComponent>(user).LastInteraction = -RpPanelOwnerComponent.Cooldown;
-                Assert.That(system.ProcessInteraction(user, target, interaction), Is.EqualTo(ran), interaction);
-            });
-            await pair.RunTicksSync(10);
-            await client.WaitAssertion(() =>
-            {
-                var root = client.ResolveDependency<IUserInterfaceManager>().WindowRoot;
-                Assert.That(root.Children.OfType<RpConsentWindow>().Count(), Is.EqualTo(windows), interaction);
+                var loc = server.ResolveDependency<ILocalizationManager>();
+                var text = server.System<ExamineSystem>().GetExamineText(target, user).ToString();
+                foreach (var key in keys)
+                    Assert.That(text, Does.Contain(FormattedMessage.RemoveMarkupOrThrow(loc.GetString(key))));
             });
         }
     }
@@ -104,6 +127,7 @@ public sealed class TechnovoidConsentTest
 
         await client.WaitAssertion(() =>
         {
+            cfg.SetCVar(DiseaseCVars.DarkConsent, false);
             ErpConsent.Choose(cfg, ConsentMode.None);
             var picker = new ConsentPicker();
             client.ResolveDependency<IUserInterfaceManager>().WindowRoot.AddChild(picker);
@@ -112,10 +136,10 @@ public sealed class TechnovoidConsentTest
             ErpConsent.Allow(cfg, ConsentGroup.Toys, true);
             ErpConsent.Choose(cfg, ConsentMode.Partial);
             Assert.That(Boxes().All(box => box.VisibleInTree));
-            Assert.That(Boxes().Single(box => box.Pressed).Text, Is.EqualTo(ConsentPicker.GetName(ConsentGroup.Toys)));
+            Assert.That(Boxes().Single(box => box.Pressed).Text, Is.EqualTo(ErpConsent.GetName(ConsentGroup.Toys)));
 
             ErpConsent.Choose(cfg, ConsentMode.Full);
-            Assert.That(Boxes().Any(box => box.VisibleInTree), Is.False);
+            Assert.That(Boxes().Count(box => box.VisibleInTree), Is.EqualTo(1));
             Assert.That(Modes().Count(button => button.Pressed), Is.EqualTo(1));
 
             picker.SetAge(17);

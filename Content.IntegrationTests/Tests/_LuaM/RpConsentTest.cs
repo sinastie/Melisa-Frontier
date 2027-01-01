@@ -2,18 +2,13 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Numerics;
-using Content.Client._LuaM.RpPanel;
 using Content.Server._LuaM.RpPanel;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
+using Content.Shared._Technovoid.Consent;
 using Content.Shared.Inventory;
-using Robust.Client.UserInterface;
-using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Configuration;
 using Robust.Shared.GameObjects;
-using Robust.Shared.Input;
-using Robust.Shared.Localization;
-using Robust.Shared.Map;
 using Robust.Shared.Prototypes;
 
 namespace Content.IntegrationTests.Tests._LuaM;
@@ -44,7 +39,7 @@ public sealed class RpConsentTest
         EntityUid user = default;
         EntityUid target = default;
 
-        await client.WaitPost(() => client.ResolveDependency<IConfigurationManager>().SetCVar(LuaMCVars.RpErpEnabled, true));
+        await Allow(ConsentGroup.Kisses);
         await server.WaitAssertion(() =>
         {
             server.ResolveDependency<IConfigurationManager>().OverrideDefault(LuaMCVars.RpErpEnabled, true);
@@ -62,88 +57,47 @@ public sealed class RpConsentTest
         {
             Assert.That(Act("UndressShoes"), Is.False);
             Assert.That(Act("UndressGloves"), Is.False);
-            Assert.That(system.HasConsent(user, target), Is.False);
             Assert.That(Wears("shoes"));
         });
-        await pair.RunTicksSync(10);
 
-        await Press("rp-consent-yes");
+        await Allow(ConsentGroup.Undressing);
         await server.WaitAssertion(() =>
         {
-            Assert.That(system.HasConsent(user, target));
-            Assert.That(system.HasConsent(target, user));
+            Assert.That(Act("UndressShoes"));
             Assert.That(Wears("shoes"), Is.False);
             Assert.That(Wears("gloves"));
 
+            system.StopConsent(target, user);
+            Assert.That(Act("UndressGloves"), Is.False);
+            Assert.That(Wears("gloves"));
+
+            server.EntMan.GetComponent<RpPanelOwnerComponent>(target).Stopped.Clear();
             Assert.That(Act("UndressShoes"), Is.False);
             Assert.That(Act("UndressOuter"), Is.False);
             Assert.That(Act("Undress"));
             Assert.That(Clothes.Keys.Where(Wears), Is.EqualTo(new[] { "outerClothing" }));
         });
 
-        await Press("rp-consent-stop");
-        await server.WaitAssertion(() =>
-        {
-            Assert.That(system.HasConsent(user, target), Is.False);
-            Assert.That(system.HasConsent(target, user), Is.False);
-            Assert.That(Act("Undress"), Is.False);
-        });
-        await pair.RunTicksSync(10);
-        await client.WaitAssertion(() => Assert.That(Windows(), Is.Empty));
-
-        await server.WaitAssertion(() =>
-        {
-            Panel(target).Refusals.Clear();
-            Assert.That(Act("Undress"), Is.False);
-        });
-        await pair.RunTicksSync(10);
-        await client.WaitPost(() => Windows().Single().Close());
-        await pair.RunTicksSync(10);
-        await server.WaitAssertion(() =>
-        {
-            Assert.That(system.HasConsent(user, target), Is.False);
-            Assert.That(Panel(target).Refusals, Contains.Key(user));
-        });
-
         await pair.CleanReturnAsync();
         return;
-
-        RpPanelOwnerComponent Panel(EntityUid uid) => server.EntMan.GetComponent<RpPanelOwnerComponent>(uid);
 
         bool Wears(string slot) => inventory.TryGetSlotEntity(target, slot, out _);
 
         bool Act(string interaction)
         {
-            Panel(user).LastInteraction = -RpPanelOwnerComponent.Cooldown;
+            server.EntMan.GetComponent<RpPanelOwnerComponent>(user).LastInteraction = -RpPanelOwnerComponent.Cooldown;
             return system.ProcessInteraction(user, target, interaction);
         }
 
-        List<RpConsentWindow> Windows() =>
-            client.ResolveDependency<IUserInterfaceManager>().WindowRoot.Children.OfType<RpConsentWindow>().ToList();
-
-        async Task Press(string text)
+        async Task Allow(ConsentGroup group)
         {
-            Button? button = null;
-            await client.WaitAssertion(() =>
+            await client.WaitPost(() =>
             {
-                var label = Loc.GetString(text);
-                button = Descendants(Windows().Single()).OfType<Button>().Single(b => b.Text == label);
-                Assert.That(button.VisibleInTree);
+                var cfg = client.ResolveDependency<IConfigurationManager>();
+                ErpConsent.Allow(cfg, group, true);
+                ErpConsent.Choose(cfg, ConsentMode.Partial);
             });
-
-            foreach (var state in new[] { BoundKeyState.Down, BoundKeyState.Up })
-            {
-                var center = button!.GlobalPixelPosition + button.PixelSize / 2;
-                await client.DoGuiEvent(button, new GUIBoundKeyEventArgs(EngineKeyFunctions.UIClick, state,
-                    new ScreenCoordinates(center, button.Window?.Id ?? default), default, button.Size / 2, button.PixelSize / 2));
-            }
-
             await pair.RunTicksSync(10);
         }
-    }
-
-    private static IEnumerable<Control> Descendants(Control control)
-    {
-        return control.Children.SelectMany(c => Descendants(c).Prepend(c));
     }
 }

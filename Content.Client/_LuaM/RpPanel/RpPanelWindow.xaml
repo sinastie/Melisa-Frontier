@@ -51,6 +51,7 @@
                     <Label Name="ConsentLabel"
                            StyleClasses="RpPanelText"
                            ClipText="True"
+                           MouseFilter="Pass"
                            HorizontalExpand="True"
                            VerticalAlignment="Center"/>
                     <Button Name="StopConsentButton"
@@ -196,16 +197,6 @@
                 <CheckBox Name="LungeToggle"
                           Text="{Loc rp-panel-lunge-label}"
                           ToolTip="{Loc rp-panel-lunge-tooltip}"/>
-                <CheckBox Name="ErpToggle"
-                          Text="{Loc rp-panel-erp-label}"
-                          ToolTip="{Loc rp-panel-erp-tooltip}"/>
-                <Control HorizontalExpand="True"/>
-                <!-- Technovoid-start -->
-                <Button Name="ConsentButton"
-                        StyleClasses="RpPanelButtonErp"
-                        Text="{Loc technovoid-consent-button}"
-                        ToolTip="{Loc technovoid-consent-button-hint}"/>
-                <!-- Technovoid-end -->
             </BoxContainer>
         </BoxContainer>
     </PanelContainer>

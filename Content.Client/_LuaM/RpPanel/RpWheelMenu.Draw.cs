@@ -168,17 +168,9 @@ public sealed partial class RpWheelMenu
 
     private void DrawTimers(DrawingHandleScreen handle)
     {
-        var now = _timing.CurTime;
-        var cooldown = Share(_wheel.CooldownEnd - now, RpPanelOwnerComponent.Cooldown);
+        var cooldown = Share(_wheel.CooldownEnd - _timing.CurTime, RpPanelOwnerComponent.Cooldown); // Technovoid
         if (cooldown > 0f)
             Ring(handle, CoreRadius + 2f, CoreRadius + 5f, Top, Top + MathF.Tau * cooldown, 0f, Accent);
-
-        if (!_intimate || Self || _consent != RpConsentStatus.Waiting)
-            return;
-
-        var waiting = Share(_consentUntil - now, RpPanelOwnerComponent.ConsentAnswerTime);
-        if (waiting > 0f)
-            Ring(handle, Radius + 3f, Radius + 7f, Top, Top + MathF.Tau * waiting, 0f, HudPalette.Caution);
     }
 
     private static float Share(TimeSpan left, TimeSpan total)

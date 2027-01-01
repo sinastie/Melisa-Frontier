@@ -64,6 +64,7 @@ public sealed partial class RpPanelSystem : EntitySystem
         SubscribeLocalEvent<RpPanelOwnerComponent, RpPanelCustomEmoteMessage>(OnCustomEmote);
         SubscribeLocalEvent<RpPanelOwnerComponent, RpPanelSetArousalMessage>(OnSetArousal);
         SubscribeLocalEvent<RpPanelOwnerComponent, RpPanelStopConsentMessage>(OnStopConsent);
+        InitializeConsent(); // Technovoid
         InitializeErp();
         InitializePhrases();
         InitializeWheel();
@@ -212,11 +213,13 @@ public sealed partial class RpPanelSystem : EntitySystem
             !_catalog.MeetsRequirements(target, interaction.TargetRequirements))
             return false;
 
-        if (interaction.Erp && !CanErp(user, target))
+        // Technovoid-start
+        if (interaction.Erp && !(CanErp(user, target) && MayAct(user, target, ErpConsent.GetNeed(interaction))))
         {
-            Popup(user, GetErpRefusal(user, target)); // Technovoid
+            RefuseErp(user, target, ErpConsent.GetNeed(interaction));
             return false;
         }
+        // Technovoid-end
 
         var self = user == target;
         if (!interaction.Climax && !interaction.IsFor(self))
@@ -239,12 +242,6 @@ public sealed partial class RpPanelSystem : EntitySystem
         var dominance = Math.Clamp(dominanceOverride ?? GetErpDominance(user), -100, 100);
         var mood = moodOverride ?? GetErpMood(user);
         var feel = RpErpFeel.Create(dominance, mood, GetCurrentArousal(user));
-
-        if (interaction.Erp && !MayAct(user, target, ErpConsent.GetNeed(interaction))) // Technovoid
-        {
-            AskConsent(user, target, interaction, privateMode, dominance, mood);
-            return false;
-        }
 
         if (interaction.Climax)
             return TryClimax(user, target, privateFilter, feel);

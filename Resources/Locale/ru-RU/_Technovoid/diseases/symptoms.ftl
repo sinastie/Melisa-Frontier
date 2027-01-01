@@ -82,6 +82,3 @@ technovoid-embrace-any-spent = Тебя накрывает целиком, и п
 technovoid-embrace-any-freed = Удалось вырваться.
 technovoid-embrace-break = Вырваться
 technovoid-embrace-help = Помочь вырваться
-technovoid-dark-consent-on = Разрешить тяжёлые болезни
-technovoid-dark-consent-off = Запретить тяжёлые болезни
-technovoid-dark-consent-hint = Пять тяжёлых болезней 18+ с приступами: щупальца, кокон, голодная тень, кукловод и слизь. Описываются только словами. Запретишь, и болезнь сразу уйдёт.

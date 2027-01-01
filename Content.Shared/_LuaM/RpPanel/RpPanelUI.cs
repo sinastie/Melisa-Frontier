@@ -25,17 +25,15 @@ public sealed class RpPanelBuiState(
     NetEntity user,
     NetEntity target,
     bool erp,
-    RpConsentStatus consent,
-    TimeSpan consentUntil,
     ConsentGroup open, // Technovoid
+    bool stopped, // Technovoid
     bool canStop) : BoundUserInterfaceState // Technovoid
 {
     public NetEntity User { get; } = user;
     public NetEntity Target { get; } = target;
     public bool Erp { get; } = erp;
-    public RpConsentStatus Consent { get; } = consent;
-    public TimeSpan ConsentUntil { get; } = consentUntil;
     public ConsentGroup Open { get; } = open; // Technovoid
+    public bool Stopped { get; } = stopped; // Technovoid
     public bool CanStop { get; } = canStop; // Technovoid
 }
 

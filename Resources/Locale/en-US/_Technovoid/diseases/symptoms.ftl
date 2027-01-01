@@ -82,6 +82,3 @@ technovoid-embrace-any-spent = It takes all of you, and the fit is over.
 technovoid-embrace-any-freed = You break free.
 technovoid-embrace-break = Break free
 technovoid-embrace-help = Help break free
-technovoid-dark-consent-on = Allow dark illnesses
-technovoid-dark-consent-off = Forbid dark illnesses
-technovoid-dark-consent-hint = Five dark 18+ illnesses with fits: tendrils, cocoon, hungry shade, puppeteer and ooze. Told in words only. Forbid them and the illness leaves at once.

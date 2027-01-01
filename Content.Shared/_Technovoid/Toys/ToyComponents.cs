@@ -144,21 +144,5 @@ public sealed partial class TechnovoidToySuctionComponent : Component
 [RegisterComponent]
 public sealed partial class TechnovoidToyWearerComponent : Component;
 
-[RegisterComponent]
-public sealed partial class TechnovoidToyAskComponent : Component
-{
-    [ViewVariables]
-    public EntityUid Toy;
-
-    [ViewVariables]
-    public EntityUid Target;
-
-    [ViewVariables]
-    public TimeSpan Until;
-
-    [ViewVariables]
-    public bool Private;
-}
-
 [Serializable, NetSerializable]
 public sealed partial class ToyAttachDoAfterEvent : SimpleDoAfterEvent;

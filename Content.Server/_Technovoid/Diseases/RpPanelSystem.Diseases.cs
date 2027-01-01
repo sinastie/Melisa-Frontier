@@ -16,14 +16,26 @@ public sealed partial class RpPanelSystem
 
     public bool AllowsAdultDisease(EntityUid uid)
     {
-        return IsAdult(uid) && IsErpEnabled(uid);
+        return WhyNoDisease(uid, false) == null;
     }
 
     public bool AllowsDarkDisease(EntityUid uid)
     {
-        return AllowsAdultDisease(uid)
-               && TryComp<ActorComponent>(uid, out var actor)
-               && _netCfg.GetClientCVar(actor.PlayerSession.Channel, DiseaseCVars.DarkConsent);
+        return WhyNoDisease(uid, true) == null;
+    }
+
+    public LocId? WhyNoDisease(EntityUid uid, bool dark)
+    {
+        if (!IsAdult(uid))
+            return "technovoid-refusal-young";
+
+        if (!TryComp<ActorComponent>(uid, out var actor) || !IsErpEnabled(uid))
+            return "technovoid-refusal-erp";
+
+        if (dark && !_netCfg.GetClientCVar(actor.PlayerSession.Channel, DiseaseCVars.DarkConsent))
+            return "technovoid-refusal-dark";
+
+        return null;
     }
 
     public bool IsSpent(EntityUid uid)

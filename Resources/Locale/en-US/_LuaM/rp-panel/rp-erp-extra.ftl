@@ -1,23 +1,10 @@
 rp-panel-category-undressing-name = Undressing
 rp-panel-undress-nothing = Nothing to take off. Spacesuits and hardsuits stay on.
 
-rp-consent-title = Intimacy request
-rp-consent-first = First action: { $action }
-rp-consent-question = Allow 18+ actions between the two of you? The consent is mutual, lasts until the end of the shift and can be withdrawn at any moment.
-rp-consent-yes = Yes
-rp-consent-no = No ({ $seconds })
 rp-consent-stop = Stop
 rp-consent-stop-verb = Stop intimacy
-rp-consent-active = Intimacy with { $name } is allowed
-rp-consent-status-none = No consent yet. The first action sends a request.
-rp-consent-status-waiting = Waiting for an answer, { $seconds } s left
-rp-consent-status-refused = Refused. You can ask again in { $time }
-rp-consent-status-granted = Consent given until the end of the shift
-rp-consent-sent = Request sent, waiting for an answer.
-rp-consent-busy = Wait, a request is still unanswered.
-rp-consent-refused = Refused. You can ask again later.
-rp-consent-stopped-self = Consent withdrawn.
-rp-consent-stopped-other = Consent to intimacy was withdrawn.
+rp-consent-stopped-self = Intimacy stopped.
+rp-consent-stopped-other = Your partner stopped the intimacy.
 
 rp-panel-interaction-undress-outer-name = Take off outerwear
 rp-interaction-undress-outer-1 = takes off outerwear from { $target }.

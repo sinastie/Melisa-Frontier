@@ -10,6 +10,7 @@ namespace Content.Client._Technovoid.Diseases;
 
 public sealed class AmpouleTile : ContainerButton
 {
+    public const int Side = 46;
     public static readonly ResPath Sheet = new("/Textures/_Technovoid/Objects/Medical/ampoules.rsi");
     private bool _lit;
 
@@ -21,7 +22,7 @@ public sealed class AmpouleTile : ContainerButton
         Pick = pick;
         Strain = strain;
         ToolTip = hint;
-        SetSize = new Vector2(46, 74);
+        SetSize = new Vector2(Side, 74);
         AddChild(look is { } own ? Picture(own, 1) : Picture(key, 1));
         DrawModeChanged();
     }

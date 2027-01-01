@@ -2,6 +2,7 @@ using System.Linq;
 using Content.Client._LuaM.UserInterface.Hud;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._Technovoid.Consent;
+using Content.Shared._Technovoid.Diseases;
 using Robust.Client.UserInterface.Controls;
 using Robust.Shared.Configuration;
 
@@ -17,7 +18,9 @@ public sealed partial class ConsentPicker : BoxContainer
     private readonly RichTextLabel _about = HudParts.Tell(string.Empty);
     private readonly RichTextLabel _note = HudParts.Tell(string.Empty);
     private readonly BoxContainer _list = HudParts.Column(6);
+    private readonly BoxContainer _darkBox = HudParts.Column(4);
     private readonly Dictionary<ConsentGroup, (CheckBox Box, Label State)> _rows = new();
+    private readonly (CheckBox Box, Label State) _dark;
 
     private bool _adult = true;
 
@@ -44,9 +47,12 @@ public sealed partial class ConsentPicker : BoxContainer
         AddChild(_modes);
         AddChild(_about);
         foreach (var group in ErpConsent.Groups)
-            _list.AddChild(BuildRow(group));
+            _rows[group] = AddRow(_list, ErpConsent.GetName(group), allowed => ErpConsent.Allow(_cfg, group, allowed));
 
+        _dark = AddRow(_darkBox, Loc.GetString("technovoid-consent-dark"), AllowDark);
+        _darkBox.AddChild(HudParts.Tell(Loc.GetString("technovoid-consent-dark-hint")));
         AddChild(_list);
+        AddChild(_darkBox);
         AddChild(_note);
         Refresh();
     }
@@ -57,16 +63,12 @@ public sealed partial class ConsentPicker : BoxContainer
         Refresh();
     }
 
-    public static string GetName(ConsentGroup group)
-    {
-        return Loc.GetString($"technovoid-consent-group-{group.ToString().ToLowerInvariant()}");
-    }
-
     protected override void EnteredTree()
     {
         base.EnteredTree();
         _cfg.OnValueChanged(LuaMCVars.RpErpEnabled, OnEnabled);
         _cfg.OnValueChanged(ConsentCVars.Groups, OnGroups);
+        _cfg.OnValueChanged(DiseaseCVars.DarkConsent, OnEnabled);
         Refresh();
     }
 
@@ -75,20 +77,34 @@ public sealed partial class ConsentPicker : BoxContainer
         base.ExitedTree();
         _cfg.UnsubValueChanged(LuaMCVars.RpErpEnabled, OnEnabled);
         _cfg.UnsubValueChanged(ConsentCVars.Groups, OnGroups);
+        _cfg.UnsubValueChanged(DiseaseCVars.DarkConsent, OnEnabled);
     }
 
-    private BoxContainer BuildRow(ConsentGroup group)
+    private static (CheckBox Box, Label State) AddRow(BoxContainer list, string name, Action<bool> allow)
     {
-        var box = new CheckBox { Text = GetName(group), HorizontalExpand = true };
-        box.OnToggled += args => ErpConsent.Allow(_cfg, group, args.Pressed);
+        var box = new CheckBox { Text = name, HorizontalExpand = true };
+        box.OnToggled += args => allow(args.Pressed);
         var state = HudParts.Say(string.Empty);
         state.VerticalAlignment = VAlignment.Center;
-        _rows[group] = (box, state);
 
         var row = HudParts.Row();
         row.AddChild(box);
         row.AddChild(state);
-        return row;
+        list.AddChild(row);
+        return (box, state);
+    }
+
+    private static void Show((CheckBox Box, Label State) row, bool open)
+    {
+        row.Box.Pressed = open;
+        row.State.Text = Loc.GetString(open ? "technovoid-consent-open" : "technovoid-consent-closed");
+        row.State.FontColorOverride = open ? HudPalette.Good : HudPalette.TextDim;
+    }
+
+    private void AllowDark(bool allowed)
+    {
+        _cfg.SetCVar(DiseaseCVars.DarkConsent, allowed);
+        _cfg.SaveToFile();
     }
 
     private void OnEnabled(bool enabled)
@@ -110,21 +126,16 @@ public sealed partial class ConsentPicker : BoxContainer
         foreach (var button in _modes.Children.OfType<Button>())
             button.Disabled = !_adult;
 
-        _about.SetMessage(
-            Loc.GetString(_adult ? $"technovoid-consent-about-{mode.ToString().ToLowerInvariant()}" : "technovoid-consent-young"),
-            HudPalette.Text);
+        var about = mode == ConsentMode.Partial && ErpConsent.GetOpen((int) groups) == ConsentGroup.None ? "empty" : mode.ToString().ToLowerInvariant();
+        _about.SetMessage(Loc.GetString(_adult ? $"technovoid-consent-about-{about}" : "technovoid-consent-young"), HudPalette.Text);
         _note.Visible = _adult;
-        _note.SetMessage(
-            Loc.GetString(mode == ConsentMode.None ? "technovoid-consent-note-off" : "technovoid-consent-note"),
-            HudPalette.TextDim);
+        _note.SetMessage(Loc.GetString("technovoid-consent-note"), HudPalette.TextDim);
 
         _list.Visible = mode == ConsentMode.Partial;
-        foreach (var (group, (box, state)) in _rows)
-        {
-            var open = (groups & group) != 0;
-            box.Pressed = open;
-            state.Text = Loc.GetString(open ? "technovoid-consent-now" : "technovoid-consent-ask");
-            state.FontColorOverride = open ? HudPalette.Good : HudPalette.TextDim;
-        }
+        foreach (var (group, row) in _rows)
+            Show(row, (groups & group) != 0);
+
+        _darkBox.Visible = mode != ConsentMode.None;
+        Show(_dark, _cfg.GetCVar(DiseaseCVars.DarkConsent));
     }
 }

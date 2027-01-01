@@ -6,6 +6,7 @@ using Content.IntegrationTests.Pair;
 using Content.Server._LuaM.RpPanel;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
+using Content.Shared._Technovoid.Consent; // Technovoid
 using Content.Shared.Buckle;
 using Content.Shared.Climbing.Components;
 using Content.Shared.Damage.Systems;
@@ -43,6 +44,7 @@ public sealed class RpWheelTest
         await server.WaitPost(() =>
         {
             server.ResolveDependency<IConfigurationManager>().OverrideDefault(LuaMCVars.RpErpEnabled, true);
+            server.ResolveDependency<IConfigurationManager>().OverrideDefault(ConsentCVars.Groups, (int) ConsentGroup.Full); // Technovoid
             user = server.EntMan.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(0.1f, 0.5f)));
             target = server.EntMan.SpawnEntity("MobHuman", map.GridCoords.Offset(new Vector2(0.9f, 0.5f)));
             server.PlayerMan.SetAttachedEntity(pair.Player!, user);
@@ -72,8 +74,15 @@ public sealed class RpWheelTest
         await Click(pair, menu => menu.GetPoint(0));
         await client.WaitAssertion(() => Assert.That(Menu(pair).Items.Any(item => item.Ready)));
         await Click(pair, menu => menu.GetPoint(menu.Items.TakeWhile(item => !item.Ready).Count()));
+        // Technovoid-start
+        await AssertClosed(pair);
+        await server.WaitAssertion(() => Assert.That(Panel().LastInteraction, Is.GreaterThan(TimeSpan.Zero)));
+        await ResetCooldown();
+
+        await server.WaitPost(() => server.System<RpPanelSystem>().StopConsent(target, user));
+        await OpenWheel(pair, target);
         await client.WaitAssertion(() => Assert.That(Menu(pair).Items.All(item => !item.Ready)));
-        await server.WaitAssertion(() => Assert.That(server.System<RpPanelSystem>().HasConsent(user, target), Is.False));
+        // Technovoid-end
 
         await Click(pair, menu => menu.NormalPoint);
         await client.WaitAssertion(() => Assert.That(Menu(pair).Items, Has.Count.EqualTo(categories)));

@@ -1,3 +1,4 @@
+using System.Linq;
 using Content.Shared._LuaM.CCVar;
 using Content.Shared._LuaM.RpPanel;
 using Robust.Shared.Configuration;
@@ -81,6 +82,16 @@ public static class ErpConsent
     public static bool Covers(ConsentGroup open, ConsentGroup need)
     {
         return (open & need) == need;
+    }
+
+    public static string GetName(ConsentGroup group)
+    {
+        return Loc.GetString($"technovoid-consent-group-{group.ToString().ToLowerInvariant()}");
+    }
+
+    public static string Describe(ConsentGroup groups)
+    {
+        return string.Join(", ", Groups.Where(group => (groups & group) != 0).Select(group => GetName(group).ToLower()));
     }
 
     public static ConsentMode GetMode(IConfigurationManager cfg)

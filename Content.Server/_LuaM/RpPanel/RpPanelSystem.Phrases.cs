@@ -83,8 +83,6 @@ public sealed partial class RpPanelSystem
     {
         base.Update(frameTime);
 
-        UpdateConsents();
-
         if (_timing.RealTime < _nextPhrasesCheck)
             return;
 

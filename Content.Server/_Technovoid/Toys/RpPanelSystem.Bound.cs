@@ -35,10 +35,10 @@ public sealed partial class RpPanelSystem
 
     private void AddOwnStopVerbs(EntityUid user, EntityUid clicked, GetVerbsEvent<Verb> args)
     {
-        if (user != clicked || !TryComp<RpPanelOwnerComponent>(user, out var panel))
+        if (user != clicked)
             return;
 
-        foreach (var partner in GetPartners((user, panel)))
+        foreach (var partner in GetPartners(user))
         {
             args.Verbs.Add(new Verb
             {

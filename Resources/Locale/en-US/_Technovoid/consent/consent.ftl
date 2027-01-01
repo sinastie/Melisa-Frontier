@@ -3,12 +3,12 @@ technovoid-consent-mode-none = None
 technovoid-consent-mode-partial = Partial
 technovoid-consent-mode-full = Full
 
-technovoid-consent-about-none = Explicit actions with you are off. Other players can't pick them and won't send requests.
-technovoid-consent-about-partial = Everything ticked below is allowed right away. Anything else sends a normal request you answer on the spot.
-technovoid-consent-about-full = Everything is allowed right away, no requests. You can end it at any moment with "Stop".
+technovoid-consent-about-none = Explicit actions with you are closed to everyone.
+technovoid-consent-about-partial = Only what is ticked below is allowed with you. Everything else is closed.
+technovoid-consent-about-empty = Nothing is ticked yet, so nothing is allowed with you. Tick what you agree to.
+technovoid-consent-about-full = Everything on the list is allowed with you. You can stop your partner at any moment: right click, "Stop intimacy".
 technovoid-consent-young = This character is under 18, consent is locked for them.
-technovoid-consent-note = The choice covers all your adult characters and is kept between shifts. You can change it mid-round in the actions panel.
-technovoid-consent-note-off = You can also turn it on mid-round in the actions panel.
+technovoid-consent-note = Consent is given only here, in the lobby. It covers all your adult characters and is kept between shifts. In game it shows when your character is examined.
 
 technovoid-consent-group-kisses = Kisses and flirting
 technovoid-consent-group-caresses = Caresses and foreplay
@@ -17,14 +17,24 @@ technovoid-consent-group-dominance = Submission and spanking
 technovoid-consent-group-toys = Toys
 technovoid-consent-group-intimacy = Intimacy
 technovoid-consent-group-fluids = Fluids and traces
-technovoid-consent-now = right away
-technovoid-consent-ask = on request
+technovoid-consent-dark = Dark 18+ illnesses
+technovoid-consent-dark-hint = Five illnesses with fits: tendrils, cocoon, hungry shade, puppeteer and ooze. Told in words only.
+technovoid-consent-open = allowed
+technovoid-consent-closed = closed
 
-technovoid-consent-button = Consent
-technovoid-consent-button-hint = Choose what is allowed with you without a request
-technovoid-consent-status-partial = Partial consent. Anything else sends a request.
-technovoid-consent-status-partial-hint = Allowed right away: { $groups }
-technovoid-consent-status-full = Full consent, no requests needed
-technovoid-consent-used = { $name } is acting on the consent from your settings. To end it: right click, "Stop intimacy".
+technovoid-consent-examine-none = ERP: [color=#9BA6AD]no consent[/color]
+technovoid-consent-examine-partial = ERP: [color=#D9B56C]partial consent[/color]
+technovoid-consent-examine-full = ERP: [color=#5FD39A]full consent[/color]
+technovoid-consent-examine-groups = Allowed: { $groups }
+technovoid-consent-examine-dark = Dark 18+ illnesses: [color=#5FD39A]allowed[/color]
+technovoid-consent-examine-no-dark = Dark 18+ illnesses: [color=#9BA6AD]closed[/color]
+
+technovoid-consent-status-none = Your partner gave no consent in the lobby
+technovoid-consent-status-partial = Partial consent
+technovoid-consent-status-partial-hint = Allowed: { $groups }
+technovoid-consent-status-full = Full consent
+technovoid-consent-status-stopped = Your partner stopped the intimacy
+technovoid-consent-missing = Your partner did not allow this in the lobby: { $groups }.
+technovoid-consent-used = { $name } is acting on your consent from the lobby. To stop it: right click, "Stop intimacy".
 technovoid-consent-target-off = This character doesn't consent to ERP.
-technovoid-consent-self-off = Your ERP consent is off. Turn it on in the lobby or in the actions panel.
+technovoid-consent-self-off = Your ERP consent is off, it is given in the lobby.

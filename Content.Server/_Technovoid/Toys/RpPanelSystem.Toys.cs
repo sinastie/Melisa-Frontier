@@ -1,4 +1,3 @@
-using System.Linq;
 using Content.Server._Technovoid.Toys;
 using Content.Shared._LuaM.RpPanel;
 using Content.Shared._Technovoid.Consent;
@@ -33,30 +32,12 @@ public sealed partial class RpPanelSystem
         return new ToyStyle(false, GetErpDominance(user), GetErpMood(user));
     }
 
-    public bool IsAskingToy(EntityUid user, EntityUid target)
+    public void RefuseToy(EntityUid user, EntityUid target)
     {
-        return _consentWindows.Any(w => w.Waiting && w.User == user && w.Target == target);
-    }
-
-    public bool AskToy(EntityUid user, EntityUid target, string action, ToyStyle style)
-    {
-        if (!CanErp(user, target))
-        {
-            Popup(user, GetErpRefusal(user, target));
-            return false;
-        }
-
-        if (MayAct(user, target, ConsentGroup.Toys))
-        {
+        if (IsWilling(user, target))
             Popup(user, "rp-panel-target-unavailable");
-            return false;
-        }
-
-        if (!_catalog.TryGetInteraction(action, out var interaction))
-            return false;
-
-        AskConsent(user, target, interaction, style.Private, style.Dominance, style.Mood);
-        return _consentWindows.Any(w => w.Waiting && w.User == user && w.Target == target && w.Interaction == action);
+        else
+            RefuseErp(user, target, ConsentGroup.Toys);
     }
 
     public bool RunToy(EntityUid user, EntityUid target, string action, ToyStyle style)

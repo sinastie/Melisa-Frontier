@@ -77,7 +77,6 @@ public sealed partial class ToySystem : SharedToySystem
             return;
 
         _nextCheck = _timing.CurTime + CheckGap;
-        UpdateAsks();
         UpdateCuffs();
         UpdateVibro();
     }
@@ -96,27 +95,6 @@ public sealed partial class ToySystem : SharedToySystem
     {
         if (TryComp(cuffs, out TechnovoidToyComponent? toy))
             Start((cuffs, toy), user, target);
-    }
-
-    private void UpdateAsks()
-    {
-        var query = EntityQueryEnumerator<TechnovoidToyAskComponent>();
-        while (query.MoveNext(out var user, out var ask))
-        {
-            var ready = _panel.AllowsToy(user, ask.Target);
-            if (!ready && _timing.CurTime < ask.Until && _panel.IsAskingToy(user, ask.Target))
-                continue;
-
-            RemCompDeferred<TechnovoidToyAskComponent>(user);
-            if (ready
-                && TryComp(ask.Toy, out TechnovoidToyComponent? toy)
-                && _hands.IsHolding(user, ask.Toy)
-                && _catalog.TryGetInteraction(GetAction(toy), out var action)
-                && _interaction.InRangeAndAccessible(user, ask.Target, action.Range))
-            {
-                Apply((ask.Toy, toy), user, ask.Target, _panel.GetToyStyle(user) with { Private = ask.Private }, true);
-            }
-        }
     }
 
     private void UpdateCuffs()
@@ -207,24 +185,13 @@ public sealed partial class ToySystem : SharedToySystem
             return;
         }
 
-        var style = panelStyle ?? _panel.GetToyStyle(user);
         if (_panel.AllowsToy(user, target))
-        {
-            Apply(ent, user, target, style, false);
-            return;
-        }
-
-        if (!_panel.AskToy(user, target, action.ID, style))
-            return;
-
-        var ask = EnsureComp<TechnovoidToyAskComponent>(user);
-        ask.Toy = ent;
-        ask.Target = target;
-        ask.Private = style.Private;
-        ask.Until = _timing.CurTime + RpPanelOwnerComponent.ConsentAnswerTime;
+            Apply(ent, user, target, panelStyle ?? _panel.GetToyStyle(user));
+        else
+            _panel.RefuseToy(user, target);
     }
 
-    private void Apply(Entity<TechnovoidToyComponent> ent, EntityUid user, EntityUid target, ToyStyle style, bool spoken)
+    private void Apply(Entity<TechnovoidToyComponent> ent, EntityUid user, EntityUid target, ToyStyle style)
     {
         if (TryLift(ent, user, target))
             return;
@@ -235,7 +202,7 @@ public sealed partial class ToySystem : SharedToySystem
             return;
         }
 
-        if (!spoken && !_panel.RunToy(user, target, GetAction(ent), style))
+        if (!_panel.RunToy(user, target, GetAction(ent), style))
             return;
 
         if (TryComp(ent, out TechnovoidVibratorComponent? vibro))

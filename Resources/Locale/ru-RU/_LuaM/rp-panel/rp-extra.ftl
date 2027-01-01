@@ -1,5 +1,4 @@
 rp-panel-erp-label = 18+
-rp-panel-erp-tooltip = Разрешить откровенные действия. Работают, только если у цели тоже включено 18+ и оба персонажа взрослые.
 rp-panel-category-intimacy-name = Близость
 
 rp-panel-category-spanks-name = Шлепки
@@ -20,7 +19,7 @@ chat-emote-msg-moan = стонет.
 
 rp-panel-mode-normal = Обычное
 rp-panel-mode-intimate = Близость
-rp-panel-mode-intimate-tooltip = Только 18+ действия. Включается галочкой 18+ внизу окна.
+rp-panel-mode-intimate-tooltip = Только действия 18+.
 rp-panel-arousal-self = Вы
 rp-panel-arousal-target = Партнёр
 rp-panel-empty-erp-target = Персонаж не даёт согласия на ERP или кому-то из вас меньше 18 лет.
@@ -31,23 +30,10 @@ rp-panel-verb-undress-self = Раздеться
 rp-panel-category-undressing-name = Раздевание
 rp-panel-undress-nothing = Снимать нечего. Скафандры и бронекостюмы так не снять.
 
-rp-consent-title = Запрос близости
-rp-consent-first = Первое действие: { $action }
-rp-consent-question = Разрешить действия 18+ между вами? Согласие общее для двоих, действует до конца смены, отозвать можно в любой момент.
-rp-consent-yes = Да
-rp-consent-no = Нет ({ $seconds })
 rp-consent-stop = Прекратить
 rp-consent-stop-verb = Прекратить близость
-rp-consent-active = Близость с { $name } разрешена
-rp-consent-status-none = Согласия ещё нет. Первое действие отправит запрос.
-rp-consent-status-waiting = Ждём ответа, осталось { $seconds } с
-rp-consent-status-refused = Отказ. Спросить снова можно через { $time }
-rp-consent-status-granted = Согласие есть, до конца смены
-rp-consent-sent = Запрос отправлен, ждём ответа.
-rp-consent-busy = Подожди, запрос ещё без ответа.
-rp-consent-refused = Отказ. Снова спросить можно позже.
-rp-consent-stopped-self = Согласие отозвано.
-rp-consent-stopped-other = Согласие на близость отозвано.
+rp-consent-stopped-self = Близость остановлена.
+rp-consent-stopped-other = Партнёр остановил близость.
 
 rp-climax-female-1 = выгибается всем телом и срывается на протяжный стон.
 rp-climax-female-2 = дрожит, крепко зажмурившись, и бессильно обмякает.
