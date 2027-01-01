@@ -1,4 +1,4 @@
-using Content.Server.Physics.Controllers;
+using System.Numerics;
 
 namespace Content.Server._Technovoid.Diseases;
 
@@ -6,7 +6,34 @@ namespace Content.Server._Technovoid.Diseases;
 public sealed partial class TechnovoidPossessedHelmComponent : Component
 {
     [ViewVariables]
-    public ShuttleInput Input;
+    public HelmMove Move;
+
+    [ViewVariables]
+    public EntityUid? Prey;
+
+    [ViewVariables]
+    public Vector2 Course;
+
+    [ViewVariables]
+    public TimeSpan Started;
+
+    [ViewVariables]
+    public TimeSpan BackUntil;
+
+    [ViewVariables]
+    public float Spin;
+
+    [ViewVariables]
+    public int Hits;
+}
+
+public enum HelmMove : byte
+{
+    Spin,
+    Jerk,
+    Away,
+    Drift,
+    Ram,
 }
 
 [RegisterComponent]

@@ -6,7 +6,7 @@ namespace Content.Client._Technovoid.Diseases;
 public sealed class InkPainter
 {
     public const int Side = 192;
-    private const int Tile = 64;
+    public const int Tile = 64;
 
     private static readonly Vector3[] Ink =
     [

@@ -18,6 +18,7 @@ using Content.Shared.Interaction;
 using Content.Shared.Light.Components;
 using Content.Shared.Paper;
 using Content.Shared.Power;
+using Content.Shared.SubFloor;
 using Content.Shared.Verbs;
 using Robust.Client.UserInterface;
 using Robust.Client.UserInterface.Controls;
@@ -116,7 +117,7 @@ public sealed class TechnovoidDiseaseTest
             beaker = Draw(entMan, human, testMap.GridCoords);
         });
 
-        await pair.RunTicksSync(10);
+        await pair.RunSeconds(1);
         await server.WaitAssertion(() =>
         {
             var used = new InteractUsingEvent(human, beaker, machine, testMap.GridCoords);
@@ -193,6 +194,176 @@ public sealed class TechnovoidDiseaseTest
                 Assert.That(colony.Cells, Has.Count.GreaterThan(colony.Cap / 2), strain.ID);
                 Assert.That(strains.Clear(ship), Is.True);
             }
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task StrainHidesUnderTiles()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var strains = entMan.System<StrainSystem>();
+        var ship = await Build(pair);
+
+        await server.WaitAssertion(() =>
+        {
+            var maps = entMan.System<SharedMapSystem>();
+            var tiles = server.ResolveDependency<ITileDefinitionManager>();
+            var grid = entMan.GetComponent<MapGridComponent>(ship);
+            for (var x = 0; x < Deck; x++)
+            {
+                for (var y = 0; y < Deck; y++)
+                    Lay(new Vector2i(x, y), "FloorSteel");
+            }
+
+            Assert.That(strains.TrySeed(ship, "TechnovoidStrainInk", null, true, "test", DiseaseStage.Onset), Is.Null);
+            var colony = entMan.GetComponent<TechnovoidStrainGridComponent>(ship).Colonies.Single();
+            Assert.That(colony.Cells.Values.All(cell => IsHidden(cell.Uid)), Is.True);
+            Assert.That(IsHidden(colony.Source!.Value), Is.True);
+
+            var (spot, opened) = colony.Cells.First();
+            Lay(spot, "Plating");
+            Assert.That(colony.Cells.ContainsKey(spot), Is.True);
+            Assert.That(IsHidden(opened.Uid), Is.False);
+            Lay(spot, "Lattice");
+            Assert.That(colony.Cells.ContainsKey(spot), Is.False);
+
+            void Lay(Vector2i at, string tile) => maps.SetTile(ship, grid, at, new Tile(tiles[tile].TileId));
+            bool IsHidden(EntityUid uid) => entMan.GetComponent<SubFloorHideComponent>(uid).IsUnderCover;
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task StrainSeepsThroughTiles()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var strains = entMan.System<StrainSystem>();
+        var ship = await Build(pair);
+        StrainColony colony = default;
+        var before = 0;
+
+        await server.WaitAssertion(() =>
+        {
+            var maps = entMan.System<SharedMapSystem>();
+            var tiles = server.ResolveDependency<ITileDefinitionManager>();
+            var grid = entMan.GetComponent<MapGridComponent>(ship);
+            for (var x = 0; x < Deck; x++)
+            {
+                for (var y = 0; y < Deck; y++)
+                    maps.SetTile(ship, grid, new Vector2i(x, y), new Tile(tiles["FloorSteel"].TileId));
+            }
+
+            Assert.That(strains.TrySeed(ship, "TechnovoidStrainHelm", null, true, "test", DiseaseStage.Peak), Is.Null);
+            colony = entMan.GetComponent<TechnovoidStrainGridComponent>(ship).Colonies.Single();
+            Assert.That(colony.Cells.Values.All(cell => cell.Surface <= 0f && entMan.HasComponent<SubFloorHideComponent>(cell.Uid)), Is.True);
+            Assert.That(strains.Clear(ship), Is.True);
+
+            Assert.That(strains.TrySeed(ship, "TechnovoidStrainMycelium", null, true, "test", DiseaseStage.Peak), Is.Null);
+            colony = entMan.GetComponent<TechnovoidStrainGridComponent>(ship).Colonies.Single();
+            before = colony.Cells.Count;
+            Assert.Multiple(() =>
+            {
+                Assert.That(colony.Cells.Values.Count(cell => cell.Surface > 0f), Is.GreaterThan(2));
+                Assert.That(colony.Cells.Values.Any(cell => cell.Surface <= 0f), Is.True);
+                Assert.That(colony.Cells.Values.All(cell => cell.Surface > 0f != entMan.HasComponent<SubFloorHideComponent>(cell.Uid)), Is.True);
+            });
+
+            foreach (var cell in colony.Cells.Values)
+                cell.Fire = 9f;
+        });
+
+        await pair.RunSeconds(5);
+        await server.WaitAssertion(() =>
+        {
+            Assert.That(colony.Cells, Has.Count.InRange(1, before * 3 / 4));
+            Assert.That(colony.Cells.Values.All(cell => cell.Surface <= 0f && cell.Fire <= 0f), Is.True);
+        });
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task VacuumBoilsBlood()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var strains = entMan.System<StrainSystem>();
+        var ship = await Build(pair);
+
+        foreach (var (strain, stains) in new[] { ("TechnovoidStrainBlood", true), ("TechnovoidStrainGills", false) })
+        {
+            await server.WaitAssertion(() =>
+            {
+                Assert.That(strains.TrySeed(ship, strain, null, true, "test", DiseaseStage.Growth), Is.Null);
+                foreach (var cell in entMan.GetComponent<TechnovoidStrainGridComponent>(ship).Colonies.Single().Cells.Values)
+                    cell.Parch = 0.99f;
+            });
+
+            await pair.RunSeconds(5);
+            await server.WaitAssertion(() =>
+            {
+                var left = entMan.AllEntities<TechnovoidBlightComponent>().Select(ent => ent.Comp).ToArray();
+                Assert.Multiple(() =>
+                {
+                    Assert.That(entMan.HasComponent<TechnovoidStrainGridComponent>(ship), Is.False, strain);
+                    Assert.That(left.Where(blight => blight.Strain == strain).All(blight => blight.Stale), Is.True, strain);
+                    Assert.That(left.Any(blight => blight.Strain == strain), Is.EqualTo(stains), strain);
+                });
+            });
+        }
+
+        await pair.CleanReturnAsync();
+    }
+
+    [Test]
+    public async Task HelmsmanHuntsRocks()
+    {
+        await using var pair = await PoolManager.GetServerClient(new PoolSettings { Dirty = true });
+        var server = pair.Server;
+        var entMan = server.EntMan;
+        var strains = entMan.System<StrainSystem>();
+        var ship = await Build(pair);
+        EntityUid helm = default;
+        EntityUid rock = default;
+
+        await server.WaitAssertion(() =>
+        {
+            var maps = entMan.System<SharedMapSystem>();
+            var deck = entMan.GetComponent<MapGridComponent>(ship);
+            var tile = maps.GetTileRef(ship, deck, Vector2i.Zero).Tile;
+            var made = maps.CreateGridEntity(entMan.GetComponent<TransformComponent>(ship).MapID);
+            rock = made.Owner;
+            for (var x = 0; x < Deck; x++)
+            {
+                for (var y = 0; y < Deck; y++)
+                    maps.SetTile(made.Owner, made.Comp, new Vector2i(x, y), tile);
+            }
+
+            entMan.System<SharedTransformSystem>().SetWorldPosition(rock, new Vector2(90f, 0f));
+            helm = Put(entMan, ship, Helm, Deck / 2, CableRow + 1);
+            entMan.GetComponent<ApcPowerReceiverComponent>(helm).NeedsPower = false;
+            Assert.That(strains.TrySeed(ship, "TechnovoidStrainHelm", new Vector2i(Deck / 2, CableRow), true, "test", DiseaseStage.Peak), Is.Null);
+            entMan.GetComponent<TechnovoidStrainGridComponent>(ship).Colonies.Single().NextDeed = TimeSpan.FromTicks(1);
+        });
+
+        await pair.RunSeconds(9);
+        await server.WaitAssertion(() =>
+        {
+            var possessed = entMan.GetComponent<TechnovoidPossessedHelmComponent>(helm);
+            Assert.That(possessed.Prey, Is.EqualTo(rock));
+            possessed.Move = HelmMove.Ram;
+            var steer = new GetShuttleInputsEvent(0f, ship);
+            entMan.EventBus.RaiseLocalEvent(helm, ref steer);
+            Assert.That(steer.Input, Is.Not.Null);
+            Assert.That(steer.Input.Value.Strafe.X, Is.GreaterThan(0.5f));
         });
 
         await pair.CleanReturnAsync();
@@ -407,7 +578,7 @@ public sealed class TechnovoidDiseaseTest
             });
         });
 
-        await pair.RunSeconds(25);
+        await pair.RunSeconds(30);
         await server.WaitAssertion(() =>
         {
             Assert.That(colony.Helm, Is.Null);

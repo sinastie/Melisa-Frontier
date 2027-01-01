@@ -1,9 +1,11 @@
 using System.Linq;
+using Content.Server._Mono.NPC.HTN;
 using Content.Server.Cargo.Systems;
 using Content.Server.Physics.Controllers;
 using Content.Server.Power.EntitySystems;
 using Content.Shared._Technovoid.Diseases;
 using Robust.Shared.Map.Components;
+using Robust.Shared.Physics.Events;
 using Robust.Shared.Random;
 
 namespace Content.Server._Technovoid.Diseases;
@@ -20,7 +22,8 @@ public sealed partial class StrainSystem
     {
         SubscribeLocalEvent<TechnovoidStrainGridComponent, ComponentShutdown>(OnShipGone);
         SubscribeLocalEvent<TechnovoidStrainGridComponent, TechnovoidPowerTallyEvent>(OnTally);
-        SubscribeLocalEvent<TechnovoidPossessedHelmComponent, GetShuttleInputsEvent>(OnSteer);
+        SubscribeLocalEvent<TechnovoidPossessedHelmComponent, GetShuttleInputsEvent>(OnSteer, after: [typeof(ShipSteeringSystem)]);
+        SubscribeLocalEvent<TechnovoidPossessedHelmComponent, PilotedShuttleRelayedEvent<StartCollideEvent>>(OnRammed);
         SubscribeLocalEvent<TechnovoidChangelingComponent, EntityTerminatingEvent>(OnChangelingGone);
         SubscribeLocalEvent<TechnovoidChangelingComponent, PriceCalculationEvent>(OnChangelingPrice);
     }
@@ -69,7 +72,7 @@ public sealed partial class StrainSystem
                 Unjam(colony, uid);
         }
 
-        if (colony.Helm is { } helm && (now >= colony.HelmUntil || !CanSteer(ent, helm)))
+        if (colony.Helm is { } helm && (now >= colony.HelmUntil || !Holds(ent, colony, grid, helm)))
             LetGo(ent, colony);
 
         foreach (var lamp in colony.Dimmed.ToArray())
@@ -117,7 +120,7 @@ public sealed partial class StrainSystem
         var sick = EnsureComp<TechnovoidSickShipComponent>(ent);
         var force = (byte) Math.Clamp((int) MathF.Round(GetForce(worst) * TechnovoidSickShipComponent.ForceSteps), 0, TechnovoidSickShipComponent.ForceSteps);
         var drain = (int) worst.Drain;
-        var taken = worst.Helm != null;
+        var taken = HasComp<TechnovoidTakenShuttleComponent>(ent);
         if (sick.Strain == worst.Strain.ID && sick.Force == force && sick.Drain == drain && sick.Taken == taken && sick.Spots.Count == worst.Cells.Count && sick.Spots.All(worst.Cells.ContainsKey))
             return;
 

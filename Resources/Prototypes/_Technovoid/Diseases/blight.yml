@@ -1,3 +1,8 @@
+- type: shader
+  id: TechnovoidSoak
+  kind: source
+  path: "/Textures/_Technovoid/Shaders/soak.swsl"
+
 - type: entity
   id: TechnovoidBlightBase
   abstract: true
@@ -54,7 +59,32 @@
     - state: blank
 
 - type: entity
+  id: TechnovoidBlightFloorBase
+  abstract: true
   parent: TechnovoidBlightBase
+  components:
+  - type: Appearance
+  - type: CollideOnAnchor
+    enable: true
+  - type: SubFloorHide
+    blockInteractions: false
+
+- type: entity
+  id: TechnovoidBlightCordBase
+  abstract: true
+  parent: TechnovoidBlightFloorBase
+  components:
+  - type: Transform
+    anchored: true
+    noRot: true
+  - type: Clickable
+    bounds:
+      all: "0,0,0,0"
+  - type: SubFloorHide
+    blockInteractions: true
+
+- type: entity
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightRust
   name: rust
   description: Orange flakes over eaten metal.
@@ -72,7 +102,7 @@
     strain: TechnovoidStrainRust
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightAcid
   name: gnawer
   description: A round sore in the floor. Its rim still hisses.
@@ -81,7 +111,7 @@
     strain: TechnovoidStrainAcid
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightMycelium
   name: mycelium
   description: Pale threads push up from under the plating.
@@ -90,7 +120,7 @@
     strain: TechnovoidStrainMycelium
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightGlass
   name: glasscreep
   description: Glassy facets have grown over the surface.
@@ -108,7 +138,7 @@
     strain: TechnovoidStrainGlass
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightNoise
   name: static
   description: The surface jumps and tears like a bad picture.
@@ -117,7 +147,7 @@
     strain: TechnovoidStrainNoise
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightInk
   name: ink vine
   description: Thin black threads with dry scabs along them.
@@ -135,16 +165,22 @@
     strain: TechnovoidStrainInk
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightCordBase
   id: TechnovoidBlightHelm
-  name: helmsman
-  description: Muscle and sinew, stretched tight along the cables. It twitches.
+  name: MV power cable
+  description: A medium voltage power cable.
   components:
+  - type: Sprite
+    drawdepth: ThinWire
+    sprite: Structures/Power/Cables/mv_cable.rsi
+    layers:
+    - state: mvcable_0
+      color: Yellow
   - type: TechnovoidBlight
     strain: TechnovoidStrainHelm
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightLeech
   name: leech
   description: Fat bubbles cling to the cables and glow from inside, in gulps.
@@ -153,7 +189,7 @@
     strain: TechnovoidStrainLeech
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightMoth
   name: moth dust
   description: Grey dust from wings. Something flutters in it.
@@ -162,7 +198,7 @@
     strain: TechnovoidStrainMoth
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightBlood
   name: bloodflow
   description: Dark red and wet, and it never dries.
@@ -180,7 +216,7 @@
     strain: TechnovoidStrainBlood
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightSwap
   name: changeling
   description: Drops like mercury. Your reflection in them moves a little late.
@@ -189,7 +225,7 @@
     strain: TechnovoidStrainSwap
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightMirage
   name: haze
   description: A thin film, like oil on water. You only see it at an angle.
@@ -198,16 +234,22 @@
     strain: TechnovoidStrainMirage
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightCordBase
   id: TechnovoidBlightWires
-  name: house spirit
-  description: Wires nobody laid here. One of them is blinking.
+  name: LV power cable
+  description: A cable used to connect machines to an APC.
   components:
+  - type: Sprite
+    drawdepth: ThinWire
+    sprite: Structures/Power/Cables/lv_cable.rsi
+    layers:
+    - state: lvcable_0
+      color: Green
   - type: TechnovoidBlight
     strain: TechnovoidStrainWires
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightIron
   name: ironmonger
   description: A clump of black needles. Every one of them points at you.
@@ -216,7 +258,7 @@
     strain: TechnovoidStrainIron
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightGills
   name: gills
   description: Pink folds open and close. Warm breath comes out of them.
@@ -225,7 +267,7 @@
     strain: TechnovoidStrainGills
 
 - type: entity
-  parent: TechnovoidBlightBase
+  parent: TechnovoidBlightFloorBase
   id: TechnovoidBlightBrood
   name: clutch
   description: Yellowish eggs. Something turns over inside.
@@ -270,6 +312,8 @@
     drawdepth: Objects
     sprite: _Technovoid/Effects/blight.rsi
     state: inkwell
+  - type: Appearance
+  - type: SubFloorHide
   - type: SolutionContainerManager
     solutions:
       ink:

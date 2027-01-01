@@ -7,6 +7,7 @@ public sealed class BlightSpot
     private const int Side = 3;
     private readonly float[] _growth = new float[Side * Side];
     private readonly bool[] _solid = new bool[Side * Side];
+    private readonly bool[] _covered = new bool[Side * Side];
 
     public StrainLook Look;
     public int X;
@@ -18,23 +19,27 @@ public sealed class BlightSpot
     public bool Wall;
     public bool Origin;
     public bool Burning;
+    public bool Top;
+    public bool Stale;
     public float Dry;
+    public bool Soaks;
 
     public float Growth => _growth[4];
-    public bool Lively => Burning || Look is StrainLook.Noise or StrainLook.Acid or StrainLook.Wires;
-    public bool Moves => Burning || Look switch
+    public bool Lively => Burning || Look is StrainLook.Noise or StrainLook.Acid || Boils;
+    public bool Boils => Look == StrainLook.Blood && Dry > 0f && !Stale;
+    public bool Moves => Burning || Boils || Look switch
     {
-        StrainLook.Noise or StrainLook.Acid or StrainLook.Leech or StrainLook.Swap or StrainLook.Mirage or StrainLook.Gills or StrainLook.Brood or StrainLook.Helm => true,
+        StrainLook.Noise or StrainLook.Acid or StrainLook.Leech or StrainLook.Swap or StrainLook.Mirage or StrainLook.Gills or StrainLook.Brood => true,
         StrainLook.Moth => Growth >= 0.5f,
-        StrainLook.Wires => StrandPainter.Blinks(this),
         _ => false,
     };
 
-    public void Set(int dx, int dy, float growth, bool solid)
+    public void Set(int dx, int dy, float growth, bool solid, bool covered)
     {
         var index = (dy + 1) * Side + dx + 1;
         _growth[index] = growth;
         _solid[index] = solid;
+        _covered[index] = covered;
     }
 
     public float At(int dx, int dy)
@@ -47,6 +52,15 @@ public sealed class BlightSpot
         return _solid[(dy + 1) * Side + dx + 1];
     }
 
+    public bool Hides(int dx, int dy)
+    {
+        var index = (dy + 1) * Side + dx + 1;
+        if (index == 4 || !_covered[index])
+            return false;
+
+        return Wall || !_covered[4] || Top && Look == StrainLook.Ink && _growth[index] <= 0f;
+    }
+
     public float Field(float x, float y)
     {
         var u = Math.Clamp(x / 32f - 0.5f, -0.999f, 0.999f);
@@ -55,7 +69,15 @@ public sealed class BlightSpot
         var b = (int) MathF.Floor(v);
         var top = MathHelper.Lerp(At(a, b), At(a + 1, b), u - a);
         var bottom = MathHelper.Lerp(At(a, b + 1), At(a + 1, b + 1), u - a);
-        return MathHelper.Lerp(top, bottom, v - b);
+        var field = MathHelper.Lerp(top, bottom, v - b);
+        return Top ? field * Math.Clamp(field * 1.9f + Seam(x, y) * 0.9f - 0.85f, 0f, 1f) : field;
+    }
+
+    public static float Seam(float x, float y)
+    {
+        var a = x - MathF.Floor(x / 32f) * 32f;
+        var b = y - MathF.Floor(y / 32f) * 32f;
+        return 1f - MathF.Min(MathF.Min(a, 32f - a), MathF.Min(b, 32f - b)) / 16f;
     }
 
     public bool Owns(int px, int py)

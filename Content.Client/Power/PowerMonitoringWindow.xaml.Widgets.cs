@@ -1,3 +1,4 @@
+using Content.Client._Technovoid.Diseases.Screens; // Technovoid
 using Content.Client.Stylesheets;
 using Content.Shared.Power;
 using Robust.Client.Graphics;
@@ -115,7 +116,7 @@ public sealed partial class PowerMonitoringWindow
             button.BatteryPercentage.Visible = true;
 
             // Set progress bar color based on percentage
-            var color = Color.FromHsv(new Vector4(entry.BatteryLevel.Value * 0.33f, 1, 1, 1));
+            var color = Color.FromHsv(new Vector4(entry.BatteryLevel.Value * 0.33f, 0.6f, 0.7f, 1)); // Technovoid
 
             button.BatteryLevel.ForegroundStyleBoxOverride = new StyleBoxFlat { BackgroundColor = color };
         }
@@ -298,12 +299,7 @@ public sealed partial class PowerMonitoringWindow
 
         if ((flags & PowerMonitoringFlags.RoguePowerConsumer) != 0)
         {
-            SystemWarningPanel.PanelOverride = new StyleBoxFlat
-            {
-                BackgroundColor = Color.Red,
-                BorderColor = Color.DarkRed,
-                BorderThickness = new Thickness(2),
-            };
+            SystemWarningPanel.PanelOverride = SickBanner.Alarm; // Technovoid
 
             msg.AddMarkupOrThrow(Loc.GetString("power-monitoring-window-rogue-power-consumer"));
             SystemWarningPanel.Visible = true;
@@ -311,12 +307,7 @@ public sealed partial class PowerMonitoringWindow
 
         else if ((flags & PowerMonitoringFlags.PowerNetAbnormalities) != 0)
         {
-            SystemWarningPanel.PanelOverride = new StyleBoxFlat
-            {
-                BackgroundColor = Color.Orange,
-                BorderColor = Color.DarkOrange,
-                BorderThickness = new Thickness(2),
-            };
+            SystemWarningPanel.PanelOverride = SickBanner.Caution; // Technovoid
 
             msg.AddMarkupOrThrow(Loc.GetString("power-monitoring-window-power-net-abnormalities"));
             SystemWarningPanel.Visible = true;
@@ -346,7 +337,8 @@ public sealed partial class PowerMonitoringWindow
     }
 }
 
-public sealed class PowerMonitoringWindowEntry : PowerMonitoringWindowBaseEntry
+[Virtual] // Technovoid
+public class PowerMonitoringWindowEntry : PowerMonitoringWindowBaseEntry
 {
     public BoxContainer MainContainer;
     public BoxContainer SourcesContainer;

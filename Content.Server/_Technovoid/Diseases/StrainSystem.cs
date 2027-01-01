@@ -418,12 +418,12 @@ public sealed partial class StrainSystem : EntitySystem
         RemComp<TechnovoidStrainGridComponent>(ent);
     }
 
-    private void TellCrew(EntityUid ship, string key)
+    private void TellCrew(EntityUid ship, string key, PopupType size = PopupType.Medium)
     {
         foreach (var session in Filter.Empty().AddInGrid(ship, EntityManager).Recipients)
         {
             if (session.AttachedEntity is { } player)
-                _popup.PopupEntity(Loc.GetString(key), player, player, PopupType.Medium);
+                _popup.PopupEntity(Loc.GetString(key), player, player, size);
         }
     }
 }

@@ -21,6 +21,7 @@ public sealed partial class StrainSystem
     private const float MostFavor = 6f;
     private const float ShutDoor = 0.25f;
     private const float PatchSize = 2.5f;
+    private const float ClimbFrom = 0.6f;
     private const float VentsPerMinute = 0.12f;
     private const float SoleChance = 0.03f;
     private const int HopRange = 4;
@@ -139,6 +140,11 @@ public sealed partial class StrainSystem
         return !colony.Cells.ContainsKey(spot) && (!colony.Scars.TryGetValue(spot, out var until) || _timing.CurTime >= until);
     }
 
+    private static bool Climbs(StrainColony colony)
+    {
+        return colony.Cells.Count >= colony.Cap * ClimbFrom;
+    }
+
     private static int CountNear(StrainColony colony, Vector2i spot)
     {
         var count = 0;
@@ -196,7 +202,7 @@ public sealed partial class StrainSystem
                 continue;
 
             var ground = Survey((ent.Owner, grid), colony, spot);
-            if (!ground.Can || ground.Favor <= most || !IsOpen((ent.Owner, grid), from, spot))
+            if (!ground.Can || ground.Wall && !Climbs(colony) || ground.Favor <= most || !IsOpen((ent.Owner, grid), from, spot))
                 continue;
 
             best = spot;

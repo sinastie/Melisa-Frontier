@@ -12,6 +12,7 @@ public sealed class SickPower
     private readonly CheckBox[] _checks;
     private readonly bool[] _pressed;
     private readonly bool[] _shown;
+    private readonly BoxContainer[] _lists;
     private readonly SickRow _row = new();
     private int _turn = -1;
 
@@ -24,6 +25,13 @@ public sealed class SickPower
             window.FindControl<CheckBox>("ShowMVCable"),
             window.FindControl<CheckBox>("ShowLVCable"),
         ];
+        _lists =
+        [
+            window.FindControl<BoxContainer>("SourcesList"),
+            window.FindControl<BoxContainer>("SMESList"),
+            window.FindControl<BoxContainer>("SubstationList"),
+            window.FindControl<BoxContainer>("ApcList"),
+        ];
         _pressed = new bool[_checks.Length];
         _shown = new bool[_checks.Length];
         _titles = new string[_tabs.ChildCount];
@@ -32,17 +40,11 @@ public sealed class SickPower
 
         for (var i = 0; i < _checks.Length; i++)
             _pressed[i] = _shown[i] = _checks[i].Pressed;
-
-        if (_tabs.Parent is not { } side)
-            return;
-
-        side.AddChild(_row);
-        _row.SetPositionInParent(_tabs.GetPositionInParent() + 1);
     }
 
     public void Spoil(in ScreenSickness sick)
     {
-        _row.Show(sick);
+        _row.Show(sick, _lists[_tabs.CurrentTab], _tabs.CurrentTab == 0);
         Click(sick);
         var turn = sick.Beat >> 4;
         if (turn == _turn)
@@ -58,7 +60,7 @@ public sealed class SickPower
 
     public void Heal()
     {
-        _row.Visible = false;
+        _row.Orphan();
         Shift(0);
         for (var i = 0; i < _checks.Length; i++)
         {

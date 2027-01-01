@@ -152,6 +152,15 @@ public sealed partial class TechnovoidStrainPrototype : IPrototype
     public bool Burns;
 
     [DataField]
+    public bool Buried;
+
+    [DataField]
+    public float Vacuum;
+
+    [DataField]
+    public bool Stains;
+
+    [DataField]
     public bool Snares;
 
     [DataField]

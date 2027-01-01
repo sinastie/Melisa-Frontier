@@ -42,6 +42,8 @@ public sealed class StrainColony(TechnovoidStrainPrototype strain)
     public TimeSpan QuietUntil;
     public TimeSpan HelmUntil;
     public EntityUid? Helm;
+    public int Rams;
+    public bool Gasping;
     public float Drain;
     public int Melted;
     public float Boost = 1f;
@@ -63,8 +65,13 @@ public sealed class StrainCell(EntityUid uid, Vector2i? parent, bool wall, float
     public float Growth = 0.05f;
     public float Age;
     public float Fire;
+    public float Surface;
+    public float Wait;
+    public float Parch;
+    public TimeSpan Charred;
     public bool Cracked;
     public bool Holed;
 
     public bool Ripe => Growth >= Limit;
+    public bool Weak => Fate < 0.66f;
 }

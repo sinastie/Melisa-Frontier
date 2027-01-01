@@ -18,7 +18,11 @@ public sealed partial class PowerMonitoringConsoleNavMapControl : NavMapControl
     // 1: CableType.MediumVoltage
     // 2: CableType.Apc
 
-    private readonly Color[] _powerCableColors = { Color.OrangeRed, Color.Yellow, Color.LimeGreen };
+    // Technovoid-start
+    private const float CableHalf = 0.055f;
+    private const float FitMargin = 1.3f;
+    private readonly Color[] _powerCableColors = { Color.FromHex("#E0622F"), Color.FromHex("#D9C04A"), Color.FromHex("#2FA850") };
+    // Technovoid-end
     private readonly Vector2[] _powerCableOffsets = { new Vector2(-0.2f, -0.2f), Vector2.Zero, new Vector2(0.2f, 0.2f) };
     private Dictionary<Color, Color> _sRGBLookUp = new Dictionary<Color, Color>();
 
@@ -37,12 +41,25 @@ public sealed partial class PowerMonitoringConsoleNavMapControl : NavMapControl
     public PowerMonitoringConsoleNavMapControl() : base()
     {
         // Set colors
-        TileColor = new Color(30, 57, 67);
-        WallColor = new Color(102, 164, 217);
+        // Technovoid-start
+        TileColor = Color.ToSrgb(Color.FromHex("#0E1C26"));
+        WallColor = Color.FromHex("#2B4653");
+        // Technovoid-end
         BackgroundColor = Color.FromSrgb(TileColor.WithAlpha(BackgroundOpacity));
 
         PostWallDrawingAction += DrawAllCableNetworks;
     }
+
+    // Technovoid-start
+    public void Fit()
+    {
+        if (!_entManager.TryGetComponent<MapGridComponent>(MapUid, out var grid))
+            return;
+
+        var size = grid.LocalAABB.Size;
+        ActualRadarRange = WorldRange = Math.Clamp(MathF.Max(size.X, size.Y) * 0.5f * FitMargin, WorldMinRange, WorldMaxRange);
+    }
+    // Technovoid-end
 
     protected override void UpdateNavMap()
     {
@@ -130,25 +147,27 @@ public sealed partial class PowerMonitoringConsoleNavMapControl : NavMapControl
 
                 var cableOffset = _powerCableOffsets[(int) line.Group];
 
+                // Technovoid-start
                 var leftTop = ScalePosition(new Vector2
-                    (Math.Min(line.Origin.X, line.Terminus.X) - 0.1f,
-                    Math.Min(line.Origin.Y, line.Terminus.Y) - 0.1f)
+                    (Math.Min(line.Origin.X, line.Terminus.X) - CableHalf,
+                    Math.Min(line.Origin.Y, line.Terminus.Y) - CableHalf)
                     + cableOffset - offset);
 
                 var rightTop = ScalePosition(new Vector2
-                    (Math.Max(line.Origin.X, line.Terminus.X) + 0.1f,
-                    Math.Min(line.Origin.Y, line.Terminus.Y) - 0.1f)
+                    (Math.Max(line.Origin.X, line.Terminus.X) + CableHalf,
+                    Math.Min(line.Origin.Y, line.Terminus.Y) - CableHalf)
                     + cableOffset - offset);
 
                 var leftBottom = ScalePosition(new Vector2
-                    (Math.Min(line.Origin.X, line.Terminus.X) - 0.1f,
-                    Math.Max(line.Origin.Y, line.Terminus.Y) + 0.1f)
+                    (Math.Min(line.Origin.X, line.Terminus.X) - CableHalf,
+                    Math.Max(line.Origin.Y, line.Terminus.Y) + CableHalf)
                     + cableOffset - offset);
 
                 var rightBottom = ScalePosition(new Vector2
-                    (Math.Max(line.Origin.X, line.Terminus.X) + 0.1f,
-                    Math.Max(line.Origin.Y, line.Terminus.Y) + 0.1f)
+                    (Math.Max(line.Origin.X, line.Terminus.X) + CableHalf,
+                    Math.Max(line.Origin.Y, line.Terminus.Y) + CableHalf)
                     + cableOffset - offset);
+                // Technovoid-end
 
                 cableVertexUVs[(int) line.Group].Add(leftBottom);
                 cableVertexUVs[(int) line.Group].Add(leftTop);

@@ -1,4 +1,5 @@
 technovoid-strain-over = На борту снова чисто. Запах пропал.
+technovoid-strain-scraped-top = Сверху чисто. Под плиткой ещё живое.
 technovoid-strain-no-grid = Здесь нет палубы.
 technovoid-strain-no-taken = Этот штамм здесь уже растёт.
 technovoid-strain-no-station = Станции, базы и командные корабли не заражаются, сажай на шаттл.
@@ -24,7 +25,7 @@ cmd-strain-stopped = Все штаммы сохнут и пропадут сам
 
 technovoid-strain-rust-name = Ржа
 technovoid-strain-rust-how = Полы трескаются до решётки, стены теряют половину прочности. Насквозь сама не проедает.
-technovoid-strain-rust-stop = Сходит от сварки, преобразователя ржавчины или вместе с плиткой.
+technovoid-strain-rust-stop = Сходит от сварки, преобразователя ржавчины или вместе с обшивкой.
 technovoid-strain-rust-smell-1 = Пахнет мокрым железом.
 technovoid-strain-rust-smell-2 = Под ногами хрустит рыжая крошка.
 technovoid-strain-rust-smell-3 = Где-то в стене тонко скрипит металл.
@@ -73,13 +74,14 @@ technovoid-strain-ink-scraped = Струпья осыпались.
 technovoid-strain-ink-broken = Чернильница разбита. Лоза больше не растёт и сохнет.
 
 technovoid-strain-helm-name = Рулевой
-technovoid-strain-helm-how = Тянет жилы по кабелям к штурвалу. Добралась, и раз в несколько минут сама ведёт шаттл по 20 секунд.
-technovoid-strain-helm-stop = Перерезать жилы кусачками или сжечь. Обесточенным штурвалом она рулить не может.
+technovoid-strain-helm-how = Тянет под плиткой свой кабель к штурвалу, с виду обычный. Добрался, и сам ведёт шаттл: крутит, дёргает, а потом разгоняется и бьёт его о камни, каждый раз быстрее.
+technovoid-strain-helm-stop = Перерезать лишний кабель кусачками у самого штурвала или сжечь. Обесточенным штурвалом он рулить не может.
 technovoid-strain-helm-smell-1 = Палуба мелко дрожит, хотя двигатели молчат.
 technovoid-strain-helm-smell-2 = Под настилом что-то туго натянуто.
 technovoid-strain-helm-smell-3 = Пахнет сырым мясом и горелой изоляцией.
-technovoid-strain-helm-scraped = Жила лопнула и обмякла.
+technovoid-strain-helm-scraped = Кабель лопнул и обмяк. Внутри были жилы.
 technovoid-strain-helm-takes = Штурвал дёргается и поворачивается сам.
+technovoid-strain-helm-ram = Шаттл сам набирает ход. Держитесь!
 
 technovoid-strain-leech-name = Пиявка
 technovoid-strain-leech-how = Пузыри на кабелях пьют заряд из сети, до 40% выработки. На борту становится темнее.
@@ -99,13 +101,16 @@ technovoid-strain-moth-smell-3 = Вокруг фонаря кто-то вьёт�
 technovoid-strain-moth-scraped = Пыль осыпалась, под ней пусто.
 
 technovoid-strain-blood-name = Кровоток
-technovoid-strain-blood-how = Стены подтекают красным. Вещь, забытая на заражённом полу, за пять минут превращается в лужу крови.
-technovoid-strain-blood-stop = Отмыть космическим очистителем. Вымытая вовремя вещь останется целой.
+technovoid-strain-blood-how = Пол и стены пропитываются красным. Вещь, забытая на заражённом полу, за пять минут превращается в лужу крови.
+technovoid-strain-blood-stop = Отмыть космическим очистителем или выпустить воздух: в вакууме кровь выкипает. Вымытая вовремя вещь останется целой.
 technovoid-strain-blood-smell-1 = Пахнет железом и теплом.
 technovoid-strain-blood-smell-2 = По переборке медленно ползёт капля.
 technovoid-strain-blood-smell-3 = Подошва липнет и отрывается с чмоком.
 technovoid-strain-blood-scraped = Стена сухая.
 technovoid-strain-blood-soaks = { $item } набухает и подтекает красным.
+technovoid-strain-blood-vacuum = Кровь кипит и бледнеет на глазах.
+technovoid-strain-blood-stain = засохшая кровь
+technovoid-strain-blood-stain-desc = Старое бурое пятно. Уже не расползётся.
 
 technovoid-strain-swap-name = Подменыш
 technovoid-strain-swap-how = Мелочь, которая полежала на каплях, становится другой вещью. Дорогое, оружие и карты не трогает.
@@ -124,13 +129,13 @@ technovoid-strain-mirage-smell-3 = Пахнет машинным маслом, �
 technovoid-strain-mirage-scraped = Плёнка стёрлась.
 
 technovoid-strain-wires-name = Домовой
-technovoid-strain-wires-how = Провода лезут из машин к дверям. Двери открываются и хлопают сами, техника включается и гаснет.
-technovoid-strain-wires-stop = Кусачки по проводам. Мультитул затыкает его на минуту.
+technovoid-strain-wires-how = Тянет под плиткой лишние кабели от машин к дверям, с виду обычные. Двери открываются и хлопают сами, техника включается и гаснет.
+technovoid-strain-wires-stop = Кусачки по лишнему кабелю. Мультитул затыкает его на минуту.
 technovoid-strain-wires-smell-1 = Где-то хлопнула дверь.
 technovoid-strain-wires-smell-2 = За панелью щёлкнуло реле.
-technovoid-strain-wires-smell-3 = Из стены торчит провод, вчера его не было.
-technovoid-strain-wires-scraped = Провод перекушен.
-technovoid-strain-wires-hush = Провода обвисли. Минуту он помолчит.
+technovoid-strain-wires-smell-3 = Под полом щёлкнула искра.
+technovoid-strain-wires-scraped = Кабель перекушен.
+technovoid-strain-wires-hush = Кабель обвис. Минуту он помолчит.
 
 technovoid-strain-iron-name = Железняк
 technovoid-strain-iron-how = Чёрные иглы тянут железо на три клетки: инструменты сползаются по полу, в скафандре тяжело идти.
@@ -143,12 +148,13 @@ technovoid-strain-iron-snatch = { $item } вырывает из руки!
 
 technovoid-strain-gills-name = Жабры
 technovoid-strain-gills-how = Растут у решёток вентиляции и выдыхают кислород. Становится душно, но без маски ещё живут.
-technovoid-strain-gills-stop = Заварить решётки, и за минуту порча засохнет. Пятна срезать ножом.
+technovoid-strain-gills-stop = Заварить решётки, и за минуту порча засохнет. Пятна срезать ножом. Без воздуха в отсеке она задохнётся сама.
 technovoid-strain-gills-smell-1 = В отсеке душно.
 technovoid-strain-gills-smell-2 = Из решётки тянет чужим дыханием.
 technovoid-strain-gills-smell-3 = Стекло запотело изнутри.
 technovoid-strain-gills-scraped = Складка срезана.
 technovoid-strain-gills-broken = Без воздуха жабры сохнут.
+technovoid-strain-gills-vacuum = Розовые складки судорожно хлопают: им нечем дышать.
 
 technovoid-strain-brood-name = Кладка
 technovoid-strain-brood-how = Откладывает яйца по тёмным углам. Из них лезут тараканы, живых не больше восьми сразу.

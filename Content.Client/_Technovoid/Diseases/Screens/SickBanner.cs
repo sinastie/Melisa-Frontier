@@ -11,15 +11,16 @@ public sealed class SickBanner : PanelContainer
 {
     private const float Drop = 48f;
 
-    private static readonly StyleBoxFlat Alarm = new(Color.Red) { BorderColor = Color.DarkRed, BorderThickness = new Thickness(2) };
-    private static readonly StyleBoxFlat Caution = new(Color.Orange) { BorderColor = Color.DarkOrange, BorderThickness = new Thickness(2) };
+    private const float Inset = 20f;
 
-    private readonly RichTextLabel _label = new() { Margin = new Thickness(12, 8) };
+    public static readonly StyleBoxFlat Alarm = new(Color.FromHex("#6D1F1B")) { BorderColor = Color.FromHex("#9C3A30"), BorderThickness = new Thickness(1) };
+    public static readonly StyleBoxFlat Caution = new(Color.FromHex("#5E4315")) { BorderColor = Color.FromHex("#94702C"), BorderThickness = new Thickness(1) };
+
+    private readonly RichTextLabel _label = new() { Margin = new Thickness(12, 8), HorizontalAlignment = HAlignment.Center };
     private string _shown = string.Empty;
 
     public SickBanner()
     {
-        HorizontalAlignment = HAlignment.Center;
         VerticalAlignment = VAlignment.Top;
         MouseFilter = MouseFilterMode.Ignore;
         Visible = false;
@@ -42,7 +43,9 @@ public sealed class SickBanner : PanelContainer
             return;
 
         var at = anchor.GlobalPosition - veil.GlobalPosition;
-        var margin = new Thickness(MathF.Max(0f, at.X), MathF.Max(0f, at.Y) + Drop, MathF.Max(0f, veil.Size.X - at.X - anchor.Size.X), 0f);
+        var inset = helm ? 0f : Inset;
+        HorizontalAlignment = helm ? HAlignment.Center : HAlignment.Stretch;
+        var margin = new Thickness(MathF.Max(0f, at.X) + inset, MathF.Max(0f, at.Y) + Drop, MathF.Max(0f, veil.Size.X - at.X - anchor.Size.X) + inset, 0f);
         if (!Margin.Equals(margin))
             Margin = margin;
 

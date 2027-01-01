@@ -19,6 +19,10 @@ public sealed class BlightPainter
     private static readonly Vector3 Wing = new(185, 176, 156);
     private static readonly Vector3 WingDark = new(143, 134, 114);
     private static readonly Vector3 Body = new(77, 70, 58);
+    private static readonly Vector3 Char = Hex(0x4A3524);
+    private static readonly Vector3 Ember = Hex(0xB4552A);
+    private static readonly Vector3 Flame = Hex(0xE39A4A);
+    private static readonly Vector3 Spark = Hex(0xF3D08A);
 
     private readonly Rgba32[] _pixels = new Rgba32[Side * Side];
 
@@ -47,7 +51,7 @@ public sealed class BlightPainter
                     StrainLook.Mycelium => PaintMycelium(gx, gy, field, spot.Seed),
                     StrainLook.Glass => PaintGlass(spot, gx, gy),
                     StrainLook.Moth => PaintDust(gx, gy, field, spot.Seed),
-                    StrainLook.Blood => PaintBlood(spot, gx, gy, field),
+                    StrainLook.Blood => PaintBlood(spot, gx, gy, field, frame),
                     StrainLook.Mirage => PaintMirage(gx, gy, field, spot.Seed, frame),
                     StrainLook.Gills => PaintGills(spot, gx, gy, field, frame),
                     _ => PaintNoise(gx, gy, field, spot.Seed, frame),
@@ -62,10 +66,23 @@ public sealed class BlightPainter
         else if (spot.Look == StrainLook.Moth)
             PaintMoths(spot, frame);
 
-        if (spot.Dry > 0f)
+        if (spot.Dry > 0f && spot.Look != StrainLook.Blood)
             Fade(spot);
 
         return _pixels;
+    }
+
+    public static void Singe(Rgba32[] pixels, BlightSpot spot, int frame)
+    {
+        for (var i = 0; i < pixels.Length; i++)
+        {
+            if (pixels[i].A == 0)
+                continue;
+
+            var heat = BlightNoise.Value((spot.X * 32 + i % Side) / 3f, (spot.Y * 32 + i / Side) / 3f - frame * 0.9f, spot.Seed + 91);
+            if (heat > 0.45f)
+                pixels[i] = Tone(new Vector4(heat > 0.78f ? Char : heat > 0.62f ? Ember : heat > 0.5f ? Flame : Spark, 1f));
+        }
     }
 
     public static Vector3 Hex(int value)
@@ -224,32 +241,35 @@ public sealed class BlightPainter
         return new Vector4(148f * light, 142f * light, 130f * light, Math.Clamp(edge * 2.1f, 0f, 1f) * (0.42f + grain * 0.28f));
     }
 
-    private static Vector4 PaintBlood(BlightSpot spot, int x, int y, float field)
+    private static Vector4 PaintBlood(BlightSpot spot, int x, int y, float field, int frame)
     {
         var seed = spot.Seed;
-        if (spot.Wall)
-        {
-            var column = x >> 1;
-            var row = FloorDiv(y, 32);
-            var length = (BlightNoise.Hash(column, row, seed) * 1.15f - 0.15f) * field * 34f;
-            var run = y - row * 32 - BlightNoise.Value(column / 3f, row, seed + 1) * 7f;
-            if (run < 0f || run > length)
-                return Vector4.Zero;
-
-            return length - run < 3f ? new Vector4(150f, 26f, 28f, 0.95f) : new Vector4(92f + BlightNoise.Hash(column, 1, 2) * 26f, 11f, 14f, 0.86f);
-        }
-
-        var edge = field * 1.06f - BlightNoise.Layered(x / 15f, y / 15f, seed + 6);
+        var grain = BlightNoise.Hash(x, y, seed + 12);
+        var edge = field * (1.12f + BlightSpot.Seam(x, y) * 0.2f) - BlightNoise.Layered(x / 14f, y / 14f, seed + 6) + (grain - 0.5f) * 0.07f;
         if (edge <= 0f)
-            return Vector4.Zero;
+            return edge > -0.07f && grain > 0.72f ? Soak(new Vector3(0.95f, 0.6f, 0.58f), 0.45f * (1f - spot.Dry * 0.5f)) : Vector4.Zero;
 
-        if (edge < 0.035f)
-            return new Vector4(46f, 5f, 8f, 0.8f);
+        var deep = Math.Clamp(edge * 2.4f, 0f, 1f);
+        var fiber = BlightNoise.Value(x / 3f, y / 3f, seed + 7) * 0.5f + BlightNoise.Value(x / 9f, y / 9f, seed + 8) * 0.5f;
+        var rim = edge < 0.045f ? 0.72f : 1f;
+        var red = MathHelper.Lerp(1.02f, spot.Top ? 0.62f : 0.92f, deep) * (0.8f + fiber * 0.38f) * rim;
+        var rest = MathHelper.Lerp(0.36f, spot.Wall ? 0.14f : 0.08f, deep) * (0.8f + fiber * 0.4f) * rim;
+        var fresh = new Vector3(red, rest, rest);
+        if (deep > 0.55f && fiber > 0.66f && grain > 0.35f)
+            fresh += new Vector3(0.2f, 0.1f, 0.1f) * (1f - spot.Dry);
 
-        if (BlightNoise.Value(x / 7f, y / 5f, seed + 8) > 0.8f && BlightNoise.Value(x / 4f, y / 3f, seed + 9) > 0.58f)
-            return new Vector4(168f, 58f, 54f, 0.9f);
+        if (spot.Boils && BlightNoise.Hash(x >> 1, y >> 1, seed + 40 + frame) > 0.96f)
+            fresh = new Vector3(1f, 0.55f, 0.52f);
 
-        return new Vector4(MathHelper.Lerp(112f, 74f, Math.Clamp(edge * 2.4f, 0f, 1f)), MathHelper.Lerp(13f, 7f, edge), MathHelper.Lerp(16f, 10f, edge), 0.93f);
+        var crust = new Vector3(0.62f, 0.42f, 0.36f) * (0.8f + fiber * 0.45f) * rim;
+        return Soak(Vector3.Lerp(fresh, crust, spot.Dry), (0.74f + deep * 0.26f) * (1f - spot.Dry * 0.25f));
+
+        Vector4 Soak(Vector3 color, float alpha)
+        {
+            return spot.Soaks
+                ? new Vector4(Vector3.Clamp(new Vector3(1f - alpha) + color * alpha, Vector3.Zero, Vector3.One) * 255f, 1f)
+                : new Vector4(color * 130f, alpha);
+        }
     }
 
     private static Vector4 PaintMirage(int x, int y, float field, int seed, int frame)

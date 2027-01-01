@@ -1,3 +1,5 @@
+using Content.Client._LuaM.UserInterface.Hud; // Technovoid
+using Content.Client._Technovoid.Diseases.Screens; // Technovoid
 using Content.Client.Pinpointer.UI;
 using Content.Client.UserInterface.Controls;
 using Content.Shared.Power;
@@ -21,6 +23,7 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
     private SharedTransformSystem _transformSystem; // Frontier modification
 
     private const float BlinkFrequency = 1f;
+    private const float BlipScale = 0.75f; // Technovoid
 
     private NetEntity? _focusEntity;
 
@@ -28,10 +31,10 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
 
     private Dictionary<PowerMonitoringConsoleGroup, (SpriteSpecifier.Texture, Color)> _groupBlips = new()
     {
-        { PowerMonitoringConsoleGroup.Generator, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_circle.png")), Color.Purple) },
-        { PowerMonitoringConsoleGroup.SMES, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_hexagon.png")), Color.OrangeRed) },
-        { PowerMonitoringConsoleGroup.Substation, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_square.png")), Color.Yellow) },
-        { PowerMonitoringConsoleGroup.APC, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_triangle.png")), Color.LimeGreen) },
+        { PowerMonitoringConsoleGroup.Generator, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_circle.png")), Color.FromHex("#B04AB8")) }, // Technovoid
+        { PowerMonitoringConsoleGroup.SMES, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_hexagon.png")), Color.FromHex("#FF5A2A")) }, // Technovoid
+        { PowerMonitoringConsoleGroup.Substation, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_square.png")), Color.FromHex("#E8D24A")) }, // Technovoid
+        { PowerMonitoringConsoleGroup.APC, (new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_triangle.png")), Color.FromHex("#3FD06A")) }, // Technovoid
     };
 
     public EntityUid Entity;
@@ -59,6 +62,8 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
         // Track when the MasterTabContainer changes its tab
         MasterTabContainer.OnTabChanged += OnTabChanged;
 
+        LayoutContainer.SetAnchorPreset(SystemWarningPanel, LayoutContainer.LayoutPreset.TopWide); // Technovoid
+
         // Set UI toggles
         ShowHVCable.OnToggled += _ => OnShowCableToggled(PowerMonitoringConsoleLineGroup.HighVoltage);
         ShowMVCable.OnToggled += _ => OnShowCableToggled(PowerMonitoringConsoleLineGroup.MediumVoltage);
@@ -78,6 +83,7 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
         if (_entManager.TryGetComponent<TransformComponent>(uid, out var xform))
         {
             NavMap.MapUid = xform.GridUid;
+            NavMap.Fit(); // Technovoid
 
             // Assign station name
             if (_entManager.TryGetComponent<MetaDataComponent>(xform.GridUid, out var stationMetaData))
@@ -125,11 +131,11 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
         TotalLoads.Text = Loc.GetString("power-monitoring-window-value", ("value", totalLoads));
 
         // 10+% of station power is being drawn from batteries
-        TotalBatteryUsage.FontColorOverride = (totalSources * 0.1111f) < totalBatteryUsage ? new Color(180, 0, 0) : Color.White;
+        TotalBatteryUsage.FontColorOverride = (totalSources * 0.1111f) < totalBatteryUsage ? HudPalette.Bad : Color.White; // Technovoid
 
         // Station generator and battery output is less than the current demand
         TotalLoads.FontColorOverride = (totalSources + totalBatteryUsage) < totalLoads &&
-            !MathHelper.CloseToPercent(totalSources + totalBatteryUsage, totalLoads, 0.1f) ? new Color(180, 0, 0) : Color.White;
+            !MathHelper.CloseToPercent(totalSources + totalBatteryUsage, totalLoads, 0.1f) ? HudPalette.Bad : Color.White; // Technovoid
 
         // Update system warnings
         UpdateWarningLabel(console.Flags);
@@ -165,7 +171,7 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
         {
             var texture = _spriteSystem.Frame0(new SpriteSpecifier.Texture(new ResPath("/Textures/Interface/NavMap/beveled_circle.png")));
 
-            var blip = new NavMapBlip(monitorCoords.Value, texture, Color.Cyan, true, false);
+            var blip = new NavMapBlip(monitorCoords.Value, texture, HudPalette.Fg, true, false, BlipScale); // Technovoid
             NavMap.TrackedEntities[mon] = blip;
         }
 
@@ -189,6 +195,8 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
             case PowerMonitoringConsoleGroup.APC:
                 currentContainer = ApcList; break;
         }
+
+        SickRow.Lift(currentContainer); // Technovoid
 
         // Clear excess children from the container
         while (currentContainer.ChildCount > allEntries.Length)
@@ -229,7 +237,7 @@ public sealed partial class PowerMonitoringWindow : FancyWindow
         if (_focusEntity != null && usedEntity != _focusEntity && !entitiesOfInterest.Contains(usedEntity.Value))
             modulator = Color.DimGray;
 
-        var blip = new NavMapBlip(coords, _spriteSystem.Frame0(texture), color * modulator, blink);
+        var blip = new NavMapBlip(coords, _spriteSystem.Frame0(texture), color * modulator, blink, true, BlipScale); // Technovoid
         NavMap.TrackedEntities[netEntity] = blip;
     }
 

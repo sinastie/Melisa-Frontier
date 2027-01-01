@@ -179,6 +179,7 @@
   look: Helm
   cap: 46
   rate: 1.3
+  buried: true
   weight: 0.8
   tile: TechnovoidBlightHelm
   ampoule: TechnovoidAmpouleStrainHelm
@@ -244,6 +245,8 @@
   cap: 58
   rate: 1.1
   walls: true
+  vacuum: 2
+  stains: true
   weight: 1.2
   tile: TechnovoidBlightBlood
   wallTile: TechnovoidBlightBloodWall
@@ -304,6 +307,7 @@
   look: Wires
   cap: 54
   rate: 1.2
+  buried: true
   weight: 1.5
   tile: TechnovoidBlightWires
   ampoule: TechnovoidAmpouleStrainWires
@@ -348,6 +352,7 @@
   look: Gills
   cap: 42
   rate: 1.1
+  vacuum: 2.5
   weight: 1.2
   tile: TechnovoidBlightGills
   ampoule: TechnovoidAmpouleStrainGills

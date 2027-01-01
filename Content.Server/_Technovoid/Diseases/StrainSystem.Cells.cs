@@ -4,16 +4,20 @@ using Content.Shared.Atmos;
 using Content.Shared.Chemistry;
 using Content.Shared.Examine;
 using Content.Shared.Interaction;
+using Content.Shared.Interaction.Events;
 using Content.Shared.Popups;
+using Content.Shared.SubFloor;
 using Content.Shared.Temperature;
 using Robust.Shared.Map.Components;
 using Robust.Shared.Prototypes;
+using Robust.Shared.Random;
 
 namespace Content.Server._Technovoid.Diseases;
 
 public sealed partial class StrainSystem
 {
     private const float ScrapeTime = 2.5f;
+    private const float CutTime = 1f;
     private static readonly TimeSpan HushTime = TimeSpan.FromMinutes(1);
 
     private void InitializeCells()
@@ -22,6 +26,7 @@ public sealed partial class StrainSystem
         SubscribeLocalEvent<TechnovoidBlightComponent, BlightScrapeDoAfterEvent>(OnScraped);
         SubscribeLocalEvent<TechnovoidBlightComponent, ReactionEntityEvent>(OnReagent);
         SubscribeLocalEvent<TechnovoidBlightComponent, TileFireEvent>(OnTileFire);
+        SubscribeLocalEvent<TechnovoidBlightComponent, GettingAttackedAttemptEvent>(OnAttacked);
         SubscribeLocalEvent<TechnovoidBlightComponent, ExaminedEvent>(OnExamined);
         SubscribeLocalEvent<TechnovoidBlightComponent, ComponentShutdown>(OnCellGone);
         SubscribeLocalEvent<TileChangedEvent>(OnTileChanged);
@@ -66,7 +71,7 @@ public sealed partial class StrainSystem
         return false;
     }
 
-    private void RemoveCell(Entity<TechnovoidStrainGridComponent> ent, StrainColony colony, Vector2i spot, bool scar)
+    private void RemoveCell(Entity<TechnovoidStrainGridComponent> ent, StrainColony colony, Vector2i spot, bool scar, bool stain = false)
     {
         if (!colony.Cells.Remove(spot, out var cell))
             return;
@@ -83,12 +88,15 @@ public sealed partial class StrainSystem
         if (colony.Strain.Snares && TryComp<MapGridComponent>(ent, out var grid))
             Unsnare((ent.Owner, grid), spot);
 
-        QueueDel(cell.Uid);
+        if (stain)
+            Stain(cell.Uid);
+        else
+            QueueDel(cell.Uid);
     }
 
     private void OnTool(Entity<TechnovoidBlightComponent> ent, ref InteractUsingEvent args)
     {
-        if (args.Handled || !_prototypes.TryIndex(ent.Comp.Strain, out var strain))
+        if (args.Handled || ent.Comp.Stale || IsCovered(ent) || !_prototypes.TryIndex(ent.Comp.Strain, out var strain))
             return;
 
         if (strain.Burns && IsHot(args.Used))
@@ -111,9 +119,15 @@ public sealed partial class StrainSystem
             if (!_tools.HasQuality(args.Used, quality))
                 continue;
 
-            args.Handled = _tools.UseTool(args.Used, args.User, ent, ScrapeTime, quality, new BlightScrapeDoAfterEvent());
+            args.Handled = _tools.UseTool(args.Used, args.User, ent, strain.Buried ? CutTime : ScrapeTime, quality, new BlightScrapeDoAfterEvent());
             return;
         }
+
+        if (!IsHot(args.Used))
+            return;
+
+        args.Handled = true;
+        Ignite(ent);
     }
 
     private bool IsHot(EntityUid item)
@@ -125,7 +139,7 @@ public sealed partial class StrainSystem
 
     private void Ignite(EntityUid uid)
     {
-        if (!TryGetCell(uid, out var ship, out var colony, out _, out var cell) || cell.Fire > 0f)
+        if (!TryGetCell(uid, out var ship, out var colony, out _, out var cell) || cell.Fire > 0f || _timing.CurTime < cell.Charred)
             return;
 
         cell.Fire = 0.1f;
@@ -134,10 +148,18 @@ public sealed partial class StrainSystem
 
     private void OnScraped(Entity<TechnovoidBlightComponent> ent, ref BlightScrapeDoAfterEvent args)
     {
-        if (args.Cancelled || args.Handled || !TryGetCell(ent, out var ship, out var colony, out var spot, out _))
+        if (args.Cancelled || args.Handled || IsCovered(ent) || !TryGetCell(ent, out var ship, out var colony, out var spot, out var cell))
             return;
 
         args.Handled = true;
+        if (TryComp<MapGridComponent>(ship, out var grid) && IsOverTile((ship.Owner, grid), spot, cell))
+        {
+            Sink(cell, _random.NextFloat(2f, 7f));
+            Sync(ship, colony);
+            _popup.PopupEntity(Loc.GetString("technovoid-strain-scraped-top"), args.User, args.User);
+            return;
+        }
+
         RemoveCell(ship, colony, spot, true);
         Sync(ship, colony);
         _popup.PopupEntity(Loc.GetString($"technovoid-strain-{colony.Strain.Key}-scraped"), args.User, args.User);
@@ -145,6 +167,12 @@ public sealed partial class StrainSystem
 
     private void OnReagent(Entity<TechnovoidBlightComponent> ent, ref ReactionEntityEvent args)
     {
+        if (args.Method == ReactionMethod.Touch && ent.Comp.Stale && _prototypes.TryIndex(ent.Comp.Strain, out var strain) && strain.Killers.ContainsKey(args.Reagent.ID))
+        {
+            QueueDel(ent);
+            return;
+        }
+
         if (args.Method != ReactionMethod.Touch
             || !TryGetCell(ent, out var ship, out var colony, out var spot, out var cell)
             || !colony.Strain.Killers.TryGetValue(args.Reagent.ID, out var power))
@@ -153,6 +181,7 @@ public sealed partial class StrainSystem
         }
 
         cell.Growth -= power * args.ReagentQuantity.Quantity.Float();
+        cell.Surface = MathF.Min(cell.Surface, MathF.Max(0f, cell.Growth));
         if (cell.Growth <= 0f)
             RemoveCell(ship, colony, spot, true);
         else
@@ -161,13 +190,23 @@ public sealed partial class StrainSystem
 
     private void OnTileFire(Entity<TechnovoidBlightComponent> ent, ref TileFireEvent args)
     {
-        if (_prototypes.TryIndex(ent.Comp.Strain, out var strain) && strain.Burns)
-            Ignite(ent);
+        Ignite(ent);
+    }
+
+    private void OnAttacked(Entity<TechnovoidBlightComponent> ent, ref GettingAttackedAttemptEvent args)
+    {
+        if (IsCovered(ent))
+            args.Cancelled = true;
+    }
+
+    private bool IsCovered(EntityUid cell)
+    {
+        return TryComp<SubFloorHideComponent>(cell, out var hide) && hide.IsUnderCover;
     }
 
     private void OnExamined(Entity<TechnovoidBlightComponent> ent, ref ExaminedEvent args)
     {
-        if (args.IsInDetailsRange && _prototypes.TryIndex(ent.Comp.Strain, out var strain))
+        if (args.IsInDetailsRange && !ent.Comp.Stale && _prototypes.TryIndex(ent.Comp.Strain, out var strain) && !strain.Buried)
             args.PushMarkup(strain.Line("stop"));
     }
 
@@ -187,7 +226,7 @@ public sealed partial class StrainSystem
 
         foreach (var change in args.Changes)
         {
-            if (change.NewTile.TypeId == change.OldTile.TypeId)
+            if (!change.NewTile.IsEmpty && _tileDefs[change.NewTile.TypeId].ID != LatticeTile.Id)
                 continue;
 
             foreach (var colony in comp.Colonies)

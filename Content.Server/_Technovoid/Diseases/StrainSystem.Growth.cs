@@ -36,6 +36,9 @@ public sealed partial class StrainSystem
     {
         var minutes = (float) Step.TotalMinutes;
         Burn(ent, colony, grid, (float) Step.TotalSeconds);
+        if (!colony.Frozen)
+            Parch(ent, colony);
+
         if (colony.Cells.Count == 0)
         {
             Finish(ent, colony);
@@ -62,7 +65,9 @@ public sealed partial class StrainSystem
         _groundOf = null;
         CheckHunger(ent, colony, now);
         colony.Boost = MathHelper.Lerp(colony.Boost, GetBoost(ent, colony, grid), 0.15f);
-        Grow(ent, colony, grid, minutes * colony.Boost * Math.Clamp(_cfg.GetCVar(DiseaseCVars.StrainsSpeed), 0.1f, 3f));
+        var pace = minutes * Math.Clamp(_cfg.GetCVar(DiseaseCVars.StrainsSpeed), 0.1f, 3f);
+        Seep((ent.Owner, grid), colony, pace);
+        Grow(ent, colony, grid, pace * colony.Boost);
         Tread(ent, colony, grid, now);
         Smell(ent, colony, now);
         if (colony.Forced || now - colony.Started >= Grace)
@@ -105,7 +110,7 @@ public sealed partial class StrainSystem
                     continue;
 
                 var ground = Survey((ent.Owner, grid), colony, next);
-                if (!ground.Can)
+                if (!ground.Can || ground.Wall && !Climbs(colony))
                     continue;
 
                 var want = ground.Favor * MathF.Pow(strain.Crowd, CountNear(colony, next) - 1);
@@ -137,12 +142,22 @@ public sealed partial class StrainSystem
             _ => colony.Cap,
         };
         for (var i = 0; i < 400 && colony.Cells.Count < goal; i++)
-            Grow(ent, colony, grid, 0.5f);
+            Ripen(stage > DiseaseStage.Onset);
 
         if (stage >= DiseaseStage.Peak)
         {
             for (var i = 0; i < 24; i++)
-                Grow(ent, colony, grid, 0.5f);
+                Ripen(true);
+        }
+
+        return;
+
+        void Ripen(bool seeps)
+        {
+            if (seeps)
+                Seep((ent.Owner, grid), colony, 0.5f);
+
+            Grow(ent, colony, grid, 0.5f);
         }
     }
 
@@ -184,9 +199,10 @@ public sealed partial class StrainSystem
             var age = (byte) Math.Min(TechnovoidBlightComponent.AgeSteps, (int) (cell.Age / 3f));
             var strands = (byte) Math.Clamp(1 + (int) (MathF.Log2(1 + load.GetValueOrDefault(spot)) * 0.75f), 1, 5);
             var parent = cell.Parent is { } from ? from - spot : Vector2i.Zero;
-            var dry = (byte) Math.Clamp((int) (colony.Dying * 8f), 0, 8);
+            var dry = (byte) Math.Clamp((int) (MathF.Max(colony.Dying, cell.Parch) * TechnovoidBlightComponent.DrySteps), 0, TechnovoidBlightComponent.DrySteps);
+            var surface = (byte) Math.Clamp((int) MathF.Ceiling(cell.Surface * TechnovoidBlightComponent.GrowthSteps), 0, TechnovoidBlightComponent.GrowthSteps);
             var burning = cell.Fire > 0f;
-            if (blight.Growth == growth && blight.Age == age && blight.Strands == strands && blight.Parent == parent && blight.Dry == dry && blight.Burning == burning)
+            if (blight.Growth == growth && blight.Age == age && blight.Strands == strands && blight.Parent == parent && blight.Dry == dry && blight.Surface == surface && blight.Burning == burning)
                 continue;
 
             blight.Growth = growth;
@@ -194,6 +210,7 @@ public sealed partial class StrainSystem
             blight.Strands = strands;
             blight.Parent = parent;
             blight.Dry = dry;
+            blight.Surface = surface;
             blight.Burning = burning;
             Dirty(cell.Uid, blight);
         }
@@ -209,7 +226,7 @@ public sealed partial class StrainSystem
         }
 
         foreach (var spot in colony.Cells.Keys.ToArray())
-            RemoveCell(ent, colony, spot, false);
+            RemoveCell(ent, colony, spot, false, colony.Strain.Stains && !IsCovered(colony.Cells[spot].Uid));
     }
 
     private void Burn(Entity<TechnovoidStrainGridComponent> ent, StrainColony colony, MapGridComponent grid, float seconds)
@@ -222,17 +239,17 @@ public sealed partial class StrainSystem
 
             changed = true;
             cell.Fire += seconds;
-            if (cell.Fire > FireSeconds * 0.4f)
+            if (colony.Strain.Burns && cell.Fire > FireSeconds * 0.4f)
             {
                 foreach (var side in Sides)
                 {
-                    if (colony.Cells.TryGetValue(spot + side, out var near) && near.Fire <= 0f && near.Growth > 0.25f && _random.Prob(0.28f))
+                    if (colony.Cells.TryGetValue(spot + side, out var near) && near.Fire <= 0f && near.Growth > 0.25f && _timing.CurTime >= near.Charred && _random.Prob(IsCovered(near.Uid) ? 0.14f : 0.28f))
                         near.Fire = 0.1f;
                 }
             }
 
             if (cell.Fire >= FireSeconds)
-                RemoveCell(ent, colony, spot, true);
+                Scorch(ent, colony, grid, spot, cell);
         }
 
         if (changed)
@@ -344,14 +361,15 @@ public sealed partial class StrainSystem
         if (strain.Snares && _random.Prob(0.03f))
             Snare((ent.Owner, grid), spot);
 
+        var covered = IsCovered(cell.Uid);
         _mobs.Clear();
         _lookup.GetEntitiesInRange(coords, SickRange, _mobs);
         foreach (var mob in _mobs)
         {
-            if (strain.Soles)
+            if (strain.Soles && !covered)
                 colony.Soles[mob] = _timing.CurTime + SoleTime;
 
-            if (strain.Touch is { } touch && !_inventory.TryGetSlotEntity(mob, "shoes", out _))
+            if (!covered && strain.Touch is { } touch && !_inventory.TryGetSlotEntity(mob, "shoes", out _))
                 _damage.TryChangeDamage(mob, touch);
 
             foreach (var (disease, chance) in strain.Sickness)

@@ -13,43 +13,42 @@
             <BoxContainer Orientation="Vertical" VerticalExpand="True" HorizontalExpand="True">
                 <ui:PowerMonitoringConsoleNavMapControl Name="NavMap" Margin="5 5" VerticalExpand="True" HorizontalExpand="True">
 
+                    <!-- Technovoid -->
                     <!-- System warning -->
                     <PanelContainer Name="SystemWarningPanel"
-                                    HorizontalAlignment="Center"
-                                    VerticalAlignment="Top"
-                                    HorizontalExpand="True"
-                                    Margin="0 48 0 0"
+                                    Margin="20 48 20 0"
                                     Visible="False">
-                        <RichTextLabel Name="SystemWarningLabel" Margin="12 8 12 8"/>
+                        <RichTextLabel Name="SystemWarningLabel" HorizontalAlignment="Center" Margin="12 8 12 8"/>
                     </PanelContainer>
 
 
                 </ui:PowerMonitoringConsoleNavMapControl>
 
+                <!-- Technovoid -->
                 <!-- Nav map legend -->
                 <BoxContainer Orientation="Horizontal" Margin="0 10 0 10">
                     <TextureRect Stretch="KeepAspectCentered"
                                  TexturePath="/Textures/Interface/NavMap/beveled_circle.png"
-                                 Modulate="#800080"
+                                 Modulate="#B04AB8"
                                  SetSize="16 16"
                                  Margin="20 0 5 0"/>
                     <Label Text="{Loc 'power-monitoring-window-label-sources'}"/>
                     <TextureRect Stretch="KeepAspectCentered"
                                  TexturePath="/Textures/Interface/NavMap/beveled_hexagon.png"
                                  SetSize="16 16"
-                                 Modulate="#ff4500"
+                                 Modulate="#FF5A2A"
                                  Margin="20 0 5 0"/>
                     <Label Text="{Loc 'power-monitoring-window-label-smes'}"/>
                     <TextureRect Stretch="KeepAspectCentered"
                                  TexturePath="/Textures/Interface/NavMap/beveled_square.png"
                                  SetSize="16 16"
-                                 Modulate="#ffff00"
+                                 Modulate="#E8D24A"
                                  Margin="20 0 5 0"/>
                     <Label Text="{Loc 'power-monitoring-window-label-substation'}"/>
                     <TextureRect Stretch="KeepAspectCentered"
                                  TexturePath="/Textures/Interface/NavMap/beveled_triangle.png"
                                  SetSize="16 16"
-                                 Modulate="#32cd32"
+                                 Modulate="#3FD06A"
                                  Margin="20 0 5 0"/>
                     <Label Text="{Loc 'power-monitoring-window-label-apc'}"/>
                 </BoxContainer>
@@ -65,13 +64,14 @@
                     </PanelContainer>
                 </controls:StripeBack>
 
+                <!-- Technovoid -->
                 <!-- Power overview -->
                 <GridContainer Columns="2">
-                    <Label StyleClasses="StatusFieldTitle" Text="{Loc 'power-monitoring-window-total-sources'}"/>
+                    <Label FontColorOverride="#5FAE8C" Text="{Loc 'power-monitoring-window-total-sources'}"/>
                     <Label Name="TotalSources" Text="?" Margin="10 0 0 0"/>
-                    <Label StyleClasses="StatusFieldTitle" Text="{Loc 'power-monitoring-window-total-battery-usage'}"/>
+                    <Label FontColorOverride="#5FAE8C" Text="{Loc 'power-monitoring-window-total-battery-usage'}"/>
                     <Label Name="TotalBatteryUsage" Text="?" Margin="10 0 0 0"/>
-                    <Label StyleClasses="StatusFieldTitle" Text="{Loc 'power-monitoring-window-total-loads'}"/>
+                    <Label FontColorOverride="#5FAE8C" Text="{Loc 'power-monitoring-window-total-loads'}"/>
                     <Label Name="TotalLoads" Text="?" Margin="10 0 0 0"/>
                 </GridContainer>
 

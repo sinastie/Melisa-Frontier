@@ -44,6 +44,12 @@ public sealed class DiseaseCVars
     public static readonly CVarDef<bool> StrainsHelm =
         CVarDef.Create("technovoid.strains_helm", true, CVar.SERVERONLY | CVar.ARCHIVE);
 
+    public static readonly CVarDef<bool> StrainsHelmRam =
+        CVarDef.Create("technovoid.strains_helm_ram", true, CVar.SERVERONLY | CVar.ARCHIVE);
+
+    public static readonly CVarDef<float> StrainsHelmSpeed =
+        CVarDef.Create("technovoid.strains_helm_speed", 30f, CVar.SERVERONLY | CVar.ARCHIVE);
+
     public static readonly CVarDef<float> StrainsDrain =
         CVarDef.Create("technovoid.strains_drain", 0.4f, CVar.SERVERONLY | CVar.ARCHIVE);
 

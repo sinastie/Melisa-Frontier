@@ -1,4 +1,5 @@
 technovoid-strain-over = The deck is clean again. The smell is gone.
+technovoid-strain-scraped-top = Clean on top. Something is still alive under the tile.
 technovoid-strain-no-grid = There is no deck here.
 technovoid-strain-no-taken = This strain is already growing here.
 technovoid-strain-no-station = Stations, bases and command ships cannot be infected, pick a shuttle.
@@ -24,7 +25,7 @@ cmd-strain-stopped = All strains dry out and will vanish by themselves.
 
 technovoid-strain-rust-name = Rust
 technovoid-strain-rust-how = Floors crack down to the lattice, walls lose half their strength. It never eats a wall right through.
-technovoid-strain-rust-stop = Comes off with a welder, rust converter, or together with the tile.
+technovoid-strain-rust-stop = Comes off with a welder, rust converter, or together with the plating.
 technovoid-strain-rust-smell-1 = It smells of wet iron.
 technovoid-strain-rust-smell-2 = Orange crumbs crunch underfoot.
 technovoid-strain-rust-smell-3 = Somewhere in the wall metal creaks thinly.
@@ -73,13 +74,14 @@ technovoid-strain-ink-scraped = The scabs fall off.
 technovoid-strain-ink-broken = The inkwell is broken. The vine stops growing and dries.
 
 technovoid-strain-helm-name = Helmsman
-technovoid-strain-helm-how = Pulls sinew along the cables to the helm. Once there, it flies the shuttle itself for 20 seconds every few minutes.
-technovoid-strain-helm-stop = Cut the sinew with wirecutters or burn it. It cannot steer an unpowered helm.
+technovoid-strain-helm-how = Pulls its own cable to the helm under the tiles, and it looks ordinary. Once there, it flies the shuttle itself: spins it, jerks it, then speeds up and rams rocks, faster every time.
+technovoid-strain-helm-stop = Cut the extra cable with wirecutters right by the helm, or burn it. It cannot steer an unpowered helm.
 technovoid-strain-helm-smell-1 = The deck trembles, though the engines are quiet.
 technovoid-strain-helm-smell-2 = Something is pulled tight under the plating.
 technovoid-strain-helm-smell-3 = It smells of raw meat and burnt insulation.
-technovoid-strain-helm-scraped = The sinew snaps and goes limp.
+technovoid-strain-helm-scraped = The cable snaps and goes limp. There was sinew inside.
 technovoid-strain-helm-takes = The helm jerks and turns by itself.
+technovoid-strain-helm-ram = The shuttle is picking up speed by itself. Hold on!
 
 technovoid-strain-leech-name = Leech
 technovoid-strain-leech-how = Blisters on the cables drink from the grid, up to 40% of the output. It gets darker on board.
@@ -99,13 +101,16 @@ technovoid-strain-moth-smell-3 = Something circles the flashlight.
 technovoid-strain-moth-scraped = The dust falls off, nothing underneath.
 
 technovoid-strain-blood-name = Bloodflow
-technovoid-strain-blood-how = The walls leak red. An item left on an infected floor turns into a puddle of blood in five minutes.
-technovoid-strain-blood-stop = Wash it off with space cleaner. An item washed in time stays whole.
+technovoid-strain-blood-how = Red soaks into the floor and the walls. An item left on an infected floor turns into a puddle of blood in five minutes.
+technovoid-strain-blood-stop = Wash it off with space cleaner or vent the air: in vacuum the blood boils away. An item washed in time stays whole.
 technovoid-strain-blood-smell-1 = It smells of iron and warmth.
 technovoid-strain-blood-smell-2 = A drop crawls slowly down the bulkhead.
 technovoid-strain-blood-smell-3 = Your sole sticks and comes off with a smack.
 technovoid-strain-blood-scraped = The wall is dry.
 technovoid-strain-blood-soaks = { $item } swells and leaks red.
+technovoid-strain-blood-vacuum = The blood boils and pales before your eyes.
+technovoid-strain-blood-stain = dried blood
+technovoid-strain-blood-stain-desc = An old brown stain. It will not spread any more.
 
 technovoid-strain-swap-name = Changeling
 technovoid-strain-swap-how = Small things that lie on the droplets become something else. It leaves valuables, weapons and IDs alone.
@@ -124,13 +129,13 @@ technovoid-strain-mirage-smell-3 = It smells of machine oil, and there is no oil
 technovoid-strain-mirage-scraped = The film is wiped off.
 
 technovoid-strain-wires-name = House spirit
-technovoid-strain-wires-how = Wires creep from the machines to the doors. Doors open and slam by themselves, machinery switches on and off.
-technovoid-strain-wires-stop = Wirecutters. A multitool shuts it up for a minute.
+technovoid-strain-wires-how = Pulls extra cables from the machines to the doors under the tiles, and they look ordinary. Doors open and slam by themselves, machinery switches on and off.
+technovoid-strain-wires-stop = Wirecutters on the extra cable. A multitool shuts it up for a minute.
 technovoid-strain-wires-smell-1 = A door slams somewhere.
 technovoid-strain-wires-smell-2 = A relay clicks behind the panel.
-technovoid-strain-wires-smell-3 = A wire sticks out of the wall, it was not there yesterday.
-technovoid-strain-wires-scraped = The wire is cut.
-technovoid-strain-wires-hush = The wires go slack. It will stay quiet for a minute.
+technovoid-strain-wires-smell-3 = A spark snaps under the floor.
+technovoid-strain-wires-scraped = The cable is cut.
+technovoid-strain-wires-hush = The cable goes slack. It will stay quiet for a minute.
 
 technovoid-strain-iron-name = Ironmonger
 technovoid-strain-iron-how = Black needles pull iron from three tiles away: tools crawl across the floor, a hardsuit gets heavy.
@@ -143,12 +148,13 @@ technovoid-strain-iron-snatch = { $item } is torn out of your hand!
 
 technovoid-strain-gills-name = Gills
 technovoid-strain-gills-how = Grow by the vents and breathe out the oxygen. It gets stuffy, but still livable without a mask.
-technovoid-strain-gills-stop = Weld the vents shut and it dries out in a minute. Cut the patches off with a knife.
+technovoid-strain-gills-stop = Weld the vents shut and it dries out in a minute. Cut the patches off with a knife. With no air in the compartment it suffocates.
 technovoid-strain-gills-smell-1 = The compartment is stuffy.
 technovoid-strain-gills-smell-2 = Someone else's breath drifts from the vent.
 technovoid-strain-gills-smell-3 = The glass is fogged from inside.
 technovoid-strain-gills-scraped = The fold is cut off.
 technovoid-strain-gills-broken = Without air the gills dry out.
+technovoid-strain-gills-vacuum = The pink folds flap wildly: they have nothing to breathe.
 
 technovoid-strain-brood-name = Clutch
 technovoid-strain-brood-how = Lays eggs in dark corners. Cockroaches climb out, no more than eight alive at once.

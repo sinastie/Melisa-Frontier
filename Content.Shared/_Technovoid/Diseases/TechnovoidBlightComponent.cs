@@ -10,6 +10,7 @@ public sealed partial class TechnovoidBlightComponent : Component
 {
     public const int GrowthSteps = 10;
     public const int AgeSteps = 8;
+    public const int DrySteps = 8;
 
     [DataField, AutoNetworkedField]
     public ProtoId<TechnovoidStrainPrototype> Strain = "TechnovoidStrainRust";
@@ -37,6 +38,12 @@ public sealed partial class TechnovoidBlightComponent : Component
 
     [DataField, AutoNetworkedField]
     public byte Dry;
+
+    [DataField, AutoNetworkedField]
+    public byte Surface;
+
+    [DataField, AutoNetworkedField]
+    public bool Stale;
 }
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
