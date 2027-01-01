@@ -1,10 +1,14 @@
 using System.Linq;
 using System.Numerics;
 using Content.IntegrationTests.Pair;
+using Content.Server.Atmos.EntitySystems;
 using Content.Server.Station.Systems;
 using Content.Shared._Goobstation.Weapons.SmartGun;
 using Content.Shared._Technovoid.EventRoles;
 using Content.Shared._Technovoid.RescueCar;
+using Content.Shared.Atmos;
+using Content.Shared.Doors.Components;
+using Content.Shared.Doors.Systems;
 using Content.Shared.Hands.EntitySystems;
 using Content.Shared.Inventory;
 using Content.Shared.Roles;
@@ -32,6 +36,8 @@ public sealed class TechnovoidTraumaCrewTest
         "TechnovoidTraumaLaserCarbine",
         "TechnovoidTraumaLawbringer",
     ];
+
+    private static readonly Vector2i[] Cabin = [new(0, -3), new(0, -2), new(-1, 1), new(1, -1)];
 
     [Test]
     [TestCase("TechnovoidEventTraumaGear")]
@@ -116,6 +122,8 @@ public sealed class TechnovoidTraumaCrewTest
         var hands = entMan.System<SharedHandsSystem>();
         var (map, user) = await Arrange(pair);
         EntityUid call = default;
+        EntityUid ship = default;
+        EntityUid gate = default;
 
         await server.WaitAssertion(() =>
         {
@@ -139,8 +147,27 @@ public sealed class TechnovoidTraumaCrewTest
             var port = entMan.GetComponent<TransformComponent>(ride.Port!.Value).LocalPosition;
             Assert.That(hull.X, Is.EqualTo(port.X).Within(0.01f));
             Assert.That(hull.Y - port.Y, Is.EqualTo(2.46875f).Within(0.01f));
+            ship = car!.Value;
+            gate = ride.Port!.Value;
         });
+        await pair.RunSeconds(3);
+
+        await server.WaitPost(() => entMan.System<SharedDoorSystem>().StartOpening(gate));
         await pair.RunSeconds(2);
+        for (var i = 0; i < 3; i++)
+        {
+            await pair.RunSeconds(1);
+            await server.WaitAssertion(() =>
+            {
+                Assert.That(entMan.GetComponent<DoorComponent>(gate).State, Is.Not.EqualTo(DoorState.Closed));
+                foreach (var spot in Cabin)
+                {
+                    var air = entMan.System<AtmosphereSystem>().GetTileMixture(ship, null, spot);
+                    Assert.That(air?.Pressure, Is.EqualTo(Atmospherics.OneAtmosphere).Within(5f), $"{i}: {spot}");
+                }
+            });
+        }
+
         await Clear(pair, map);
     }
 

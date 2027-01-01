@@ -25,6 +25,7 @@ public sealed partial class RescueCarDriveSystem : VirtualController
     [Dependency] private MobStateSystem _mobs = default!;
     [Dependency] private PopupSystem _popup = default!;
     [Dependency] private SharedAmbientSoundSystem _ambient = default!;
+    [Dependency] private SharedMapSystem _maps = default!;
 
     private const float LeaveSpeed = 5f;
     private const float FarSpeed = 7f;
@@ -75,23 +76,30 @@ public sealed partial class RescueCarDriveSystem : VirtualController
             return;
         }
 
-        if (car.Target != null)
+        if (car.Target != null || car.Auto)
         {
-            car.Target = null;
-            Say(car, "rescue-car-dock-cancel");
+            var docking = car.Target != null || car.Berthing;
+            Halt(car);
+            Say(car, docking ? "rescue-car-dock-cancel" : "rescue-car-nav-stop");
             return;
         }
 
-        car.Target = FindPort(ent, (port, ours));
-        if (car.Target == null)
+        if (FindPort(ent, (port, ours)) is not { } target)
         {
             Say(car, "rescue-car-dock-none");
             return;
         }
 
-        car.GiveUp = _timing.CurTime + DockTime;
         car.Held = GetWish(car, out _) != Vector2.Zero;
+        StartApproach(car, port, target);
         Say(car, "rescue-car-dock-start");
+    }
+
+    private void StartApproach(RescueCarComponent car, EntityUid port, EntityUid target)
+    {
+        var far = (TransformSystem.GetWorldPosition(port) - TransformSystem.GetWorldPosition(target)).Length();
+        car.Target = target;
+        car.GiveUp = _timing.CurTime + DockTime + TimeSpan.FromSeconds(far / FarSpeed);
     }
 
     private void Drive(Entity<RescueCarComponent> ent, PhysicsComponent body, TransformComponent xform, float frameTime)
@@ -100,22 +108,34 @@ public sealed partial class RescueCarDriveSystem : VirtualController
         if (TerminatingOrDeleted(car.Driver))
             car.Driver = null;
 
-        if (body.BodyType != BodyType.Dynamic || IsDocked(car) || IsHeld(ent))
+        var jump = CompOrNull<FTLComponent>(ent);
+        var gone = jump is { State: FTLState.Travelling or FTLState.Arriving };
+        if (body.BodyType != BodyType.Dynamic || gone || IsDocked(car) || HasComp<PreventPilotComponent>(ent))
         {
-            car.Target = null;
-            SetThrust(ent, false);
+            Halt(car);
+            SetThrust(ent, gone);
             return;
         }
 
         var rotation = TransformSystem.GetWorldRotation(xform);
         var wish = GetWish(car, out var boost);
         var goal = wish * (boost ? car.Boost : car.Speed);
-        Angle? nose = wish == Vector2.Zero ? null : new Angle(Math.Atan2(-wish.X, wish.Y));
+        Angle? nose = wish == Vector2.Zero ? null : GetNose(wish);
         var busy = wish != Vector2.Zero;
+        if (!busy)
+            car.Held = false;
+        else if (!car.Held)
+            Halt(car);
 
-        if (car.Target != null)
+        if (jump is { State: FTLState.Starting })
         {
-            if (Approach(ent, body, rotation, wish, out var near, out var side))
+            goal = Vector2.Zero;
+            nose = jump.TargetAngle;
+            busy = true;
+        }
+        else if (car.Target != null)
+        {
+            if (Approach(ent, body, rotation, out var near, out var side))
             {
                 goal = near;
                 nose = side;
@@ -133,6 +153,12 @@ public sealed partial class RescueCarDriveSystem : VirtualController
             nose = null;
             busy = true;
         }
+        else if (car.Auto && Steer(ent, body, xform, rotation, out var way))
+        {
+            goal = way;
+            nose = GetNose(way);
+            busy = true;
+        }
 
         SetThrust(ent, busy);
         if (!busy && body.LinearVelocity.Length() < Rest && MathF.Abs(body.AngularVelocity) < Rest)
@@ -146,7 +172,7 @@ public sealed partial class RescueCarDriveSystem : VirtualController
         }
 
         var gap = nose is { } want ? Angle.ShortestDistance(rotation, want).Theta : 0.0;
-        var grip = car.Target != null ? 3.2f : 0.35f + 0.65f * MathF.Max(0f, (float) Math.Cos(gap));
+        var grip = car.Target != null ? 3.2f : car.Auto ? AutoGrip : 0.35f + 0.65f * MathF.Max(0f, (float) Math.Cos(gap));
         var velocity = Vector2.Lerp(body.LinearVelocity, goal, MathF.Min(1f, frameTime * car.Pull * grip));
         var spin = (float) Math.Clamp(gap * 6.0, -car.Turn, car.Turn);
         var turn = MathHelper.Lerp(body.AngularVelocity, spin, MathF.Min(1f, frameTime * 12f));
@@ -154,20 +180,11 @@ public sealed partial class RescueCarDriveSystem : VirtualController
         PhysicsSystem.SetAngularVelocity(ent, turn, body: body);
     }
 
-    private bool Approach(Entity<RescueCarComponent> ent, PhysicsComponent body, Angle rotation, Vector2 wish, out Vector2 goal, out Angle nose)
+    private bool Approach(Entity<RescueCarComponent> ent, PhysicsComponent body, Angle rotation, out Vector2 goal, out Angle nose)
     {
         goal = Vector2.Zero;
         nose = rotation;
         var car = ent.Comp;
-        if (wish == Vector2.Zero)
-            car.Held = false;
-
-        if (wish != Vector2.Zero && !car.Held)
-        {
-            car.Target = null;
-            return false;
-        }
-
         if (car.Port is not { } port
             || car.Target is not { } target
             || _timing.CurTime > car.GiveUp
@@ -202,11 +219,11 @@ public sealed partial class RescueCarDriveSystem : VirtualController
             return false;
         }
 
-        var lined = drift < 0.4f && skew < 0.12;
+        var lined = drift < 0.4f && skew < 0.12 && ahead < Standoff + 1f;
         var middle = body.LocalCenter;
         var pose = there + outward * (lined ? 1f : Standoff) - nose.RotateVec(Transform(port).LocalPosition - middle);
         goal = (pose - TransformSystem.GetWorldPosition(ent) - rotation.RotateVec(middle)) * 2f;
-        var top = lined ? NearSpeed : FarSpeed;
+        var top = lined ? NearSpeed : Math.Clamp(goal.Length() / 4f, FarSpeed, car.Speed);
         if (goal.Length() > top)
             goal = goal.Normalized() * top;
 
@@ -251,13 +268,6 @@ public sealed partial class RescueCarDriveSystem : VirtualController
                && (ours.DockType & theirs.Comp.DockType) != DockType.None
                && _docking.CanShuttleDock(car, ours)
                && _docking.CanShuttleDock(xform.GridUid, theirs.Comp);
-    }
-
-    private bool IsHeld(EntityUid car)
-    {
-        return HasComp<PreventPilotComponent>(car)
-               || TryComp(car, out FTLComponent? jump)
-               && (jump.State & (FTLState.Starting | FTLState.Travelling | FTLState.Arriving)) != 0;
     }
 
     private Vector2 GetWish(RescueCarComponent car, out bool boost)

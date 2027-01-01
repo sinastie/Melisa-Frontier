@@ -5,7 +5,7 @@ meta:
   forkId: ""
   forkVersion: ""
   time: 01/01/2027 12:00:00
-  entityCount: 26
+  entityCount: 27
 maps: []
 grids:
 - 1
@@ -242,5 +242,12 @@ entities:
     components:
     - type: Transform
       pos: -0.5,-0.5
+      parent: 1
+- proto: TechnovoidTraumaCarAirCurtain
+  entities:
+  - uid: 27
+    components:
+    - type: Transform
+      pos: 0.5,-2.5
       parent: 1
 ...

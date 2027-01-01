@@ -108,6 +108,16 @@
         - TableMask
   - type: Strap
     position: Stand
+  - type: RescueCarChair
+  - type: Sprite
+    noRot: true
+    drawdepth: OverMobs
+    layers:
+    - state: front
+      sprite: _Technovoid/Objects/Vehicles/trauma_car_seat.rsi
+      map: [ "front" ]
+      offset: 0,0.3125
+      visible: false
 
 - type: entity
   parent: TechnovoidTraumaCarSeat
@@ -129,8 +139,8 @@
     radius: 700
   - type: UserInterface
     interfaces:
-      enum.ShuttleConsoleUiKey.Key:
-        type: ShuttleConsoleBoundUserInterface
+      enum.RescueCarNavUiKey.Key:
+        type: RescueCarNavBoundUserInterface
 
 - type: entity
   parent: AirlockGlassShuttle
@@ -146,6 +156,18 @@
     price: 0
 
 - type: entity
+  parent: TechnovoidTraumaCarPart
+  id: TechnovoidTraumaCarAirCurtain
+  name: air curtain
+  description: Holds the cabin air even with the airlock wide open.
+  components:
+  - type: Airtight
+    fixVacuum: false
+    noAirWhenFullyAirBlocked: false
+    airBlockedDirection:
+    - South
+
+- type: entity
   parent: TechnovoidTraumaCarWall
   id: TechnovoidTraumaCarGenerator
   name: trauma car reactor
@@ -156,6 +178,7 @@
       all: "-0.5,-0.5,0.5,0.5"
   - type: FTLDrive
     range: 5000
+    massAffectedDrive: false
   - type: PointLight
     color: "#E4F4EE"
     offset: 1,2.5
@@ -262,6 +285,8 @@
   components:
   - type: Sprite
     sprite: _Technovoid/Structures/trauma_rollerbed.rsi
+    drawdepth: HighFloorObjects
+  - type: RescueBed
 
 - type: entity
   parent: TechnovoidTraumaRollerBed

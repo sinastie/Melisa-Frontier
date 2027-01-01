@@ -1,5 +1,7 @@
+using System.Numerics;
 using Content.Client.Eye;
 using Content.Shared._Technovoid.RescueCar;
+using Content.Shared.Buckle.Components;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
 using Robust.Client.Player;
@@ -21,8 +23,14 @@ public sealed partial class RescueCarLookSystem : EntitySystem
     private const double Cycle = 0.72;
     private const double Blink = 0.12;
     private const float ViewRate = 5f;
+    private const float SeatLift = 7f / 32f;
 
     private static readonly string[] Layers = ["hull", "cabin", "flame", "red", "green"];
+    private static readonly string[] ChairLayers = ["front"];
+
+    private readonly Dictionary<EntityUid, float> _raised = new();
+    private readonly HashSet<EntityUid> _seated = new();
+    private readonly List<EntityUid> _left = new();
 
     public override void Initialize()
     {
@@ -51,9 +59,59 @@ public sealed partial class RescueCarLookSystem : EntitySystem
             if (xform.GridUid is not { } grid || !TryComp(grid, out RescueCarComponent? car))
                 continue;
 
-            Turn((uid, sprite), body, _transform.GetWorldRotation(grid) + eye);
+            body.Frame = Turn((uid, sprite), Layers, body.Frame, _transform.GetWorldRotation(grid) + eye);
             Show((uid, sprite), car, grid == home);
         }
+
+        UpdateChairs(eye);
+    }
+
+    private void UpdateChairs(Angle eye)
+    {
+        _seated.Clear();
+        var query = EntityQueryEnumerator<RescueCarChairComponent, StrapComponent, SpriteComponent, TransformComponent>();
+        while (query.MoveNext(out var uid, out var chair, out var strap, out var sprite, out var xform))
+        {
+            if (xform.GridUid is not { } grid)
+                continue;
+
+            chair.Frame = Turn((uid, sprite), ChairLayers, chair.Frame, _transform.GetWorldRotation(grid) + eye);
+            _sprite.LayerSetVisible((uid, sprite), "front", strap.BuckledEntities.Count > 0);
+            foreach (var rider in strap.BuckledEntities)
+            {
+                if (TryComp(rider, out SpriteComponent? look))
+                    Raise((rider, look));
+            }
+        }
+
+        _left.Clear();
+        foreach (var uid in _raised.Keys)
+        {
+            if (!_seated.Contains(uid))
+                _left.Add(uid);
+        }
+
+        foreach (var uid in _left)
+        {
+            _raised.Remove(uid, out var low);
+            if (TryComp(uid, out SpriteComponent? look) && IsRaised(look, low))
+                _sprite.SetOffset((uid, look), look.Offset - new Vector2(0f, SeatLift));
+        }
+    }
+
+    private void Raise(Entity<SpriteComponent> rider)
+    {
+        _seated.Add(rider);
+        if (_raised.TryGetValue(rider, out var low) && IsRaised(rider.Comp, low))
+            return;
+
+        _raised[rider] = rider.Comp.Offset.Y;
+        _sprite.SetOffset(rider.AsNullable(), rider.Comp.Offset + new Vector2(0f, SeatLift));
+    }
+
+    private static bool IsRaised(SpriteComponent sprite, float low)
+    {
+        return sprite.Offset.Y - low > SeatLift / 2f;
     }
 
     private static void TurnView(RescueCarDriverComponent driver, float frameTime)
@@ -65,25 +123,25 @@ public sealed partial class RescueCarLookSystem : EntitySystem
             : new Angle(shown.Theta + gap.Theta * Math.Min(1f, frameTime * ViewRate));
     }
 
-    private void Turn(Entity<SpriteComponent> ent, RescueCarBodyComponent body, Angle angle)
+    private int Turn(Entity<SpriteComponent> ent, string[] layers, int shown, Angle angle)
     {
         var turn = angle.Reduced().FlipPositive().Theta;
         var near = (int) Math.Round(turn / Step);
         _sprite.SetRotation(ent.AsNullable(), new Angle(turn - near * Step));
 
         var frame = near % Frames;
-        if (frame == body.Frame)
-            return;
+        if (frame == shown)
+            return frame;
 
-        foreach (var layer in Layers)
+        foreach (var layer in layers)
         {
-            if (body.Frame < 0)
+            if (shown < 0)
                 _sprite.LayerSetAutoAnimated(ent.AsNullable(), layer, false);
 
             _sprite.LayerSetAnimationTime(ent.AsNullable(), layer, frame + 0.5f);
         }
 
-        body.Frame = frame;
+        return frame;
     }
 
     private void Show(Entity<SpriteComponent> ent, RescueCarComponent car, bool inside)

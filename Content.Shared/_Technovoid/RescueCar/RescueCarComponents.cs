@@ -27,6 +27,9 @@ public sealed partial class RescueCarComponent : Component
     public float DockRange = 16f;
 
     [DataField]
+    public float Clearance = 24f;
+
+    [DataField]
     public Vector2 Zoom = new(1.5f, 1.5f);
 
     [DataField]
@@ -58,6 +61,39 @@ public sealed partial class RescueCarComponent : Component
 
     [ViewVariables]
     public TimeSpan LeaveEnd;
+
+    [ViewVariables]
+    public EntityUid? Chart;
+
+    [ViewVariables]
+    public EntityUid? Goal;
+
+    [ViewVariables]
+    public Vector2? Spot;
+
+    [ViewVariables]
+    public Vector2 Seen;
+
+    [ViewVariables]
+    public bool Auto;
+
+    [ViewVariables]
+    public bool Berthing;
+
+    [ViewVariables]
+    public EntityUid? Berth;
+
+    [ViewVariables]
+    public Vector2 Way;
+
+    [ViewVariables]
+    public float Pace;
+
+    [ViewVariables]
+    public int Lean = 1;
+
+    [ViewVariables]
+    public TimeSpan NextPlot;
 }
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]
@@ -79,6 +115,16 @@ public sealed partial class RescueCarBodyComponent : Component
     [ViewVariables]
     public int Frame = -1;
 }
+
+[RegisterComponent]
+public sealed partial class RescueCarChairComponent : Component
+{
+    [ViewVariables]
+    public int Frame = -1;
+}
+
+[RegisterComponent]
+public sealed partial class RescueBedComponent : Component;
 
 [RegisterComponent]
 public sealed partial class RescueCarSeatComponent : Component

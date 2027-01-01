@@ -4,10 +4,8 @@ using Content.Shared._Technovoid.RescueCar;
 using Content.Shared.Actions;
 using Content.Shared.Atmos;
 using Content.Shared.Buckle.Components;
-using Content.Shared.Doors.Components;
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
-using Content.Shared.Shuttles.Components;
 using Robust.Server.GameObjects;
 using Robust.Shared.Audio.Systems;
 using Robust.Shared.Map.Components;
@@ -20,6 +18,7 @@ public sealed partial class RescueCarSystem : EntitySystem
     [Dependency] private AtmosphereSystem _atmos = default!;
     [Dependency] private IGameTiming _timing = default!;
     [Dependency] private RescueCarDriveSystem _drive = default!;
+    [Dependency] private RescueCarNavSystem _nav = default!;
     [Dependency] private SharedActionsSystem _actions = default!;
     [Dependency] private SharedAudioSystem _audio = default!;
     [Dependency] private SharedContentEyeSystem _eyes = default!;
@@ -58,10 +57,9 @@ public sealed partial class RescueCarSystem : EntitySystem
 
         _nextAir = _timing.CurTime + AirGap;
         var query = EntityQueryEnumerator<RescueCarComponent, MapGridComponent>();
-        while (query.MoveNext(out var uid, out var car, out var grid))
+        while (query.MoveNext(out var uid, out _, out var grid))
         {
-            if (!_drive.IsDocked(car) && TryComp(car.Port, out DoorComponent? door) && door.State == DoorState.Closed)
-                Refill((uid, grid));
+            Refill((uid, grid));
         }
     }
 
@@ -141,7 +139,8 @@ public sealed partial class RescueCarSystem : EntitySystem
         if (TryGetCar(ent, out var car) && car.Comp.Driver == user)
         {
             car.Comp.Driver = null;
-            car.Comp.Target = null;
+            _drive.Halt(car);
+            _nav.Cancel(car);
         }
 
         if (TerminatingOrDeleted(user) || !TryComp(user, out RescueCarDriverComponent? driver))
@@ -157,7 +156,7 @@ public sealed partial class RescueCarSystem : EntitySystem
         RemComp(user, driver);
         _eyes.ResetZoom(user);
         _actions.RemoveProvidedActions(user, ent);
-        _ui.CloseUi(ent.Owner, ShuttleConsoleUiKey.Key, user);
+        _ui.CloseUi(ent.Owner, RescueCarNavUiKey.Key, user);
     }
 
     private void OnDock(Entity<RescueCarSeatComponent> ent, ref RescueCarDockEvent args)
@@ -185,7 +184,7 @@ public sealed partial class RescueCarSystem : EntitySystem
             return;
 
         args.Handled = true;
-        _ui.TryToggleUi(ent.Owner, ShuttleConsoleUiKey.Key, args.Performer);
+        _ui.TryToggleUi(ent.Owner, RescueCarNavUiKey.Key, args.Performer);
     }
 
     private void OnBeacon(Entity<RescueCarSeatComponent> ent, ref RescueCarBeaconEvent args)
