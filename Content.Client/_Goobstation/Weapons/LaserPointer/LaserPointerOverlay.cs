@@ -1,3 +1,4 @@
+using Content.Client._Technovoid.Weapons; // Technovoid
 using Content.Shared._Goobstation.Weapons.SmartGun;
 using Robust.Client.GameObjects;
 using Robust.Client.Graphics;
@@ -63,6 +64,14 @@ public sealed class LaserPointerOverlay : Overlay
 
                 if (!bounds.Intersects(new Box2(left, bottom, right, top)))
                     continue;
+
+                // Technovoid-start
+                if (_entManager.TryGetComponent(ent, out LaserPointerComponent? pointer) && pointer.Glow)
+                {
+                    LaserSight.Draw(handle, start, end, data.Color);
+                    continue;
+                }
+                // Technovoid-end
 
                 handle.DrawLine(start, end, data.Color);
             }

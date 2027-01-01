@@ -16,7 +16,10 @@ public sealed partial class EventFundTab : Control
     [Dependency] private IEntityManager _entMan = default!;
 
     private static readonly TimeSpan RefreshInterval = TimeSpan.FromSeconds(5);
-    private static readonly EventUplink[] Kinds = { EventUplink.Guide, EventUplink.Medic, EventUplink.Keeper };
+    private static readonly EventUplink[] Kinds =
+    {
+        EventUplink.Guide, EventUplink.Medic, EventUplink.Keeper, EventUplink.Trauma, EventUplink.TraumaLeader,
+    };
 
     private readonly Dictionary<EventUplink, Label> _limits = new();
     private EventFundPanelSystem? _system;

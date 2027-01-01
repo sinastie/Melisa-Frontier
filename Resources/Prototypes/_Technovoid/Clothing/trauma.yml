@@ -1,0 +1,144 @@
+- type: entity
+  parent: ClothingUniformJumpsuitATU
+  id: TechnovoidTraumaJumpsuit
+  name: trauma crew jumpsuit
+  description: Green field medic fatigues with a white cross on the chest.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Uniforms/Jumpsuit/trauma.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Uniforms/Jumpsuit/trauma.rsi
+
+- type: entity
+  parent: ClothingUniformJumpskirtTAF
+  id: TechnovoidTraumaJumpskirt
+  name: trauma crew jumpskirt
+  description: Green field medic fatigues with a white cross on the chest and a loose skirt.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Uniforms/Jumpskirt/trauma.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Uniforms/Jumpskirt/trauma.rsi
+
+- type: entity
+  parent: ClothingMaskGasTraumaLeader
+  id: TechnovoidTraumaMask
+  name: trauma crew gas mask
+  description: A white gas mask with green lenses. Sits under the crew helmet.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Mask/trauma.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Mask/trauma.rsi
+
+- type: entity
+  parent: ClothingShoesBootsMagVoidTrauma
+  id: TechnovoidTraumaBoots
+  name: trauma crew magboots
+  description: Green magnetic boots with thrusters of their own. Holds 2.5 L of gas.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Shoes/Boots/trauma.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Shoes/Boots/trauma.rsi
+
+- type: entity
+  parent: ClothingShoesBootsMagVoidTraumaLeader
+  id: TechnovoidTraumaBootsLeader
+  name: trauma commander magboots
+  description: Plated void boots. They keep the commander on the move even when badly hurt.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Shoes/Boots/trauma_leader.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Shoes/Boots/trauma_leader.rsi
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitTrauma
+  id: TechnovoidTraumaHelmet
+  categories: [ HideSpawnMenu ]
+  name: trauma crew helmet
+  description: A blank white faceplate with a cross. The wearer sees through cameras, with a medical hud and a short range radar.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Head/Hardsuits/trauma.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Head/Hardsuits/trauma.rsi
+  - type: PointLight
+    color: "#A8FFD0"
+
+- type: entity
+  parent: ClothingHeadHelmetHardsuitTraumaLeader
+  id: TechnovoidTraumaHelmetLeader
+  categories: [ HideSpawnMenu ]
+  name: trauma commander helmet
+  description: A blank white faceplate with a cross. The wearer sees through cameras, with a medical hud, a long range radar and thermal vision.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/Head/Hardsuits/trauma.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/Head/Hardsuits/trauma.rsi
+  - type: PointLight
+    color: "#A8FFD0"
+
+- type: entity
+  parent: ClothingOuterHardsuitTrauma
+  id: TechnovoidTraumaHardsuit
+  name: trauma crew combat suit
+  description: A light sealed suit with white plates, a helmet and a siren. Made for pulling patients out from under fire.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/OuterClothing/Hardsuits/trauma.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/OuterClothing/Hardsuits/trauma.rsi
+  - type: PointLight
+    color: red
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: TechnovoidTraumaHelmet
+      helmetcover: ClothingHeadHelmetCoverBlock
+      helmetattachment: ClothingHeadHelmetAttachmentBlock
+
+- type: entity
+  parent: ClothingOuterHardsuitTraumaLeader
+  id: TechnovoidTraumaHardsuitLeader
+  name: trauma commander combat suit
+  description: A heavier sealed suit with a white pauldron, a helmet and a siren. Slower than the crew one, but holds a bullet better.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Clothing/OuterClothing/Hardsuits/trauma_leader.rsi
+  - type: Clothing
+    sprite: _Technovoid/Clothing/OuterClothing/Hardsuits/trauma_leader.rsi
+  - type: PointLight
+    color: red
+  - type: ToggleableClothing
+    clothingPrototypes:
+      head: TechnovoidTraumaHelmetLeader
+      helmetcover: ClothingHeadHelmetCoverBlock
+      helmetattachment: ClothingHeadHelmetAttachmentBlock
+
+- type: entity
+  parent: JetpackTraumaFilled
+  id: TechnovoidTraumaJetpack
+  name: trauma crew jetpack
+  description: A green jetpack to match the crew suit.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Tanks/Jetpacks/trauma.rsi
+  - type: Item
+    sprite: _Technovoid/Objects/Tanks/Jetpacks/trauma.rsi
+  - type: Clothing
+    sprite: _Technovoid/Objects/Tanks/Jetpacks/trauma.rsi
+
+- type: entity
+  parent: JetpackTraumaLeaderFilled
+  id: TechnovoidTraumaJetpackLeader
+  name: trauma commander jetpack
+  description: A white jetpack with two large tanks. Lasts far longer than the crew one.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Tanks/Jetpacks/trauma_leader.rsi
+  - type: Item
+    sprite: _Technovoid/Objects/Tanks/Jetpacks/trauma_leader.rsi
+  - type: Clothing
+    sprite: _Technovoid/Objects/Tanks/Jetpacks/trauma_leader.rsi

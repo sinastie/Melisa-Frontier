@@ -9,6 +9,8 @@ public enum EventUplink : byte
     Guide,
     Medic,
     Keeper,
+    Trauma,
+    TraumaLeader,
 }
 
 [RegisterComponent, NetworkedComponent, AutoGenerateComponentState]

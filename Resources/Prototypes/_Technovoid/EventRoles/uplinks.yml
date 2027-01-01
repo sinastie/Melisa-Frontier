@@ -484,35 +484,35 @@
   productEntity: JawsOfLife
   cost:
     TechnovoidReserve: 5
-  categories: [ TechnovoidReserveRescue ]
+  categories: [ TechnovoidReserveRescue, TechnovoidReserveTraumaGear ]
 
 - type: listing
   id: TechnovoidEventHandHeldMassScanner
   productEntity: HandHeldMassScanner
   cost:
     TechnovoidReserve: 3
-  categories: [ TechnovoidReserveRescue ]
+  categories: [ TechnovoidReserveRescue, TechnovoidReserveTraumaGear ]
 
 - type: listing
   id: TechnovoidEventPinpointerUniversal
   productEntity: PinpointerUniversal
   cost:
     TechnovoidReserve: 5
-  categories: [ TechnovoidReserveRescue ]
+  categories: [ TechnovoidReserveRescue, TechnovoidReserveTraumaGear ]
 
 - type: listing
   id: TechnovoidEventBluespaceLifelineImplanter
   productEntity: BluespaceLifelineImplanter
   cost:
     TechnovoidReserve: 10
-  categories: [ TechnovoidReserveRescue ]
+  categories: [ TechnovoidReserveRescue, TechnovoidReserveTraumaGear ]
 
 - type: listing
   id: TechnovoidEventClothingShoesBootsMagAdv
   productEntity: ClothingShoesBootsMagAdv
   cost:
     TechnovoidReserve: 5
-  categories: [ TechnovoidReserveRescue ]
+  categories: [ TechnovoidReserveRescue, TechnovoidReserveTraumaGear ]
 
 - type: listing
   id: TechnovoidEventClothingEyesHudMedSec
@@ -533,7 +533,7 @@
   productEntity: WeaponPulseCarbine
   cost:
     TechnovoidReserve: 35
-  categories: [ TechnovoidReserveWeapons ]
+  categories: [ TechnovoidReserveWeapons, TechnovoidReserveTraumaArsenal ]
 
 - type: listing
   id: TechnovoidEventWeaponPulseRifle
@@ -568,7 +568,7 @@
   productEntity: EnergyShield
   cost:
     TechnovoidReserve: 20
-  categories: [ TechnovoidReserveWeapons ]
+  categories: [ TechnovoidReserveWeapons, TechnovoidReserveTraumaArsenal ]
 
 - type: listing
   id: TechnovoidEventArmorPlateStorageBlueSpace
@@ -582,14 +582,14 @@
   productEntity: ExGrenade
   cost:
     TechnovoidReserve: 4
-  categories: [ TechnovoidReserveWeapons ]
+  categories: [ TechnovoidReserveWeapons, TechnovoidReserveTraumaArsenal ]
 
 - type: listing
   id: TechnovoidEventGrenadeFlashBang
   productEntity: GrenadeFlashBang
   cost:
     TechnovoidReserve: 2
-  categories: [ TechnovoidReserveWeapons ]
+  categories: [ TechnovoidReserveWeapons, TechnovoidReserveTraumaGuns ]
 
 - type: listing
   id: TechnovoidEventC4

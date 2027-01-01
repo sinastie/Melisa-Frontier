@@ -1,0 +1,11 @@
+- type: tile
+  id: FloorTechnovoidTraumaCar
+  name: tiles-technovoid-trauma-car
+  sprite: /Textures/_Technovoid/Tiles/clear.png
+  baseTurf: Space
+  isSubfloor: false
+  footstepSounds:
+    collection: FootstepHull
+  heatCapacity: 10000
+  weather: false
+  indestructible: true

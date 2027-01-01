@@ -30,6 +30,8 @@ public sealed partial class EventFundSystem
         [EventUplink.Guide] = 150_000,
         [EventUplink.Medic] = 300,
         [EventUplink.Keeper] = 1000,
+        [EventUplink.Trauma] = 300,
+        [EventUplink.TraumaLeader] = 600,
     };
 
     private void InitializePanel()

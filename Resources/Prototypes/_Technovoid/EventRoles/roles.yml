@@ -153,7 +153,7 @@
   - !type:AddComponentSpecial
     components:
     - type: EventRole
-      uplinks: [ Guide, Medic, Keeper ]
+      uplinks: [ Guide, Medic, Keeper, Trauma, TraumaLeader ]
       aid: true
 
 - type: startingGear

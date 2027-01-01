@@ -1,0 +1,250 @@
+- type: entity
+  id: TechnovoidTraumaGunSight
+  abstract: true
+  components:
+  - type: LaserPointer
+    defaultColor: "#3dffa0"
+    targetedColor: "#ff3040"
+    glow: true
+  - type: Appearance
+  - type: GenericVisualizer
+    visuals:
+      enum.WieldableVisuals.Wielded:
+        lens:
+          True: { visible: true }
+          False: { visible: false }
+
+- type: entity
+  parent: [ TechnovoidTraumaGunSight, WeaponSubMachineGunVector9x19mm ]
+  id: TechnovoidTraumaSmg
+  name: Scalpel SMG (9x19mm)
+  description: White submachine gun of the trauma crew with a laser pointer under the barrel. Take it in both hands and the beam shows where the bullet goes. Uses 9x19mm ammo.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_smg.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+    - map: [ "opticAttachment" ]
+    - state: lens
+      shader: unshaded
+      visible: false
+      map: [ "lens" ]
+  - type: Clothing
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_smg.rsi
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: GunWieldBonus
+    minAngle: -2
+    maxAngle: -8
+    angleDecay: 8
+  - type: ItemSlots
+    slots:
+      gun_magazine:
+        name: Magazine
+        startingItem: Magazine9x19mmSubMachineGunFMJ
+        insertSound: /Audio/Weapons/Guns/MagIn/smg_magin.ogg
+        ejectSound: /Audio/Weapons/Guns/MagOut/smg_magout.ogg
+        priority: 2
+        whitelist:
+          tags:
+          - Magazine9x19mmSubMachineGunFMJ
+      gun_chamber:
+        name: Chamber
+        startingItem: Cartridge9x19mmFMJ
+        priority: 1
+        whitelist:
+          tags:
+          - Cartridge9x19mmFMJ
+      attachment_optic:
+        insertSound: /Audio/Items/screwdriver2.ogg
+        ejectSound: /Audio/Items/screwdriver2.ogg
+        priority: 0
+        whitelist:
+          tags:
+          - MonoOpticErebusRailmount
+  - type: ContainerContainer
+    containers:
+      gun_magazine: !type:ContainerSlot
+      gun_chamber: !type:ContainerSlot
+      attachment_optic: !type:ContainerSlot
+  - type: ESAttachableGun
+    slots:
+    - name: es-gun-attachments-slot-name-optic
+      containerId: attachment_optic
+      whitelist:
+        tags:
+        - MonoOpticErebusRailmount
+  - type: ESItemMapper
+    mappings:
+      opticAttachment:
+      - containerId: attachment_optic
+        state: optic2x
+        whitelist:
+          tags:
+          - MonoOptic2x
+      - containerId: attachment_optic
+        state: optic4x
+        whitelist:
+          tags:
+          - MonoOptic4x
+      - containerId: attachment_optic
+        state: optic8x
+        whitelist:
+          tags:
+          - MonoOptic8x
+
+- type: entity
+  parent: [ TechnovoidTraumaGunSight, WeaponSubMachineGunAtreides ]
+  id: TechnovoidTraumaSmgSmall
+  name: Lancet SMG (5.7x28mm)
+  description: Compact submachine gun for tight corridors, with a laser pointer under the barrel. The beam lights up when you hold it in both hands. Uses 5.7x28mm ammo.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_smg_small.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+    - state: lens
+      shader: unshaded
+      visible: false
+      map: [ "lens" ]
+  - type: Clothing
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_smg_small.rsi
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: GunWieldBonus
+    minAngle: -2
+    maxAngle: -8
+    angleDecay: 8
+
+- type: entity
+  parent: [ TechnovoidTraumaGunSight, WeaponSubMachineGunVectorNtsfHclm ]
+  id: TechnovoidTraumaSmgHeavy
+  name: Trephine SMG (.357)
+  description: The trauma commander's heavy submachine gun. It opens armor the way its namesake opens skulls. The laser pointer lights up when you hold it in both hands. Uses .357 magnum ammo.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_smg_heavy.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-0
+      map: [ "enum.GunVisualLayers.Mag" ]
+    - map: [ "barrelAttachment" ]
+    - map: [ "opticAttachment" ]
+    - state: lens
+      shader: unshaded
+      visible: false
+      map: [ "lens" ]
+  - type: Clothing
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_smg_heavy.rsi
+
+- type: entity
+  parent: RedLightLaser
+  id: TechnovoidTraumaBeam
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicVisuals
+    muzzleFlash:
+      sprite: _Goobstation/Objects/Weapons/Guns/Projectiles/small_laser.rsi
+      state: muzzle_beam_light_xray
+    travelFlash:
+      sprite: _Goobstation/Objects/Weapons/Guns/Projectiles/small_laser.rsi
+      state: beam_light_xray
+    impactFlash:
+      sprite: _Goobstation/Objects/Weapons/Guns/Projectiles/small_laser.rsi
+      state: impact_beam_light_xray
+
+- type: entity
+  parent: LuaMRedLaserCarbine
+  id: TechnovoidTraumaBeamCarbine
+  categories: [ HideSpawnMenu ]
+  components:
+  - type: HitscanBasicVisuals
+    muzzleFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: muzzle_xray
+    travelFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: xray
+    impactFlash:
+      sprite: Objects/Weapons/Guns/Projectiles/projectiles.rsi
+      state: impact_xray
+
+- type: entity
+  parent: [ TechnovoidTraumaGunSight, WeaponLaserCellSMG ]
+  id: TechnovoidTraumaLaserSmg
+  name: Coagulator laser SMG
+  description: Automatic laser of the trauma commander. Burns fast and seals the wound right away. Runs on military power cells, the laser pointer lights up when you hold it in both hands.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_laser_smg.rsi
+    layers:
+    - state: icon
+      visible: false
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-4
+      map: [ "enum.GunVisualLayers.Mag" ]
+    - state: lens
+      shader: unshaded
+      visible: false
+      map: [ "lens" ]
+  - type: Clothing
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_laser_smg.rsi
+  - type: HitscanBatteryAmmoProvider
+    proto: TechnovoidTraumaBeam
+    fireCost: 20
+
+- type: entity
+  parent: [ TechnovoidTraumaGunSight, WeaponLaserCarbine ]
+  id: TechnovoidTraumaLaserCarbine
+  name: Quartz laser carbine
+  description: Laser carbine named after the lamp that sterilizes operating rooms. Works on much the same principle. The laser pointer lights up when you hold it in both hands.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_laser.rsi
+    layers:
+    - state: base
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mag-unshaded-4
+      map: [ "enum.GunVisualLayers.MagUnshaded" ]
+      shader: unshaded
+    - state: lens
+      shader: unshaded
+      visible: false
+      map: [ "lens" ]
+  - type: Clothing
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_laser.rsi
+  - type: HitscanBatteryAmmoProvider
+    proto: TechnovoidTraumaBeamCarbine
+    fireCost: 30
+
+- type: entity
+  parent: [ TechnovoidTraumaGunSight, WeaponEnergyGunLawbringer ]
+  id: TechnovoidTraumaLawbringer
+  name: trauma crew Lawbringer
+  description: The same Lawbringer with all its firing modes, in white and with a laser pointer. First use takes it in both hands and turns on the beam, second use opens the firing modes.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_lawbringer.rsi
+    layers:
+    - state: icon
+      map: [ "enum.GunVisualLayers.Base" ]
+    - state: mode
+      shader: unshaded
+      map: [ "Firemode" ]
+    - state: lens
+      shader: unshaded
+      visible: false
+      map: [ "lens" ]
+  - type: Clothing
+    sprite: _Technovoid/Objects/Weapons/Guns/trauma_lawbringer.rsi
+  - type: Wieldable
+    unwieldOnUse: false
+  - type: WieldFirst

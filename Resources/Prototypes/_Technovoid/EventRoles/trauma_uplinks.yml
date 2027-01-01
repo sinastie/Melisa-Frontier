@@ -1,0 +1,242 @@
+- type: storeCategory
+  id: TechnovoidReserveTraumaGuns
+  name: store-category-technovoid-trauma-guns
+
+- type: storeCategory
+  id: TechnovoidReserveTraumaGear
+  name: store-category-technovoid-tools
+
+- type: storeCategory
+  id: TechnovoidReserveTraumaArsenal
+  name: store-category-technovoid-trauma-arsenal
+
+- type: entity
+  id: StorePresetTechnovoidEventTrauma
+  abstract: true
+  components:
+  - type: Store
+    name: store-preset-name-technovoid-trauma
+    categories:
+    - TechnovoidReserveInjectors
+    - TechnovoidReserveKits
+    - TechnovoidReserveMedical
+    - TechnovoidReserveTraumaGear
+    - TechnovoidReserveTraumaGuns
+    currencyWhitelist:
+    - TechnovoidReserve
+    balance:
+      TechnovoidReserve: 300
+
+- type: entity
+  id: StorePresetTechnovoidEventTraumaLeader
+  abstract: true
+  components:
+  - type: Store
+    name: store-preset-name-technovoid-trauma-leader
+    categories:
+    - TechnovoidReserveInjectors
+    - TechnovoidReserveKits
+    - TechnovoidReserveMedical
+    - TechnovoidReserveTraumaGear
+    - TechnovoidReserveTraumaGuns
+    - TechnovoidReserveTraumaArsenal
+    currencyWhitelist:
+    - TechnovoidReserve
+    balance:
+      TechnovoidReserve: 600
+
+- type: entity
+  parent: [ TechnovoidEventUplinkBase, StorePresetTechnovoidEventTrauma ]
+  id: TechnovoidEventTraumaUplink
+  name: trauma crew uplink
+  description: Medicine first, guns second. Paid from the reserve, answers only to the trauma crew.
+  components:
+  - type: EventUplink
+    kind: Trauma
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+    layers:
+    - state: old-radio
+      color: "#6fd6a4"
+
+- type: entity
+  parent: [ TechnovoidEventUplinkBase, StorePresetTechnovoidEventTraumaLeader ]
+  id: TechnovoidEventTraumaLeaderUplink
+  name: trauma commander uplink
+  description: Everything the crew can order, plus super medkits and heavy guns. Answers only to the commander.
+  components:
+  - type: EventUplink
+    kind: TraumaLeader
+  - type: Sprite
+    sprite: Objects/Devices/communication.rsi
+    layers:
+    - state: old-radio
+      color: "#d6ffe9"
+
+- type: listing
+  id: TechnovoidTraumaOwnSmg
+  productEntity: TechnovoidTraumaSmg
+  cost:
+    TechnovoidReserve: 15
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaMagazine9x19mmSubMachineGunFMJ
+  productEntity: Magazine9x19mmSubMachineGunFMJ
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaWeaponSubMachineGunWt550
+  productEntity: WeaponSubMachineGunWt550
+  cost:
+    TechnovoidReserve: 15
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaMagazine46x30mmSubMachineGunTopMountedFMJ
+  productEntity: Magazine46x30mmSubMachineGunTopMountedFMJ
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaOwnSmgSmall
+  productEntity: TechnovoidTraumaSmgSmall
+  cost:
+    TechnovoidReserve: 18
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaMagazine57x28mmSubMachineGunFMJ
+  productEntity: Magazine57x28mmSubMachineGunFMJ
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaWeaponSubMachineGunVector45_ACP
+  productEntity: WeaponSubMachineGunVector45_ACP
+  cost:
+    TechnovoidReserve: 18
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaMagazine45_ACPSubMachineGunFMJ
+  productEntity: Magazine45_ACPSubMachineGunFMJ
+  cost:
+    TechnovoidReserve: 2
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaWeaponLaserPistolNF
+  productEntity: WeaponLaserPistolNF
+  cost:
+    TechnovoidReserve: 10
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaOwnLaserCarbine
+  productEntity: TechnovoidTraumaLaserCarbine
+  cost:
+    TechnovoidReserve: 15
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaOwnLawbringer
+  productEntity: TechnovoidTraumaLawbringer
+  cost:
+    TechnovoidReserve: 20
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaArmorPlateBlunt_Slash
+  productEntity: ArmorPlateBlunt_Slash
+  cost:
+    TechnovoidReserve: 4
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaArmorPlatePierce
+  productEntity: ArmorPlatePierce
+  cost:
+    TechnovoidReserve: 6
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaArmorPlateHeat
+  productEntity: ArmorPlateHeat
+  cost:
+    TechnovoidReserve: 6
+  categories: [ TechnovoidReserveTraumaGuns ]
+
+- type: listing
+  id: TechnovoidTraumaOwnCureKit
+  productEntity: TechnovoidTraumaCureKit
+  cost:
+    TechnovoidReserve: 6
+  categories: [ TechnovoidReserveTraumaGear ]
+
+- type: listing
+  id: TechnovoidTraumaOwnRollerBedFolded
+  productEntity: TechnovoidTraumaRollerBedFolded
+  cost:
+    TechnovoidReserve: 3
+  categories: [ TechnovoidReserveTraumaGear ]
+
+- type: listing
+  id: TechnovoidTraumaOwnJetpack
+  productEntity: TechnovoidTraumaJetpack
+  cost:
+    TechnovoidReserve: 8
+  categories: [ TechnovoidReserveTraumaGear ]
+
+- type: listing
+  id: TechnovoidTraumaOwnSuperKit
+  productEntity: TechnovoidTraumaSuperKit
+  cost:
+    TechnovoidReserve: 25
+  categories: [ TechnovoidReserveTraumaArsenal ]
+
+- type: listing
+  id: TechnovoidTraumaOwnSmgHeavy
+  productEntity: TechnovoidTraumaSmgHeavy
+  cost:
+    TechnovoidReserve: 25
+  categories: [ TechnovoidReserveTraumaArsenal ]
+
+- type: listing
+  id: TechnovoidTraumaMagazine357_magnumSubMachineGunFMJ
+  productEntity: Magazine357_magnumSubMachineGunFMJ
+  cost:
+    TechnovoidReserve: 3
+  categories: [ TechnovoidReserveTraumaArsenal ]
+
+- type: listing
+  id: TechnovoidTraumaOwnLaserSmg
+  productEntity: TechnovoidTraumaLaserSmg
+  cost:
+    TechnovoidReserve: 30
+  categories: [ TechnovoidReserveTraumaArsenal ]
+
+- type: listing
+  id: TechnovoidTraumaPowerCellOverchargedSMG
+  productEntity: PowerCellOverchargedSMG
+  cost:
+    TechnovoidReserve: 5
+  categories: [ TechnovoidReserveTraumaArsenal ]
+
+- type: listing
+  id: TechnovoidTraumaWeaponLaserCannon
+  productEntity: WeaponLaserCannon
+  cost:
+    TechnovoidReserve: 35
+  categories: [ TechnovoidReserveTraumaArsenal ]
+
+- type: listing
+  id: TechnovoidTraumaOwnCarCall
+  productEntity: TechnovoidTraumaCarCall
+  cost:
+    TechnovoidReserve: 40
+  categories: [ TechnovoidReserveTraumaArsenal ]

@@ -1,0 +1,150 @@
+- type: entity
+  parent: PinpointerBase
+  id: TechnovoidTraumaCarCall
+  name: car call remote
+  description: The first press brings the flying car to the nearest patch of open space. After that the arrow leads you to it.
+  components:
+  - type: RescueCarCall
+    car: /Maps/_Technovoid/Shuttles/trauma_car.yml
+    role: TraumaLeader
+  - type: Sprite
+    layers:
+    - state: pinpointer-station
+      map: [ "enum.PinpointerLayers.Base" ]
+    - state: pinonnull
+      map: [ "enum.PinpointerLayers.Screen" ]
+      shader: unshaded
+      visible: false
+  - type: Icon
+    state: pinpointer-station
+  - type: Item
+    size: Small
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: TechnovoidAntivirinBottle
+  suffix: antivirin
+  components:
+  - type: Label
+    currentLabel: reagent-name-technovoid-antivirin
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: TechnovoidAntivirin
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: TechnovoidSpaceacillinBottle
+  suffix: spaceacillin
+  components:
+  - type: Label
+    currentLabel: reagent-name-technovoid-spaceacillin
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: TechnovoidSpaceacillin
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: TechnovoidMycolysinBottle
+  suffix: mycolysin
+  components:
+  - type: Label
+    currentLabel: reagent-name-technovoid-mycolysin
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: TechnovoidMycolysin
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: TechnovoidStaticinBottle
+  suffix: staticin
+  components:
+  - type: Label
+    currentLabel: reagent-name-technovoid-staticin
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: TechnovoidStaticin
+          Quantity: 30
+
+- type: entity
+  parent: BaseChemistryBottleFilled
+  id: TechnovoidImmurinBottle
+  suffix: immurin
+  components:
+  - type: Label
+    currentLabel: reagent-name-technovoid-immurin
+  - type: SolutionContainerManager
+    solutions:
+      drink:
+        maxVol: 30
+        reagents:
+        - ReagentId: TechnovoidImmurin
+          Quantity: 30
+
+- type: entity
+  parent: Medkit
+  id: TechnovoidTraumaCureKit
+  name: infection kit
+  description: Five medicines for the local diseases and syringes to go with them. Find out what the patient has first, then inject.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Medical/trauma_kits.rsi
+    state: cure
+  - type: Item
+    sprite: _Technovoid/Objects/Medical/trauma_kits.rsi
+    heldPrefix: cure
+  - type: StorageFill
+    contents:
+    - id: TechnovoidAntivirinBottle
+    - id: TechnovoidSpaceacillinBottle
+    - id: TechnovoidMycolysinBottle
+    - id: TechnovoidStaticinBottle
+    - id: TechnovoidImmurinBottle
+    - id: Syringe
+      amount: 3
+
+- type: entity
+  parent: Medkit
+  id: TechnovoidTraumaSuperKit
+  name: trauma crew super medkit
+  description: The best of the reserve in one case. Gets even the hopeless ones back on their feet.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Medical/trauma_kits.rsi
+    state: super
+  - type: Item
+    sprite: _Technovoid/Objects/Medical/trauma_kits.rsi
+    heldPrefix: super
+  - type: Storage
+    grid:
+    - 0,0,5,1
+  - type: StorageFill
+    contents:
+    - id: TechnovoidDefibInjector
+      amount: 2
+    - id: StasiziumAutoInjector
+      amount: 2
+    - id: CombatMedipen
+      amount: 2
+    - id: TechnovoidMedipenWounds
+      amount: 2
+    - id: TechnovoidMedipenBurns
+      amount: 2
+    - id: TechnovoidMedipenBreath
+      amount: 2

@@ -1,0 +1,59 @@
+- type: entity
+  id: ActionTechnovoidTraumaCarDock
+  categories: [ HideSpawnMenu ]
+  name: Dock
+  description: "Finds the nearest free airlock and backs the car onto it. Undocks if already docked."
+  components:
+  - type: InstantAction
+    icon: { sprite: _Technovoid/Interface/Actions/trauma_car.rsi, state: dock }
+    itemIconStyle: NoItem
+    priority: -20
+    event: !type:RescueCarDockEvent
+
+- type: entity
+  id: ActionTechnovoidTraumaCarView
+  categories: [ HideSpawnMenu ]
+  name: View
+  description: "Switches between the hull and the cabin."
+  components:
+  - type: InstantAction
+    icon: { sprite: _Technovoid/Interface/Actions/trauma_car.rsi, state: view }
+    itemIconStyle: NoItem
+    priority: -19
+    event: !type:RescueCarViewEvent
+
+- type: entity
+  id: ActionTechnovoidTraumaCarRadar
+  categories: [ HideSpawnMenu ]
+  name: Radar
+  description: "Shuttle console: radar, star map and docking."
+  components:
+  - type: InstantAction
+    icon: { sprite: _Technovoid/Interface/Actions/trauma_car.rsi, state: radar }
+    itemIconStyle: NoItem
+    priority: -18
+    event: !type:RescueCarRadarEvent
+
+- type: entity
+  id: ActionTechnovoidTraumaCarBeacon
+  categories: [ HideSpawnMenu ]
+  name: Beacons
+  description: "Flashing lights on the roof and a short siren."
+  components:
+  - type: InstantAction
+    icon: { sprite: _Technovoid/Interface/Actions/trauma_car.rsi, state: beacon }
+    itemIconStyle: NoItem
+    priority: -17
+    event: !type:RescueCarBeaconEvent
+
+- type: entity
+  id: ActionTechnovoidTraumaCarLight
+  categories: [ HideSpawnMenu ]
+  name: Headlights
+  description: "Turns the headlights on and off."
+  components:
+  - type: InstantAction
+    icon: { sprite: _Technovoid/Interface/Actions/trauma_car.rsi, state: light }
+    itemIconStyle: NoItem
+    priority: -16
+    event: !type:RescueCarLightEvent

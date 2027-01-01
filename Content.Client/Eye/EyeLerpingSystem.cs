@@ -1,4 +1,5 @@
 using System.Numerics;
+using Content.Shared._Technovoid.RescueCar; // Technovoid
 using Content.Shared.Movement.Components;
 using Content.Shared.Movement.Systems;
 using JetBrains.Annotations;
@@ -156,6 +157,11 @@ public sealed partial class EyeLerpingSystem : EntitySystem
     {
         if (!Resolve(uid, ref xform))
             return Angle.Zero;
+
+        // Technovoid-start
+        if (TryComp(uid, out RescueCarDriverComponent? driver))
+            return -(driver.Shown ?? driver.View);
+        // Technovoid-end
 
         // If we can move then tie our eye to our inputs (these also get lerped so it should be fine).
         if (Resolve(uid, ref mover, false))

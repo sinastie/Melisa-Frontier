@@ -25,6 +25,9 @@ public sealed partial class LaserPointerComponent : Component
     [DataField]
     public Color DefaultColor = Color.Red;
 
+    [DataField]
+    public bool Glow; // Technovoid
+
     [ViewVariables]
     public TimeSpan LastNetworkEventTime = TimeSpan.Zero;
 

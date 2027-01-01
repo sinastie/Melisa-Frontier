@@ -1,0 +1,288 @@
+- type: eventRole
+  id: Trauma
+  job: TechnovoidEventTrauma
+  flags: [ Mapping, Host ]
+  order: 3
+
+- type: eventRole
+  id: TraumaLeader
+  job: TechnovoidEventTraumaLeader
+  flags: [ Mapping, Host ]
+  order: 4
+
+- type: playTimeTracker
+  id: JobTechnovoidEventTrauma
+
+- type: playTimeTracker
+  id: JobTechnovoidEventTraumaLeader
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTechnovoidEventTrauma
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: Paramedic
+  jobName: job-name-technovoid-event-trauma
+  allowSelection: false
+
+- type: jobIcon
+  parent: JobIcon
+  id: JobIconTechnovoidEventTraumaLeader
+  icon:
+    sprite: /Textures/Interface/Misc/job_icons.rsi
+    state: ChiefMedicalOfficer
+  jobName: job-name-technovoid-event-trauma-leader
+  allowSelection: false
+
+- type: roleLoadout
+  id: JobTechnovoidEventTrauma
+  groups:
+  - NFSpeciesSpecific
+  - ContractorBoxSurvival
+
+- type: roleLoadout
+  id: JobTechnovoidEventTraumaLeader
+  groups:
+  - NFSpeciesSpecific
+  - ContractorBoxSurvival
+
+- type: job
+  id: TechnovoidEventTrauma
+  name: job-name-technovoid-event-trauma
+  description: job-description-technovoid-event-trauma
+  playTimeTracker: JobTechnovoidEventTrauma
+  startingGear: TechnovoidEventTraumaGear
+  icon: JobIconTechnovoidEventTrauma
+  supervisors: job-supervisors-nobody
+  setPreference: false
+  hideConsoleVisibility: true
+  canBeAntag: false
+  applyTraits: false
+  accessGroups:
+  - GeneralCommandAccess
+  - Medical
+  access:
+  - Frontier
+  - Service
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: EventRole
+      uplinks: [ Trauma ]
+
+- type: job
+  id: TechnovoidEventTraumaLeader
+  name: job-name-technovoid-event-trauma-leader
+  description: job-description-technovoid-event-trauma-leader
+  playTimeTracker: JobTechnovoidEventTraumaLeader
+  startingGear: TechnovoidEventTraumaLeaderGear
+  icon: JobIconTechnovoidEventTraumaLeader
+  supervisors: job-supervisors-nobody
+  setPreference: false
+  hideConsoleVisibility: true
+  canBeAntag: false
+  applyTraits: false
+  accessGroups:
+  - GeneralCommandAccess
+  - Medical
+  - Security
+  access:
+  - Frontier
+  - Service
+  special:
+  - !type:AddComponentSpecial
+    components:
+    - type: EventRole
+      uplinks: [ Trauma, TraumaLeader ]
+
+- type: startingGear
+  id: TechnovoidEventTraumaGear
+  equipment:
+    jumpsuit: TechnovoidTraumaJumpsuit
+    outerClothing: TechnovoidTraumaHardsuit
+    mask: TechnovoidTraumaMask
+    back: ClothingBackpackERTMedical
+    shoes: TechnovoidTraumaBoots
+    gloves: ClothingHandsGlovesCombat
+    eyes: ClothingEyesHudMedSec
+    belt: ClothingBeltMedicalEMTFilled
+    suitstorage: TechnovoidTraumaJetpack
+    ears: TechnovoidEventTraumaHeadset
+    id: TechnovoidEventTraumaPDA
+    pocket1: TechnovoidEventTraumaUplink
+    pocket2: HandheldCrewMonitor
+  storage:
+    outerClothing:
+    - ArmorPlatePierce
+    back:
+    - TechnovoidTraumaSmg
+    - TechnovoidTraumaRollerBedFolded
+    - DefibrillatorCompact
+    - TechnovoidTraumaLawbringer
+    - TechnovoidTraumaCureKit
+    - MedkitCombatFilled
+    - BoxSyringe
+    - HandheldHealthAnalyzer
+    - Magazine9x19mmSubMachineGunFMJ
+    - Magazine9x19mmSubMachineGunFMJ
+    - Magazine9x19mmSubMachineGunFMJ
+    - TechnovoidDefibInjector
+    - TechnovoidDefibInjector
+    - TechnovoidMedipenWounds
+    - TechnovoidMedipenBurns
+    - TechnovoidMedipenBreath
+
+- type: startingGear
+  id: TechnovoidEventTraumaLeaderGear
+  equipment:
+    jumpsuit: TechnovoidTraumaJumpsuit
+    outerClothing: TechnovoidTraumaHardsuitLeader
+    mask: TechnovoidTraumaMask
+    back: ClothingBackpackHolding
+    shoes: TechnovoidTraumaBootsLeader
+    gloves: ClothingHandsGlovesCombat
+    eyes: ClothingEyesHudMedSec
+    belt: ClothingBeltMilitaryWebbingMedFilled
+    suitstorage: TechnovoidTraumaJetpackLeader
+    ears: TechnovoidEventTraumaLeaderHeadset
+    id: TechnovoidEventTraumaLeaderPDA
+    pocket1: TechnovoidEventTraumaLeaderUplink
+    pocket2: TechnovoidTraumaCarCall
+  storage:
+    outerClothing:
+    - ArmorPlatePierce
+    back:
+    - TechnovoidTraumaSmgHeavy
+    - TechnovoidTraumaLaserSmg
+    - TechnovoidTraumaRollerBedFolded
+    - DefibrillatorCompact
+    - TechnovoidTraumaLawbringer
+    - EnergyShield
+    - TechnovoidTraumaSuperKit
+    - TechnovoidTraumaCureKit
+    - BoxSyringe
+    - HandheldHealthAnalyzer
+    - HandheldCrewMonitor
+    - Magazine357_magnumSubMachineGunFMJ
+    - Magazine357_magnumSubMachineGunFMJ
+    - Magazine357_magnumSubMachineGunFMJ
+    - PowerCellOverchargedSMG
+    - PowerCellOverchargedSMG
+    - TechnovoidDefibInjector
+    - TechnovoidDefibInjector
+    - TechnovoidMedipenWounds
+    - TechnovoidMedipenBurns
+    - TechnovoidMedipenBreath
+
+- type: entity
+  parent: IDCardStandard
+  id: TechnovoidEventTraumaIDCard
+  categories: [ HideSpawnMenu ]
+  name: trauma crew ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: silver
+    - state: idparamedic
+  - type: Item
+    heldPrefix: silver
+  - type: PresetIdCard
+    job: TechnovoidEventTrauma
+
+- type: entity
+  parent: IDCardStandard
+  id: TechnovoidEventTraumaLeaderIDCard
+  categories: [ HideSpawnMenu ]
+  name: trauma commander ID card
+  components:
+  - type: Sprite
+    layers:
+    - state: gold
+    - state: idchiefmedicalofficer
+  - type: Item
+    heldPrefix: gold
+  - type: PresetIdCard
+    job: TechnovoidEventTraumaLeader
+
+- type: entity
+  parent: ERTMedicPDA
+  id: TechnovoidEventTraumaPDA
+  name: trauma crew PDA
+  components:
+  - type: Pda
+    id: TechnovoidEventTraumaIDCard
+
+- type: entity
+  parent: ERTMedicPDA
+  id: TechnovoidEventTraumaLeaderPDA
+  name: trauma commander PDA
+  components:
+  - type: Pda
+    id: TechnovoidEventTraumaLeaderIDCard
+
+- type: entity
+  parent: EncryptionKey
+  id: TechnovoidEncryptionKeyTrauma
+  name: trauma crew encryption key
+  components:
+  - type: EncryptionKey
+    channels:
+    - Common
+    - CentCom
+    - Medical
+    - Security
+    - Nfsd
+    - Traffic
+    defaultChannel: Medical
+  - type: Sprite
+    layers:
+    - state: crypt_silver
+    - state: med_label
+
+- type: entity
+  parent: EncryptionKey
+  id: TechnovoidEncryptionKeyTraumaLeader
+  name: trauma commander encryption key
+  components:
+  - type: EncryptionKey
+    channels:
+    - Common
+    - CentCom
+    - Command
+    - Medical
+    - Security
+    - Nfsd
+    - Traffic
+    defaultChannel: Medical
+  - type: Sprite
+    layers:
+    - state: crypt_gold
+    - state: cmo_label
+
+- type: entity
+  parent: ClothingHeadsetAlt
+  id: TechnovoidEventTraumaHeadset
+  name: trauma crew headset
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - TechnovoidEncryptionKeyTrauma
+  - type: Sprite
+    sprite: Clothing/Ears/Headsets/medical.rsi
+  - type: Clothing
+    sprite: Clothing/Ears/Headsets/medical.rsi
+
+- type: entity
+  parent: ClothingHeadsetAlt
+  id: TechnovoidEventTraumaLeaderHeadset
+  name: trauma commander headset
+  components:
+  - type: ContainerFill
+    containers:
+      key_slots:
+      - TechnovoidEncryptionKeyTraumaLeader
+  - type: Sprite
+    sprite: Clothing/Ears/Headsets/medical.rsi
+  - type: Clothing
+    sprite: Clothing/Ears/Headsets/medical.rsi

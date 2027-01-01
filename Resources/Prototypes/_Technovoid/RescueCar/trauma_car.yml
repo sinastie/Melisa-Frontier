@@ -1,0 +1,290 @@
+- type: entity
+  id: TechnovoidTraumaCarPart
+  abstract: true
+  categories: [ HideSpawnMenu ]
+  placement:
+    mode: SnapgridCenter
+  components:
+  - type: Transform
+    anchored: true
+  - type: Sprite
+    sprite: _Technovoid/Structures/trauma_car_parts.rsi
+    state: blank
+  - type: Physics
+    bodyType: Static
+
+- type: entity
+  parent: TechnovoidTraumaCarPart
+  id: TechnovoidTraumaCarWall
+  name: trauma car hull
+  description: Layered white armour. Keeps air in and trouble out.
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.5,-0.5,0.5,0.5"
+        mask:
+        - FullTileMask
+        layer:
+        - GlassLayer
+  - type: Airtight
+
+- type: entity
+  parent: TechnovoidTraumaCarPart
+  id: TechnovoidTraumaCarBody
+  name: trauma car
+  description: A flying ambulance. Backs onto any docking airlock.
+  components:
+  - type: RescueCarBody
+  - type: Sprite
+    noRot: true
+    drawdepth: Overdoors
+    layers:
+    - state: flame
+      sprite: _Technovoid/Objects/Vehicles/trauma_car_flame.rsi
+      map: [ "flame" ]
+      offset: 0,-2.0625
+      shader: unshaded
+      visible: false
+    - state: cabin
+      sprite: _Technovoid/Objects/Vehicles/trauma_car.rsi
+      map: [ "cabin" ]
+      offset: 0,0.3125
+      visible: false
+    - state: hull
+      sprite: _Technovoid/Objects/Vehicles/trauma_car.rsi
+      map: [ "hull" ]
+      offset: 0,0.3125
+    - state: red
+      sprite: _Technovoid/Objects/Vehicles/trauma_car_beacon.rsi
+      map: [ "red" ]
+      offset: 0,1.0625
+      shader: unshaded
+      visible: false
+    - state: green
+      sprite: _Technovoid/Objects/Vehicles/trauma_car_beacon.rsi
+      map: [ "green" ]
+      offset: 0,1.0625
+      shader: unshaded
+      visible: false
+  - type: PointLight
+    enabled: false
+    color: "#EAF6F2"
+    offset: 0,-2.6
+    radius: 12
+    energy: 4
+    lightMask: Cone
+    autoRot: true
+    castShadows: true
+  - type: AmbientSound
+    enabled: false
+    range: 12
+    volume: -6
+    sound:
+      path: /Audio/Effects/shuttle_thruster.ogg
+
+- type: entity
+  parent: TechnovoidTraumaCarPart
+  id: TechnovoidTraumaCarSeat
+  name: crew seat
+  description: A green seat with a harness that holds through any turn.
+  components:
+  - type: Clickable
+    bounds:
+      all: "-0.45,-0.45,0.45,0.45"
+  - type: InteractionOutline
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeCircle
+          radius: 0.2
+        density: 100
+        mask:
+        - TableMask
+  - type: Strap
+    position: Stand
+
+- type: entity
+  parent: TechnovoidTraumaCarSeat
+  id: TechnovoidTraumaCarPilotSeat
+  name: pilot seat
+  description: Buckle up and fly. The car goes where you steer it, Shift adds speed, let go and it brakes by itself.
+  components:
+  - type: RescueCarSeat
+    actions:
+    - ActionTechnovoidTraumaCarDock
+    - ActionTechnovoidTraumaCarView
+    - ActionTechnovoidTraumaCarRadar
+    - ActionTechnovoidTraumaCarBeacon
+    - ActionTechnovoidTraumaCarLight
+  - type: ShuttleConsole
+  - type: RadarConsole
+    relativePanning: true
+  - type: WorldLoader
+    radius: 700
+  - type: UserInterface
+    interfaces:
+      enum.ShuttleConsoleUiKey.Key:
+        type: ShuttleConsoleBoundUserInterface
+
+- type: entity
+  parent: AirlockGlassShuttle
+  id: TechnovoidTraumaCarAirlock
+  categories: [ HideSpawnMenu ]
+  name: trauma car airlock
+  description: The stern airlock. Docks only with other docking airlocks.
+  suffix: Trauma
+  components:
+  - type: ApcPowerReceiver
+    needsPower: false
+  - type: StaticPrice
+    price: 0
+
+- type: entity
+  parent: TechnovoidTraumaCarWall
+  id: TechnovoidTraumaCarGenerator
+  name: trauma car reactor
+  description: Feeds the whole car and takes it across the sector in one jump.
+  components:
+  - type: Clickable
+    bounds:
+      all: "-0.5,-0.5,0.5,0.5"
+  - type: FTLDrive
+    range: 5000
+  - type: PointLight
+    color: "#E4F4EE"
+    offset: 1,2.5
+    radius: 6
+    energy: 1.3
+    castShadows: false
+
+- type: entity
+  parent: TechnovoidTraumaCarPart
+  id: TechnovoidTraumaCarStorageBase
+  abstract: true
+  components:
+  - type: Clickable
+    bounds:
+      all: "-0.5,-0.5,0.5,0.5"
+  - type: InteractionOutline
+  - type: Storage
+    grid:
+    - 0,0,11,4
+    maxItemSize: Normal
+    storageOpenSound:
+      path: /Audio/Effects/closetopen.ogg
+    storageCloseSound:
+      path: /Audio/Effects/closetclose.ogg
+  - type: ContainerContainer
+    containers:
+      storagebase: !type:Container
+  - type: UserInterface
+    interfaces:
+      enum.StorageUiKey.Key:
+        type: StorageBoundUserInterface
+
+- type: entity
+  parent: [ TechnovoidTraumaCarStorageBase, TechnovoidTraumaCarWall ]
+  id: TechnovoidTraumaCarLocker
+  name: trauma car locker
+  description: First aid kits for every kind of trouble and a defibrillator.
+  components:
+  - type: StorageFill
+    contents:
+    - id: MedkitFilled
+    - id: MedkitBruteFilled
+    - id: MedkitBurnFilled
+    - id: MedkitToxinFilled
+    - id: MedkitOxygenFilled
+    - id: MedkitAdvancedFilled
+    - id: DefibrillatorCompact
+
+- type: entity
+  parent: TechnovoidTraumaCarStorageBase
+  id: TechnovoidTraumaCarFridge
+  name: trauma car fridge
+  description: Blood and injectors, kept cold.
+  components:
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.3,-0.45,0.45,0.45"
+        density: 200
+        mask:
+        - MachineMask
+        layer:
+        - MidImpassable
+        - LowImpassable
+  - type: StorageFill
+    contents:
+    - id: Bloodpack
+      amount: 2
+    - id: TechnovoidMedipenWounds
+      amount: 2
+    - id: TechnovoidMedipenBurns
+      amount: 2
+    - id: TechnovoidMedipenBreath
+      amount: 2
+    - id: TechnovoidDefibInjector
+
+- type: entity
+  parent: TechnovoidTraumaCarStorageBase
+  id: TechnovoidTraumaCarAidBox
+  name: trauma car aid box
+  description: Syringes, sutures and everything else you reach for first.
+  components:
+  - type: Clickable
+    bounds:
+      all: "-0.5,-0.5,0.1,0.5"
+  - type: StorageFill
+    contents:
+    - id: BoxSyringe
+    - id: HandheldHealthAnalyzer
+    - id: MedicatedSuture
+      amount: 2
+    - id: RegenerativeMesh
+      amount: 2
+    - id: EpinephrineChemistryBottle
+    - id: BodyBagFolded
+
+- type: entity
+  parent: RollerBed
+  id: TechnovoidTraumaRollerBed
+  name: trauma crew rollerbed
+  description: A white stretcher with green belts. Folds up and fits into a locker.
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Structures/trauma_rollerbed.rsi
+
+- type: entity
+  parent: TechnovoidTraumaRollerBed
+  id: TechnovoidTraumaRollerBedFolded
+  suffix: folded
+  components:
+  - type: Foldable
+    folded: true
+  - type: Strap
+    enabled: False
+
+- type: entity
+  parent: MarkerBase
+  id: TechnovoidTraumaCarSpawner
+  name: trauma car
+  description: Place in open space. A ready trauma car appears here, nose up.
+  suffix: Spawner
+  categories: [ Spawner ]
+  components:
+  - type: Sprite
+    sprite: _Technovoid/Objects/Vehicles/trauma_car_icon.rsi
+    layers:
+    - state: icon
+  - type: GridSpawner
+    path: /Maps/_Technovoid/Shuttles/trauma_car.yml
+    nameGrid: false
+  - type: TimedDespawn
+    lifetime: 1
